@@ -1,0 +1,36 @@
+
+
+
+CREATE PROCEDURE [dbo].[TMS_FETCH_PATIENT_DETAILS] 
+    (@PATIENTID VARCHAR(50), @ENTITYCODE VARCHAR(50))
+AS 
+BEGIN
+    DECLARE @ERRORNUMBER INT, @ERRORMESSAGE VARCHAR(50)
+
+    BEGIN TRY
+        SELECT 
+            a.*, 
+            b.*, 
+            c.REGNO, 
+            (c.FIRSTNAME + ' ' + c.SECONDNAME) AS consultant, 
+            c.MOBILE
+        FROM 
+            HCOMMPATIENTINFODETAILS a
+            JOIN PATIENTADMISSION b ON a.PID = b.PID
+            JOIN MASTERCONSULTANT c ON b.SID = c.CONSULTANTID
+        WHERE 
+            a.PID = @PATIENTID 
+            AND a.hospcode = @ENTITYCODE
+    END TRY
+
+    BEGIN CATCH
+        SET @ERRORNUMBER = ERROR_NUMBER();
+        SET @ERRORMESSAGE = ERROR_MESSAGE();
+
+        INSERT INTO ErrorLog(LogDate, ErrorType, FUNCTIONNAME, ErrorCode, ErrorDesc)
+        VALUES (GETDATE(), 'SP', 'TMS_FETCH_PATIENT_DETAILS', @ERRORNUMBER, @ERRORMESSAGE);
+    END CATCH
+END
+GO
+
+

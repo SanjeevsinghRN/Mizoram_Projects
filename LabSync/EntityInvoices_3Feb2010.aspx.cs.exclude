@@ -1,0 +1,1093 @@
+using System;
+using System.Data;
+using System.Configuration;
+using System.Collections;
+using System.Web;
+using System.Web.Security;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+using System.Web.UI.WebControls.WebParts;
+using System.Web.UI.HtmlControls;
+using Oracle.ManagedDataAccess.Client;
+using System.IO;
+using System.Drawing;
+using ICSharpCode.SharpZipLib;
+using ICSharpCode.SharpZipLib.Zip;
+using System.Globalization;
+
+public partial class LabSync_EntityInvoices : System.Web.UI.Page
+{
+    OracleConnection conn = new OracleConnection(ConfigurationManager.ConnectionStrings["OracleConn"].ConnectionString);
+    string fixedpath = "H:\\BACKUP\\ENTITYINVOICE\\";
+  // string fixedpath = "I:\\BACKUP2\\ENTITYINVOICE\\";
+    protected void Page_Load(object sender, EventArgs e)
+    {
+
+        if (Session["userid"] == null)
+        {
+            ScriptManager.RegisterStartupScript(this, this.GetType(), "myscript", "popup_window=window.open('LoginSync.aspx','_top','menubar=1,scrollbars=1,resizable=1');", true);
+            
+        }
+        else
+        {
+            Lblmsg.Text = "";
+            if (!IsPostBack)
+            {
+                TxtMICR.Attributes.Add("OnKeyPress", "javascript:return DigitValidate(event);");
+                TxtCheque.Attributes.Add("OnKeyPress", "javascript:return DigitValidate(event);");
+                TxtPremAmt.Attributes.Add("OnKeyPress", "javascript:return AmountValidate(event);");
+
+                TxtInvoice.Attributes.Add("OnKeyPress", "javascript:return AmountValidate(event);");
+                TablePayment.Visible = false;
+                string userRole = Session["userrole"].ToString().Trim();
+                if (userRole.Contains("Admin"))
+                {
+                   // LblEntity.Text = Convert.ToString(Session["entityname"]);
+
+                    DivDate.Visible = false;
+                    TablePayment.Visible = false;
+                    GVInvPayment.Columns[13].Visible = false;
+
+                    TabPlatform.Visible = false;
+                    GVPlatformModel.Columns[6].Visible = false;
+                    GVPlatformModel.Columns[7].Visible = false;
+                    GVPlatformModel.Columns[8].Visible = false;
+                    BtnUpdateInvData.Visible = false;
+                    BtnCancelrenewal.Visible = false;
+                    
+                    if (userRole.Contains("Lab"))
+                    {
+                    }
+                    else if (userRole.Contains("Vendor"))
+                    {
+                    }
+                    else
+                    {
+
+                    }
+
+                }
+                else if (userRole.Contains("Power User") || userRole.Contains("Super"))
+                {
+                    if (userRole.Contains("LabSync"))
+                    {                       
+                        ddlplatform1.Items.AddRange(PowerUser.PlatformLabSync());
+                    }
+                    else
+                    {                       
+                        ddlplatform1.Items.AddRange(PowerUser.PlatformPayer());
+                    }
+                }
+                else
+                {
+                    if (Request.QueryString["jobrole"] != null)
+                    {
+                        string jobrole = Convert.ToString(Request.QueryString["jobrole"]);
+                        if ((jobrole.Length > 2) && (jobrole.Length <= 50))
+                        {
+                            if (Helper.CheckBlackList(jobrole))
+                            {
+                                ScriptManager.RegisterStartupScript(this, this.GetType(), "myscript", "popup_window=window.open('LoginSync.aspx','_top','menubar=1,scrollbars=1,resizable=1');", true);
+                            }
+                            else
+                            {
+                                string entitycode = Convert.ToString(Session["entitycode"]);
+                                string cachekey = entitycode + "_HRMJobAsHR";
+                                if (Cache[cachekey] == null)
+                                {
+                                    HRM.GetHRMJobRoleAsHR();
+                                }
+                                if (Cache[cachekey] != null)
+                                {
+                                    string jobroleAsHr = Convert.ToString(Cache[cachekey]);
+                                    if (jobroleAsHr.Contains(jobrole))
+                                    {
+                                        //ViewState["jobRoleAsHR"] = true;                                        
+                                        ddlplatform1.Items.AddRange(PowerUser.PlatformPayer());
+                                    }
+                                }
+                            }
+                        }
+                        else
+                        {
+                            ScriptManager.RegisterStartupScript(this, this.GetType(), "myscript", "popup_window=window.open('LoginSync.aspx','_top','menubar=1,scrollbars=1,resizable=1');", true);
+                        }
+                    }
+                    else
+                    {
+                        ScriptManager.RegisterStartupScript(this, this.GetType(), "myscript", "popup_window=window.open('LoginSync.aspx','_top','menubar=1,scrollbars=1,resizable=1');", true);
+                    }
+                }
+
+                DdlPayment.Items.AddRange(Helper.GetPaymentMethod());
+                ddlbusiness1.Items.AddRange(PowerUser.GetBusinessModel());
+                FillInvoiceData();
+                FillInvoicePaymentData();
+            }
+
+        }
+    }
+
+
+    private void FillInvoiceData()
+    {
+        string entitycode = "";
+        string entitytype = "";
+        string entityname = "";
+        string userRole = Session["userrole"].ToString().Trim();
+
+        bool isdata = true;
+
+        if (userRole.Contains("Admin") && !userRole.Contains("HR"))
+        {
+            entitycode = Convert.ToString(Session["entitycode"]);
+            entityname = Convert.ToString(Session["entityname"]);            
+        }
+        else
+        {
+            if ((Request.QueryString["entitycode"] != null) && (Request.QueryString["Entitytype"] != null) && (Request.QueryString["entityname"] != null))
+            {
+                 entitycode = Convert.ToString(Request.QueryString["entitycode"]);
+                 entitytype = Convert.ToString(Request.QueryString["entitytype"]);
+                 entityname = Convert.ToString(Request.QueryString["entityname"]);
+
+                if ((Helper.CheckBlackList(entitycode)) || (Helper.CheckBlackList(entitytype)))
+                {                    
+                    isdata = false;
+                }                
+            }
+        }
+
+        if (isdata)
+        {
+            LblEntity.Text = entityname;    
+            string sql = "SELECT ENTITYCODE,ENTITYTYPE,PLATFORM,SUBSTR(BUS_MODEL,0,INSTR(BUS_MODEL,'|')-1) BUS_MODEL,SUBSTR(SERV_SDATE,0,INSTR(SERV_SDATE,'|')-1) SERV_SDATE,SUBSTR(SERV_EDATE,0,INSTR(SERV_EDATE,'|')-1) SERV_EDATE,SUBSTR(INVOICE_SDATE,0,INSTR(INVOICE_SDATE,'|')-1) INVOICE_SDATE,SUBSTR(INVOICE_FREQUENCY,0,INSTR(INVOICE_FREQUENCY,'|')-1) INVOICE_FREQUENCY,SUBSTR(AGENT,0,INSTR(AGENT,'|')-1) AGENT,SUBSTR(REMARKS,0,INSTR(REMARKS,'|')-1) REMARKS  FROM ENTITY_INVOICE WHERE entitycode=:ventitycode ";
+            OracleCommand cmd = new OracleCommand(sql, conn);
+
+            cmd.Parameters.Add("@ventitycode", entitycode);
+            OracleDataAdapter adpt = new OracleDataAdapter(cmd);
+            DataTable dt = new DataTable();
+            adpt.Fill(dt);
+
+            GVPlatformModel.DataSource = dt;
+            GVPlatformModel.DataBind();
+
+            ddlplatform.Items.Clear();
+            string regplatform = "";
+            ddlplatform.Items.Add(new ListItem("Select Platform", "0"));            
+            foreach (GridViewRow grow in GVPlatformModel.Rows)
+            {
+                regplatform = grow.Cells[0].Text;
+                ddlplatform.Items.Add(regplatform);
+            }
+        }
+        else
+        {
+            Lblmsg.Text = "Invalid Entitycode !!";
+        }
+
+
+    }
+
+    private void FillInvoicePaymentData()
+    {
+        string entitycode = "";
+        string entitytype = "";
+        string entityname = "";
+          
+        string userRole = Session["userrole"].ToString().Trim();
+        bool isdata = true;
+        if (userRole.Contains("Admin")&&!userRole.Contains("HR"))
+        {
+            entitycode = Convert.ToString(Session["entitycode"]);
+            entityname = Convert.ToString(Session["entityname"]);
+        }
+        else
+        {
+            if ((Request.QueryString["entitycode"] != null) && (Request.QueryString["Entitytype"] != null) && (Request.QueryString["entityname"] != null))
+            {
+                 entitycode = Convert.ToString(Request.QueryString["entitycode"]);
+                 entitytype = Convert.ToString(Request.QueryString["entitytype"]);
+                 entityname = Convert.ToString(Request.QueryString["entityname"]);
+
+                if ((Helper.CheckBlackList(entitycode)) || (Helper.CheckBlackList(entitytype)))
+                {
+                    isdata = false;                    
+                } 
+            }
+        }
+        if (isdata)
+        {
+            string sql = "SELECT a.*,to_char(PAY_DATE,'dd/MM/yyyy') PAY_DATE1,(invoiceamt*tax/100) TAXAMT FROM ENTITY_INVOICE_PAYMENT a WHERE entitycode=:ventitycode order by to_date('25/'||INV_MONTHYEAR,'dd/MM/yyyy') desc";
+            OracleCommand cmd = new OracleCommand(sql, conn);
+            cmd.Parameters.Add("@ventitycode", entitycode);
+            OracleDataAdapter adpt = new OracleDataAdapter(cmd);
+            DataTable dt = new DataTable();
+            adpt.Fill(dt);
+            GVInvPayment.DataSource = dt;
+            GVInvPayment.DataBind();
+
+            string cachkey =entitycode+ "_PowerEntityInvoice";
+            Cache.Insert(cachkey, dt, null, DateTime.MaxValue, TimeSpan.FromMinutes(5));
+        }
+        else
+        {
+            Lblmsg.Text = "Invalid Entitycode !!";
+        }
+    }
+
+    protected void BtnCancel_Click(object sender, EventArgs e)
+    {            
+        
+    }
+
+    protected void BtnUpdateInvData_Click(object sender, EventArgs e)
+    {
+        string platform = ddlplatform1.SelectedItem.Text;
+        string busmodel = ddlbusiness1.SelectedItem.Text;
+
+        string servstartdate = txtFromDate.Value.Trim();
+        string servenddate = txtToDate.Value.Trim();
+        string invsdate = TxtInvSDate.Value.Trim();
+        string invfrequency = DdlFrequency.SelectedItem.Text;
+        string agent = TxtAgent.Text.Trim();
+        string remarks = TxtBusinessRemark.Text.Trim();
+        string entitycode = Convert.ToString(Request.QueryString["entitycode"]);
+        string entitytype = Convert.ToString(Request.QueryString["entitytype"]);
+
+        string flag = "Update";
+        if (BtnUpdateInvData.Text.Contains("Renew"))
+        {
+            flag = "Renew";  
+        }
+
+        OracleCommand cmd = conn.CreateCommand();
+        cmd.CommandType = CommandType.StoredProcedure;
+        cmd.CommandText = "Power_MANAGEINVOICE";
+
+        cmd.Parameters.Add("@vflag", flag);
+        cmd.Parameters.Add("@vENTITYCODE", entitycode);
+        cmd.Parameters.Add("@vENTITYTYPE", entitytype);
+        cmd.Parameters.Add("@vPLATFORM", platform);
+
+        cmd.Parameters.Add("@vBUS_MODEL", busmodel);
+        cmd.Parameters.Add("@vSERV_SDATE", servstartdate);
+        cmd.Parameters.Add("@vSERV_EDATE", servenddate);
+        cmd.Parameters.Add("@vINVOICE_SDATE", invsdate);
+        cmd.Parameters.Add("@vINVOICE_FREQUENCY", invfrequency);
+        cmd.Parameters.Add("@vAGENT", agent);
+        cmd.Parameters.Add("@vREMARKS", remarks);
+
+        try
+        {
+            conn.Open();
+            cmd.ExecuteNonQuery();
+            conn.Close();
+
+            if (platform.Equals("Payer Information System"))
+            {
+                PowerUser.isPayerPlatformEnable(entitycode);
+            }
+            else if (platform.Equals("hComm"))
+            {
+                PowerUser.ishCommPlatformEnable(entitycode);
+            }
+            Lblmsg.Text = "Invoice data is Updated !!";
+            FillInvoiceData();
+            resetInvoiceData();
+        }
+        catch (Exception ex)
+        {
+            Lblmsg.Text = "There seems to be an Exception!!";
+        }
+        finally
+        {
+            if (conn.State != ConnectionState.Closed)
+            {
+                conn.Close();
+            }
+            cmd.Dispose();
+            ScriptManager.RegisterStartupScript(this, this.GetType(), "myscript", "setTimeout('onUpdated()',2000);", true);
+        }
+
+       
+        
+    }
+
+    protected void BtnCreateInvoice_Click(object sender, EventArgs e)
+    {
+        if (ddlplatform.SelectedIndex > 0)
+        {
+            if (Lblbusiness.Text.Trim().Length > 2)
+            {
+                if (TxtInvoice.Text.Trim().Length > 0)
+                {
+                    if (ValidateInvoiceDate())
+                    {
+                        string platform = ddlplatform.SelectedItem.Text;
+                        string busmodel = Lblbusiness.Text;
+
+                        string invoiceamt = TxtInvoice.Text.Trim();
+                        string tax = DdlTax.SelectedItem.Text;
+                        string remarks = TxtInvRemark.Text.Trim();
+                        string invdate = TxtInvoiceDate.Value.Trim();
+
+                        string entitycode = Convert.ToString(Request.QueryString["entitycode"]);
+                        string entitytype = Convert.ToString(Request.QueryString["entitytype"]);
+
+                        try
+                        {
+                            OracleCommand cmd = conn.CreateCommand();
+                            cmd.CommandType = CommandType.StoredProcedure;
+                            cmd.CommandText = "Power_MANAGEINVOICEPAYMENT";
+                            cmd.Parameters.Add("@vFlag", "INSERT");
+                            cmd.Parameters.Add("@vENTITYCODE", entitycode);
+                            cmd.Parameters.Add("@vENTITYTYPE", entitytype);
+                            cmd.Parameters.Add("@vPLATFORM", platform);
+                            cmd.Parameters.Add("@vBUS_MODEL", busmodel);
+                            cmd.Parameters.Add("@vINVOICEAMT", invoiceamt);
+                            cmd.Parameters.Add("@vTAX", tax);
+                            cmd.Parameters.Add("@vREMARKS", remarks);
+                            cmd.Parameters.Add("@vINVOICE_DATE", invdate);
+                            cmd.Parameters.Add("@vPAY_DATE", "");
+                            cmd.Parameters.Add("@vPAY_AMT", "");
+                            cmd.Parameters.Add("@vPAY_METHOD", "");
+                            cmd.Parameters.Add("@vCHEQUENO", "");
+                            cmd.Parameters.Add("@vMICRCODE", "");
+                            cmd.Parameters.Add("@vBANKNAME", "");
+                            cmd.Parameters.Add("@vUPDATEBY", Convert.ToString(Session["userid"]));
+
+                            conn.Open();
+                            cmd.ExecuteNonQuery();
+                            conn.Close();
+                            FillInvoicePaymentData();
+
+
+                            //----------------
+
+                            EmailInvoice();
+                            Lblmsg.Text = "Invoice for " + platform + " for " + invdate + " has been Created !!";
+                            //----------------
+                            TxtInvoice.Text = "";
+                            ddlplatform.ClearSelection();
+                           // ddlbusiness.ClearSelection();
+                            Lblbusiness.Text = "";
+                            TxtInvoiceDate.Value = "";
+                            TxtInvRemark.Text = "";
+                        }
+                        finally
+                        {
+                            if (conn.State != ConnectionState.Closed)
+                            {
+                                conn.Close();
+                            }
+                        }
+                    }
+                }
+                else
+                {
+                    Lblmsg.Text = "Please Enter Invoice Amt.(INR) !!";
+                }
+            }
+            else
+            {
+                Lblmsg.Text = "Please Select a Business model  !!";
+            }
+        }
+        else
+        {
+            Lblmsg.Text = "Please Select a platform !!";
+        }
+    }
+
+
+    private bool ValidateInvoiceDate()
+    {
+        bool retval = true;
+        if (TxtInvoiceDate.Value.Trim().Length > 3)        
+        {
+            string entitycode = "";
+            if (Request.QueryString["entitycode"] != null)
+            {
+                entitycode = Convert.ToString(Request.QueryString["entitycode"]);
+            }
+            string cachkey =entitycode+ "_PowerEntityInvoice";
+            if (Cache[cachkey] == null)
+            {
+                FillInvoicePaymentData();
+            }
+            if (Cache[cachkey] != null)
+            {
+                string platform1 = ddlplatform.SelectedItem.Text;
+                string invdate1 ="25/"+TxtInvoiceDate.Value.Trim();
+                string busmodel = Lblbusiness.Text.Trim();
+                string platform2 = "";
+                string invdate2 = "";
+                DataTable dt = (DataTable)Cache[cachkey];
+                CultureInfo culture = new CultureInfo("ru-RU");
+                TimeSpan difference = DateTime.Now.Subtract(Convert.ToDateTime(invdate1, culture));
+                //double totalDays = difference.TotalDays;
+
+                DateTime currentinvDate = Convert.ToDateTime(invdate1, culture);
+                DateTime DbinvDate;
+
+                foreach (DataRow invrow in dt.Rows)
+                {
+                    platform2 = invrow["PLATFORM"].ToString();
+                    if (platform1.Equals(platform2))
+                    {
+                        invdate2 = "25/" + invrow["INV_MONTHYEAR"].ToString();
+                        if (invdate1.Equals(invdate2))
+                        {
+                            Lblmsg.Text = "Invoice is already Created for " + platform1 + " on " + invdate1 + "";
+                            retval= false;
+                            break;
+                        }
+                        else if (busmodel.Equals("Quarterly Subscription"))
+                        {
+                            DbinvDate = Convert.ToDateTime(invdate2, culture);
+                            if (currentinvDate < DbinvDate)
+                            {
+                                Lblmsg.Text = "Invoice is already Created for " + platform1 + " for the Period " + DbinvDate.AddMonths(-3).ToString("MM/yyyy") + " to " + DbinvDate.ToString("MM/yyyy");
+                                retval = false;
+                                break;
+                            }
+                            else if (currentinvDate < DbinvDate.AddMonths(3))
+                            {
+                                Lblmsg.Text = "Invoice is already Created for " + platform1 + " for the Period " + DbinvDate.ToString("MM/yyyy") + " to " + DbinvDate.AddMonths(3).ToString("MM/yyyy");
+                                retval = false;
+                                break;
+                            }                            
+                        }
+                        else if (busmodel.Equals("Half Yearly Subscription"))
+                        {
+                            DbinvDate = Convert.ToDateTime(invdate2, culture);
+                            if (currentinvDate < DbinvDate)
+                            {
+                                Lblmsg.Text = "Invoice is already Created for " + platform1 + " for the Period " + DbinvDate.AddMonths(-6).ToString("MM/yyyy") + " to " + DbinvDate.ToString("MM/yyyy");
+                                retval = false;
+                                break;
+                            }
+                            else if (currentinvDate < DbinvDate.AddMonths(6))
+                            {
+                                Lblmsg.Text = "Invoice is already Created for " + platform1 + " for the Period " + DbinvDate.ToString("MM/yyyy") + " to " + DbinvDate.AddMonths(6).ToString("MM/yyyy");
+                                retval = false;
+                                break;
+                            } 
+                        }
+                        else if (busmodel.Equals("Yearly Subscription") || busmodel.Equals("License Model"))
+                        {
+                            DbinvDate = Convert.ToDateTime(invdate2, culture);
+                            if (currentinvDate < DbinvDate)
+                            {
+                                Lblmsg.Text = "Invoice is already Created for the Period " + DbinvDate.AddMonths(-12).ToString("MM/yyyy") + " to " + DbinvDate.ToString("MM/yyyy");
+                                retval = false;
+                                break;
+                            }
+                            else if (currentinvDate < DbinvDate.AddMonths(12))
+                            {
+                                Lblmsg.Text = "Invoice is already Created for the Period " + DbinvDate.ToString("MM/yyyy") + " to " + DbinvDate.AddMonths(12).ToString("MM/yyyy");
+                                retval = false;
+                                break;
+                            } 
+                        }                        
+                    }
+                }
+                
+            }
+            else
+            {
+                retval= true;
+            }
+            
+        }
+        else
+        {
+            Lblmsg.Text = "Please Enter Invoice Date(Month/Year) !!";
+            retval= false;
+        }
+
+        return retval;
+    }
+
+    protected void GVPlatformModel_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        BtnUpdateInvData.Text = "Renew Invoice Management Data";
+        txtFromDate.Value = GVPlatformModel.SelectedRow.Cells[3].Text;
+        string platform = GVPlatformModel.SelectedRow.Cells[0].Text;
+        ddlplatform1.ClearSelection();
+        if (ddlplatform1.Items.FindByText(platform) != null)
+        {
+            ddlplatform1.Items.FindByText(platform).Selected = true;
+        }
+        ddlplatform1.Enabled = false;
+
+        ScriptManager.RegisterStartupScript(this, this.GetType(), "myscript", "setTimeout('onUpdated()',2000);", true);
+
+    }
+    protected void BtnCancelrenewal_Click(object sender, EventArgs e)
+    {        
+        resetInvoiceData();
+        ScriptManager.RegisterStartupScript(this, this.GetType(), "myscript", "setTimeout('onUpdated()',1000);", true);
+    }
+
+    private void resetInvoiceData()
+    {
+        ddlplatform1.ClearSelection();
+        ddlbusiness1.ClearSelection();
+        txtFromDate.Value = "";
+        txtToDate.Value = "";
+        TxtInvSDate.Value = "";
+        DdlFrequency.ClearSelection();
+        TxtAgent.Text = "";
+        TxtBusinessRemark.Text.Trim();
+
+        BtnUpdateInvData.Text = "Update Invoice Management Data";
+        ddlplatform1.Enabled = true;
+
+    }
+
+    protected void BtnUpdatePayment_Click(object sender, EventArgs e)
+    {       
+
+        string platform = Convert.ToString(ViewState["platform"]);
+        string busmodel = Convert.ToString(ViewState["Busmodel"]);
+        string invdate = Convert.ToString(ViewState["invoiceDate"]);
+        string entitycode = Convert.ToString(Request.QueryString["entitycode"]);
+        string entitytype = Convert.ToString(Request.QueryString["entitytype"]);
+
+
+        string paymentdate = txtPayDate.Value.Trim();
+        string payamt = TxtPremAmt.Text.Trim();
+        string paymethod = DdlPayment.SelectedItem.Text;
+        string micrno = TxtMICR.Text.Trim();
+        string chequeno = TxtCheque.Text.Trim();
+        string bank = TxtBank.Text.Trim();
+
+        OracleCommand cmd = conn.CreateCommand();
+        cmd.CommandType = CommandType.StoredProcedure;
+        cmd.CommandText = "Power_MANAGEINVOICEPAYMENT";
+        cmd.Parameters.Add("@vFlag", "UPDATE");
+        cmd.Parameters.Add("@vENTITYCODE", entitycode);
+        cmd.Parameters.Add("@vENTITYTYPE", entitytype);
+        cmd.Parameters.Add("@vPLATFORM", platform);
+        cmd.Parameters.Add("@vBUS_MODEL", busmodel);
+        cmd.Parameters.Add("@vINVOICEAMT", "");
+        cmd.Parameters.Add("@vTAX", "");
+        cmd.Parameters.Add("@vREMARKS", "");
+        cmd.Parameters.Add("@vINVOICE_DATE", invdate);
+        cmd.Parameters.Add("@vPAY_DATE", paymentdate);
+        cmd.Parameters.Add("@vPAY_AMT", payamt);
+        cmd.Parameters.Add("@vPAY_METHOD", paymethod);
+        cmd.Parameters.Add("@vCHEQUENO", chequeno);
+        cmd.Parameters.Add("@vMICRCODE", micrno);
+        cmd.Parameters.Add("@vBANKNAME", bank);
+        cmd.Parameters.Add("@vUPDATEBY", Convert.ToString(Session["userid"]));
+
+        conn.Open();
+        cmd.ExecuteNonQuery();
+        conn.Close();
+        FillInvoicePaymentData();
+        Lblmsg.Text = "Payment data has been Updated !!";
+
+        TxtPremAmt.Text = "";
+        txtPayDate.Value = "";
+        TxtCheque.Text = "";
+        TxtMICR.Text = "";
+        TxtBank.Text = "";
+        TablePayment.Visible = false;
+    }
+
+    protected void GVInvPayment_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        TablePayment.Visible = true;
+        ViewState["invoiceDate"] = GVInvPayment.SelectedRow.Cells[0].Text;
+        ViewState["platform"] = GVInvPayment.SelectedRow.Cells[1].Text;
+        ViewState["Busmodel"] = GVInvPayment.SelectedRow.Cells[2].Text;
+
+        TxtPremAmt.Text = GVInvPayment.SelectedRow.Cells[7].Text.Replace("&nbsp;","");
+        txtPayDate.Value = GVInvPayment.SelectedRow.Cells[6].Text.Replace("&nbsp;", "");
+
+        TxtCheque.Text = GVInvPayment.SelectedRow.Cells[9].Text.Replace("&nbsp;", "");
+        TxtMICR.Text = GVInvPayment.SelectedRow.Cells[10].Text.Replace("&nbsp;", "");
+        TxtBank.Text = GVInvPayment.SelectedRow.Cells[11].Text.Replace("&nbsp;", "");
+
+    }
+    protected void BtnCancel_Click1(object sender, EventArgs e)
+    {
+        TablePayment.Visible = false;
+    }
+
+    private void EmailInvoice()
+    {
+        string entitycode = Convert.ToString(Request.QueryString["entitycode"]);
+        string platform = ddlplatform.SelectedItem.Text;
+        string busmodel =Lblbusiness.Text;
+        string monthyear = TxtInvoiceDate.Value.Trim().Replace("/", "_");
+                
+        string pdfFilePath = fixedpath + entitycode + "_" + platform + "_" + busmodel + monthyear + ".pdf";
+        string email = "";
+        iTextSharp.text.Document doc = new iTextSharp.text.Document(iTextSharp.text.PageSize.A4, 10, 0, 50, 50);
+
+        FileInfo audtifileinfo = new FileInfo(pdfFilePath);
+        bool craetepdfFilePath = true;
+        try
+        {
+            DataRow dr = null;
+            DataTable dt = new DataTable();
+            DataTable vdt = new DataTable();
+
+            DataRow row = null;
+
+            //if (File.Exists(pdfFilePath))
+            //{
+            //    craetepdfFilePath = false;
+            //}
+            //if (craetepdfFilePath)
+            //{
+                iTextSharp.text.pdf.PdfWriter pw = iTextSharp.text.pdf.PdfWriter.GetInstance(doc, new FileStream(pdfFilePath, FileMode.Create));
+
+                doc.Open();
+
+                iTextSharp.text.Table table = null;
+                iTextSharp.text.Chunk chunk = null;
+                iTextSharp.text.Cell cell = null;
+                iTextSharp.text.Phrase phrase = null;
+                doc.NewPage();
+
+                iTextSharp.text.Color color = new iTextSharp.text.Color(240, 240, 240);
+                iTextSharp.text.Color colorheader = new iTextSharp.text.Color(Color.Lavender);
+                iTextSharp.text.Color coloreven = new iTextSharp.text.Color(248, 248, 255);
+                iTextSharp.text.Font fontheader = new iTextSharp.text.Font(iTextSharp.text.Font.TIMES_ROMAN, 11, iTextSharp.text.Font.NORMAL, iTextSharp.text.Color.BLACK);
+
+                iTextSharp.text.Font nfont = new iTextSharp.text.Font(iTextSharp.text.Font.TIMES_ROMAN, 8, iTextSharp.text.Font.NORMAL, iTextSharp.text.Color.BLACK);
+                iTextSharp.text.Font bfont = new iTextSharp.text.Font(iTextSharp.text.Font.TIMES_ROMAN, 8, iTextSharp.text.Font.BOLD, iTextSharp.text.Color.BLACK);
+                iTextSharp.text.Font bluefont = new iTextSharp.text.Font(iTextSharp.text.Font.TIMES_ROMAN, 8, iTextSharp.text.Font.ITALIC, iTextSharp.text.Color.BLUE);
+
+                iTextSharp.text.Font bluefonth = new iTextSharp.text.Font(iTextSharp.text.Font.TIMES_ROMAN, 8, iTextSharp.text.Font.BOLD, iTextSharp.text.Color.BLUE);
+                                
+                string selectQuery = "SELECT * FROM (SELECT entityname,HNO,LOC,PHONE1,EMAIL,CASE(BUS_MODEL) WHEN 'Monthly Subscription' THEN '25/'||INV_MONTHYEAR ||' - '||TO_CHAR((TO_DATE('25/'||INV_MONTHYEAR,'dd/MM/yyyy')+30),'dd/MM/yyyy') WHEN 'Pay Per Transaction' THEN '25/'||INV_MONTHYEAR ||' - '||TO_CHAR((TO_DATE('25/'||INV_MONTHYEAR,'dd/MM/yyyy')+30),'dd/MM/yyyy') WHEN 'Quarterly Subscription' THEN '25/'||INV_MONTHYEAR ||' - '||TO_CHAR((TO_DATE('25/'||INV_MONTHYEAR,'dd/MM/yyyy')+90),'dd/MM/yyyy') WHEN 'Half Yearly Subscription' THEN '25/'||INV_MONTHYEAR ||' - '||TO_CHAR((TO_DATE('25/'||INV_MONTHYEAR,'dd/MM/yyyy')+180),'dd/MM/yyyy') WHEN 'Yearly Subscription' THEN '25/'||INV_MONTHYEAR ||' - '||TO_CHAR((TO_DATE('25/'||INV_MONTHYEAR,'dd/MM/yyyy')+365),'dd/MM/yyyy') WHEN 'License Model' THEN '25/'||INV_MONTHYEAR ||' - '||TO_CHAR((TO_DATE('25/'||INV_MONTHYEAR,'dd/MM/yyyy')+365),'dd/MM/yyyy') END BILLPERIOD,b.INVOICEAMT,(b.invoiceamt*b.tax/100) TAXAMT,b.TOTALAMT  FROM power_entityview a,ENTITY_INVOICE_PAYMENT b WHERE a.ENTITYCODE=b.ENTITYCODE AND b.PLATFORM=:vplatform AND b.INV_MONTHYEAR=:vmonthyear AND a.entitycode=:ventitycode ) a,(SELECT NVL(SUM(TOTALAMT)-NVL(SUM(PAY_AMT),0),0) DUE FROM  ENTITY_INVOICE_PAYMENT  WHERE PLATFORM=:vplatform AND INV_MONTHYEAR<:vmonthyear AND entitycode=:ventitycode) b";
+
+                
+                OracleCommand cmd = new OracleCommand(selectQuery, conn);
+                cmd.Parameters.Add("@vplatform", platform);
+                cmd.Parameters.Add("@vmonthyear", TxtInvoiceDate.Value.Trim());
+                cmd.Parameters.Add("@ventitycode", entitycode);
+                cmd.Parameters.Add("@vplatform", platform);
+                cmd.Parameters.Add("@vmonthyear", TxtInvoiceDate.Value.Trim());
+                cmd.Parameters.Add("@ventitycode", entitycode);
+               
+                OracleDataAdapter adpt = new OracleDataAdapter(cmd);
+                adpt.Fill(dt);
+                
+                table = new iTextSharp.text.Table(4);
+                table.Border = 0;
+                table.DefaultCellBorderColor = color;
+                table.BorderColor = color;
+                table.Padding = 2;
+                table.Spacing = 1;
+
+                if (dt.Rows.Count > 0)
+                {
+                    row = dt.Rows[0];
+                    email = row["email"].ToString();
+
+                    if (platform.Equals("hConnect"))
+                    {
+                        chunk = new iTextSharp.text.Chunk("Platform Usage Bill for Online Appointment Scheduling for Consultation, Health Check and Diagnostics.", bfont);
+                    }
+                    else
+                    {
+                        chunk = new iTextSharp.text.Chunk("Platform Usage Bill for Online Health Insurance PreAuth/Enhancement & Claims Processing. ", bfont);
+                    }
+                    cell = new iTextSharp.text.Cell(chunk);
+                    cell.Colspan = 4;
+                    cell.BackgroundColor = colorheader;
+                    cell.SetHorizontalAlignment("center");
+                    table.AddCell(cell);
+
+
+
+                    chunk = new iTextSharp.text.Chunk("To Finance Manager ", bfont);
+                    cell = new iTextSharp.text.Cell(chunk);
+                    cell.Colspan = 2;
+                    cell.BackgroundColor = coloreven;
+                    table.AddCell(cell);
+
+                    chunk = new iTextSharp.text.Chunk("Business Customer ID ", bfont);
+                    cell = new iTextSharp.text.Cell(chunk);
+                    cell.BackgroundColor = coloreven;
+                    table.AddCell(cell);
+
+                    chunk = new iTextSharp.text.Chunk(entitycode, nfont);
+                    cell = new iTextSharp.text.Cell(chunk);
+                    cell.BackgroundColor = coloreven;
+                    table.AddCell(cell);
+
+
+                    chunk = new iTextSharp.text.Chunk(LblEntity.Text + "\n" + row["HNO"].ToString() + "\n" + row["PHONE1"].ToString(), nfont);
+                    cell = new iTextSharp.text.Cell(chunk);
+                    cell.Colspan = 2;
+                    cell.Rowspan = 5;
+                    table.AddCell(cell);
+
+                    chunk = new iTextSharp.text.Chunk("Bill ID", bfont);
+                    cell = new iTextSharp.text.Cell(chunk);
+                    table.AddCell(cell);
+
+                    chunk = new iTextSharp.text.Chunk("", nfont);
+                    cell = new iTextSharp.text.Cell(chunk);
+                    table.AddCell(cell);
+
+                    chunk = new iTextSharp.text.Chunk("Bill Date", bfont);
+                    cell = new iTextSharp.text.Cell(chunk);
+                    table.AddCell(cell);
+
+                    chunk = new iTextSharp.text.Chunk(DateTime.Now.ToString("dd/MM/yyyy"), nfont);
+                    cell = new iTextSharp.text.Cell(chunk);
+                    table.AddCell(cell);
+
+                    chunk = new iTextSharp.text.Chunk("Bill Period", bfont);
+                    cell = new iTextSharp.text.Cell(chunk);
+                    table.AddCell(cell);
+
+                    chunk = new iTextSharp.text.Chunk(row["BILLPERIOD"].ToString(), nfont);
+                    cell = new iTextSharp.text.Cell(chunk);
+                    table.AddCell(cell);
+
+                    chunk = new iTextSharp.text.Chunk("Earlier Due Amount (INR)", bfont);
+                    cell = new iTextSharp.text.Cell(chunk);
+                    table.AddCell(cell);
+
+                    chunk = new iTextSharp.text.Chunk(row["DUE"].ToString(), nfont);
+                    cell = new iTextSharp.text.Cell(chunk);
+                    table.AddCell(cell);
+
+                    chunk = new iTextSharp.text.Chunk("Total Bill Amount (INR)", bfont);
+                    cell = new iTextSharp.text.Cell(chunk);
+                    table.AddCell(cell);
+
+                    chunk = new iTextSharp.text.Chunk(row["TOTALAMT"].ToString(), nfont);
+                    cell = new iTextSharp.text.Cell(chunk);
+                    table.AddCell(cell);
+
+                    chunk = new iTextSharp.text.Chunk("IT PAN No.", bfont);
+                    cell = new iTextSharp.text.Cell(chunk);
+                    table.AddCell(cell);
+                    chunk = new iTextSharp.text.Chunk("AABCH6997H", nfont);
+                    cell = new iTextSharp.text.Cell(chunk);
+                    table.AddCell(cell);
+                    chunk = new iTextSharp.text.Chunk("Service Tax Registration No.", bfont);
+                    cell = new iTextSharp.text.Cell(chunk);
+                    table.AddCell(cell);
+                    chunk = new iTextSharp.text.Chunk("AABCH6997HST001", nfont);
+                    cell = new iTextSharp.text.Cell(chunk);
+                    table.AddCell(cell);
+
+
+                    chunk = new iTextSharp.text.Chunk("Summary of Usage Charges", bfont);
+                    cell = new iTextSharp.text.Cell(chunk);
+                    cell.Colspan = 4;
+                    cell.BackgroundColor = colorheader;
+                    table.AddCell(cell);
+
+                    //
+                    switch (platform)
+                    {
+                        case "PPN":
+
+                            chunk = new iTextSharp.text.Chunk("Insurance Request Type", bfont);
+                            cell = new iTextSharp.text.Cell(chunk);
+                            table.AddCell(cell);
+                            chunk = new iTextSharp.text.Chunk("Usage", bfont);
+                            cell = new iTextSharp.text.Cell(chunk);
+                            table.AddCell(cell);
+                            chunk = new iTextSharp.text.Chunk("Charges", bfont);
+                            cell = new iTextSharp.text.Cell(chunk);
+                            table.AddCell(cell);
+                            chunk = new iTextSharp.text.Chunk("Implementation  Fees", bfont);
+                            cell = new iTextSharp.text.Cell(chunk);
+                            table.AddCell(cell);
+
+
+                            chunk = new iTextSharp.text.Chunk("PreAuth/Enhancement", nfont);
+                            cell = new iTextSharp.text.Cell(chunk);
+                            table.AddCell(cell);
+                            chunk = new iTextSharp.text.Chunk("", nfont);
+                            cell = new iTextSharp.text.Cell(chunk);
+                            table.AddCell(cell);
+                            chunk = new iTextSharp.text.Chunk("", nfont);
+                            cell = new iTextSharp.text.Cell(chunk);
+                            table.AddCell(cell);
+                            chunk = new iTextSharp.text.Chunk("", nfont);
+                            cell = new iTextSharp.text.Cell(chunk);
+                            table.AddCell(cell);
+
+                            chunk = new iTextSharp.text.Chunk("Claim", nfont);
+                            cell = new iTextSharp.text.Cell(chunk);
+                            table.AddCell(cell);
+                            chunk = new iTextSharp.text.Chunk("", nfont);
+                            cell = new iTextSharp.text.Cell(chunk);
+                            table.AddCell(cell);
+                            chunk = new iTextSharp.text.Chunk("", nfont);
+                            cell = new iTextSharp.text.Cell(chunk);
+                            table.AddCell(cell);
+                            chunk = new iTextSharp.text.Chunk("", nfont);
+                            cell = new iTextSharp.text.Cell(chunk);
+                            table.AddCell(cell);
+
+                            break;
+
+                        case "hConnect":
+
+                            chunk = new iTextSharp.text.Chunk("Appointment Type ", bfont);
+                            cell = new iTextSharp.text.Cell(chunk);
+                            table.AddCell(cell);
+                            chunk = new iTextSharp.text.Chunk("Usage", bfont);
+                            cell = new iTextSharp.text.Cell(chunk);
+                            table.AddCell(cell);
+                            chunk = new iTextSharp.text.Chunk("Charges", bfont);
+                            cell = new iTextSharp.text.Cell(chunk);
+                            table.AddCell(cell);
+                            chunk = new iTextSharp.text.Chunk("Implementation  Fees", bfont);
+                            cell = new iTextSharp.text.Cell(chunk);
+                            table.AddCell(cell);
+
+
+                            chunk = new iTextSharp.text.Chunk("Consultation ", nfont);
+                            cell = new iTextSharp.text.Cell(chunk);
+                            table.AddCell(cell);
+                            chunk = new iTextSharp.text.Chunk("", nfont);
+                            cell = new iTextSharp.text.Cell(chunk);
+                            table.AddCell(cell);
+                            chunk = new iTextSharp.text.Chunk("", nfont);
+                            cell = new iTextSharp.text.Cell(chunk);
+                            table.AddCell(cell);
+                            chunk = new iTextSharp.text.Chunk("", nfont);
+                            cell = new iTextSharp.text.Cell(chunk);
+                            table.AddCell(cell);
+
+                            chunk = new iTextSharp.text.Chunk("Diagnostics ", nfont);
+                            cell = new iTextSharp.text.Cell(chunk);
+                            table.AddCell(cell);
+                            chunk = new iTextSharp.text.Chunk("", nfont);
+                            cell = new iTextSharp.text.Cell(chunk);
+                            table.AddCell(cell);
+                            chunk = new iTextSharp.text.Chunk("", nfont);
+                            cell = new iTextSharp.text.Cell(chunk);
+                            table.AddCell(cell);
+                            chunk = new iTextSharp.text.Chunk("", nfont);
+                            cell = new iTextSharp.text.Cell(chunk);
+                            table.AddCell(cell);
+
+                            chunk = new iTextSharp.text.Chunk("Health-CheckUp", nfont);
+                            cell = new iTextSharp.text.Cell(chunk);
+                            table.AddCell(cell);
+                            chunk = new iTextSharp.text.Chunk("", nfont);
+                            cell = new iTextSharp.text.Cell(chunk);
+                            table.AddCell(cell);
+                            chunk = new iTextSharp.text.Chunk("", nfont);
+                            cell = new iTextSharp.text.Cell(chunk);
+                            table.AddCell(cell);
+                            chunk = new iTextSharp.text.Chunk("", nfont);
+                            cell = new iTextSharp.text.Cell(chunk);
+                            table.AddCell(cell);
+                            break;
+
+                    }
+
+                    //
+
+                    chunk = new iTextSharp.text.Chunk("Service Tax", bfont);
+                    cell = new iTextSharp.text.Cell(chunk);
+                    table.AddCell(cell);
+                    chunk = new iTextSharp.text.Chunk(row["TAXAMT"].ToString(), nfont);
+                    cell = new iTextSharp.text.Cell(chunk);
+                    cell.Colspan = 3;
+                    table.AddCell(cell);
+
+                    chunk = new iTextSharp.text.Chunk("Total Bill Amount", bfont);
+                    cell = new iTextSharp.text.Cell(chunk);
+                    table.AddCell(cell);
+                    chunk = new iTextSharp.text.Chunk(row["TOTALAMT"].ToString(), nfont);
+                    cell = new iTextSharp.text.Cell(chunk);
+                    cell.Colspan = 3;
+                    table.AddCell(cell);
+
+
+                    chunk = new iTextSharp.text.Chunk("\n\n\n\n\nRemedinet Technologies Private Limited. \n Website: www.remedinet.com;  Phone:+91-80-41466566;  Email: nithya.k@remedinet.com ", nfont);
+                    cell = new iTextSharp.text.Cell(chunk);
+                    cell.Colspan = 4;
+                    cell.SetHorizontalAlignment("center");
+
+                    table.AddCell(cell);
+                    doc.Add(table);
+
+
+                    //doc.NewPage();
+
+                    //table = new iTextSharp.text.Table(3);
+                    //table.Border = 1;
+                    //table.DefaultCellBorderColor = color;
+                    //table.BorderColor = color;
+                    //table.Padding = 2;
+                    //table.Spacing = 1;
+
+                    //chunk = new iTextSharp.text.Chunk("Bill Break-Up ", bfont);
+                    //cell = new iTextSharp.text.Cell(chunk);
+                    //cell.Colspan = 3;
+                    //cell.BackgroundColor = colorheader;
+
+
+                    //table.AddCell(cell);
+                    //doc.Add(table);
+
+                    doc.Close();
+                }
+                if (File.Exists(pdfFilePath))
+                {
+                    if (email.Length > 3)
+                    {
+                        string cc = "";
+                        string subject = "Your Invoice for " + platform + " for " + monthyear + ".";
+                        string message = "Your Invoice for " + platform + " for " + monthyear +
+                            "\n\tInvoice Amount:\t" + row["INVOICEAMT"].ToString()+
+                            "\n\tTax Amount:\t" + row["TAXAMT"].ToString() +
+                            "\n\tTotal Amount:\t"+row["TOTALAMT"].ToString();
+                        PowerUser.EmailAttachGenerator(email, cc, subject, message, pdfFilePath);
+                    }
+                }
+                else
+                {
+
+                }
+            //}
+
+
+        }
+        catch (Exception ex)
+        {
+            //Cannot Create Invoice Pdf // cannot send email invoice data
+            Lblmsg.Text = "Cannot Create Invoice Pdf"+ex.Message;
+        }
+        finally
+        {
+            if (doc.IsOpen())
+            {
+                doc.Close();
+            }
+        }
+    }
+    
+    protected void GVInvPayment_OnRowCommand(object sender, GridViewCommandEventArgs e)
+    {
+        
+    }
+
+    protected void ddlplatform_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        if (ddlplatform.SelectedIndex > 0)
+        {
+            string regplatform = "";
+            foreach (GridViewRow grow in GVPlatformModel.Rows)
+            {
+                regplatform = grow.Cells[0].Text;
+                if (ddlplatform.SelectedItem.Text.Equals(regplatform))
+                {
+                    Lblbusiness.Text = grow.Cells[1].Text;
+                    break;
+                }
+            }
+        }
+        else
+        {
+            Lblbusiness.Text = "";
+        }
+        ScriptManager.RegisterStartupScript(this, this.GetType(), "myscript", "setTimeout('onUpdated()',200);", true);
+    }
+
+    protected void BtnView_OnLoad(object sender, EventArgs e)
+    {
+        //LinkButton lb = (LinkButton)sender;
+        //ScriptManager sm = (ScriptManager)Page.FindControl("ScriptManager1");
+        //sm.RegisterPostBackControl(lb);       
+    }
+
+    protected void GVInvPayment_OnRowDataBound(object sender, GridViewRowEventArgs e)
+    {
+        if (!IsCallback)
+        {
+            if (e.Row.RowType == DataControlRowType.DataRow)
+            {
+                Control ctr = e.Row.FindControl("BtnView");
+                LinkButton lb = (LinkButton)ctr;
+                lb.CommandArgument = e.Row.RowIndex.ToString();
+            }
+        }
+    }
+
+    protected void BtnView_OnClick(object sender, EventArgs e)
+    {
+        LinkButton linkButton = (LinkButton)sender;
+        int rowindex = Convert.ToInt32(linkButton.CommandArgument.ToString());
+
+        string userRole = Session["userrole"].ToString().Trim();
+        string entitycode = "";
+        if (userRole.Contains("Admin"))
+        {
+            entitycode = Convert.ToString(Session["entitycode"]);
+        }
+        else
+        {
+            entitycode = Convert.ToString(Request.QueryString["entitycode"]);
+        }     
+        string platform = GVInvPayment.Rows[rowindex].Cells[1].Text.Trim();
+        string invdate = GVInvPayment.Rows[rowindex].Cells[0].Text.Trim();
+        string model = GVInvPayment.Rows[rowindex].Cells[2].Text.Trim();
+
+        string defaultinvfile = "InvoiceDemo.aspx";
+        string invfilename = "Invoice" + platform.Replace(" ","") + ".aspx";
+        string invfileurl = "";
+        if (File.Exists(Server.MapPath(invfilename).ToString()))
+        {
+            invfileurl = invfilename + "?entitycode=" + entitycode + "&invdate=" + invdate + "&platform=" + platform;            
+        }
+        else
+        {
+            invfileurl = defaultinvfile + "?entitycode=" + entitycode + "&invdate=" + invdate + "&platform=" + platform;            
+        }
+        ScriptManager.RegisterStartupScript(this, this.GetType(), "myscript", "popup_window=window.open('" + invfileurl + "','_blank','menubar=1,scrollbars=1,resizable=1');", true);
+    }
+
+    protected void GVInvPayment_PageIndexChanging(object sender, GridViewPageEventArgs e)
+    {
+        string entitycode="";
+        string userRole = Session["userrole"].ToString().Trim();
+        if (userRole.Contains("Admin"))
+        {
+            entitycode = Convert.ToString(Session["entitycode"]);
+        }
+        else
+        {
+            if(Request.QueryString["entitycode"] != null)
+            {
+                entitycode = Convert.ToString(Request.QueryString["entitycode"]);
+            }
+
+        }
+
+        string cachkey = entitycode + "_PowerEntityInvoice";
+        if (Cache[cachkey] == null)
+        {
+            FillInvoicePaymentData();
+        }
+        DataTable dt = null;
+        dt = (DataTable)Cache[cachkey];
+        GVInvPayment.PageIndex = e.NewPageIndex;
+        GVInvPayment.DataSource = dt;
+        GVInvPayment.DataBind();
+
+    }
+}
+
+        

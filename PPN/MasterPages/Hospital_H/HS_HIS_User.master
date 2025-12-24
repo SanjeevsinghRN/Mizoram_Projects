@@ -1,0 +1,276 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeFile="HS_HIS_User.master.cs"  Inherits="HS_Hosp_User" %>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head id="Head1" runat="server">
+    <title>MSHCS &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</title>
+    <meta name="GENERATOR" content="Microsoft Visual Studio .NET 7.1" />
+    <meta name="vs_targetSchema" content="http://schemas.microsoft.com/intellisense/ie5" />
+    <link rel="stylesheet" href="../../../StyleHIS.css" type="text/css" />
+    <link href="/aspnet_client/System_Web/2_0_50727/CrystalReportWebFormViewer3/css/default.css"
+        rel="stylesheet" type="text/css" />
+    <link rel="StyleSheet" href="../../../calendar.css" type="text/css" />
+     <!--#include file="../../../scriptHIS.js"-->
+    
+    
+  
+</head>
+<body ondragstart="return false" draggable="false" onselectstart="return false" oncontextmenu="return false">
+    <form id="Form1" runat="server">
+        <table cellpadding="0" cellspacing="0" align="center" style="width: 850px">
+            <tr>
+                <td valign="top" style="width: 87px; height: 92px;">
+                                <img alt="" src="../../../images/logo.png" />
+                                </td>
+                                                                
+                <td style="height: 92px;" width="900">
+                                <img id="Img1" alt="" src="../../../images/strip1.gif" style="width: 900px; height: 92px;"  />                                         
+                </td>
+                  
+            </tr>
+         
+                        <tr>
+                            <td colspan="4" style="height: 2px">
+                                <table cellpadding="0" cellspacing="0" class="inactive" width="100%" id="Table2">
+                                    <tr style="height:26px">
+                                        <td style=" width: 35px;">
+                                            <img alt="" src="../../../images/mainnavleft.png" id="Img2" /></td>
+                                        <td class="inactive" align="center" onmouseover="this.style.cursor='hand';this.classname='active'"
+                                            onmouseout="this.classname='inactive'" style=" width: 13%">
+                                            Home</td>
+                                        <td style=" width: 2;">
+                                            <img alt="" src="../../../images/mainnavline.gif" /></td>
+                                        <td class="inactive" align="center" onmouseover="this.style.cursor='hand';this.className='active';dropdownmenu(this, event, menuHIS16, '160px')"
+                                            onmouseout="this.className='inactive';delayhidemenu()" style=" width: 13%">
+                                            Alerts</td>
+                                        <td style=" width: 2;">
+                                            <img alt="" src="../../../images/mainnavline.gif" /></td>
+                                        <td class="inactive" align="center" onmouseover="this.style.cursor='hand';this.className='active';dropdownmenu(this, event, menuHIS17, '160px')"
+                                            onmouseout="this.className='inactive';delayhidemenu()" style=" width: 13%;">
+                                            Settings</td>
+                                        <td style=" width: 2;">
+                                            <img alt="" src="../../../images/mainnavline.gif" /></td>
+                                        <td class="inactive" align="center" onmouseover="this.style.cursor='hand';this.className='active';dropdownmenu(this, event, menuHIS13, '160px')"
+                                            onmouseout="this.className='inactive';delayhidemenu()" style=" width: 13%;">
+                                            Audit Trail</td>
+                                        <td style=" width: 2;">
+                                            <img alt="" src="../../../images/mainnavline.gif" /></td>
+                                        <td class="inactive" align="center" onmouseover="this.style.cursor='hand';this.className='active';dropdownmenu(this, event, menuHIS11, '160px')"
+                                            onmouseout="this.className='inactive';delayhidemenu()" style=" width: 13%;">
+                                            Communication</td>
+                                        <td style=" width: 2;">
+                                            <img alt="" src="../../../images/mainnavline.gif" /></td>
+                                        <td class="inactive" align="center" onmouseover="this.style.cursor='hand';this.classname='active';dropdownmenu(this, event, menuHIS20, '160px')"
+                                            onmouseout="this.classname='inactive'" style=" width: 13%;" >
+                                            Search</td>
+                                        <td style=" width: 2px;">
+                                            <img alt="" src="../../../images/mainnavline.gif" /></td>
+                                        <td class="inactive" align="center" onmouseover="this.style.cursor='hand';this.classname='active'"
+                                            style=" width: 13%;">
+                                            <asp:HyperLink ID="HyperLink1" runat="server" BorderStyle="None" Font-Strikeout="False"
+                                                ForeColor="MediumPurple" NavigateUrl="~/UserManagement/Logout.aspx">Logout</asp:HyperLink></td>
+                                        <td align="right" style="height: 26px">
+                                            <img alt="" src="../../../images/mainnavright.png" /></td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="4" class="content" valign="top">
+                                <table cellpadding="0" cellspacing="1" width="100%" height="350">
+                                    <tr>
+                                        <td valign="top" class="content" >
+                                            &nbsp;</td>
+                                        <td valign="top" width="140" class="content" bgcolor="e3dbea">
+                                            <span class="contentbold"  >
+                                                &nbsp;
+                                            </span>
+                                            <table cellpadding="0" cellspacing="0" width="150" id="Table3" background="../../../images/navbg.gif">
+                                                <tr>
+                                                    <td height="2">
+                                                        <img alt="" src="../../../images/navhr.gif" height="2" width="150" /></td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="content" >
+                                                        <asp:Menu Style="text-align: center; cursor: hand;" ID="Menu1" runat="server" ForeColor="#6C4B84"
+                                                            Font-Size="12px"  ItemWrap="True" Width="150px"
+                                                              DynamicEnableDefaultPopOutImage="False">
+                                                            <StaticMenuItemStyle ItemSpacing="1px" VerticalPadding="3px" />
+                                                            <DynamicHoverStyle Font-Names="Tahoma" Font-Size="12px" CssClass="active" />
+                                                            <DynamicMenuStyle HorizontalPadding="2px" BackColor="#BAA5C6" VerticalPadding="2px" />
+                                                            <StaticSelectedStyle BorderStyle="Solid" />
+                                                            <DynamicMenuItemStyle VerticalPadding="3px" ItemSpacing="1px" Width="150px" HorizontalPadding="2px" />
+                                                            <Items>
+                                                                <asp:MenuItem Text="Patient Registration" Value="PreAuth" NavigateUrl="~/PPN/Hospital/UI/HISInbox.aspx">
+                                                                    <asp:MenuItem Text="Registered Patients" Value="Processed Request" NavigateUrl="~/PPN/Hospital/UI/HISInbox.aspx" />
+                                                                    <asp:MenuItem Text="New Registration" Value="New Request" NavigateUrl="~/PPN/Hospital/UI/HISPatientRegistration.aspx" />
+                                                                </asp:MenuItem>
+                                                                <asp:MenuItem Text="Appointment Scheduling" NavigateUrl="~/PPN/Hospital/UI/HISReports.aspx">
+                                                                <asp:MenuItem Text="Scheduled Appointments"  Value="New Request" NavigateUrl="~/PPN/Hospital/UI/HISScheduledAppointments.aspx" />
+                                                                <asp:MenuItem Text="New Appointment"  Value="New Request" NavigateUrl="~/PPN/Hospital/UI/HISNewAppointment.aspx" />
+                                                                </asp:MenuItem>
+                                                                <asp:MenuItem Text="Admission/Discharge" NavigateUrl="~/PPN/Hospital/UI/HISReports.aspx">
+                                                                </asp:MenuItem>
+                                                                <asp:MenuItem Text="Transfer" NavigateUrl="~/PPN/Hospital/UI/HISReports.aspx">
+                                                                </asp:MenuItem>
+                                                                <asp:MenuItem Text="Emergency" NavigateUrl="~/PPN/Hospital/UI/HISReports.aspx">
+                                                                </asp:MenuItem>
+                                                                <asp:MenuItem Text="ICU" NavigateUrl="~/PPN/Hospital/UI/HISReports.aspx">
+                                                                </asp:MenuItem>
+                                                                <%--<asp:MenuItem Text="Bed Management" NavigateUrl="~/PPN/Hospital/UI/HISReports.aspx">
+                                                                </asp:MenuItem>--%>
+                                                                <asp:MenuItem Text="Wards Management" NavigateUrl="~/PPN/Hospital/UI/HIS_WardInbox.aspx">
+                                                                    <asp:MenuItem Text="Ward Information" NavigateUrl="~/PPN/Hospital/UI/HIS_WardInbox.aspx"/>
+                                                                    <asp:MenuItem Text="Create New Ward" NavigateUrl="~/PPN/Hospital/UI/HIS_WardCreation.aspx"/>
+                                                                    <asp:MenuItem Text="Update Ward Info" NavigateUrl="~/PPN/Hospital/UI/HIS_WardUpdate.aspx"/>
+                                                                 </asp:MenuItem>
+                                                                <asp:MenuItem Text="Doctors Workbench" NavigateUrl="~/PPN/Hospital/UI/HISDocBench.aspx">                                                               
+                                                                </asp:MenuItem>
+                                                                <asp:MenuItem Text="Nursing Workbench" NavigateUrl="~/PPN/Hospital/UI/HISNurseBench.aspx">
+                                                                </asp:MenuItem>
+                                                                <asp:MenuItem Text="Operation Theater" NavigateUrl="~/PPN/Hospital/UI/HISReports.aspx">
+                                                                </asp:MenuItem>
+                                                                <asp:MenuItem Text="Electronic Medical Record" NavigateUrl="~/PPN/Hospital/UI/HISEMR.aspx">
+                                                                </asp:MenuItem>
+                                                                <%--<asp:MenuItem Text="Clinic Specialties" NavigateUrl="~/PPN/Hospital/UI/HISReports.aspx">
+                                                                </asp:MenuItem>--%>
+                                                                <asp:MenuItem Text="Laboratory Information System" NavigateUrl="~/PPN/Hospital/UI/HIS_BioLab_Inbox.aspx">
+                                                                   <asp:MenuItem Text="Bio-chemistry" Value="New Request" NavigateUrl="~/PPN/Hospital/UI/HIS_BioLab_Inbox.aspx" >
+                                                                    <asp:MenuItem Text="Requests" Value="New Request" NavigateUrl="~/PPN/Hospital/UI/HIS_BioLab_Inbox.aspx" />
+                                                                    <asp:MenuItem Text="Compose New Request" Value="New Request" NavigateUrl="~/PPN/Hospital/UI/HIS_BioLab_TestRequest.aspx" />
+                                                                    <asp:MenuItem Text="Administration" NavigateUrl="~/PPN/Hospital/UI/HIS_BioLab_Test_Report.aspx"/>
+                                                                   </asp:MenuItem>
+                                                                    <asp:MenuItem Text="Microbiology" Value="New Request" NavigateUrl="~/PPN/Hospital/UI/HIS_BactLab_Inbox.aspx" >
+                                                                    <asp:MenuItem Text="Requests" Value="New Request" NavigateUrl="~/PPN/Hospital/UI/HIS_BactLab_Inbox.aspx" />
+                                                                    <asp:MenuItem Text="Compose New Request" Value="New Request" NavigateUrl="~/PPN/Hospital/UI/HIS_BioLab_Test_Report.aspx" />
+                                                                    <asp:MenuItem Text="Administration" NavigateUrl="~/PPN/Hospital/UI/HIS_BioLab_Test_Report.aspx"/>
+                                                                   </asp:MenuItem>
+                                                                    <asp:MenuItem Text="Pathology" Value="New Request" NavigateUrl="~/PPN/Hospital/UI/HIS_PathLab_Inbox.aspx" >
+                                                                    <asp:MenuItem Text="Requests" Value="New Request" NavigateUrl="~/PPN/Hospital/UI/HIS_PathLab_Inbox.aspx" />
+                                                                    <asp:MenuItem Text="Compose New Request" Value="New Request" NavigateUrl="~/PPN/Hospital/UI/HIS_PathLab_TestRequest.aspx" />
+                                                                    <asp:MenuItem Text="Administration" NavigateUrl="~/PPN/Hospital/UI/HIS_BioLab_Test_Report.aspx"/>
+                                                                   </asp:MenuItem>
+                                                                    <asp:MenuItem Text="Blood Bank" NavigateUrl="~/PPN/Hospital/UI/HIS_BloodBank_Inbox.aspx">
+                                                                    <asp:MenuItem Text="Requests" Value="New Request" NavigateUrl="~/PPN/Hospital/UI/HIS_BloodBank_Inbox.aspx" />
+                                                                    <asp:MenuItem Text="Compose New Request" Value="New Request" NavigateUrl="~/PPN/Hospital/UI/HIS_BloodBank_TestRequest.aspx" />
+                                                                    <asp:MenuItem Text="Administration" NavigateUrl="~/PPN/Hospital/UI/HIS_BioLab_Test_Report.aspx"/>
+                                                                   </asp:MenuItem>
+                                                                </asp:MenuItem>
+                                                                
+                                                                <asp:MenuItem Text="Pharmacy" NavigateUrl="~/PPN/Hospital/UI/HIS_PharmaInbox.aspx">
+                                                                <asp:MenuItem Text="Patient Orders" Value="New Request" NavigateUrl="~/PPN/Hospital/UI/HIS_PharmaInbox.aspx" />
+                                                                <asp:MenuItem Text="New Customer Orders" Value="New Request" NavigateUrl="~/PPN/Hospital/UI/HIS_PharmaInbox.aspx" />
+                                                                <asp:MenuItem Text="Pharmacy Refund" Value=""  NavigateUrl="~/PPN/Hospital/UI/HIS_PharmaInbox.aspx" />
+                                                                <asp:MenuItem Text="Pharmacy WorkFlow" Value="Pharmacy WorkFlow" NavigateUrl="~/PPN/Hospital/UI/HIS_Pharma_MultiView.aspx" />
+                                                                </asp:MenuItem>
+                                                                <asp:MenuItem Text="Radiology Information System" NavigateUrl="~/PPN/Hospital/UI/HISReports.aspx">
+                                                                </asp:MenuItem>
+                                                                <%--<asp:MenuItem Text="Central Sterilized Supply Department" NavigateUrl="~/PPN/Hospital/UI/HISReports.aspx">
+                                                                </asp:MenuItem>--%>                                                                
+                                                                <%--<asp:MenuItem Text="Diet &amp; Nutrition" NavigateUrl="~/PPN/Hospital/UI/HISReports.aspx">
+                                                                </asp:MenuItem>--%>                                                               
+                                                                <asp:MenuItem Text="Patient Billing" NavigateUrl="~/PPN/Hospital/UI/HISReports.aspx">
+                                                                <asp:MenuItem Text="IP" Value="IP" NavigateUrl="~/PPN/Hospital/UI/HISInbox.aspx" />
+                                                                <asp:MenuItem Text="OP" Value="OP" NavigateUrl="~/PPN/Hospital/UI/HISInbox.aspx" />
+                                                                </asp:MenuItem>
+                                                                <%--<asp:MenuItem Text="Healthcare Packages" NavigateUrl="~/PPN/Hospital/UI/HISReports.aspx">
+                                                                <asp:MenuItem    Value="New Request" NavigateUrl="~/PPN/Hospital/UI/HISInbox.aspx" />
+                                                                </asp:MenuItem>--%>
+                                                                <asp:MenuItem Text="Management Information System (MIS)" NavigateUrl="~/PPN/Hospital/UI/HISReports.aspx">
+                                                                </asp:MenuItem>
+                                                                <asp:MenuItem Text="iSprint Usage Report" Value="iSprint Usage Report" NavigateUrl="~/PPN/Hospital/UI/HISReports.aspx">
+                                                                </asp:MenuItem>  
+                                                                <%--<asp:MenuItem Text="Hospital Administration" NavigateUrl="~/PPN/Hospital/UI/HISReports.aspx">
+                                                                </asp:MenuItem>--%>
+                                                                <%--<asp:MenuItem Text="Financial Accounting" NavigateUrl="~/PPN/Hospital/UI/HISReports.aspx">
+                                                                </asp:MenuItem>--%>
+                                                                <%--<asp:MenuItem Text="Security & Identity Management" NavigateUrl="~/PPN/Hospital/UI/HISReports.aspx">
+                                                                </asp:MenuItem>--%>
+                                                                <%--<asp:MenuItem Text="Housekeeping" NavigateUrl="~/PPN/Hospital/UI/HISReports.aspx">
+                                                                </asp:MenuItem>--%>
+                                                                <%--<asp:MenuItem Text="Equipment Maintenance System (EMS)" NavigateUrl="~/PPN/Hospital/UI/HISReports.aspx">
+                                                                </asp:MenuItem>--%>
+                                                            </Items>
+                                                        </asp:Menu>
+                                                        &nbsp;&nbsp;</td>
+                                                </tr>
+                                                <tr>
+                                                    <td style="height: 2;">
+                                                        <img alt="" src="../../../images/navhr.gif" height="2" width="150" /></td>
+                                                </tr>
+                                            </table>
+                                            <br />
+                                        </td>
+                                        <td valign="top" class="content" style="width: 800px;">
+                                            <img alt="" src="../../../images/innerban.jpg" width="800" />
+                                            <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+                                            </asp:ContentPlaceHolder>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                    
+     
+   
+    <tr> 
+    <td colspan="4" bgcolor="ghostwhite"> 
+    
+      <center><img style="WIDTH: 100%" height="12px" alt="" src="../../../images/footershade.png" /> 
+      
+      </center>
+    </td> 
+    </tr>
+     </table>  
+     
+      </form>       
+    <center>
+    <div style="z-index: 101; left: 100px; width: 850px; position: absolute; top: 13px; height: 90px">
+           <table style="width: 900px; position: relative;  height: 90px; top: 0px; left: 30px;">
+
+                <tr style="height:30px">
+                                <td style="width: 100px; text-align:right"  class="contentField">
+                                            Welcome&nbsp;</td>
+                                <td style="width: 120px;">
+                                            <asp:Label ID="usernamelbl" runat="server" CssClass="content"  ></asp:Label></td>
+                                <td style="width: 126px; text-align:right"   class="contentField">
+                                    Last Login Time&nbsp;</td>
+                                <td style="width: 150px;">
+                                            <asp:Label ID="lastloggedinlbl" runat="server" CssClass="content"  ></asp:Label></td>
+                                <td style="width: 100px;text-align:right"  class="contentField">
+                                            Organization&nbsp;</td>
+                                <td style="width: 180px;">
+                                           <asp:Label   id="hospitalnamelbl" runat="server" CssClass="content"></asp:Label></td>
+                            </tr>
+     <tr style="height:18px">
+                                <td>
+                                </td>
+                                <td>
+                                </td>
+                                <td  >
+                                </td>
+                                <td  >
+                                </td>
+                                <td  >
+                                </td>
+                                <td  >
+                                </td>
+                            </tr>
+          <tr style="height:30px">
+                                <td  style="width: 100px;text-align:right"  class="contentField">
+                                    Role&nbsp;</td>
+                                <td>
+                                            <asp:Label ID="rolenamelbl" runat="server" CssClass="content"  ></asp:Label></td>
+                                <td  style="width: 126px;text-align:right" class="contentField">Current Login Time&nbsp;</td>
+                                <td>
+                                            <asp:Label ID="currenttimelbl" runat="server" CssClass="content"  ></asp:Label></td>
+                                <td >
+                                </td>
+                                <td>
+                                </td>
+                            </tr>
+     </table> 
+        </div>
+    </center>
+        
+</body>
+</html>

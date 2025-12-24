@@ -1,0 +1,268 @@
+BODY
+{	font-family:Tahoma;
+	font-size:8px;
+	color:Black;
+}
+.TDcontent,.user
+{	font-family: verdana;
+	font-size:10px;
+	color:Black;
+	padding-left:3px;
+}
+.user
+{	padding-bottom:8px
+}
+.header
+{	font-family: verdana;
+	font-size:12px;	
+	font-weight:bold;
+	color:#6C4B84;
+}
+
+.content,.title,.contentbold,.oddrow,.red
+{	font-family: verdana;
+	font-size:10px;
+}
+.contentbold
+{	font-weight:bold
+}
+.title
+{	font-weight:bold;
+	BACKGROUND-IMAGE: url(images/titlebg.gif);
+	padding-top:3px;
+	padding-left:3px;
+	padding-bottom:3px;
+}
+sup
+{	color:Red;
+}
+.subtitle
+{	font-weight:bold;
+	BACKGROUND-IMAGE: url(images/subtitle.gif);
+	padding-top:3px;
+	padding-left:3px;
+	padding-bottom:3px;
+}
+.active
+{font-family: verdana;
+	font-size:12px;
+	BACKGROUND-IMAGE: url(images/mainnavactive.jpg);
+	color:#ffffff;
+}
+.inactive
+{font-family: verdana;
+	font-size:12px;
+	color:#6C4B84;
+	BACKGROUND-IMAGE: url(images/mainnavbg.png);
+}
+
+.titleborder
+{	font-weight:bold;
+	BACKGROUND-IMAGE: url(images/titleborder.jpg);
+	padding-top:3px;
+	padding-left:3px;
+	padding-bottom:3px;
+}
+.titleborderblue
+{	font-weight:bold;
+	BACKGROUND-IMAGE: url(images/titleborderblue.jpg);
+	padding-top:3px;
+	padding-left:3px;
+	padding-bottom:3px;
+	color:#000;
+}
+
+.evenrow
+{	font-weight:normal;
+	background-color:#ffffff;
+	padding-top:3px;
+	padding-left:3px;
+	padding-bottom:3px;
+	height:20px;
+	
+}
+a:link.default
+{font-family: verdana;
+	font-size: 10px;
+	color: #7e9fff;
+	text-decoration: underline;
+}
+a:active.default
+{font-family: verdana;
+	font-size: 10px;
+	color: #000000;
+	text-decoration: underline;
+}
+a:visited.default
+{font-family: verdana;
+	font-size: 10px;
+	color: purple;
+	text-decoration: underline;
+}
+a:hover.default
+{font-family: verdana;
+font-size: 10px;
+	color: blue;
+	text-decoration: none;
+}
+a:link.bold
+{font-family: verdana;
+font-size: 11px;
+	color: #ffffff;
+	text-decoration: none;
+	font-weight: bold;
+}
+a:active.bold
+{	font-family: verdana;
+font-size: 11px;
+	color: #ffffff;
+	text-decoration: none;
+	font-weight: bold;
+}
+a:visited.bold
+{	font-family: verdana;
+    font-size: 11px;
+	color: #ffffff;
+	text-decoration: none;
+	font-weight: bold;
+}
+a:hover.bold
+{	font-family: verdana;
+font-size: 11px;
+	color: #ffffff;
+	text-decoration: none;
+	font-weight: bold;
+}
+.red
+{	color:Red;
+}
+
+a:link.normal
+{	font-family: verdana;
+font-size:11px;
+	color:#000000;
+	text-decoration:none;
+}
+a:active.normal
+{	font-family: verdana;
+	font-size:11px;
+	color:#000000;
+	text-decoration:none;
+}
+a:visited.normal
+{
+	font-family: verdana;
+
+	font-size:11px;
+	color:#000000;
+	text-decoration:none;
+}
+a:hover.normal
+{
+	font-family: verdana;
+
+	font-size:11px;
+	color:#000000;
+	text-decoration:underline;
+}
+.verticalparallerborders
+{  float:left;
+	border-left:1px;
+	border-right:1px;
+	border-top:0px;
+	border-bottom:0px;
+	border-color:#b2acb6;
+	border-style:solid;
+}
+li
+{	color:#9889a0;
+	padding-left:3px
+}
+.contents
+{font-family: verdana;
+font-size: 11px;
+	line-height:14pt;
+	color:Black;
+}
+.content  li a
+{
+/*background-color:#ffffff; */
+color:#7e9fff;
+width:349;
+text-decoration:none;
+}
+.content  li a:hover
+{
+background-color:#d0d0d0;
+width:349;
+text-decoration:none;
+}
+.specialtitles
+{
+	font-weight:bold;
+	width:370px;
+	color:#ffffff;
+	background-color:#9889a0;
+	padding-top:3px;
+	padding-left:3px;
+	padding-bottom:3px;
+	padding-right:3px;
+}
+.header2
+{
+	font-family: verdana;
+
+	color:rgb(90,101,106);
+} 
+.spacer
+{
+visibility:hidden;
+font-size:4px;
+}	
+
+.tabactive
+{ font-family: verdana;
+	font-size:11px;
+	color:#ffffff;
+	text-decoration:underline;
+	font-weight:bold;
+}
+ #dropmenudiv
+ 	{position:absolute;
+border:1px solid black;
+border-bottom-width: 0;
+font:normal 12px tahoma;
+line-height:18px;
+z-index:100;
+color:#6C4B84;
+	}
+#dropmenudiv a{width: 100%;
+display: block;
+text-indent: 3px;
+border-bottom: 1px solid black;
+padding: 1px 0;
+text-decoration: none;
+color:#6C4B84;
+}
+#dropmenudiv a:hover
+{color:#6C4B84;
+background-color:#ffffff;
+}
+.watermarked {
+	height:20px;
+	width:150px;
+	padding:2px 0 0 2px;
+	border:1px solid #BEBEBE;
+	background-color:#F0F8FF;
+	color:gray;
+}
+.formbutton{
+cursor:pointer;
+border:outset 1px #ccc;
+background:#999;
+color:#555;
+font-size:12px;
+font-weight:bold;
+padding: 1px 2px;
+background:url(imagesNew/formbg.gif) repeat-x left top;
+}

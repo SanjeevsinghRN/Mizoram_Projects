@@ -1,0 +1,18 @@
+﻿body 
+{
+    font-family: verdana;
+	font-size: 9px;
+}
+.contentBack
+{	font-family: Verdana;
+	font-size: 11px;
+	background-color:#f6f6ff;
+}
+.headerContent
+{font-family: verdana;
+    font-weight:bold;
+	font-size: 11px;
+	color:#333366;
+	background-image:url('images_hcon/titleborderblue.jpg');
+	line-height:20px;
+}

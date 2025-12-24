@@ -1,0 +1,1408 @@
+<%@ Page Language="C#" AutoEventWireup="true" CodeFile="IdCardTemplateMaster.aspx.cs" Inherits="LabSync_IdCardTemplateMaster" ValidateRequest="false" %>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" >
+<head id="Head1" runat="server">
+ <title>PreAuth & Claims Aging Master Management</title>
+<link rel="stylesheet" href="../Stylehcon.css" type="text/css" />
+<link href="../StyleIdCard.css" rel="stylesheet" type="text/css" /> 
+ <link href="../yui_Color/colorPicker.css" rel="stylesheet" type="text/css" />
+  <script src="../yui_Color/lib/prototype.js" type="text/javascript"></script>
+  <script src="../yui_Color/scriptaculous/scriptaculous.js" type="text/javascript"></script>
+  <script src="../yui_Color/yahoo.color.js" type="text/javascript"></script> 
+  <script src="../yui_Color/colorPicker.js" type="text/javascript"></script>
+  
+  <style type="text/css">
+
+    #resp { font-family:courier;margin:10px;padding:5px;border:1px solid #ccc;background:#fff;}
+	#yui-picker-panel {visibility:hidden;}
+</style>
+<script type="text/javascript" language="javascript" src="../LoginValidate.js"></script>
+<script type="text/javascript" language="javascript" src="../HISClientValidate1.js"></script>
+
+<script type="text/javascript" language="javascript">
+
+ function ShowPopup()
+ {
+ $find('MPE2').show(); 
+ return false;
+ }
+ function ShowFieldVisit()
+ {  
+     if(AppmtSelectedOrNot())
+     {
+         $find('MPE2').show(); 
+     }
+     return false; 
+ }
+ 
+ function enableTPATextbox(chkSh,chkHead,txtLoc,txtPriority)
+ {
+ 
+ var strNull='';
+ if(chkSh.checked ==true)
+ {
+ chkHead.disabled=false;
+ txtLoc.disabled=false;
+ txtPriority.disabled=false;
+ }
+ else
+ {
+ chkHead.disabled=true;
+ chkHead.checked =false;
+ txtLoc.disabled=true;
+ txtPriority.disabled=true;
+ txtLoc.value=strNull;
+ txtPriority.value=strNull;
+ }
+ 
+
+ }
+
+ function NumWithComa(eventRef)
+ {
+ var keyCode = (eventRef.which) ? eventRef.which : (window.event) ? window.event.keyCode : -1;
+ var returnValue = false;
+ if((keyCode >= 48 && keyCode <= 57)||(keyCode == 8)||(keyCode == 44))
+ returnValue = true;
+ if ( navigator.appName.indexOf('Microsoft') != -1 )
+ window.event.returnValue = returnValue;
+ return returnValue;
+}
+
+ function NumValidate(eventRef)
+ {
+ var keyCode = (eventRef.which) ? eventRef.which : (window.event) ? window.event.keyCode : -1;
+ var returnValue = false;
+ if((keyCode >= 48 && keyCode <= 57)||(keyCode == 8))
+ returnValue = true;
+ if ( navigator.appName.indexOf('Microsoft') != -1 )
+ window.event.returnValue = returnValue;
+ return returnValue;
+}
+
+
+
+function FloatValidate(eventRef)
+{
+ if(DigitValidate(eventRef)==false)
+ {
+ var keyCode = (eventRef.which) ? eventRef.which : (window.event) ? window.event.keyCode : -1; 
+ if(keyCode == 46)
+ { return true; }else{ return false; }
+ }
+ else
+ { return true; }
+}
+
+function validateFields()
+{
+if(document.getElementById('<%=TxtIdName.ClientID %>').value.length<1)
+ {
+     alert("Please Enter Id Card Name !!");
+     document.getElementById('<%=TxtIdName.ClientID %>').focus();
+     return false;
+ } 
+if(document.getElementById('<%=TxtWidth.ClientID %>').value.length<1)
+ {
+     alert("Please Enter Table Width !!");
+     document.getElementById('<%=TxtWidth.ClientID %>').focus();
+     return false;
+ } 
+ 
+ if(document.getElementById('<%=TxtHeight.ClientID %>').value.length<1)
+ {
+     alert("Please Enter Table Height !!");
+     document.getElementById('<%=TxtHeight.ClientID %>').focus();
+     return false;
+ 
+ } 
+ if(document.getElementById('<%=TxtCell1WidthPerc.ClientID %>').value.length<1)
+ {
+     alert("Please Enter Cell 1 Width Percentage !!");
+     document.getElementById('<%=TxtCell1WidthPerc.ClientID %>').focus();
+     return false;
+ }
+ 
+ if(document.getElementById('<%=TxtCell2WidthPerc.ClientID %>').value.length<1)
+ {
+     alert("Please Enter Cell 2 Width Percentage !!");
+     document.getElementById('<%=TxtCell2WidthPerc.ClientID %>').focus();
+     return false;
+ }
+ 
+ if(document.getElementById('<%=TxtCell1HeightPerc.ClientID %>').value.length<1)
+ {
+     alert("Please Enter Cell 1 Height Percentage !!");
+     document.getElementById('<%=TxtCell1HeightPerc.ClientID %>').focus();
+     return false;
+ }
+ 
+ if(document.getElementById('<%=TxtCell4HeightPerc.ClientID %>').value.length<1)
+ {
+     alert("Please Enter Cell 4 Height Percentage !!");
+     document.getElementById('<%=TxtCell4HeightPerc.ClientID %>').focus();
+     return false;
+ }
+ 
+ if(document.getElementById('<%=TxtBackCell1Wd.ClientID %>').value.length<1)
+ {
+     alert("Please Enter Back Cell 1 Width Percentage !!");
+     document.getElementById('<%=TxtBackCell1Wd.ClientID %>').focus();
+     return false;
+ }
+ 
+ if(document.getElementById('<%=TxtBackCell2Wd.ClientID %>').value.length<1)
+ {
+     alert("Please Enter Back Cell 2 Width Percentage !!");
+     document.getElementById('<%=TxtBackCell2Wd.ClientID %>').focus();
+     return false;
+ }
+ 
+ if(document.getElementById('<%=TxtCell1Height.ClientID %>').value.length<1)
+ {
+     alert("Please Enter Back Cell 1 Height Percentage !!");
+     document.getElementById('<%=TxtCell1Height.ClientID %>').focus();
+     return false;
+ }
+ 
+ if(document.getElementById('<%=TxtCell2Height.ClientID %>').value.length<1)
+ {
+     alert("Please Enter Back Cell 2 Height Percentage !!");
+     document.getElementById('<%=TxtCell2Height.ClientID %>').focus();
+     return false;
+ }
+ 
+   if((parseInt( document.getElementById('<%=TxtCell2Height.ClientID %>').value)  + parseInt(document.getElementById('<%=TxtCell1Height.ClientID %>').value)) >100 )
+   {
+     alert("Sum of Cell1 and Cell 2 Height Percentage Should be Less than 100 !!")
+     document.getElementById('<%=TxtCell1Height.ClientID %>').focus();
+     return false;
+   }
+   
+   if((parseInt( document.getElementById('<%=TxtCell1WidthPerc.ClientID %>').value)  + parseInt(document.getElementById('<%=TxtCell2WidthPerc.ClientID %>').value)) >100 )
+   {
+     alert("Sum of Cell1 and Cell 2 Width Percentage Should be Less than 100 !!")
+     document.getElementById('<%=TxtCell1WidthPerc.ClientID %>').focus();
+     return false;
+   }
+   
+   if((parseInt( document.getElementById('<%=TxtBackCell2Wd.ClientID %>').value)  + parseInt(document.getElementById('<%=TxtBackCell1Wd.ClientID %>').value)) >100 )
+   {
+     alert("Sum of Cell1 and Cell 2 Width Percentage Should be Less than 100 !!")
+     document.getElementById('<%=TxtBackCell1Wd.ClientID %>').focus();
+     return false;
+   }
+   
+   if((parseInt( document.getElementById('<%=TxtCell1HeightPerc.ClientID %>').value)  + parseInt(document.getElementById('<%=TxtCell4HeightPerc.ClientID %>').value)) >100 )
+   {
+     alert("Sum of Cell1 and Cell 4 Height Percentage Should be Less than 100 !!")
+     document.getElementById('<%=TxtCell1HeightPerc.ClientID %>').focus();
+     return false;
+   }
+
+
+        
+      
+   var strMerg='';
+    var arr1=new Array();
+    var arr2=new Array();
+    
+
+   if(document.getElementById('<%=ddlCellMrgGrp1.ClientID %>').value != '0')
+   {
+        var e = document.getElementById("ddlCellMrgGrp1");
+        var strText = e.options[e.selectedIndex].text ;
+        strMerg = strMerg + "," + strText;
+
+   }
+   if(document.getElementById('<%=ddlCellMrgGrp2.ClientID %>').value != '0')
+   {
+        var e = document.getElementById("ddlCellMrgGrp2");
+        var strText = e.options[e.selectedIndex].text ;
+        strMerg = strMerg + "," + strText;
+   }  
+   if(document.getElementById('<%=ddlCellMrgGrp3.ClientID %>').value != '0')
+   {
+        var e = document.getElementById("ddlCellMrgGrp3");
+        var strText = e.options[e.selectedIndex].text ;
+        strMerg = strMerg + "," + strText;
+   }
+   if(document.getElementById('<%=ddlCellMrgGrp4.ClientID %>').value !=  '0')
+   {
+        var e = document.getElementById("ddlCellMrgGrp4");
+        var strText = e.options[e.selectedIndex].text ;
+        strMerg = strMerg + "," + strText;
+   }  
+   if(document.getElementById('<%=ddlCellMrgGrp5.ClientID %>').value !=  '0')
+   {
+        var e = document.getElementById("ddlCellMrgGrp5");
+        var strText = e.options[e.selectedIndex].text ;
+        strMerg = strMerg + "," + strText;
+   }
+   if(document.getElementById('<%=ddlCellMrgGrp6.ClientID %>').value != '0')
+   {
+       var e = document.getElementById("ddlCellMrgGrp6");
+       var strText = e.options[e.selectedIndex].text ;
+       strMerg = strMerg + "," + strText;
+   }
+
+   if(strMerg.length>0)
+   {      
+        strMerg = strMerg.substr(1, strMerg.length-1);
+   }
+   arr1=strMerg.split(',');
+   
+   for (i=0;i<=5;i++)
+   {
+    arr2[i]=parseInt(arr1[i]);
+   }
+   arr2.sort();
+    for (i = 0; i < arr2.length-1; i++)
+    {
+    if (arr2[i] == arr2[i+1])
+            {
+            alert("Invalid Front Cell Merge Options !! ");
+            document.getElementById('<%=ddlCellMrgGrp1.ClientID %>').focus();
+            return false;
+            break;
+            }
+    }
+    
+    var strBkMerg='';
+    var arrBk1=new Array();
+    var arrBk2=new Array();
+   if(document.getElementById('<%=ddlBkCellMrgGrp1.ClientID %>').value != '0')
+   {
+        var e = document.getElementById("ddlBkCellMrgGrp1");
+        var strText = e.options[e.selectedIndex].text ;
+        strBkMerg = strBkMerg + "," + strText;
+
+   }
+   if(document.getElementById('<%=ddlBkCellMrgGrp2.ClientID %>').value != '0')
+   {
+        var e = document.getElementById("ddlBkCellMrgGrp2");
+        var strText = e.options[e.selectedIndex].text ;
+        strBkMerg = strBkMerg + "," + strText;
+   }  
+   
+
+  
+  if(strBkMerg.length>0)
+   {      
+        strBkMerg = strBkMerg.substr(1, strBkMerg.length-1);
+   }
+   arrBk1=strBkMerg.split(',');
+   
+   for (i=0;i<=2;i++)
+   {
+    arrBk2[i]=parseInt(arrBk1[i]);
+   }
+   arrBk2.sort();
+
+    for (i = 0; i < arrBk2.length-1; i++)
+    {
+    if (arrBk2[i] == arrBk2[i+1])
+            {
+                alert("Invalid Back Cell Merge Options !! ");
+                document.getElementById('<%=ddlBkCellMrgGrp1.ClientID %>').focus();
+                return false;
+                break;
+            
+            }
+    }
+    
+ var regexpr=/(.JPG|.JPEG|.GIF|.PNG|.jpeg|.jpg|.gif|.png)$/;
+ var flag=true; 
+ var control=new Array("<%=FrontBgFile.ClientID%>","<%=BackBgFile.ClientID%>","<%=FudLogo1.ClientID%>","<%=FudLogo2.ClientID%>","<%=FudLogo3.ClientID%>");
+
+ for(i=0;i<5;i++)
+ { 
+ if(document.getElementById(control[i]))
+ {
+ if(document.getElementById(control[i]).value.length>3)
+ {
+ if (document.getElementById(control[i]).value.search(regexpr)==-1) 
+ {
+ flag=false;
+ break;
+ }
+ }
+ } 
+ } 
+ if(!flag)
+ {
+ alert("Only jpg and gif File Format is Allowed !!");
+ return false;
+ }
+}
+function closePanel()
+{
+document.getElementById('<%=  ModalPanel.ClientID %>').style.visibility="hidden"; 
+}
+
+    function GetData()
+    {
+     var entitycode=document.getElementById('<%=hidTpacode.ClientID%>').value;
+     var e1=document.getElementById('DdlInsTPA');
+     var InsTPA=e1.options[e1.selectedIndex].value.trim();
+     var e = document.getElementById("ddlpolicytype");
+     var dpolicytype = e.options[e.selectedIndex].value.trim();
+     Sys.Net.WebServiceProxy.invoke("IdCardTemplateAvailability.asmx","getTemplateAvailability", true,{"InsTpa":InsTPA,"PolicyProduct":dpolicytype,"Entitycode":entitycode}, OnSucceeded,OnFailed,"user",1000000);
+    }
+    function OnSucceeded(result, eventArgs)
+    {
+    if(result!='0')
+    {
+        alert("IdCard Template Already Existed. ReCreate New Template !!");
+    }
+    else
+    {
+        alert("IdCard Template Not Existed !!");
+    }
+  
+    }
+    function OnFailed(error)
+    {
+        alert("There seems to be an Exception !!");
+    }
+
+    function DeleteFrontImage()
+    {
+        var File1=document.getElementById('<%=LblFile1.ClientID%>').innerText;
+        var TemplateId=document.getElementById('<%=hidTemplateId.ClientID%>').value;
+         if(TemplateId.length>3)
+         {
+            Sys.Net.WebServiceProxy.invoke("IdCardRemoveImage.asmx","removeImage", true,{"TemplateId":TemplateId,"BtnName":"Front"}, OnFrDeleted,OnFrDeletedFailed,"user",1000000);
+         }
+         else
+         {
+            document.documentElement('<%=LblFile1.ClientID%>').innerText="";
+            document.getElementById('<%=FrontBgFile.ClientID%>').innerHTML='';
+         }
+     }
+     function OnFrDeleted(result, eventArgs)
+     {
+        if(result=="Success")
+        {
+            alert("Image removed successfully !!");
+            document.getElementById('<%=LblFile1.ClientID%>').innerHTML ="";
+            document.getElementById('<%=hidFile1.ClientID%>').value = "";
+            document.getElementById('<%=btnFrImage.ClientID %>').style.visibility="hidden";
+        }
+    }
+    function OnFrDeletedFailed(error)
+    {
+        alert("There seems to be an Exception !!");
+    }
+  
+    function DeleteBackImage()
+    {
+        var File1=document.getElementById('<%=LblFile2.ClientID%>').value;
+        var TemplateId=document.getElementById('<%=hidTemplateId.ClientID%>').value;
+     
+        if(TemplateId.length>3)
+        {
+            Sys.Net.WebServiceProxy.invoke("IdCardRemoveImage.asmx","removeImage", true,{"TemplateId":TemplateId,"BtnName":"Back"}, OnBkDeleted,OnBkDeletedFailed,"user",1000000);
+        }
+        else
+        {
+        document.getElementById('<%=LblFile2.ClientID%>').innerText="";
+        document.getElementById('<%=BackBgFile.ClientID%>').innerHTML='';   
+        document.getElementById('<%=btnBkImage.ClientID %>').style.visibility="hidden"; 
+        }
+    }
+    function OnBkDeleted(result, eventArgs)
+    {
+        if(result=="Success")
+        {
+        alert("Image removed successfully !!");
+        document.getElementById('<%=LblFile2.ClientID%>').innerHTML="";
+        document.getElementById('<%=hidFile2.ClientID%>').value = "";
+        document.getElementById('<%=btnBkImage.ClientID %>').style.visibility="hidden"; 
+        }
+  
+    }
+    function OnBkDeletedFailed(error)
+    {
+        alert("There seems to be an Exception !!");
+    }
+    
+    function DeleteLogo1Image()
+    {
+    
+        var File1=document.getElementById('<%=LblLogo1.ClientID%>').value;
+        var TemplateId=document.getElementById('<%=hidTemplateId.ClientID%>').value;
+        if(TemplateId.length>3)
+        {
+            Sys.Net.WebServiceProxy.invoke("IdCardRemoveImage.asmx","removeImage", true,{"TemplateId":TemplateId,"BtnName":"Logo1"}, OnLogo1Deleted,OnLogo1DeletedFailed,"user",1000000);
+            
+        }
+         else
+        {
+        document.getElementById('<%=LblLogo1.ClientID%>').innerHTML="";
+        document.getElementById('<%=FudLogo1.ClientID%>').innerHTML='';   
+        }
+    }
+    function OnLogo1Deleted(result, eventArgs)
+    {
+        if(result=="Success")
+        {  
+             alert("Logo1 removed successfully !!");
+             document.getElementById('<%=LblLogo1.ClientID%>').innerHTML="";
+             document.getElementById('<%=hidLogo1.ClientID%>').value = "";
+             document.getElementById('<%=BtnLogo1Delete.ClientID %>').style.visibility="hidden"; 
+          }
+  
+    }
+    function OnLogo1DeletedFailed(error)
+    { alert("There seems to be an Exception !!");    }
+
+    function DeleteLogo2Image()
+    {
+        var File1=document.getElementById('<%=LblLogo2.ClientID%>').value;
+        var TemplateId=document.getElementById('<%=hidTemplateId.ClientID%>').value;
+        if(TemplateId.length>3)
+        {
+            Sys.Net.WebServiceProxy.invoke("IdCardRemoveImage.asmx","removeImage", true,{"TemplateId":TemplateId,"BtnName":"Logo2"}, OnLogo2Deleted,OnLogo2DeletedFailed,"user",1000000);
+        }
+         else
+        {
+        document.getElementById('<%=LblLogo2.ClientID%>').innerHTML="";
+        document.getElementById('<%=FudLogo2.ClientID%>').innerHTML=""; 
+        }
+    }
+    function OnLogo2Deleted(result, eventArgs)
+    {
+        if(result=="Success")
+        {  alert("Logo2 removed successfully !!");  
+        document.getElementById('<%=LblLogo2.ClientID%>').innerHTML="";
+        document.getElementById('<%=hidLogo2.ClientID%>').value = "";
+        document.getElementById('<%=BtnLogo2Delete.ClientID %>').style.visibility="hidden"; 
+        }
+    }
+    function OnLogo2DeletedFailed(error)
+    { alert("There seems to be an Exception !!");    }
+
+    function OnLogo2DeletedFailed(error)
+    { alert("There seems to be an Exception !!");    }
+
+    function DeleteLogo3Image()
+    {
+        var File1=document.getElementById('<%=LblLogo3.ClientID%>').value;
+        var TemplateId=document.getElementById('<%=hidTemplateId.ClientID%>').value;
+        if(TemplateId.length>3)
+        {
+            Sys.Net.WebServiceProxy.invoke("IdCardRemoveImage.asmx","removeImage", true,{"TemplateId":TemplateId,"BtnName":"Logo3"}, OnLogo3Deleted,OnLogo3DeletedFailed,"user",1000000);
+        }
+         else
+        {
+        document.getElementById('<%=LblLogo2.ClientID%>').innerHTML=""; 
+        document.getElementById('<%=FudLogo2.ClientID%>').innerHTML=""; 
+        }
+    }
+    function OnLogo3Deleted(result, eventArgs)
+    {
+        if(result=="Success")
+        {   alert("Logo3 removed successfully !!"); 
+            document.getElementById('<%=LblLogo3.ClientID%>').innerHTML="";
+            document.getElementById('<%=hidLogo3.ClientID%>').value = ""; 
+            document.getElementById('<%=BtnLogo3Delete.ClientID %>').style.visibility="hidden"; 
+        }
+  
+    }
+    function OnLogo3DeletedFailed(error)
+    { alert("There seems to be an Exception !!");    }
+
+   
+function get_(div_)
+{ 
+  div_=div_.id+"1";
+  document.getElementById(div_).style.display="block";
+}
+function get_1(div_)
+{ 
+  div_=div_.id+"1";
+  document.getElementById(div_).style.display="none";
+}
+
+</script>
+</head>
+<body ondragstart="return false" draggable="false" onload="if(top.location!=document.location){parent.resizeCaller();}">
+ <form id="form1" runat="server" >
+ <ajaxToolkit:ToolkitScriptManager ID="ScriptManager1" runat="server"></ajaxToolkit:ToolkitScriptManager>
+ <table style="width:100%;" class="content"  onmouseover="if(top.location!=document.location){parent.resizeCaller();}"> 
+ <tr class="headerContent">
+ <td colspan="4">  Id Card Template Creation   </td>
+ </tr>
+ <tr class="headerContent">
+ <td style="width:50%" colspan="2"> Id Card Template Name<sup>*</sup></td>
+ <td style="width:25%">Card width (Inches)<sup>*</sup></td>
+ <td style="width:25%"   >Card Height (Inches)<sup>*</sup></td>
+ </tr>
+ <tr >
+ <td colspan="2">
+ <asp:TextBox ID="TxtIdName" runat="server" MaxLength="100" Width="98%"></asp:TextBox> 
+ <input type="hidden" runat="server" id="hidTemplateId" />
+ </td>
+ <td >
+ <asp:TextBox ID="TxtWidth" runat="server" MaxLength="6" Width="98%"></asp:TextBox>
+ </td>
+ <td >
+ <asp:TextBox ID="TxtHeight" runat="server" MaxLength="6" Width="98%"></asp:TextBox>
+ </td>
+
+ </tr>
+ <tr class="headerContent">
+ <td>Insurance</td>
+ <td>Policy Product</td>
+ <td></td>
+<td ></td>
+ </tr>
+ <tr>
+ <td>
+ <asp:DropDownList ID="DdlInsTPA" runat="server" CssClass="content" OnSelectedIndexChanged="DdlInsTPA_SelectedIndexChanged" AutoPostBack="true" />
+ <input type="hidden" runat="server" id="hidInsTPA" />
+ </td>
+ <td>
+ <asp:UpdatePanel id="UpdatePanel3" runat="server" UpdateMode="Conditional">
+ <contenttemplate>
+ <asp:DropDownList ID="ddlpolicytype" runat="server" CssClass="content" />
+  <input type="hidden" runat="server" id="hidpolicytype" />
+</contenttemplate> 
+ <Triggers>
+ <asp:PostBackTrigger ControlID="DdlInsTPA" />
+ </Triggers>
+ </asp:UpdatePanel>
+ 
+ </td>
+ <td>
+ <input id="BtnAvailabilitySearch" type="button" runat="server" class="formbutton"  value="Check Availability" onclick="GetData();" style="width:40%;" />
+ </td>
+<td >
+<input type="hidden" runat="server" id="hidTpacode" />
+</td>
+ </tr>
+ <tr class="headerContent">
+ <td style="width:25%"> Front BackGround Color (HexaDecimal)</td>
+ <td>Front Content Color</td>
+ <td>Back BackGround Color</td>
+<td >Back Content Color</td>
+ </tr>
+ <tr>
+ <td>
+ <asp:TextBox ID="colorfield1" Text="FFFFFF" runat="server" MaxLength="6" />
+</td>
+ <td>
+ <asp:TextBox ID="colorfield2" Text="FFFFFF" runat="server" MaxLength="6"></asp:TextBox> 
+ 
+ </td>
+ <td>
+ <asp:TextBox ID="colorfield3" Text="FFFFFF" runat="server" MaxLength="6"></asp:TextBox>
+
+ </td>
+ <td >
+ <asp:TextBox ID="colorfield4" Text="FFFFFF" runat="server" MaxLength="6"></asp:TextBox> 
+ </td>
+ </tr>
+ <tr class="headerContent">
+ <td style="width:25%;"> Front Content Font Family </td>
+ <td >Front Content Font Size (px)</td>
+  <td colspan="2">Front Content Font Weight</td>
+ </tr>
+ <tr>
+ <td> 
+ <asp:DropDownList ID="DdlFrontFont" runat="server" />
+ </td>
+ <td>
+ <asp:TextBox ID="TxtFrontFontSize" runat="server" MaxLength="3"></asp:TextBox> 
+ </td>
+ <td colspan="2">
+ <asp:DropDownList ID="DdlFrontFontContWt" runat="server" >
+
+ </asp:DropDownList>
+ </td>
+ </tr>
+ 
+<tr class="headerContent">
+ <td style="width:25%; "> Back Content Font Family </td>
+ <td >Back Content Font Size (px)</td>
+  <td colspan="2">Back Content Font Weight</td>
+ </tr>
+ <tr>
+ <td> 
+ <asp:DropDownList ID="DdlBackFont" runat="server" />
+ </td>
+ <td>
+ <asp:TextBox ID="TxtBackFontSize" runat="server" MaxLength="3"></asp:TextBox> 
+ </td>
+ <td colspan="2">
+ <asp:DropDownList ID="DdlBackFontWt" runat="server" >
+
+ </asp:DropDownList>
+ </td>
+ </tr>
+ 
+ 
+ <tr class="headerContent">
+ <td colspan="2">Front BackGround Image</td>
+<td colspan="2">Back BackGround Image</td>
+ </tr>
+ 
+<tr>
+
+<td colspan="2"><asp:Label  ID="LblFile1" runat="server" CssClass="bluecontentbold" ></asp:Label >
+<asp:FileUpload ID="FrontBgFile" runat="server" />
+<input id="btnFrImage" type="button" runat="server" class="formbutton"  value="Delete" onclick="DeleteFrontImage();" style="width:15%;"/>
+ <input type="hidden" runat="server" id="hidFile1" />
+ </td>
+<td colspan="2"><asp:Label ID="LblFile2" runat="server" CssClass="bluecontentbold" ></asp:Label>
+<asp:FileUpload ID="BackBgFile" runat="server" />
+<input id="btnBkImage"  type="button" runat="server" class="formbutton"  value="Delete" onclick="DeleteBackImage();" style="width:15%;"/>
+ <input type="hidden" runat="server" id="hidFile2" />
+</td>
+
+</tr>
+
+ <tr class="headerContent">
+ <td> Header Font Family</td>
+ <td>Header Font Size (px)</td>
+ <td colspan="2">Header Font Weight</td>
+
+ </tr>
+ <tr>
+ <td>
+ <asp:DropDownList ID="DdlHdFontFamily" runat="server"></asp:DropDownList>
+ </td>
+ <td>
+ <asp:TextBox ID="TxtHdFontSize" runat="server" MaxLength="3"></asp:TextBox> 
+ </td>
+ <td colspan="2">
+ <asp:DropDownList ID="DdlHdFontWeight" runat="server">
+ </asp:DropDownList>
+ </td>
+ </tr>
+ 
+ <tr class="headerContent">
+ <td> Footer  Font Family</td>
+ <td>Footer  Font Size (px)</td>
+ <td colspan="2">Footer Font Weight</td>
+ </tr>
+ <tr>
+ <td>
+ <asp:DropDownList ID="DdlFtFontFamily" runat="server"></asp:DropDownList>
+ </td>
+ <td>
+ <asp:TextBox ID="TxtFtFontSize" runat="server" MaxLength="3"></asp:TextBox> 
+ </td>
+ <td colspan="2">
+ <asp:DropDownList ID="DdlFtFontWeight" runat="server"> </asp:DropDownList>
+ </td>
+ </tr>
+ 
+ 
+ <tr class="headerContent">
+ <td> Header 1
+ 
+    <a id="lnk"   runat="server"  onmouseover="get_(this);" onmouseout="get_1(this);"  href="">(Id Card Template Format)</a>
+    <div id="lnk1" runat="server" style="display:none; position:absolute; background-color:#C5C3F3; width:250px">
+                        <p><img alt="Id card Template Matrix" src="../images/PayerIdCardFormate.jpg" /></p>
+                   </div> </td>
+ <td>Header 2</td>
+ <td>Header 3</td>
+<td >Footer 1</td>
+ </tr>
+ <tr>
+ <td>
+ <asp:TextBox ID="TxtHead1" runat="server" MaxLength="200"></asp:TextBox> 
+ </td>
+ <td>
+ <asp:TextBox ID="TxtHead2" runat="server" MaxLength="200"></asp:TextBox> 
+ </td>
+ <td>
+ <asp:TextBox ID="TxtHead3" runat="server" MaxLength="200"></asp:TextBox>
+ </td>
+ <td >
+ <asp:TextBox ID="TxtFooter1" runat="server" MaxLength="200"></asp:TextBox> 
+ </td>
+ </tr>
+ <tr class="headerContent">
+ <td>Footer 2</td>
+ <td>Footer 3</td>
+ <td>Cell 1 Width (%)<sup>*</sup></td>
+ <td >Cell 2 Width (%)<sup>*</sup></td>
+ </tr>
+ <tr>
+ <td>
+ <asp:TextBox ID="TxtFooter2" runat="server" MaxLength="200"></asp:TextBox>
+ </td>
+ <td>
+ <asp:TextBox ID="TxtFooter3" runat="server" MaxLength="200"></asp:TextBox> 
+ </td>
+ <td>
+ <asp:TextBox ID="TxtCell1WidthPerc" runat="server" MaxLength="2"></asp:TextBox> 
+ </td>
+ <td >
+ <asp:TextBox ID="TxtCell2WidthPerc" runat="server" MaxLength="2"></asp:TextBox> 
+ </td>
+
+ </tr>
+ <tr class="headerContent">
+ <td>Cell Merge Group 1 (E.g: enter 1,2 to merge first 2 cells in first row)</td>
+ <td>Cell Merge Group 2</td>
+ <td>Cell 1 Height (%)<sup>*</sup></td>
+ <td >Cell 4 Height (%)<sup>*</sup></td>
+ </tr>
+ <tr>
+ <td>
+ <asp:DropDownList ID="ddlCellMrgGrp1" runat="server"></asp:DropDownList>
+ </td>
+ <td>
+ <asp:DropDownList ID="ddlCellMrgGrp2" runat="server"></asp:DropDownList>
+ </td>
+ <td>
+ <asp:TextBox ID="TxtCell1HeightPerc" runat="server" MaxLength="2"></asp:TextBox> 
+ </td>
+ <td >
+ <asp:TextBox ID="TxtCell4HeightPerc" runat="server" MaxLength="2"></asp:TextBox> 
+ </td>
+
+ </tr>
+ <tr class="headerContent">
+ <td>Cell Merge Group 3</td>
+ <td>Cell Merge Group 4</td>
+ <td>Cell Merge Group 5</td>
+ <td >Cell Merge Group 6</td>
+ </tr>
+ <tr>
+ <td>
+ <asp:DropDownList ID="ddlCellMrgGrp3" runat="server"></asp:DropDownList>
+ </td>
+ <td>
+ <asp:DropDownList ID="ddlCellMrgGrp4" runat="server"></asp:DropDownList>
+ </td>
+ <td>
+ <asp:DropDownList ID="ddlCellMrgGrp5" runat="server"></asp:DropDownList>
+ </td>
+ <td >
+ <asp:DropDownList ID="ddlCellMrgGrp6" runat="server"></asp:DropDownList>
+ </td>
+
+ </tr>
+ <tr class="headerContent">
+ <td style="width:50%" colspan="2"> Logo 1</td>
+ <td style="width:25%">Location in 3x3 Matrix (1-9)</td>
+ <td style="width:25%" >Logo Height (inch)</td>
+ </tr>
+ <tr>
+ <td colspan="2">
+ <asp:Label ID="LblLogo1" runat="server" CssClass="bluecontentbold" ></asp:Label>
+ <asp:FileUpload ID="FudLogo1" runat="server" />
+ <input id="BtnLogo1Delete"  type="button" runat="server" class="formbutton"  value="Delete" onclick="DeleteLogo1Image();" style="width:15%;"/>
+  <input type="hidden" runat="server" id="hidLogo1" />
+ </td>
+ <td>
+ <asp:TextBox ID="TxtFile1Location" runat="server" MaxLength="1" Width="98%"></asp:TextBox>
+ </td>
+ <td >
+ <asp:TextBox ID="TxtFile1Height" runat="server" MaxLength="5" Width="98%"></asp:TextBox>
+ </td>
+ 
+ </tr>
+ <tr class="headerContent">
+ <td style="width:50%" colspan="2"> Logo 2</td>
+ <td style="width:25%">Location in 3x3 Matrix (1-9)</td>
+ <td style="width:25%" >Logo Height (inch)</td>
+ </tr>
+ <tr>
+ <td colspan="2">
+ <asp:Label id="LblLogo2" runat="server" class="bluecontentbold" ></asp:Label>
+ <asp:FileUpload ID="FudLogo2" runat="server" />
+ <input id="BtnLogo2Delete"  type="button" runat="server" class="formbutton"  value="Delete" onclick="DeleteLogo2Image();" style="width:15%;"/>
+   <input type="hidden" runat="server" id="hidLogo2" />
+ </td>
+ <td>
+ <asp:TextBox ID="TxtFile2Location" runat="server" MaxLength="1" Width="98%"></asp:TextBox>
+ </td>
+ <td >
+ <asp:TextBox ID="TxtFile2Height" runat="server" MaxLength="5" Width="98%"></asp:TextBox>
+ </td>
+ </tr>
+ <tr class="headerContent">
+ <td style="width:50%" colspan="2"> Logo 3</td>
+ <td style="width:25%">Location in 3x3 Matrix (1-9)</td>
+ <td style="width:25%" >Logo Height (inch)</td>
+ </tr>
+ <tr>
+ <td colspan="2">
+ <asp:Label id="LblLogo3" runat="server" CssClass="bluecontentbold" ></asp:Label>
+ <asp:FileUpload ID="FudLogo3" runat="server" />
+ <input id="BtnLogo3Delete"  type="button" runat="server" class="formbutton"  value="Delete" onclick="DeleteLogo3Image();" style="width:15%;"/>
+    <input type="hidden" runat="server" id="hidLogo3" />
+ </td>
+ <td>
+ <asp:TextBox ID="TxtFile3Location" runat="server" MaxLength="1" Width="98%"></asp:TextBox>
+ </td>
+ <td >
+ <asp:TextBox ID="TxtFile3Height" runat="server" MaxLength="5" Width="98%"></asp:TextBox>
+ </td>
+ 
+ </tr>
+ <tr class="headerContent">
+ <td colspan="2"> Member Image Location in 3x3 Matrix (1-9)</td>
+ <td colspan="2">
+ Photo Height (inch)</td>
+ </tr>
+ <tr>
+ 
+ <td colspan="2">
+ <asp:TextBox ID="TxtMembImgLocation" runat="server" MaxLength="1" ></asp:TextBox>
+ </td>
+ <td colspan="2">
+ <asp:TextBox ID="TxtPhotoHeight" runat="server" MaxLength="5" ></asp:TextBox>
+ </td>
+ 
+ </tr>
+ <tr class="headerContent">
+ <td colspan="2"> Member Signature Image Location in 3x3 Matrix (1-9)</td>
+ <td colspan="2">
+ Signature Height (inch)</td>
+ </tr>
+ <tr>
+ <td colspan="2">
+ <asp:TextBox ID="TxtMemSignLocation" runat="server" MaxLength="1"></asp:TextBox>
+ </td>
+ <td colspan="2">
+ <asp:TextBox ID="TxtSignHeight" runat="server" MaxLength="5"></asp:TextBox>
+ </td>
+ 
+ </tr>
+ 
+ <tr class="headerContent">
+ <td> Back Header 1</td>
+ <td>Back Header 2</td>
+ <td>Back Header 3</td>
+<td >Back Footer 1</td>
+ </tr>
+ <tr>
+ <td>
+ <asp:TextBox ID="TxtBackHeader1" runat="server" MaxLength="200"></asp:TextBox> 
+ </td>
+ <td>
+ <asp:TextBox ID="TxtBackHeader2" runat="server" MaxLength="200"></asp:TextBox> 
+ </td>
+ <td>
+ <asp:TextBox ID="TxtBackHeader3" runat="server" MaxLength="200"></asp:TextBox>
+ </td>
+ <td >
+ <asp:TextBox ID="TxtBackFooter1" runat="server" MaxLength="200"></asp:TextBox> 
+ </td>
+ </tr>
+ <tr class="headerContent">
+ <td>Back Footer 2</td>
+ <td>Back Footer 3</td>
+ <td>Back Cell 1 Width (%)<sup>*</sup></td>
+ <td >Back Cell 2 Width (%)<sup>*</sup></td>
+ </tr>
+ <tr>
+ <td>
+ <asp:TextBox ID="TxtBackFooter2" runat="server" MaxLength="200"></asp:TextBox>
+ </td>
+ <td>
+ <asp:TextBox ID="TxtBackFooter3" runat="server" MaxLength="200" ></asp:TextBox> 
+ </td>
+ <td>
+ <asp:TextBox ID="TxtBackCell1Wd" runat="server" MaxLength="2"></asp:TextBox> 
+ </td>
+ <td >
+ <asp:TextBox ID="TxtBackCell2Wd" runat="server" MaxLength="2"></asp:TextBox> 
+ </td>
+
+ </tr>
+ <tr class="headerContent">
+ <td>Back Cell Merge Group 1</td>
+ <td>Back Cell Merge Group 2</td>
+ <td>Back Cell 1 Height (%)<sup>*</sup></td>
+ <td >Back Cell 4 Height (%)<sup>*</sup></td>
+ </tr>
+ <tr>
+ <td>
+ <asp:DropDownList ID="ddlBkCellMrgGrp1" runat="server"></asp:DropDownList>
+ </td>
+ <td>
+ <asp:DropDownList ID="ddlBkCellMrgGrp2" runat="server"></asp:DropDownList> 
+ </td>
+ <td>
+ <asp:TextBox ID="TxtCell1Height" runat="server" MaxLength="2"></asp:TextBox> 
+ </td>
+ <td >
+ <asp:TextBox ID="TxtCell2Height" runat="server" MaxLength="2"></asp:TextBox> 
+ </td>
+
+ </tr>
+ <tr class="headerContent">
+ <td>Back Content 1</td>
+ <td>Back Content 2</td>
+ <td>Back Content 3</td>
+<td ></td>
+ </tr>
+ <tr>
+ <td>
+ <asp:TextBox ID="TxtBackContent1" runat="server" MaxLength="200"></asp:TextBox> 
+ </td>
+ <td>
+ <asp:TextBox ID="TxtBackContent2" runat="server" MaxLength="200"></asp:TextBox> 
+ </td>
+ <td>
+ <asp:TextBox ID="TxtBackContent3" runat="server" MaxLength="200"></asp:TextBox>
+ </td>
+ <td >
+ </td>
+ </tr>
+<tr>
+<td colspan="4">
+<table style="width:100%" class="contents">
+ <tr class="headerContent2">
+ <td style="width:20%">Field Name</td>
+ <td style="width:20%">Shown</td>
+ <td style="width:20%">Heading Visible </td>
+ <td  style="width:20%">Location (1-9) </td>
+ <td  style="width:20%">Field Name Label Location Priority</td>
+ </tr>
+  <tr>
+ <td>
+ <asp:Label ID="Label2" runat="server">Member Name</asp:Label>
+ </td>
+ <td>
+ <asp:CheckBox ID="ChkMemberShown" runat="server" />
+ </td>
+ <td>
+ <asp:CheckBox ID="ChkHeadVisibleMember" Enabled="false"  runat="server" />
+ </td>
+ <td>
+ <asp:TextBox ID="TxtMemberLcation" runat="server" Enabled="false"  MaxLength="1"></asp:TextBox> 
+ </td>
+  <td>
+ <asp:TextBox ID="txtMembPriority" runat="server" Enabled="false"  MaxLength="1"></asp:TextBox> 
+ </td>
+ </tr>
+ <tr>
+ <td>
+ <asp:Label ID="Label8" runat="server">Member Age/Gender</asp:Label>
+ </td>
+ <td>
+ <asp:CheckBox ID="ChkShownMembAge" runat="server" />
+ </td>
+ <td>
+ <asp:CheckBox ID="ChkHeadVisibleMembAge" Enabled="false"  runat="server" />
+ </td>
+ <td>
+ <asp:TextBox ID="TxtMembAgeLocation" runat="server" Enabled="false"  MaxLength="1"></asp:TextBox> 
+ </td>
+   <td>
+ <asp:TextBox ID="txtMembAgePriority" runat="server" Enabled="false"  MaxLength="1"></asp:TextBox> 
+ </td>
+ </tr>
+  <tr>
+ <td>
+ <asp:Label ID="Label15" runat="server">Relation with Main Member</asp:Label>
+ </td>
+ <td>
+ <asp:CheckBox ID="chkShownMembRelatn" runat="server" />
+ </td>
+ <td>
+ <asp:CheckBox ID="chkHeadMembRelatn" Enabled="false"  runat="server" />
+ </td>
+ <td>
+ <asp:TextBox ID="txtMembRerltnLocation" runat="server" Enabled="false"  MaxLength="1"></asp:TextBox> 
+ </td>
+   <td>
+ <asp:TextBox ID="txtMembReltnPriority" runat="server" Enabled="false"  MaxLength="1"></asp:TextBox> 
+ </td>
+ </tr>
+ <tr>
+ <td>
+ <asp:Label ID="Label4" runat="server">Member ID </asp:Label>
+ </td>
+ <td>
+ <asp:CheckBox ID="ChkShownMemberId" runat="server" />
+ </td>
+ <td>
+ <asp:CheckBox ID="ChkHeadVisibleMembId" Enabled="false"  runat="server" />
+ </td>
+ <td>
+ <asp:TextBox ID="TxtMembIdLocation" runat="server" Enabled="false"  MaxLength="1"></asp:TextBox> 
+ </td>
+   <td>
+ <asp:TextBox ID="txtMembIdPriority" runat="server" Enabled="false"  MaxLength="1"></asp:TextBox> 
+ </td>
+ </tr>
+ <tr>
+ <td>
+ <asp:Label ID="Label9" runat="server">Policy No./Family Card No.</asp:Label>
+ </td>
+ <td>
+ <asp:CheckBox ID="ChkShownPolicyNo" runat="server" />
+ </td>
+ <td>
+ <asp:CheckBox ID="ChkHeadVisiblePolicy" Enabled="false"  runat="server" />
+ </td>
+ <td>
+ <asp:TextBox ID="TxtPolicyLocation" runat="server" Enabled="false"  MaxLength="1"></asp:TextBox> 
+ </td>
+   <td>
+ <asp:TextBox ID="txtPolicyPriority" runat="server" Enabled="false"  MaxLength="1"></asp:TextBox> 
+ </td>
+ </tr>
+ <tr>
+ <td>
+ <asp:Label ID="Label12" runat="server">Corporate Name</asp:Label>
+ </td>
+ <td>
+ <asp:CheckBox ID="ChkHospitalShown" runat="server" />
+ </td>
+ <td>
+ <asp:CheckBox ID="ChkHeadVisibleHosp" Enabled="false"  runat="server" />
+ </td>
+ <td>
+ <asp:TextBox ID="TxtHospLocation" runat="server" Enabled="false"  MaxLength="1"></asp:TextBox> 
+ </td>
+   <td>
+ <asp:TextBox ID="TxtHospPririoty" runat="server" Enabled="false" MaxLength="1"></asp:TextBox> 
+ </td>
+ </tr>
+ <tr>
+ <td>
+ <asp:Label ID="Label16" runat="server">Employee Id</asp:Label>
+ </td>
+ <td>
+ <asp:CheckBox ID="chkShownEmpId" runat="server" />
+ </td>
+ <td>
+ <asp:CheckBox ID="chkHeadEmpId" Enabled="false"  runat="server" />
+ </td>
+ <td>
+ <asp:TextBox ID="txtEmployeeIdLocation" runat="server" Enabled="false"  MaxLength="1"></asp:TextBox> 
+ </td>
+   <td>
+ <asp:TextBox ID="txtEmployeeIdPriority" runat="server" Enabled="false" MaxLength="1"></asp:TextBox> 
+ </td>
+ </tr>
+ <tr>
+ <td>
+ <asp:Label ID="Label17" runat="server">NPS Number</asp:Label>
+ </td>
+ <td>
+ <asp:CheckBox ID="chkShownNps" runat="server" />
+ </td>
+ <td>
+ <asp:CheckBox ID="chkHeadNps" Enabled="false"  runat="server" />
+ </td>
+ <td>
+ <asp:TextBox ID="txtNpsLocation" runat="server" Enabled="false"  MaxLength="1"></asp:TextBox> 
+ </td>
+   <td>
+ <asp:TextBox ID="txtNpsPriority" runat="server" Enabled="false"  MaxLength="1"></asp:TextBox> 
+ </td>
+ </tr>
+ <tr>
+ <td>
+ <asp:Label ID="Label18" runat="server">Employee Grade</asp:Label>
+ </td>
+ <td>
+ <asp:CheckBox ID="chkShownEmpGrade" runat="server" />
+ </td>
+ <td>
+ <asp:CheckBox ID="chkHeadEmpGrade" Enabled="false"  runat="server" />
+ </td>
+ <td>
+ <asp:TextBox ID="txtEmpGradeLocation" runat="server" Enabled="false"  MaxLength="1"></asp:TextBox> 
+ </td>
+   <td>
+ <asp:TextBox ID="txtEmpGradePriority" runat="server" Enabled="false"  MaxLength="1"></asp:TextBox> 
+ </td>
+ </tr>
+ <tr>
+ <td>
+ <asp:Label ID="Label6" runat="server">Insurance Co.</asp:Label>
+ </td>
+ <td>
+ <asp:CheckBox ID="ChkShownInsurCo" runat="server" />
+ </td>
+ <td>
+ <asp:CheckBox ID="ChkHeadVisibleInsurCo" Enabled="false"  runat="server" />
+ </td>
+ <td>
+ <asp:TextBox ID="TxtInsuranceCoLocation" Enabled="false"  runat="server" MaxLength="1"></asp:TextBox> 
+ </td>
+   <td>
+ <asp:TextBox ID="txtInsurancePriority" runat="server" Enabled="false" MaxLength="1"></asp:TextBox> 
+ </td>
+ </tr>
+ 
+ <tr>
+ <td>
+ <asp:Label ID="Label3" runat="server">Member Date of Birth</asp:Label>
+ </td>
+ <td>
+ <asp:CheckBox ID="ChkShownDob" runat="server" />
+ </td>
+ <td>
+ <asp:CheckBox ID="ChkHeadVisiBleDob" Enabled="false"  runat="server" />
+ </td>
+ <td>
+ <asp:TextBox ID="TxtDobLocation" runat="server" Enabled="false"  MaxLength="1"></asp:TextBox> 
+ </td>
+   <td>
+ <asp:TextBox ID="TxtDobPriority" runat="server" Enabled="false" MaxLength="1"></asp:TextBox> 
+ </td>
+ </tr>
+
+ 
+ <tr>
+ <td>
+ <asp:Label ID="Label5" runat="server">Member Blood Group</asp:Label>
+ </td>
+ <td>
+ <asp:CheckBox ID="ChkShownMemmbBG" runat="server" />
+ </td>
+ <td>
+ <asp:CheckBox ID="ChkHeadVisibleMembBG" Enabled="false"  runat="server" />
+ </td>
+ <td>
+ <asp:TextBox ID="TxtMembBGLocation" Enabled="false"  runat="server" MaxLength="1"></asp:TextBox> 
+ </td>
+   <td>
+ <asp:TextBox ID="TxtMembBGPriority" runat="server" Enabled="false"  MaxLength="1"></asp:TextBox> 
+ </td>
+ </tr>
+<tr>
+ <td>
+ <asp:Label ID="Label7" runat="server">Father/Husband</asp:Label>
+ </td>
+ <td>
+ <asp:CheckBox ID="ChkShownFatHus" runat="server" />
+ </td>
+ <td>
+ <asp:CheckBox ID="ChkHeadVisibleFatHus" Enabled="false"  runat="server" />
+ </td>
+ <td>
+ <asp:TextBox ID="TxtFatHusLocation" runat="server" Enabled="false"  MaxLength="1"></asp:TextBox> 
+ </td>
+   <td>
+ <asp:TextBox ID="TxtFatHusPriority" runat="server" Enabled="false" MaxLength="1"></asp:TextBox> 
+ </td>
+</tr>
+<tr>
+ <td>
+ <asp:Label ID="Label19" runat="server">Policy Validity</asp:Label>
+ </td>
+ <td>
+ <asp:CheckBox ID="chkShownPolicyVal" runat="server" />
+ </td>
+ <td>
+ <asp:CheckBox ID="chkHeadPolicyVal" Enabled="false"  runat="server" />
+ </td>
+ <td>
+ <asp:TextBox ID="txtPolicyValLocation" runat="server" Enabled="false"  MaxLength="1"></asp:TextBox> 
+ </td>
+   <td>
+ <asp:TextBox ID="txtPolicyValPriority" runat="server" Enabled="false"  MaxLength="1"></asp:TextBox> 
+ </td>
+ </tr>
+<tr>
+ <td>
+ <asp:Label ID="Label20" runat="server">Main Member Name</asp:Label>
+ </td>
+ <td>
+ <asp:CheckBox ID="chkShownMainMemb" runat="server" />
+ </td>
+ <td>
+ <asp:CheckBox ID="chkHeadMainMemb" runat="server" Enabled="false" />
+ </td>
+ <td>
+ <asp:TextBox ID="txtMainMembLocation" runat="server" Enabled="false" MaxLength="1"></asp:TextBox> 
+ </td>
+   <td>
+ <asp:TextBox ID="txtMainMembPriority" runat="server" Enabled="false" MaxLength="1"></asp:TextBox> 
+ </td>
+ </tr>
+<tr>
+ <td>
+ <asp:Label ID="Label10" runat="server">Member Address/City</asp:Label>
+ </td>
+ <td>
+ <asp:CheckBox ID="ChkShownMemAddress" runat="server" />
+ </td>
+ <td>
+ <asp:CheckBox ID="ChkHeadVisibleMembAddress" Enabled="false"  runat="server" />
+ </td>
+ <td>
+ <asp:TextBox ID="TxtMembAddressLocation" runat="server" Enabled="false"  MaxLength="1"></asp:TextBox> 
+ </td>
+  <td>
+ <asp:TextBox ID="TxtMembAddressPriority" runat="server" Enabled="false" MaxLength="1"></asp:TextBox> 
+ </td>
+ </tr>
+ <tr>
+ <td>
+ <asp:Label ID="Label11" runat="server">Member Mobile/Telephone</asp:Label>
+ </td>
+ <td>
+ <asp:CheckBox ID="ChkShownMobileNo" runat="server" />
+ </td>
+ <td>
+ <asp:CheckBox ID="ChkHeadVisibleMobileNo" Enabled="false"  runat="server" />
+ </td>
+ <td>
+ <asp:TextBox ID="TxtMobileNoLocation" runat="server" Enabled="false"  MaxLength="1"></asp:TextBox> 
+ </td>
+  <td>
+ <asp:TextBox ID="TxtMobileNoPriority" runat="server" Enabled="false" MaxLength="1"></asp:TextBox> 
+ </td>
+ </tr>
+ <tr>
+ <td>
+ <asp:Label ID="Label14" runat="server">Member Email</asp:Label>
+ </td>
+ <td>
+ <asp:CheckBox ID="ChkShownEmail" runat="server" />
+ </td>
+ <td>
+ <asp:CheckBox ID="ChkHeadVisibleEmail" Enabled="false"  runat="server" />
+ </td>
+ <td>
+ <asp:TextBox ID="TxtEmailLocation" runat="server" Enabled="false"  MaxLength="1"></asp:TextBox> 
+ </td>
+  <td>
+ <asp:TextBox ID="TxtEmailPriority" runat="server" Enabled="false" MaxLength="1"></asp:TextBox> 
+ </td>
+ </tr>
+ <tr>
+ <td>
+ <asp:Label ID="Label13" runat="server">Member Emergency Contact No.</asp:Label>
+ </td>
+ <td>
+ <asp:CheckBox ID="ChkShownEmergencyNo" runat="server" />
+ </td>
+ <td>
+ <asp:CheckBox ID="ChkheadVisibleEmergNo" Enabled="false"  runat="server" />
+ </td>
+ <td>
+ <asp:TextBox ID="TxtEmergNoLocation" runat="server" Enabled="false"  MaxLength="1"></asp:TextBox> 
+ </td>
+  <td>
+ <asp:TextBox ID="TxtEmergNoPriority" runat="server" Enabled="false" MaxLength="1"></asp:TextBox> 
+ </td>
+ </tr>
+ <tr>
+ <td>
+ <asp:Label ID="Label1" runat="server">TPA Name</asp:Label>
+ </td>
+ <td>
+ <asp:CheckBox ID="ChkShownTpaName" runat="server" />
+ </td>
+ <td>
+ <asp:CheckBox ID="ChkHeadVisibleTPA" Enabled="false"  runat="server" />
+ </td>
+ <td>
+ <asp:TextBox ID="TxtTpaLocation" runat="server" Enabled="false" MaxLength="1"></asp:TextBox> 
+ </td>
+   <td>
+ <asp:TextBox ID="TxtTpaPririoty" runat="server" Enabled="false" MaxLength="1"></asp:TextBox> 
+ </td>
+ </tr>
+ <tr>
+<td colspan="5">
+<asp:Button ID="BTNUpdate" runat="server" Width="110px" Text="Save" CssClass="formbutton" OnClientClick="return validateFields();" OnClick="BTNUpdate_Click" />
+ <asp:Button ID="BtnShow" runat="server" Width="130px" Text="Show ID Template"  OnClientClick="return validateFields();"  CssClass="formbutton" OnClick="BtnShow_Click" />
+ <asp:Button ID="BTNCANCEl" runat="server" Width="110px" Text="Cancel" CssClass="formbutton" OnClick="BTNCANCEl_Click" />
+ </td>
+ </tr>
+</table>
+
+</td>
+</tr>
+ 
+
+ <tr>
+ <td colspan="4">
+
+ <asp:Panel ID="ModalPanel" runat="server" BorderStyle="Solid" Style="display:none" CssClass="modalPopup"">
+   <asp:Panel ID="Panel4" runat="server" CssClass="headerContent" Style="text-align:center"> Id Card Template  </asp:Panel> 
+ <table style="width:100%; text-align:left">
+ <tr class="headerContent">
+ <td>Front Side View</td>
+ <td>Back Side View</td>
+  <td align="right" >
+<asp:Button ID="btnClose" runat="server" Width="50%" Text="Close" CssClass="formbutton"  />
+      </td>
+ </tr>
+ <tr>
+ <td>
+ <asp:Table id="tblIdCard" runat="server" ></asp:Table> </td>
+ <td colspan="2" ><asp:Table id="tblIdBkCard" runat="server" ></asp:Table> </td>
+ </tr>
+</table>
+    <input type="hidden" id="HidTarget" runat="server" /> 
+</asp:Panel>
+  <ajaxToolkit:ModalPopupExtender ID="ModalPopupExtender1" runat="server" BackgroundCssClass="modalBackground" 
+ TargetControlID="HidTarget" BehaviorID="MPE2"  PopupControlID="ModalPanel"  X="100" Y="1500" CancelControlID="btnClose" PopupDragHandleControlID="Panel4" /> 
+
+ </td>
+ </tr>
+ <tr>
+ <td colspan="4">
+ <asp:Label ID="Lblmsg" runat="server" CssClass="bluecontentbold" ></asp:Label>
+
+ <asp:GridView CssClass="content" ID="GV1" runat="server" Width="98%" AutoGenerateColumns="False" 
+ HorizontalAlign="Left" AlternatingRowStyle-BackColor="GhostWhite" CaptionAlign="Left"
+ AllowPaging="true" PageSize="5" DataKeyNames="IDCTEMPLATEID" OnRowCommand="GV1_RowCommand" OnPageIndexChanging="GV1_PageIndexChanging" >
+ <Columns>
+ <asp:BoundField DataField="IDCNAME" HeaderText="Template" />
+ <asp:BoundField DataField="IDC_WIDTH" HeaderText="Width" />
+ <asp:BoundField DataField="IDC_HEIGHT" HeaderText="Height" />
+  <asp:BoundField DataField="INSCOMPNAME" HeaderText="Insurance"/>
+ <asp:BoundField DataField="POLICYNAME" HeaderText="Policy Product" />
+ <asp:BoundField DataField="MEMBERNAME" HeaderText="Member" />
+ <asp:BoundField DataField="MEMBERAGE" HeaderText="Age" />
+ <asp:BoundField DataField="RELATN_MAIN_MEMB" HeaderText="Relation" />
+ <asp:BoundField DataField="MEMBERID" HeaderText="Member ID"  />
+ <asp:BoundField DataField="POLICY_FAMILYCARDNO" HeaderText="Policy No." />
+  <asp:BoundField DataField="HOSPITALNAME" HeaderText="Corporate" />
+  <asp:BoundField DataField="EMPLOYEE_ID" HeaderText="Employee Id" /> 
+  <asp:BoundField DataField="NPS_NUMBER" HeaderText="NPS Number" />
+ <asp:BoundField DataField="EMP_GRADE" HeaderText="Grade" /> 
+  <asp:BoundField DataField="INSURANCECO" HeaderText="Insurance Co." />  
+ <asp:BoundField DataField="MEMBERDOB" HeaderText="DOB " />
+ <asp:BoundField DataField="MEMBERBLOODGROUP" HeaderText="Blood Group" /> 
+ <asp:BoundField DataField="FATHER_HUSBAND" HeaderText="Father/Husband" />
+ <asp:BoundField DataField="POLICITY_VAL" HeaderText="Policy Validity" />
+ <asp:BoundField DataField="MAIN_MEMB_NAME" HeaderText="Main Member Name" />
+ <asp:BoundField DataField="MEMBERADDRESS_CITY" HeaderText="Address" />
+ <asp:BoundField DataField="MEMBERMOBILE" HeaderText="Mobile" />
+ <asp:BoundField DataField="MEMBEREMAIL" HeaderText="Email" />
+ <asp:BoundField DataField="MEMBEREMERCOCTGNO" HeaderText="Emergency Contact No." />
+ <asp:BoundField DataField="TPANAME" HeaderText="TPA" />
+ <asp:BoundField DataField="ENTITYCODE" HeaderText="code" Visible="false" />
+  <asp:TemplateField>
+ <ItemTemplate>
+ <asp:LinkButton ID="LinkButton1" CommandName="ShowIdCard" Text="Show Id Card"  runat="server"></asp:LinkButton>
+ </ItemTemplate>
+ </asp:TemplateField>
+ <asp:ButtonField CommandName="Update1" Text="Update" ButtonType="Link" />
+ </Columns> 
+ <HeaderStyle CssClass="headerContent2" Font-Size="9px" HorizontalAlign="Left"/>
+ </asp:GridView>
+
+ </td>
+ </tr>
+ </table>
+ </form>
+ <pre><script type="text/javascript">
+["1", "2", "3","4"].each(function(idx) {
+  new Control.ColorPicker("colorfield" + idx, { IMAGE_BASE : "../yui_Color/img/" });
+});
+</script>
+</pre>
+</body>
+</html>

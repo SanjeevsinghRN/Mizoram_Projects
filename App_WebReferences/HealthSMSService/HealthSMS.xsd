@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://sms.uiic.com/" targetNamespace="http://sms.uiic.com/" version="1.0" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:element name="SMSDataPopulation" type="tns:SMSDataPopulation" />
+  <xs:element name="SMSDataPopulationResponse" type="tns:SMSDataPopulationResponse" />
+  <xs:complexType name="SMSDataPopulation">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="unique_reference_number" type="xs:string" />
+      <xs:element minOccurs="0" name="num_mobile_number" type="xs:string" />
+      <xs:element minOccurs="0" name="txt_message" type="xs:string" />
+      <xs:element minOccurs="0" name="txt_user_id" type="xs:string" />
+      <xs:element minOccurs="0" name="txt_password" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="SMSDataPopulationResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="return" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+</xs:schema>

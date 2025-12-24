@@ -1,0 +1,54 @@
+
+CREATE PROCEDURE [dbo].[TMS_INSERT_PREAUTH_FINAL_DISCHARGEDATE]
+    @Refno NVARCHAR(50),
+    @DischargeDate NVARCHAR(10), 
+    @CreatedBy NVARCHAR(50),
+    @Userrole NVARCHAR(50)
+AS
+BEGIN
+DECLARE @ERROR_NUMBER INT, @ERROR_MESSAGE VARCHAR(500)
+BEGIN TRY
+BEGIN TRANSACTION
+    DECLARE @hid INT;
+    DECLARE @MaxHID INT;
+	DECLARE @FormattedDischargeDate DATE;
+	  SET @FormattedDischargeDate = CONVERT(DATE, @DischargeDate, 120);
+
+    SELECT @MaxHID = MAX(HID) FROM PREAUTH_FINAL_DISCHARGE_DATE WHERE REFNO = @refno;
+
+
+    IF @MaxHID IS NOT NULL
+        SET @hid = @MaxHID + 1;
+    ELSE
+        SET @hid = 1;
+
+
+    INSERT INTO PREAUTH_FINAL_DISCHARGE_DATE (REFNO, HID, DISCHARGE_DATE, CREATED_BY, CREATED_ON)
+    VALUES (@refno, @hid,  @FormattedDischargeDate, @CreatedBy, GETDATE());
+
+
+    IF LOWER(@userrole) LIKE '%payercoordinator%'
+    BEGIN
+        UPDATE HOSPDETAILS
+        SET DDATE_LO = @FormattedDischargeDate
+        WHERE REFNO = @refno;
+    END
+    ELSE
+    BEGIN
+        UPDATE HOSPDETAILS
+        SET DDATE = @FormattedDischargeDate
+        WHERE REFNO = @refno;
+    END
+	COMMIT TRANSACTION
+	END TRY
+	BEGIN CATCH
+	ROLLBACK TRANSACTION
+	 SET @ERROR_NUMBER=ERROR_NUMBER();
+	 SET @ERROR_MESSAGE=ERROR_MESSAGE();
+	 INSERT INTO ErrorLog(LogDate,ErrorCode,FunctionName,ErrorDesc,ErrorType) VALUES
+	 (GETDATE(),@ERROR_NUMBER,'TMS_INSERT_PREAUTH_FINAL_DISCHARGEDATE',@ERROR_MESSAGE,'SP');
+	END CATCH
+END;
+GO
+
+

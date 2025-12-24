@@ -1,0 +1,1378 @@
+using System;
+using System.Data;
+using System.Configuration;
+using System.Collections;
+using System.Web;
+using System.Web.Security;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+using System.Web.UI.WebControls.WebParts;
+using System.Web.UI.HtmlControls;
+using System.Globalization;
+using System.Text;
+
+public partial class HospEmpanel_Stage1 : System.Web.UI.Page
+{
+    #region PRIVATE FIELDS
+    HelperBAL objHelperBAL = new HelperBAL();
+    HelperDateUI objHelperDateUI = null;
+    BanksBAL objBanksBAL = null;
+    PackageBAL objPackageBAL = null;
+    HospEmpanelOtherStaffDetailsBO objEmpStaffDetailBO = new HospEmpanelOtherStaffDetailsBO();
+    HospEmpanelSpecialistsDetailBO objEmpanelSpecialistsDetailBO = null;
+    HospitalEmpanelmentBAL objHospitalEmpanelmentBAL = null;
+    HospitalEmpanelmentBAL_v1 hospitalEmpanelmentBAL_V1= null;
+    HospitalEmpanelPackageRateListBAL objHospitalEmpanelPackageRateListBAL = null;
+    int cachexp = 5;
+    string DefaultPayerCode = "T_18193";
+    string DefaultPayerSchemeCode = "116935";
+    #endregion
+
+    protected void Page_Load(object sender, EventArgs e)
+    {
+        if (!IsPostBack)
+        {
+            //Vicky
+            if (Request.QueryString["refno"] != null)
+            {
+                string refno = Request.QueryString["refno"].ToString().Trim().Replace("+", "%2b");
+                myIframe2.Attributes["src"] = "../HospEmpanel/Stage2.aspx?refno=" + refno+ "&page=2";
+                myIframe3.Attributes["src"] = "../HospEmpanel/Stage3.aspx?refno=" + refno+ "&page=3";
+                myIframe4.Attributes["src"] = "../HospEmpanel/StageTest.aspx?refno=" + refno + "&page=4";
+                myIframe5.Attributes["src"] = "../HospEmpanel/Stage4.aspx?refno=" + refno + "&page=5";
+                myIframe6.Attributes["src"] = "../HospEmpanel/Stage5.aspx?refno=" + refno + "&page=6";
+                myIframe7.Attributes["src"] = "../HospEmpanel/Stage6.aspx?refno=" + refno + "&page=7";
+                myIframe8.Attributes["src"] = "../HospEmpanel/Stage7.aspx?refno=" + refno + "&page=8";
+            }
+            if (Request.QueryString["page"] != null)
+            {
+                string pageno = Request.QueryString["page"].ToString();
+                string tabID = string.Empty;
+                searchtab1.Attributes.Add("class", searchtab1.Attributes["class"].ToString().Replace("active", ""));
+                searchtab2.Attributes.Add("class", searchtab1.Attributes["class"].ToString().Replace("active", ""));
+                searchtab3.Attributes.Add("class", searchtab1.Attributes["class"].ToString().Replace("active", ""));
+                searchtab4.Attributes.Add("class", searchtab1.Attributes["class"].ToString().Replace("active", ""));
+                searchtab5.Attributes.Add("class", searchtab1.Attributes["class"].ToString().Replace("active", ""));
+                searchtab6.Attributes.Add("class", searchtab1.Attributes["class"].ToString().Replace("active", ""));
+                searchtab7.Attributes.Add("class", searchtab1.Attributes["class"].ToString().Replace("active", ""));
+                searchtab8.Attributes.Add("class", searchtab1.Attributes["class"].ToString().Replace("active", ""));
+
+                switch (pageno)
+                {
+                    case "1":
+                        searchtab1.Attributes.Add("class", searchtab1.Attributes["class"].ToString().Replace("active", ""));
+                        searchtab1.Attributes.Add("class", "container-fluid tab-pane active");
+                        tabID = "anh_searchtab1";
+                        anh_searchtab1.Attributes.Add("class", "nav-link active");
+                        anh_searchtab2.Attributes.Add("class", anh_searchtab1.Attributes["class"].ToString().Replace("active", ""));
+                        break;
+                    case "2":
+                        searchtab2.Attributes.Add("class", "container-fluid tab-pane active");
+                        tabID = "anh_searchtab2";
+                        anh_searchtab2.Attributes.Add("class", "nav-link active");
+                        anh_searchtab1.Attributes.Add("class", anh_searchtab1.Attributes["class"].ToString().Replace("active", ""));
+                        break;
+                    case "3":
+                        searchtab1.Attributes.Add("class", searchtab1.Attributes["class"].ToString().Replace("active", ""));
+                        searchtab3.Attributes.Add("class", "container-fluid tab-pane active");
+                        tabID = "anh_searchtab3";
+                        anh_searchtab3.Attributes.Add("class", "nav-link active");
+                        anh_searchtab1.Attributes.Add("class", anh_searchtab1.Attributes["class"].ToString().Replace("active", ""));
+                        break;
+                    case "4":
+                        searchtab4.Attributes.Add("class", "container-fluid tab-pane active");
+                        tabID = "anh_searchtab4";
+                        anh_searchtab4.Attributes.Add("class", "nav-link active");
+                        anh_searchtab1.Attributes.Add("class", anh_searchtab1.Attributes["class"].ToString().Replace("active", ""));
+                        break;
+                    case "5":
+                        searchtab5.Attributes.Add("class", "container-fluid tab-pane active");
+                        tabID = "anh_searchtab5";
+                        anh_searchtab5.Attributes.Add("class", "nav-link active");
+                        anh_searchtab1.Attributes.Add("class", anh_searchtab1.Attributes["class"].ToString().Replace("active", ""));
+                        break;
+                    case "6":
+                        searchtab6.Attributes.Add("class", "container-fluid tab-pane active");
+                        tabID = "anh_searchtab6";
+                        anh_searchtab6.Attributes.Add("class", "nav-link active");
+                        anh_searchtab1.Attributes.Add("class", anh_searchtab1.Attributes["class"].ToString().Replace("active", ""));
+                        break;
+                    case "7":
+                        searchtab7.Attributes.Add("class", "container-fluid tab-pane active");
+                        tabID = "anh_searchtab7";
+                        anh_searchtab7.Attributes.Add("class", "nav-link active");
+                        anh_searchtab1.Attributes.Add("class", anh_searchtab1.Attributes["class"].ToString().Replace("active", ""));
+                        break;
+                    case "8":
+                        searchtab8.Attributes.Add("class", "container-fluid tab-pane active");
+                        tabID = "anh_searchtab8";
+                        anh_searchtab8.Attributes.Add("class", "nav-link active");
+                        anh_searchtab1.Attributes.Add("class", anh_searchtab1.Attributes["class"].ToString().Replace("active", ""));
+                        break;
+                }
+                //ScriptManager.RegisterStartupScript(this, this.GetType(), "myscript", "setActiveTab(" + tabID + ");", true);
+            }
+
+            string payercode = string.Empty;
+            string payerSchemecode = string.Empty;
+            string strRefno = string.Empty;
+            string strHid = string.Empty;
+            ViewState["HID"] = "0";
+
+            //payercode = Request.QueryString["payercode"] != null ? Request.QueryString["payercode"].ToString().Trim() : DefaultPayerCode;
+            //payerSchemecode = Request.QueryString["payerschemecode"] != null ? Request.QueryString["payerschemecode"].ToString().Trim() : DefaultPayerSchemeCode;
+
+            payercode = Request.QueryString["payercode"] != null ? QueryStringModule.DecryptParam("payercode", Request.QueryString["payercode"].ToString()) : DefaultPayerCode;
+            payerSchemecode = Request.QueryString["payerschemecode"] != null ? QueryStringModule.DecryptParam("payerschemecode", Request.QueryString["payerschemecode"].ToString()) : DefaultPayerSchemeCode;
+
+
+            if (payercode.Length > 2)
+            {
+                payercode = payercode.Trim();
+                bool flag = false;
+                //objHospitalEmpanelmentBAL = new HospitalEmpanelmentBAL();
+                //string payername = objHospitalEmpanelmentBAL.getEntityName(payercode);
+                //flag = objHospitalEmpanelmentBAL.CheckAvailabePayerCode(payercode);
+                hospitalEmpanelmentBAL_V1 = new HospitalEmpanelmentBAL_v1();
+                    string payername = hospitalEmpanelmentBAL_V1.getEntityName(payercode);                  
+                    flag = hospitalEmpanelmentBAL_V1.CheckAvailabePayerCode(payercode);                
+                if (objHelperBAL.CheckBlackList(payercode) || flag == false)
+                {
+                    Session["msg"] = "Payer is not valid.";
+                    Response.Redirect("SearchOnlineEmpanellmentRequest.aspx", false);
+                }
+                else
+                {
+
+                    txtPayerName.Text = payername;
+                    txtPayerName.Enabled = false;
+                    HidPayerCode.Value = payercode;
+                    ViewState["PayerCode"] = payercode;
+
+                    FillHospitalType();
+                    fillMasterTypeData(ViewState["PayerCode"].ToString(), DdlHospitaltype.SelectedItem.Text.ToString(), "HT");
+                    ddlState.Items.AddRange(objHelperBAL.GetState());
+
+                    if (payerSchemecode.Length > 2)
+                    {
+                        payerSchemecode = payerSchemecode.Trim();
+                        payerSchemecode = payerSchemecode.Replace(" ", "");
+                        payerSchemecode = payerSchemecode.Replace("<", "");
+                        payerSchemecode = payerSchemecode.Replace("?", "");
+                        if (objHelperBAL.CheckBlackList(payerSchemecode))
+                        {
+                            Session["msg"] = "Payer Scheme is not valid.";
+                            Response.Redirect("SearchOnlineEmpanellmentRequest.aspx", false);
+                        }
+                        else
+                        {
+                            string cachekey = "HCPayerHealthScheme_" + payercode;
+                            if (Cache[cachekey] == null)
+                            {
+                                objHospitalEmpanelmentBAL = new HospitalEmpanelmentBAL();
+                                objHospitalEmpanelmentBAL.GetPayerHealthScheme(payercode);
+
+                            }
+                            DataTable dt = (DataTable)Cache[cachekey];
+                            DataRow[] dr = dt.Select(" SCHEMEID='" + payerSchemecode + "'");
+                            string schemename = dr[0]["healthscheme"].ToString();
+                            // TxtPayerScheme.Text = payerSchemecode;
+                            TxtPayerScheme.Text = schemename;
+                            TxtPayerScheme.Enabled = false;
+                            hidpayerscheme.Value = payerSchemecode;
+                        }
+                    }
+                }
+
+                SetInitialRow();
+            }
+
+            if (Request.QueryString["refno"] != null)
+            {
+                DdlHospitaltype.Enabled = false;
+                strRefno = QueryStringModule.DecryptParam("refno", Request.QueryString["refno"].ToString()); //Request.QueryString["refno"].ToString();
+                if (objHelperBAL.CheckBlackList(strRefno) != true)
+                {
+                    ViewState["REFNO"] = hidBasicInfo.Value = strRefno;
+                    if (Request.QueryString["HID"] != null)
+                    {
+                        strHid = QueryStringModule.DecryptParam("HID", Request.QueryString["HID"].ToString()); //Request.QueryString["HID"].ToString();
+                    }
+                    else
+                    {
+                        objHospitalEmpanelmentBAL = new HospitalEmpanelmentBAL();
+                        strHid = objHospitalEmpanelmentBAL.GetHidwithdraft(strRefno);
+                    }
+                    ViewState["HID"] = Convert.ToString(strHid);
+
+                    //string cachkey = "EmpanelProviderStatus_" + strRefno + "_" + strHid;
+                    //GetCurrentStatus(strRefno, strHid);
+
+                    ////if (Cache[cachkey] == null)
+                    ////{
+                    ////    GetCurrentStatus(strRefno, strHid);
+                    ////}
+                    //string strCurrentStatus = (String)Cache[cachkey];
+                    //if (!strCurrentStatus.Equals("DRAFT"))
+                    //{
+                    //    BtnSaveDemographic.Visible = false;
+                    //}
+
+                    GetEmpanelmentData(strRefno, strHid);
+                }
+                else
+                {
+                    Lbldemographic.Text = "Invalid Ref Id.";
+                }
+            }
+
+        }
+    }
+
+
+    private void FillHospitalType()
+    {
+        //string cachkey = "EmpanelmentProviders";
+        //if (Cache[cachkey] == null)
+        //{
+        //    objHelperBAL = new HelperBAL();
+        //    objHelperBAL.EmpanelmentProviders();
+        //}
+        //DataTable hospDT = (DataTable)Cache[cachkey];
+        //DdlHospitaltype.DataSource = hospDT;
+        //DdlHospitaltype.DataTextField = Convert.ToString(hospDT.Columns["ENTITYTYPE_DISPLAY"]);
+        //DdlHospitaltype.DataValueField = Convert.ToString(hospDT.Columns["ENTITYTYPE"]);
+        //DdlHospitaltype.DataBind();
+        //DdlHospitaltype.ClearSelection();
+        //DdlHospitaltype.Items.FindByText("HOSPITAL").Selected = true;
+
+        //Hospital Speciality
+        objHelperBAL = new HelperBAL();
+        DataTable hospDT = objHelperBAL.getMasterTypeDate(ViewState["PayerCode"].ToString(), "H", "HS");
+        DdlHospitalSpeciality.DataSource = hospDT;
+        DdlHospitalSpeciality.DataTextField = Convert.ToString(hospDT.Columns["MASTER_TYPE_DATA"]);
+        DdlHospitalSpeciality.DataValueField = Convert.ToString(hospDT.Columns["MASTER_TYPE_DATA"]);
+        DdlHospitalSpeciality.DataBind();
+        DdlHospitalSpeciality.ClearSelection();
+        DdlHospitalSpeciality.Items.Insert(0, new ListItem("Select Speciality", "0"));
+    }
+
+    protected void DdlHospitaltype_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        try
+        {
+            fillMasterTypeData(ViewState["PayerCode"].ToString(), DdlHospitaltype.SelectedItem.Text, "HT");
+        }
+        catch (HttpException ex)
+        {
+            Lbldemographic.Text = ex.ToString() + "There seems to be an HttpException. Please inform the IT Team.";
+        }
+        catch (Exception ex)
+        {
+            Lbldemographic.Text = ex.ToString() + "There seems to be an exception. Please Inform the IT Team.";
+        }
+        finally
+        {
+            if (objHelperBAL != null) objHelperBAL = null;
+        }
+
+    }
+
+    private void fillMasterTypeData(string entitycode, string entityType, string MasterType)
+    {
+        if (entityType == "DIAGNOSTIC CENTER")
+        {
+            entityType = "D";
+        }
+        else if (entityType == "AUTISM TREATING CENTER")
+        {
+            entityType = "A";
+        }
+        else if (entityType == "EAELY INTERVENTION CENTRE/DAY CARE CENTRE/SPECIAL SCHOOLS/REHABILITATION HOMES/OTHERS" || entityType == "EAELY INTERVENTION CENTRE/DAY CARE" || entityType == "EAELY INTERVENTION CENTRE/DAY")
+        {
+            entityType = "R";
+        }
+        else
+        {
+            entityType = "H";
+        }
+        objHelperBAL = new HelperBAL();
+        DataTable hospDT = objHelperBAL.getMasterTypeDate(entitycode, entityType, MasterType);
+        ddlHospSubType.DataSource = hospDT;
+
+        ddlHospSubType.DataTextField = Convert.ToString(hospDT.Columns["MASTER_TYPE_DATA"]);
+        ddlHospSubType.DataValueField = Convert.ToString(hospDT.Columns["MASTER_TYPE_DATA"]);
+        ddlHospSubType.DataBind();
+
+        ddlHospSubType.ClearSelection();
+        ddlHospSubType.Items.Insert(0, new ListItem("Select Hospital Type", "0"));
+    }
+
+    public void GetCurrentStatus(String strRefId, string strHid)
+    {
+        objHospitalEmpanelmentBAL = new HospitalEmpanelmentBAL();
+        try
+        {
+            objHospitalEmpanelmentBAL.GetCurrentStatus(strRefId, strHid);
+
+        }
+        catch (Exception Ex)
+        {
+            throw Ex;
+        }
+    }
+
+    private void GetEmpanelmentData(String strRefId, String strHid)
+    {
+        string strCurrentStatus = string.Empty;
+        string strPayerScheme = string.Empty;
+
+        DataTable dtTable = null;
+        DataTable dt = null;
+        objHelperDateUI = new HelperDateUI();
+        objHospitalEmpanelmentBAL = new HospitalEmpanelmentBAL();
+        dtTable = new DataTable();
+
+        dtTable = objHospitalEmpanelmentBAL.GetEmpanelmentData(strRefId, strHid);
+        if (dtTable.Rows.Count > 0)
+        {
+            DataRow dr = dtTable.Rows[0];
+
+
+            ViewState["REFNO"] = hidBasicInfo.Value = Convert.ToString(strRefId);
+            ViewState["HID"] = Convert.ToString(strHid);
+            ViewState["PayerCode"] = Convert.ToString(dr["PAYER_CODE"].ToString());
+
+            FillHospitalType();
+            string pro_type = dr["PROVIDER_TYPE"].ToString().Trim();
+            fillMasterTypeData(Convert.ToString(dr["PAYER_CODE"].ToString()), pro_type, "HT");
+
+            txtPayerName.Text = dr["ENTITYNAME"].ToString();
+            txtPayerName.Enabled = false;
+            HidPayerCode.Value = dr["PAYER_CODE"].ToString();
+
+            TxtPayerScheme.Text = dr["HEALTHSCHEME"].ToString();
+            strPayerScheme = dr["HEALTHSCHEME"].ToString();
+            hidpayerscheme.Value = dr["SCHEMEID"].ToString();
+            if (strPayerScheme.Length > 2)
+            {
+                TxtPayerScheme.Text = dr["HEALTHSCHEME"].ToString();
+                hidpayerscheme.Value = dr["SCHEMEID"].ToString();
+                TxtPayerScheme.Enabled = false;
+            }
+
+            TxtEntityname.Text = dr["PROVIDER_ENTITY_NAME"].ToString();
+            if (DdlProvOwnership.Items.FindByText(dr["PROVIDER_OWNERSHIP"].ToString()) != null)
+            {
+                DdlProvOwnership.ClearSelection();
+                DdlProvOwnership.Items.FindByText(dr["PROVIDER_OWNERSHIP"].ToString()).Selected = true;
+            }
+
+            //if (DdlHospitaltype.Items.FindByText(dr["PROVIDER_TYPE"].ToString()) != null)
+            //{
+            //    DdlHospitaltype.ClearSelection();
+            //    DdlHospitaltype.Items.FindByText(dr["PROVIDER_TYPE"].ToString()).Selected = true;
+            //}
+            //else
+            //{
+            //    DdlHospitaltype.ClearSelection();
+            //    DdlHospitaltype.Items.FindByValue("H").Selected = true;
+            //}
+
+            string providertype = dr["PROVIDER_TYPE"].ToString().Trim();
+            if (providertype == "EAELY INTERVENTION CENTRE/DAY" || providertype == "EAELY INTERVENTION CENTRE/DAY CARE CENTRE/SPECIAL SCHOOLS/REHABILITATION HOMES/OTHERS" || providertype == "EAELY INTERVENTION CENTRE/DAY CARE")
+            {
+                DdlHospitaltype.ClearSelection();
+                DdlHospitaltype.Items.FindByValue("R").Selected = true;
+            }
+            else
+            {
+                if (DdlHospitaltype.Items.FindByText(dr["PROVIDER_TYPE"].ToString()) != null)
+                {
+                    DdlHospitaltype.ClearSelection();
+                    DdlHospitaltype.Items.FindByText(dr["PROVIDER_TYPE"].ToString()).Selected = true;
+                }
+                else
+                {
+                    DdlHospitaltype.ClearSelection();
+                    DdlHospitaltype.Items.FindByValue("H").Selected = true;
+                }
+            }
+
+            if (DdlHospitalSpeciality.Items.FindByText(dr["HOSP_SPECIALITY"].ToString()) != null)
+            {
+                DdlHospitalSpeciality.ClearSelection();
+                DdlHospitalSpeciality.Items.FindByText(dr["HOSP_SPECIALITY"].ToString()).Selected = true;
+            }
+            else
+            {
+                DdlHospitalSpeciality.ClearSelection();
+                DdlHospitalSpeciality.Items.FindByValue("0").Selected = true;
+            }
+
+            if (ddlHospSubType.Items.FindByText(dr["HOSP_TYPE"].ToString()) != null)
+            {
+                ddlHospSubType.ClearSelection();
+                ddlHospSubType.Items.FindByText(dr["HOSP_TYPE"].ToString()).Selected = true;
+            }
+            else
+            {
+                ddlHospSubType.ClearSelection();
+                ddlHospSubType.Items.FindByValue("0").Selected = true;
+            }
+
+
+            TxtAddress.Text = dr["ADDRESS"].ToString();
+            TxtCity.Text = dr["CITY"].ToString();
+            Txtpincode.Text = dr["PINCODE"].ToString();
+            FillDistrict(HidPayerCode.Value);
+            if (ddlDistrict.Items.FindByText(dr["DISTRICT"].ToString()) != null)
+            {
+                ddlDistrict.ClearSelection();
+                ddlDistrict.Items.FindByText(dr["DISTRICT"].ToString()).Selected = true;
+            }
+
+            TxtLandmark.Text = dr["LANDMARK"].ToString();
+            if (ddlState.Items.FindByText(dr["STATE"].ToString()) != null)
+            {
+                ddlState.ClearSelection();
+                ddlState.Items.FindByText(dr["STATE"].ToString()).Selected = true;
+            }
+
+            Txtcountry.Text = String.IsNullOrEmpty(dr["COUNTRY"].ToString()) ? "INDIA" : dr["COUNTRY"].ToString();
+            TxtEntityphone.Text = dr["TELEPHONE"].ToString();
+
+            TxtEntitymobile.Text = dr["MOBILE"].ToString();
+            TxtEntityfax.Text = dr["FAX"].ToString();
+            TxtEntityemail.Text = dr["EMAIL"].ToString();
+            TxtAltContactno.Text = dr["ALTERNATE_CONTACT_NO"].ToString();
+
+            TxtAltEmail.Text = dr["ALTERNATE_EMAIL"].ToString();
+            TxtAltAddress.Text = dr["ALTERNATE_COM_ADDRESS"].ToString();
+            TxtWeb.Text = dr["WEB_ADDRESS"].ToString();
+
+            if (ddlMD_CEO.Items.FindByText(dr["MD_CEO"].ToString()) != null)
+            {
+                ddlMD_CEO.ClearSelection();
+                ddlMD_CEO.Items.FindByText(dr["MD_CEO"].ToString()).Selected = true;
+            }
+            else
+            {
+                ddlMD_CEO.ClearSelection();
+                ddlMD_CEO.Items.FindByValue("0").Selected = true;
+            }
+
+            TxtMDName.Text = dr["MD_NAME"].ToString();
+            txtMDDept.Text = dr["MD_DEPARTMENT"].ToString();
+            TxtMobileMD.Text = dr["MD_MOBILE"].ToString();
+            TxtMDEmail.Text = dr["MD_EMAIL"].ToString();
+            TxtMDFax.Text = dr["MD_FAX"].ToString();
+            if (dr["REGISTRATION_NO"].ToString().Length > 2)
+            {
+                ViewState["HospReg"] = dr["REGISTRATION_NO"].ToString();
+            }
+
+        }
+
+
+        //Fill Employee Details
+        dt = new DataTable();
+        dt = objHospitalEmpanelmentBAL.GetEmpanelmentData_Employee(strRefId, strHid);
+        if (dt.Rows.Count > 0)
+        {
+            ViewState["CurrentTable"] = dt;
+            GV_Employee.DataSource = dt;
+            GV_Employee.DataBind();
+            SetPreviousData();
+        }
+        else
+        {
+            SetInitialRow();
+        }
+    }
+
+
+    private void SetInitialRow()
+    {
+        DataTable dt = new DataTable();
+        DataRow dr = null;
+        dt.Columns.Add(new DataColumn("RowNumber", typeof(string)));
+        dt.Columns.Add(new DataColumn("Column1", typeof(string)));
+        dt.Columns.Add(new DataColumn("Column2", typeof(string)));
+        dt.Columns.Add(new DataColumn("Column3", typeof(string)));
+        dt.Columns.Add(new DataColumn("Column4", typeof(string)));
+        dt.Columns.Add(new DataColumn("Column5", typeof(string)));
+        dt.Columns.Add(new DataColumn("Column6", typeof(string)));
+
+        dr = dt.NewRow();
+        dr["RowNumber"] = 1;
+
+
+        //dr["Column1"] = string.Empty;
+        //dr["Column2"] = string.Empty;
+        //dr["Column3"] = string.Empty;
+        //dr["Column4"] = string.Empty;
+        //dr["Column5"] = string.Empty;
+        dt.Rows.Add(dr);
+        //dr = dt.NewRow(); 
+
+        //Store the DataTable in ViewState 
+        ViewState["CurrentTable"] = dt;
+
+        GV_Employee.DataSource = dt;
+        GV_Employee.DataBind();
+
+        DropDownList box1 = (DropDownList)GV_Employee.Rows[0].Cells[1].FindControl("ddlEmpDesignation");
+        objHelperBAL = new HelperBAL();
+        DataTable dt1 = objHelperBAL.getMasterTypeDate(ViewState["PayerCode"].ToString(), "H", "HDG");
+        if (dt1.Rows.Count > 0)
+        {
+            box1.DataSource = dt1;
+            box1.DataTextField = Convert.ToString(dt1.Columns["MASTER_TYPE_DATA"]);
+            box1.DataValueField = Convert.ToString(dt1.Columns["MASTER_TYPE_DATA"]);
+            box1.DataBind();
+        }
+    }
+
+    private void AddNewRowToGrid()
+    {
+        int rowIndex = 0;
+
+        if (ViewState["CurrentTable"] != null)
+        {
+            DataTable dtCurrentTable = (DataTable)ViewState["CurrentTable"];
+            DataRow drCurrentRow = null;
+            if (dtCurrentTable.Rows.Count > 0)
+            {
+                for (int i = 1; i <= dtCurrentTable.Rows.Count; i++)
+                {
+                    //extract the TextBox values 
+                    DropDownList box1 = (DropDownList)GV_Employee.Rows[rowIndex].Cells[1].FindControl("ddlEmpDesignation");
+                    TextBox box2 = (TextBox)GV_Employee.Rows[rowIndex].Cells[2].FindControl("txtEmpDept");
+                    TextBox box3 = (TextBox)GV_Employee.Rows[rowIndex].Cells[2].FindControl("txtEmpName");
+                    TextBox box4 = (TextBox)GV_Employee.Rows[rowIndex].Cells[3].FindControl("txtEmpMobile");
+                    TextBox box5 = (TextBox)GV_Employee.Rows[rowIndex].Cells[4].FindControl("txtEmpEmail");
+                    TextBox box6 = (TextBox)GV_Employee.Rows[rowIndex].Cells[5].FindControl("txtEmpFax");
+
+                    drCurrentRow = dtCurrentTable.NewRow();
+                    drCurrentRow["RowNumber"] = i + 1;
+
+                    dtCurrentTable.Rows[i - 1]["Column1"] = box1.SelectedValue;
+                    dtCurrentTable.Rows[i - 1]["Column2"] = box2.Text;
+                    dtCurrentTable.Rows[i - 1]["Column3"] = box3.Text;
+                    dtCurrentTable.Rows[i - 1]["Column4"] = box4.Text;
+                    dtCurrentTable.Rows[i - 1]["Column5"] = box5.Text;
+                    dtCurrentTable.Rows[i - 1]["Column6"] = box6.Text;
+
+                    rowIndex++;
+                }
+                dtCurrentTable.Rows.Add(drCurrentRow);
+                ViewState["CurrentTable"] = dtCurrentTable;
+
+                GV_Employee.DataSource = dtCurrentTable;
+                GV_Employee.DataBind();
+            }
+        }
+        else
+        {
+            Response.Write("ViewState is null");
+        }
+
+        //Set Previous Data on Postbacks 
+        SetPreviousData();
+    }
+
+    private void SetPreviousData()
+    {
+        int rowIndex = 0;
+        if (ViewState["CurrentTable"] != null)
+        {
+            DataTable dt = (DataTable)ViewState["CurrentTable"];
+            if (dt.Rows.Count > 0)
+            {
+                for (int i = 0; i < dt.Rows.Count; i++)
+                {
+                    DropDownList box1 = (DropDownList)GV_Employee.Rows[rowIndex].Cells[1].FindControl("ddlEmpDesignation");
+                    TextBox box2 = (TextBox)GV_Employee.Rows[rowIndex].Cells[2].FindControl("txtEmpDept");
+                    TextBox box3 = (TextBox)GV_Employee.Rows[rowIndex].Cells[2].FindControl("txtEmpName");
+                    TextBox box4 = (TextBox)GV_Employee.Rows[rowIndex].Cells[3].FindControl("txtEmpMobile");
+                    TextBox box5 = (TextBox)GV_Employee.Rows[rowIndex].Cells[4].FindControl("txtEmpEmail");
+                    TextBox box6 = (TextBox)GV_Employee.Rows[rowIndex].Cells[5].FindControl("txtEmpFax");
+
+                    objHelperBAL = new HelperBAL();
+                    DataTable dt1 = objHelperBAL.getMasterTypeDate(ViewState["PayerCode"].ToString(), "H", "HDG");
+                    if (dt1.Rows.Count > 0)
+                    {
+                        box1.DataSource = dt1;
+                        box1.DataTextField = Convert.ToString(dt1.Columns["MASTER_TYPE_DATA"]);
+                        box1.DataValueField = Convert.ToString(dt1.Columns["MASTER_TYPE_DATA"]);
+                        box1.DataBind();
+                    }
+                    //--------------------------
+
+                    if (box1.Items.FindByValue(dt.Rows[i]["Column1"].ToString()) != null)
+                    {
+                        box1.ClearSelection();
+                        box1.Items.FindByValue(dt.Rows[i]["Column1"].ToString()).Selected = true;
+                    }
+
+                    box2.Text = dt.Rows[i]["Column2"].ToString();
+                    box3.Text = dt.Rows[i]["Column3"].ToString();
+                    box4.Text = dt.Rows[i]["Column4"].ToString();
+                    box5.Text = dt.Rows[i]["Column5"].ToString();
+                    box6.Text = dt.Rows[i]["Column6"].ToString();
+
+
+                    GV_Employee.Rows[rowIndex].Cells[0].Text = (rowIndex + 1).ToString();
+
+                    rowIndex++;
+                }
+            }
+        }
+    }
+
+    protected void btnAddRow_Click(object sender, EventArgs e)
+    {
+        AddNewRowToGrid();
+    }
+
+
+    protected void GV_Employee_RowDataBound(object sender, GridViewRowEventArgs e)
+    {
+        try
+        {
+            if (e.Row.RowType == DataControlRowType.DataRow)
+            {
+                TextBox TotMobile = (TextBox)e.Row.FindControl("txtEmpMobile");
+
+                TotMobile.Attributes.Add("OnKeyPress", "javascript:return NumValidate(event);");
+                TotMobile.Attributes.Add("OnPaste", "javascript:return false;");
+            }
+        }
+        catch (HttpException ex)
+        {
+            Lbldemographic.Text = ex.ToString() + "There seems to be an HttpException. Please inform the IT Team.";
+        }
+        catch (Exception ex)
+        {
+            Lbldemographic.Text = ex.ToString() + "There seems to be an Exception. Please inform the IT Team.";
+        }
+    }
+
+    protected void GV_Employee_RowDeleting(object sender, GridViewDeleteEventArgs e)
+    {
+        SetRowData();
+        if (ViewState["CurrentTable"] != null)
+        {
+            DataTable dt = (DataTable)ViewState["CurrentTable"];
+            DataRow drCurrentRow = null;
+            int rowIndex = Convert.ToInt32(e.RowIndex);
+            if (dt.Rows.Count > 1)
+            {
+                dt.Rows.Remove(dt.Rows[rowIndex]);
+                drCurrentRow = dt.NewRow();
+                ViewState["CurrentTable"] = dt;
+                GV_Employee.DataSource = dt;
+                GV_Employee.DataBind();
+
+                SetPreviousData();
+            }
+        }
+    }
+
+    private void SetRowData()
+    {
+        int rowIndex = 0;
+
+        if (ViewState["CurrentTable"] != null)
+        {
+            DataTable dtCurrentTable = (DataTable)ViewState["CurrentTable"];
+            DataRow drCurrentRow = null;
+            if (dtCurrentTable.Rows.Count > 0)
+            {
+                for (int i = 1; i <= dtCurrentTable.Rows.Count; i++)
+                {
+                    DropDownList box1 = (DropDownList)GV_Employee.Rows[rowIndex].Cells[1].FindControl("ddlEmpDesignation");
+                    TextBox box2 = (TextBox)GV_Employee.Rows[rowIndex].Cells[2].FindControl("txtEmpDept");
+                    TextBox box3 = (TextBox)GV_Employee.Rows[rowIndex].Cells[2].FindControl("txtEmpName");
+                    TextBox box4 = (TextBox)GV_Employee.Rows[rowIndex].Cells[3].FindControl("txtEmpMobile");
+                    TextBox box5 = (TextBox)GV_Employee.Rows[rowIndex].Cells[4].FindControl("txtEmpEmail");
+                    TextBox box6 = (TextBox)GV_Employee.Rows[rowIndex].Cells[5].FindControl("txtEmpFax");
+
+                    drCurrentRow = dtCurrentTable.NewRow();
+                    drCurrentRow["RowNumber"] = i + 1;
+                    dtCurrentTable.Rows[i - 1]["Column1"] = box1.SelectedValue;
+                    dtCurrentTable.Rows[i - 1]["Column2"] = box2.Text;
+                    dtCurrentTable.Rows[i - 1]["Column3"] = box3.Text;
+                    dtCurrentTable.Rows[i - 1]["Column4"] = box4.Text;
+                    dtCurrentTable.Rows[i - 1]["Column5"] = box5.Text;
+                    dtCurrentTable.Rows[i - 1]["Column6"] = box6.Text;
+                    rowIndex++;
+                }
+
+                ViewState["CurrentTable"] = dtCurrentTable;
+            }
+        }
+        else
+        {
+            Response.Write("ViewState is null");
+        }
+        //SetPreviousData();
+    }
+
+    public Boolean ValidateDemographicFields()
+    {
+        objHelperBAL = new HelperBAL();
+        string specialCharError = objHelperBAL.SpecialCharacterErrorMsg();
+
+        if (TxtEntityname.Text.Trim().Length < 3 || TxtEntityname.Text.Contains("Enter"))
+        {
+            Lbldemographic.Text = "Please Enter Provider Entity Name.";
+            TxtEntityname.Focus();
+            return false;
+        }
+        if (TxtEntityname.Text.Trim().Length > 0)
+        {
+            if (!objHelperBAL.checkSpecialChar(TxtEntityname.Text.Trim()))
+            {
+                Lbldemographic.Text = specialCharError + " in Hospital/Provider Entity Name.";
+                return false;
+            }
+        }
+
+        if (HidPayerCode.Value.Trim().Length < 3 && HidPayer.Value.Trim().Length < 3)
+        {
+            Lbldemographic.Text = "Please Enter Provider Entity Name.";
+            TxtEntityname.Focus();
+            return false;
+        }
+
+        if (TxtPayerScheme.Text.Trim().Length < 3 || TxtPayerScheme.Text.Contains("Enter"))
+        {
+            Lbldemographic.Text = "Please Enter Scheme Name.";
+            TxtPayerScheme.Focus();
+            return false;
+        }
+        if (hidpayerscheme.Value.Trim().Length < 3)
+        {
+            Lbldemographic.Text = "Please Enter Scheme Name.";
+            TxtPayerScheme.Focus();
+            return false;
+        }
+
+        //if (DdlHospitaltype.SelectedIndex < 1)
+        //{
+        //    Lbldemographic.Text = "Please Select Hospital / Diagnostic Center.";
+        //    return false;
+        //}
+
+
+        if (DdlHospitaltype.SelectedItem.Text.ToUpper() == "HOSPITAL")
+        {
+            if (DdlHospitalSpeciality.SelectedIndex < 1)
+            {
+                Lbldemographic.Text = "Please Select Hospital Speciality.";
+                return false;
+            }
+
+            if (ddlHospSubType.SelectedIndex < 1)
+            {
+                Lbldemographic.Text = "Please Select Hospital Type.";
+                return false;
+            }
+        }
+
+        if (TxtAddress.Text.Trim().Length < 3)
+        {
+            Lbldemographic.Text = "Please Enter Address .";
+            TxtAddress.Focus();
+            return false;
+        }
+        if (TxtAddress.Text.Trim().Length > 0)
+        {
+            if (!objHelperBAL.checkSpecialChar(TxtAddress.Text.Trim()))
+            {
+                Lbldemographic.Text = specialCharError + " in Address.";
+                return false;
+            }
+        }
+
+        if (TxtCity.Text.Trim().Length < 3 || TxtCity.Text.Contains("Enter"))
+        {
+            Lbldemographic.Text = "Please Enter City/Location .";
+            TxtCity.Focus();
+            return false;
+        }
+        if (TxtCity.Text.Trim().Length > 0)
+        {
+            if (!objHelperBAL.checkSpecialChar(TxtCity.Text.Trim()))
+            {
+                Lbldemographic.Text = specialCharError + " in City/Location.";
+                return false;
+            }
+        }
+
+        if (ddlDistrict.SelectedIndex == 0)
+        {
+            Lbldemographic.Text = "Please Select District.";
+            return false;
+        }
+
+        if (TxtLandmark.Text.Trim().Length > 0)
+        {
+            if (!objHelperBAL.checkSpecialChar(TxtLandmark.Text.Trim()))
+            {
+                Lbldemographic.Text = specialCharError + " in Landmark.";
+                return false;
+            }
+        }
+
+        if (ddlState.SelectedIndex == 0)
+        {
+            Lbldemographic.Text = "Please Select State.";
+            return false;
+        }
+
+        if (Txtcountry.Text.Trim().Length > 0)
+        {
+            if (!objHelperBAL.checkSpecialChar(Txtcountry.Text.Trim()))
+            {
+                Lbldemographic.Text = specialCharError + " in Country.";
+                return false;
+            }
+        }
+
+        if (Txtpincode.Text.Trim().Length < 6)
+        {
+            Lbldemographic.Text = "Please Enter Pincode .";
+            Txtpincode.Focus();
+            return false;
+        }
+        if (Txtpincode.Text.Trim().Length > 0)
+        {
+            if (!objHelperBAL.checkNumeric(Txtpincode.Text.Trim()))
+            {
+                Lbldemographic.Text = "Pincode should be numeric.";
+                return false;
+            }
+        }
+
+        if (TxtEntityphone.Text.Trim().Length < 8)
+        {
+            Lbldemographic.Text = "Please Enter Telephone .";
+            TxtEntityphone.Focus();
+            return false;
+        }
+        if (TxtEntityphone.Text.Trim().Length > 0)
+        {
+            if (!objHelperBAL.checkNumeric(TxtEntityphone.Text.Trim()))
+            {
+                Lbldemographic.Text = "Telephone should be numeric.";
+                return false;
+            }
+        }
+        if (TxtEntitymobile.Text.Trim().Length > 0)
+        {
+            if (!objHelperBAL.checkNumeric(TxtEntitymobile.Text.Trim()))
+            {
+                Lbldemographic.Text = "Mobile should be numeric.";
+                return false;
+            }
+        }
+        if (TxtEntityfax.Text.Trim().Length > 0)
+        {
+            if (!objHelperBAL.checkNumeric(TxtEntityfax.Text.Trim()))
+            {
+                Lbldemographic.Text = "Fax should be numeric.";
+                return false;
+            }
+        }
+
+        if (TxtEntityemail.Text.Trim().Length < 5)
+        {
+            Lbldemographic.Text = "Please Enter Email .";
+            TxtEntityemail.Focus();
+            return false;
+        }
+        if (TxtEntityemail.Text.Trim().Length > 0)
+        {
+            if (!objHelperBAL.IsEmail(TxtEntityemail.Text.Trim()))
+            {
+                Lbldemographic.Text = specialCharError + " in Email.";
+                return false;
+            }
+        }
+        if (TxtAltContactno.Text.Trim().Length > 0)
+        {
+            if (!objHelperBAL.checkNumeric(TxtAltContactno.Text.Trim()))
+            {
+                Lbldemographic.Text = "Alternate Contact No should be numeric.";
+                return false;
+            }
+        }
+        if (TxtAltEmail.Text.Trim().Length > 0)
+        {
+            if (!objHelperBAL.IsEmail(TxtAltEmail.Text.Trim()))
+            {
+                Lbldemographic.Text = specialCharError + " in Alternate Email.";
+                return false;
+            }
+        }
+        if (TxtAltAddress.Text.Trim().Length > 0)
+        {
+            if (!objHelperBAL.checkSpecialChar(TxtAltAddress.Text.Trim()))
+            {
+                Lbldemographic.Text = specialCharError + " in Alternate Communication Address.";
+                return false;
+            }
+        }
+        if (TxtWeb.Text.Trim().Length > 0)
+        {
+            if (!objHelperBAL.checkSpecialChar(TxtWeb.Text.Trim()))
+            {
+                Lbldemographic.Text = specialCharError + " in Web Address.";
+                return false;
+            }
+        }
+
+        if (ddlMD_CEO.SelectedIndex < 1)
+        {
+            Lbldemographic.Text = "Please Select MD/CEO.";
+            return false;
+        }
+        if (TxtMDName.Text.Trim().Length < 3)
+        {
+            Lbldemographic.Text = "Please Enter MD/CEO Name .";
+            TxtMDName.Focus();
+            return false;
+        }
+        if (TxtMDName.Text.Trim().Length > 0)
+        {
+            if (!objHelperBAL.checkSpecialChar(TxtMDName.Text.Trim()))
+            {
+                Lbldemographic.Text = specialCharError + " in MD/CEO Name.";
+                return false;
+            }
+        }
+
+        if (txtMDDept.Text.Trim().Length < 3)
+        {
+            Lbldemographic.Text = "Please Enter MD/CEO Department .";
+            TxtMDName.Focus();
+            return false;
+        }
+        if (txtMDDept.Text.Trim().Length > 0)
+        {
+            if (!objHelperBAL.checkSpecialChar(txtMDDept.Text.Trim()))
+            {
+                Lbldemographic.Text = specialCharError + " in MD/CEO Department.";
+                return false;
+            }
+        }
+
+        if (TxtMobileMD.Text.Trim().Length < 10)
+        {
+            Lbldemographic.Text = "Please Enter MD/CEO Mobile .";
+            TxtMobileMD.Focus();
+            return false;
+        }
+        if (TxtMobileMD.Text.Trim().Length > 0)
+        {
+            if (!objHelperBAL.checkNumeric(TxtMobileMD.Text.Trim()))
+            {
+                Lbldemographic.Text = "MD/CEO Mobile should be numeric";
+                return false;
+            }
+        }
+
+        if (TxtMDEmail.Text.Trim().Length < 6)
+        {
+            Lbldemographic.Text = "Please Enter MD/CEO Email .";
+            TxtMDEmail.Focus();
+            return false;
+        }
+        if (TxtMDEmail.Text.Trim().Length > 0)
+        {
+            if (!objHelperBAL.IsEmail(TxtMDEmail.Text.Trim()))
+            {
+                Lbldemographic.Text = specialCharError + " in MD/CEO Email.";
+                return false;
+            }
+        }
+
+        if (TxtMDFax.Text.Trim().Length > 0)
+        {
+            if (!objHelperBAL.checkSpecialChar(TxtMDFax.Text.Trim()))
+            {
+                Lbldemographic.Text = specialCharError + " in MD/CEO Fax.";
+                return false;
+            }
+        }
+
+
+        foreach (GridViewRow row in GV_Employee.Rows)
+        {
+            DropDownList txtDesg = ((DropDownList)row.FindControl("ddlEmpDesignation"));
+            TextBox txtDept = ((TextBox)row.FindControl("txtEmpDept"));
+            TextBox txtName = ((TextBox)row.FindControl("txtEmpName"));
+            TextBox txtPh = ((TextBox)row.FindControl("txtEmpMobile"));
+            TextBox txtEmail = ((TextBox)row.FindControl("txtEmpEmail"));
+            TextBox txtFax = ((TextBox)row.FindControl("txtEmpFax"));
+
+            if (txtName.Text.Trim().Length > 3)
+            {
+                if (txtDesg.SelectedIndex == 0)
+                {
+                    Lbldemographic.Text = "Please Select Designation.";
+                    return false;
+                }
+                if (txtDept.Text.Trim().Length > 0)
+                {
+                    if (!objHelperBAL.checkSpecialChar(txtDept.Text.Trim()))
+                    {
+                        Lbldemographic.Text = specialCharError + " in Department.";
+                        return false;
+                    }
+                }
+                if (!objHelperBAL.checkSpecialChar(txtName.Text.Trim()))
+                {
+                    Lbldemographic.Text = specialCharError + " in Name.";
+                    return false;
+                }
+
+                if (txtPh.Text.Trim().Length > 0)
+                {
+                    if (!objHelperBAL.checkNumeric(txtPh.Text.Trim()))
+                    {
+                        Lbldemographic.Text = "Mobile should be numeric.";
+                        return false;
+                    }
+                }
+
+                if (txtEmail.Text.Trim().Length > 0)
+                {
+                    if (!objHelperBAL.IsEmail(txtEmail.Text.Trim()))
+                    {
+                        Lbldemographic.Text = specialCharError + " in Email.";
+                        return false;
+                    }
+                }
+
+                if (txtFax.Text.Trim().Length > 0)
+                {
+                    if (!objHelperBAL.checkNumeric(txtFax.Text.Trim()))
+                    {
+                        Lbldemographic.Text = "Fax should be numeric.";
+                        return false;
+                    }
+                }
+            }
+        }
+
+        return true;
+    }
+
+    private void SendEmailToCEO(string refno)
+    {
+        string subject = "";
+        string message = "";
+        string entityname = "";
+        string passmsg = "";
+        string cc = "";
+        string to = TxtMDEmail.Text.Trim();
+        string reqtime = DateTime.Now.ToString("dd/MM/yyyy hh:mm tt");
+        entityname = TxtEntityname.Text.Trim();
+        string payername = txtPayerName.Text.Trim();
+        string providertype = DdlHospitaltype.SelectedItem.Text.Trim().ToString();
+        subject = "Empanelment Request of " + entityname + " " + providertype + " has been requested to " + payername;
+        message = "\n\t\tRef No: " + refno +
+        "\n\t\tEntity Type: " + providertype +
+        "\n\t\tEntity Name: " + entityname +
+        "\n\t\tPayer: " + payername +
+        "\n\t\tRequested On: " + reqtime +
+        "\n\n\n-------------------------------------------------------------------------------------------------------------------------------------------------------------------\n" +
+        "POWERED BY  www.remedinet.com .\n\n\n" +
+        "DISCLAIMER: The information in this message is confidential and may be legally privileged. It is intended solely for the addressee. Access to this message by anyone else is unauthorized. If you are not the intended recipient, any disclosure, copying, or distribution of the message, or any action or omission taken by you in reliance on it, is prohibited and may be unlawful. Please immediately contact the sender if you have received this message in error. The organization is not responsible for any damage caused by a virus or alteration of the e-mail by a third  party or otherwise .The contents of this message may not necessarily represent the views or policies of Remedinet Technologies Private Limited. Thank you: Remedinet Technologies Private Limited.";
+        if (ViewState["PayerCode"] != null && ViewState["PayerCode"].ToString().Trim().Equals("T_18193"))
+        {
+            cc = "siyer@mdindia.com,sridevia@mdindia.com,rmohanapreetham@mdindia.com,kramakrishna@mdindia.com,cmchs_pm1@mdindia.com,drprem@vidalhealthtpa.com,cmchisempanelment@vidalhealthtpa.com,ganesh.balachandran@mediassist.in,yogesh.neelakandan@mediassist.in,empanellement@mediassist.in";
+        }
+        new HelperBAL().EmailGenerator(to, cc, subject, message);
+        //new HelperBAL().EmailGenerator_Platform(to, subject, message, "Empanelment");
+
+    }
+
+
+    protected void BtnSaveDemographic_Click(object sender, EventArgs e)
+    {
+        //ViewState["REFNO"] = "T_181937773";
+        //Response.Redirect("Stage2.aspx?refno=" + ViewState["REFNO"].ToString());
+
+
+
+        string[] strValue = new string[2];
+        int hid = 0;
+        string ReffNo = string.Empty;
+        string strHid = string.Empty;
+        string strCurrentStatus = string.Empty;
+        string entity_type = string.Empty;
+        string createdby = string.Empty;
+
+        ReffNo = Convert.ToString(ViewState["REFNO"]);
+        strHid = Convert.ToString(ViewState["HID"]);
+
+        try
+        {
+            if (ValidateDemographicFields())
+            {
+                objHospitalEmpanelmentBAL = new HospitalEmpanelmentBAL();
+                if (ReffNo.Length == 0)
+                {
+                    DataTable dt_isEmpanel = objHospitalEmpanelmentBAL.isEmpanelmentExists(HidPayerCode.Value.Trim(), DdlHospitaltype.SelectedItem.Text, Txtpincode.Text, TxtMobileMD.Text, TxtMDEmail.Text, ReffNo);
+                    if (dt_isEmpanel.Rows.Count > 0)
+                    {
+                        Lbldemographic.Text = "Hospital Empanelment Request Already Exists. RefNo is " + dt_isEmpanel.Rows[0]["REFNO"].ToString() + ".Contact Empanelment Team.";
+                        return;
+                    }
+                }
+
+                string cachkey = "EmpanelProviderStatus_" + ReffNo + "_" + strHid;
+                if (Cache[cachkey] == null)
+                {
+                    GetCurrentStatus(ReffNo, strHid);
+                }
+
+                strCurrentStatus = (String)Cache[cachkey];
+                if (strCurrentStatus.Equals("NEED MORE INFO") || strCurrentStatus.Equals("DENIED") || strCurrentStatus.Equals("APPROVED"))
+                {
+                    //CreateNewHistoryEmpanelment();
+                    Lbldemographic.Text = "Hospital Empanelment Request is  Saved. Ref No is " + ViewState["REFNO"].ToString();
+                }
+                else
+                {
+                    HospitalEmpanelmentDataBO objHospitalEmpanelmentDataBO = new HospitalEmpanelmentDataBO();
+                    if (int.TryParse(ViewState["HID"].ToString(), out hid))
+                    {
+                    }
+                    objHospitalEmpanelmentDataBO.PAYER_CODE = HidPayerCode.Value.Trim().ToString();
+                    objHospitalEmpanelmentDataBO.PAYER_SCHEME = hidpayerscheme.Value.Trim().ToString();
+                    objHospitalEmpanelmentDataBO.PROVIDER_ENTITY_NAME = TxtEntityname.Text.Trim().ToString();
+                    objHospitalEmpanelmentDataBO.PROVIDER_OWNERSHIP = DdlProvOwnership.SelectedItem.Text.Trim().ToString();
+
+
+                    objHospitalEmpanelmentDataBO.IS_PROVIDER_NEW = false;
+
+                    if (DdlHospitaltype.SelectedValue == "0")
+                    {
+                        objHospitalEmpanelmentDataBO.PROVIDER_TYPE = "";
+                    }
+                    else
+                    {
+                        objHospitalEmpanelmentDataBO.PROVIDER_TYPE = DdlHospitaltype.SelectedItem.Text.ToString();
+                    }
+
+                    if (DdlHospitalSpeciality.SelectedValue == "0")
+                    {
+                        objHospitalEmpanelmentDataBO.HOSP_SPECIALITY = "";
+                    }
+                    else
+                    {
+                        objHospitalEmpanelmentDataBO.HOSP_SPECIALITY = DdlHospitalSpeciality.SelectedItem.Text.ToString();
+                    }
+
+                    if (ddlHospSubType.SelectedValue == "0")
+                    {
+                        objHospitalEmpanelmentDataBO.HOSP_TYPE = "";
+                    }
+                    else
+                    {
+                        objHospitalEmpanelmentDataBO.HOSP_TYPE = ddlHospSubType.SelectedItem.Text.ToString();
+                    }
+
+                    objHospitalEmpanelmentDataBO.ADDRESS = TxtAddress.Text;
+                    objHospitalEmpanelmentDataBO.CITY = TxtCity.Text;
+
+                    objHospitalEmpanelmentDataBO.PINCODE = Txtpincode.Text.ToString();
+                    objHospitalEmpanelmentDataBO.DISTRICT = ddlDistrict.SelectedItem.Text;
+                    objHospitalEmpanelmentDataBO.LANDMARK = TxtLandmark.Text.Trim().ToString();
+                    objHospitalEmpanelmentDataBO.STATE = ddlState.SelectedItem.Text;
+
+                    objHospitalEmpanelmentDataBO.COUNTRY = Txtcountry.Text.ToString();
+                    objHospitalEmpanelmentDataBO.TELEPHONE = TxtEntityphone.Text.ToString();
+                    objHospitalEmpanelmentDataBO.MOBILE = TxtEntitymobile.Text;
+                    objHospitalEmpanelmentDataBO.FAX = TxtEntityfax.Text;
+
+                    objHospitalEmpanelmentDataBO.EMAIL = TxtEntityemail.Text.Trim().ToString();
+                    objHospitalEmpanelmentDataBO.ALTERNATE_CONTACT_NO = TxtAltContactno.Text.Trim().ToString();
+                    objHospitalEmpanelmentDataBO.ALTERNATE_EMAIL = TxtAltEmail.Text;
+                    objHospitalEmpanelmentDataBO.ALTERNATE_COM_ADDRESS = TxtAltAddress.Text.ToString();
+
+                    objHospitalEmpanelmentDataBO.WEB_ADDRESS = TxtWeb.Text.Trim().ToString();
+                    objHospitalEmpanelmentDataBO.MD_NAME = TxtMDName.Text.Trim().ToString();
+                    objHospitalEmpanelmentDataBO.MD_MOBILE = TxtMobileMD.Text.Trim().ToString();
+                    objHospitalEmpanelmentDataBO.MD_EMAIL = TxtMDEmail.Text.ToString();
+                    objHospitalEmpanelmentDataBO.MD_FAX = TxtMDFax.Text.ToString();
+                    objHospitalEmpanelmentDataBO.MD_DEPARTMENT = txtMDDept.Text.ToString();
+                    if (ddlMD_CEO.SelectedValue == "0")
+                    {
+                        objHospitalEmpanelmentDataBO.MD_CEO = "";
+                    }
+                    else
+                    {
+                        objHospitalEmpanelmentDataBO.MD_CEO = ddlMD_CEO.SelectedItem.Text.ToString();
+                    }
+
+                    objHospitalEmpanelmentDataBO.REFNO = Convert.ToString(ViewState["REFNO"]);
+                    objHospitalEmpanelmentDataBO.HID = hid;
+
+                    objHospitalEmpanelmentDataBO.NABH_GOI_STANDARD = optNABH_GOI_Standard.SelectedItem.Value.Trim();
+
+                    strValue = objHospitalEmpanelmentBAL.InsertHospitalEmpanelmentDemographic(objHospitalEmpanelmentDataBO);
+                    if (ReffNo == null || ReffNo == "")
+                    {
+                        if (Request.QueryString["refno"] == null)
+                        {
+                            try
+                            {
+                                SendEmailToCEO(Convert.ToString(strValue[0]));
+                            }
+                            catch (Exception ex)
+                            {
+                                ScriptManager.RegisterStartupScript(this, this.GetType(), "myscript", "alert('There seems to be Network Exception.Mail Sending is Fail,Please Try Again.')", true);
+                            }
+                        }
+                    }
+                    ViewState["REFNO"] = hidBasicInfo.Value = Convert.ToString(strValue[0]);
+                    ViewState["HID"] = Convert.ToString(strValue[1]);
+
+
+
+                    //-----------------------------Employee Details--------------------
+                    DataTable dtEmp = new DataTable();
+                    dtEmp.Columns.Add("DESIGNATION");
+                    dtEmp.Columns.Add("DEPARTMENT");
+                    dtEmp.Columns.Add("NAME");
+                    dtEmp.Columns.Add("MOBILE");
+                    dtEmp.Columns.Add("EMAIL");
+                    dtEmp.Columns.Add("FAX");
+
+                    foreach (GridViewRow row in GV_Employee.Rows)
+                    {
+                        DropDownList txtDesg = ((DropDownList)row.FindControl("ddlEmpDesignation"));
+                        TextBox txtDept = ((TextBox)row.FindControl("txtEmpDept"));
+                        TextBox txtName = ((TextBox)row.FindControl("txtEmpName"));
+                        TextBox txtPh = ((TextBox)row.FindControl("txtEmpMobile"));
+                        TextBox txtEmail = ((TextBox)row.FindControl("txtEmpEmail"));
+                        TextBox txtFax = ((TextBox)row.FindControl("txtEmpFax"));
+
+                        if (txtName.Text.Length > 3)
+                        {
+                            DataRow dr = dtEmp.NewRow();
+
+                            dr["DESIGNATION"] = txtDesg.Text;
+                            dr["DEPARTMENT"] = txtDept.Text;
+                            dr["NAME"] = txtName.Text.Trim();
+                            dr["MOBILE"] = txtPh.Text.Trim();
+                            dr["EMAIL"] = txtEmail.Text.Trim();
+                            dr["FAX"] = txtFax.Text.Trim();
+
+                            dtEmp.Rows.Add(dr);
+                        }
+
+                    }
+
+                    objHospitalEmpanelmentBAL.InsertHospitalEmpanelEmployee(dtEmp, Convert.ToString(ViewState["REFNO"]), Convert.ToString(ViewState["HID"]));
+                    ////////////////////////
+
+                    Lbldemographic.Text = "Hospital Empanelment Request is  Saved. Ref No is " + Convert.ToString(ViewState["REFNO"]);
+                    DdlHospitaltype.Enabled = false;
+
+                    Response.Redirect(QueryStringModule.Encrypt("Stage2.aspx?refno=" + ViewState["REFNO"].ToString()));
+                }
+            }
+
+        }
+        catch (HttpException Ex)
+        {
+
+            Lbldemographic.Text = "There seems to be Network Exception. Please inform the IT Team." + Ex.ToString();
+        }
+        catch (Exception Ex)
+        {
+            Lbldemographic.Text = "There seems to be an Exception. Please inform the IT Team." + Ex.ToString();
+        }
+    }
+
+    protected void ddlState_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        try
+        {
+            objHelperBAL = new HelperBAL();
+
+            ddlDistrict.Items.Clear();
+            if (ddlState.SelectedItem.Text == "TAMILNADU")
+            {
+                if (ViewState["PayerCode"] != null)
+                {
+                    FillDistrict(ViewState["PayerCode"].ToString());
+                }
+            }
+            else if (ddlState.SelectedItem.Text != "TAMILNADU")
+            {
+                ddlDistrict.Items.AddRange(objHelperBAL.GetDistrict(ddlState.SelectedItem.Text));
+            }
+
+        }
+        catch (HttpException ex)
+        {
+            Lbldemographic.Text = ex.ToString() + "There seems to be an HttpException. Please inform the IT Team.";
+        }
+        catch (Exception ex)
+        {
+            Lbldemographic.Text = ex.ToString() + "There seems to be an exception. Please Inform the IT Team.";
+        }
+        finally
+        {
+            if (objHelperBAL != null) objHelperBAL = null;
+        }
+
+    }
+
+    private void FillDistrict(string entitycode)
+    {
+        DataTable dt = null;
+        EntityMemberDistrictBAL objDistrictBAL = null;
+        try
+        {
+            string cachekey = "EntityDistrict_" + entitycode;
+            objDistrictBAL = new EntityMemberDistrictBAL();
+            if (Cache[cachekey] == null)
+            {
+                objDistrictBAL.GetPayerDistrict(entitycode);
+            }
+            dt = (DataTable)Cache[cachekey];
+            ddlDistrict.Items.Clear();
+            ddlDistrict.DataSource = dt;
+
+            if (dt != null)
+            {
+                ddlDistrict.DataTextField = Convert.ToString(dt.Columns[0]);
+                ddlDistrict.DataValueField = Convert.ToString(dt.Columns[1]);
+                ddlDistrict.DataBind();
+            }
+            ddlDistrict.Items.Insert(0, "SELECT");
+            ddlDistrict.Items[0].Value = "SELECT";
+        }
+        catch (Exception Ex)
+        {
+            throw Ex;
+        }
+        finally
+        {
+            if (objDistrictBAL != null)
+                objDistrictBAL = null;
+            if (dt != null)
+                dt.Dispose();
+        }
+    }
+}

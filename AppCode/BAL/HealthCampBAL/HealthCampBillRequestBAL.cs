@@ -1,0 +1,823 @@
+using System;
+using System.Data;
+using System.Web.UI.WebControls;
+using System.Web;
+
+public class HealthCampBillRequestBAL
+
+{
+    #region PRIVATE FIELDS
+    HealthCampBillRequestDAL ObjHealthCampBillRequestDAL = null;
+    int cachexp = 30;
+    #endregion
+
+    #region CONSTRUCTOR
+    public HealthCampBillRequestBAL()
+	{
+
+    }
+    #endregion
+
+    #region Public Methods
+
+    #region Responce
+    public void DisplayNonMedicalStaffDetailGV(string Reffno, string Hid)
+    {
+        DataTable dt = null;
+        ObjHealthCampBillRequestDAL = new HealthCampBillRequestDAL();
+        try
+        {
+            dt = new DataTable();
+            string cachkey = "HealthCampNonMedicalStaffDetail_" + Reffno + "_" + Hid;
+            dt = ObjHealthCampBillRequestDAL.DisplayNonMedicalStaffDetailGV(Reffno, Hid);
+            HttpRuntime.Cache.Insert(cachkey, dt, null, DateTime.MaxValue, TimeSpan.FromMinutes(cachexp));
+        }
+        finally
+        {
+            if (dt != null)
+            {
+                dt.Dispose();
+            }
+            ObjHealthCampBillRequestDAL = null;
+        }
+    }
+
+    public void DisplayMedicalStaffDetailGV(string Reffno, string Hid)
+    {
+        DataTable dt = null;
+        ObjHealthCampBillRequestDAL = new HealthCampBillRequestDAL();
+        try
+        {
+            dt = new DataTable();
+            string cachkey = "HealthCampMedicalStaffDetail_" + Reffno + "_" + Hid;
+            dt = ObjHealthCampBillRequestDAL.DisplayNonMedicalStaffDetailGV(Reffno, Hid);
+            HttpRuntime.Cache.Insert(cachkey, dt, null, DateTime.MaxValue, TimeSpan.FromMinutes(cachexp));
+        }
+        finally
+        {
+            if (dt != null)
+            {
+                dt.Dispose();
+            }
+            ObjHealthCampBillRequestDAL = null;
+        }
+    }
+
+    public void DisplayFunctionaryGV(string Reffno, string Hid)
+    {
+        DataTable dt = null;
+        ObjHealthCampBillRequestDAL = new HealthCampBillRequestDAL();
+        try
+        {
+            dt = new DataTable();
+            string cachkey = "HealthCampFunctionary_" + Reffno + "_" + Hid;
+            dt = ObjHealthCampBillRequestDAL.DisplayFunctionaryGV(Reffno, Hid);
+            HttpRuntime.Cache.Insert(cachkey, dt, null, DateTime.MaxValue, TimeSpan.FromMinutes(cachexp));
+        }
+        finally
+        {
+            if (dt != null)
+            {
+                dt.Dispose();
+            }
+            ObjHealthCampBillRequestDAL = null;
+        }
+    }
+
+    public void DisplaySpeacialityGV(string Reffno, string Hid)
+    {
+        DataTable dt = null;
+        ObjHealthCampBillRequestDAL = new HealthCampBillRequestDAL();
+        try
+        {
+            dt = new DataTable();
+            string cachkey = "HealthCampAFFSpeaciality_" + Reffno + "_" + Hid;
+            dt = ObjHealthCampBillRequestDAL.DisplaySpeacialityGV(Reffno, Hid);
+            HttpRuntime.Cache.Insert(cachkey, dt, null, DateTime.MaxValue, TimeSpan.FromMinutes(cachexp));
+        }
+        finally
+        {
+            if (dt != null)
+            {
+                dt.Dispose();
+            }
+            ObjHealthCampBillRequestDAL = null;
+        }
+    }
+
+    public DataSet DisplayHealthCampData(string Reffno, string Hid)
+    {
+        DataSet HealthCamphData = null;
+        ObjHealthCampBillRequestDAL = new HealthCampBillRequestDAL();
+        try
+        {
+            HealthCamphData = new DataSet();
+            HealthCamphData = ObjHealthCampBillRequestDAL.DisplayHealthCampData(Reffno, Hid);
+        }
+        finally
+        {
+            ObjHealthCampBillRequestDAL = null;
+        }
+        return HealthCamphData;
+    }
+
+    public DataTable DisplayHealthBillDetailData(string Reffno, string Hid)
+    {
+        DataTable dt = null;
+        ObjHealthCampBillRequestDAL = new HealthCampBillRequestDAL();
+        try
+        {
+            dt = new DataTable();
+           // string cachkey = "HealthCampMedicalStaffDetail_" + Reffno + "_" + Hid;
+            dt = ObjHealthCampBillRequestDAL.DisplayHealthBillDetailData(Reffno, Hid);
+            //HttpRuntime.Cache.Insert(cachkey, dt, null, DateTime.MaxValue, TimeSpan.FromMinutes(cachexp));
+        }
+        finally
+        {
+            //if (dt != null)
+            //{
+            //    dt.Dispose();
+            //}
+            ObjHealthCampBillRequestDAL = null;
+        }
+        return dt;
+    }
+
+    public void DisplayHCPackageGV(string Reffno)
+    {
+        DataTable dt = null;
+        ObjHealthCampBillRequestDAL = new HealthCampBillRequestDAL();
+        try
+        {
+            dt = new DataTable();
+            string cachkey = "HealthCampAffPackageDetail_" + Reffno;
+            dt = ObjHealthCampBillRequestDAL.DisplayHCPackageGV(Reffno);
+            HttpRuntime.Cache.Insert(cachkey, dt, null, DateTime.MaxValue, TimeSpan.FromMinutes(cachexp));
+        }
+        finally
+        {
+            if (dt != null)
+            {
+                dt.Dispose();
+            }
+            ObjHealthCampBillRequestDAL = null;
+        }
+    }
+
+    public void DisplatBillDetail(string Reffno,string hid)
+    {
+        DataTable dt = null;
+        ObjHealthCampBillRequestDAL = new HealthCampBillRequestDAL();
+        try
+        {
+            dt = new DataTable();
+            string cachkey = "HealthCampHospBillDetail_" + Reffno + hid;
+            dt = ObjHealthCampBillRequestDAL.DisplatBillDetail(Reffno,hid);
+            HttpRuntime.Cache.Insert(cachkey, dt, null, DateTime.MaxValue, TimeSpan.FromMinutes(cachexp));
+        }
+        finally
+        {
+            if (dt != null)
+            {
+                dt.Dispose();
+            }
+            ObjHealthCampBillRequestDAL = null;
+        }
+    }
+
+    public DataTable DisplayHCPackageItemsGV(string PackageId, string Reffno)
+    {
+        DataTable dt = null;
+        ObjHealthCampBillRequestDAL = new HealthCampBillRequestDAL();
+        try
+        {
+            dt = new DataTable();
+            //string cachkey = "HealthCampAffPackageDetail_" + Reffno;
+            dt = ObjHealthCampBillRequestDAL.DisplayHCPackageItemsGV(PackageId,Reffno);
+          //  HttpRuntime.Cache.Insert(cachkey, dt, null, DateTime.MaxValue, TimeSpan.FromMinutes(cachexp));
+        }
+        finally
+        {
+            //if (dt != null)
+            //{
+            //    dt.Dispose();
+            //}
+            ObjHealthCampBillRequestDAL = null;
+        }
+        return dt;
+    }
+
+    public string GetMaxHid(string reffno)
+    {
+        ObjHealthCampBillRequestDAL = new HealthCampBillRequestDAL();
+        string MaxHid = "";
+        try
+        {
+            MaxHid = ObjHealthCampBillRequestDAL.GetMaxHid(reffno);
+        }
+        catch (Exception ex)
+        {
+            throw ex;
+        }
+        finally
+        {
+            ObjHealthCampBillRequestDAL = null;
+        }
+        return MaxHid;
+    }
+
+    public void ApproverCampBillingReq(DataTable dtTable, string ReffNo, string strHid, string Status, string Remark, double TotalPkgRate, double ApproveAmt,string ApproveAmtword,string ApproveBy)
+    {
+        ObjHealthCampBillRequestDAL = new HealthCampBillRequestDAL();
+        try
+        {
+            ObjHealthCampBillRequestDAL.ApproverHospitalEmpRequest(dtTable, ReffNo, strHid, Status, Remark, TotalPkgRate, ApproveAmt,ApproveAmtword, ApproveBy);
+        }
+        catch (Exception ex)
+        {
+            throw ex;
+        }
+        finally
+        {
+            ObjHealthCampBillRequestDAL = null;
+        }
+    }
+    #endregion
+
+    #region Hospital Bill inbox
+    public DataTable FillHealthCampHospitalBillInboxGV(string Payercode, string Scheme, string zone, string Status, string SerachQuries, string entitycode, string BillDate, string condition1, string btntype)
+    {
+        DataTable dt = null;
+        ObjHealthCampBillRequestDAL = new HealthCampBillRequestDAL();
+        try
+        {
+            dt = new DataTable();
+            dt = ObjHealthCampBillRequestDAL.FillHealthCampHospitalBillInboxGV(Payercode, Scheme, zone, Status, SerachQuries, entitycode, BillDate, condition1, btntype);
+        }
+        catch (Exception ex)
+        {
+            throw ex;
+        }
+        finally
+        {
+            ObjHealthCampBillRequestDAL = null;
+        }
+        return dt;
+    }
+
+    #endregion
+
+    #region TpaBillinf Inbox
+    public void GetHealthCampScheme(string entitycode)
+    {
+        ObjHealthCampBillRequestDAL = new HealthCampBillRequestDAL();
+        DataTable EntityDT = null;
+        try
+        {
+            EntityDT = new DataTable();
+            string cachkey = "HealthCampschemeInfo_" + entitycode;
+            EntityDT = ObjHealthCampBillRequestDAL.GetHealthCampScheme(entitycode);
+            HttpRuntime.Cache.Insert(cachkey, EntityDT, null, DateTime.MaxValue, TimeSpan.FromMinutes(cachexp));
+        }
+        catch (Exception Ex)
+        {
+            throw Ex;
+        }
+        if (EntityDT != null)
+        {
+            if (EntityDT != null)
+            {
+                EntityDT.Dispose();
+            }
+        }
+    }
+
+    public DataTable FillHealthCampTpaInboxGrid(string Scheme, string zone, string Hospital, string Status, string SerachQuries, string entitycode, string FROMDATE, string TODATE, string condition1)
+    {
+        DataTable dt = null;
+        ObjHealthCampBillRequestDAL = new HealthCampBillRequestDAL();
+        try
+        {
+            dt = new DataTable();
+            dt = ObjHealthCampBillRequestDAL.FillHealthCampTpaInboxGrid(Scheme, zone, Hospital, Status, SerachQuries, entitycode, FROMDATE, TODATE, condition1);
+        }
+        catch (Exception ex)
+        {
+            throw ex;
+        }
+        finally
+        {
+            ObjHealthCampBillRequestDAL = null;
+        }
+        return dt;
+    }
+
+    public DataTable DisplayRequestFielInfo(string Reffno, string Hid)
+    {
+        DataTable dt = null;
+        ObjHealthCampBillRequestDAL = new HealthCampBillRequestDAL();
+        try
+        {
+            dt = ObjHealthCampBillRequestDAL.DisplayRequestFielInfo(Reffno, Hid);
+        }
+        catch (Exception ex)
+        {
+            throw ex;
+        }
+        finally
+        {
+            ObjHealthCampBillRequestDAL = null;
+        }
+        return dt;
+    }
+    #endregion
+
+    #region BillRequest
+    public DataTable GetFunctionaryDetails(string ProviderCode)
+    {
+        DataTable dt = null;
+        try
+        {
+            dt = new DataTable();
+            dt = ObjHealthCampBillRequestDAL.GetFunctionaryDetails(ProviderCode);
+        }
+        catch (Exception ex)
+        {
+            throw ex;
+        }
+        return dt;
+    }
+
+    public DataTable GetHospSpeciality(string Provider_Code)
+    {
+        DataTable dt = null;
+        try
+        {
+            dt = new DataTable();
+            dt = ObjHealthCampBillRequestDAL.GetHospSpeciality(Provider_Code);
+        }
+        catch (Exception ex)
+        {
+            throw ex;
+        }
+        return dt;
+    }
+    public DataTable FillEmpStaffInfoGrid(string ProviderCode)
+    {
+        DataTable dt = null;
+        ObjHealthCampBillRequestDAL = new HealthCampBillRequestDAL();
+        try
+        {
+            dt = new DataTable();
+            dt = ObjHealthCampBillRequestDAL.FillEmpStaffInfoGrid(ProviderCode);
+        }
+        catch (Exception ex)
+        {
+            throw ex;
+        }
+        finally
+        {
+            ObjHealthCampBillRequestDAL = null;
+        }
+        return dt;
+    }
+
+    public DataTable FillOtherStaffDetails(string PROVIDER_CODE)
+    {
+        DataTable dt = null;
+        ObjHealthCampBillRequestDAL = new HealthCampBillRequestDAL();
+        try
+        {
+            dt = new DataTable();
+            dt = ObjHealthCampBillRequestDAL.FillOtherStaffDetails(PROVIDER_CODE);
+        }
+        catch (Exception ex)
+        {
+            throw ex;
+        }
+        finally
+        {
+            ObjHealthCampBillRequestDAL = null;
+        }
+        return dt;
+    }
+
+    public void SaveLabEquipments(int ItemNameID, int ItemPurposeID, int Nos)
+    {
+        ObjHealthCampBillRequestDAL = new HealthCampBillRequestDAL();
+        try
+        {
+            ObjHealthCampBillRequestDAL.SaveLabEquipments(ItemNameID, ItemPurposeID, Nos);
+        }
+        catch (Exception ex)
+        {
+            throw ex;
+        }
+        finally
+        {
+            ObjHealthCampBillRequestDAL = null;
+        }
+    }
+
+    public DataTable FillGenericDDL(string entitycode)
+    {
+        DataTable dt = null;
+        ObjHealthCampBillRequestDAL = new HealthCampBillRequestDAL();
+        try
+        {
+            dt = new DataTable();
+            dt = ObjHealthCampBillRequestDAL.FillGenericDDL(entitycode);
+            string cachekey = "HCCampGenericName";
+            HttpRuntime.Cache.Insert(cachekey, dt, null, DateTime.MaxValue, TimeSpan.FromDays(1));
+        }
+        catch (Exception ex)
+        {
+            throw ex;
+        }
+        finally
+        {
+            ObjHealthCampBillRequestDAL = null;
+        }
+        return dt;
+    }
+
+    public DataTable FillBrandDDL(string druglistid)
+    {
+        ObjHealthCampBillRequestDAL = new HealthCampBillRequestDAL();
+        DataTable dt = null;
+        try
+        {
+            dt = new DataTable();
+            dt = ObjHealthCampBillRequestDAL.FillBrandDDL(druglistid);
+        }
+        catch (Exception ex)
+        {
+            throw ex;
+        }
+        finally
+        {
+            ObjHealthCampBillRequestDAL = null;
+        }
+        return dt;
+    }
+
+    public DataTable PromotionalMaterialName(string entitycode)
+    {
+        ObjHealthCampBillRequestDAL = new HealthCampBillRequestDAL();
+        DataTable dt = null;
+        try
+        {
+            dt = new DataTable();
+            dt = ObjHealthCampBillRequestDAL.PromotionalMaterialName(entitycode);
+            string cachekey = "HCPromotionalMaterialName";
+            HttpRuntime.Cache.Insert(cachekey, dt, null, DateTime.MaxValue, TimeSpan.FromDays(1));
+        }
+        catch (Exception ex)
+        {
+            throw ex;
+        }
+        finally
+        {
+            ObjHealthCampBillRequestDAL = null;
+        }
+        return dt;
+    }
+
+    public DataTable PromotionalMaterialPurpoase(string entitycode)
+    {
+        ObjHealthCampBillRequestDAL = new HealthCampBillRequestDAL();
+        DataTable dt = null;
+        try
+        {
+            dt = new DataTable();
+            dt = ObjHealthCampBillRequestDAL.PromotionalMaterialPurpoase(entitycode);
+            string cachekey = "HCPromotionalMaterialPurpoase";
+            HttpRuntime.Cache.Insert(cachekey, dt, null, DateTime.MaxValue, TimeSpan.FromDays(1));
+        }
+        catch (Exception ex)
+        {
+            throw ex;
+        }
+        finally
+        {
+            ObjHealthCampBillRequestDAL = null;
+        }
+        return dt;
+    }
+
+    public DataTable AdministrativeMaterialName(string entitycode)
+    {
+        ObjHealthCampBillRequestDAL = new HealthCampBillRequestDAL();
+        DataTable dt = null;
+        try
+        {
+            dt = new DataTable();
+            dt = ObjHealthCampBillRequestDAL.AdministrativeMaterialName(entitycode);
+            string cachekey = "HCAdministrativeMaterialName";
+            HttpRuntime.Cache.Insert(cachekey, dt, null, DateTime.MaxValue, TimeSpan.FromDays(1));
+        }
+        catch (Exception ex)
+        {
+            throw ex;
+        }
+        finally
+        {
+            ObjHealthCampBillRequestDAL = null;
+        }
+        return dt;
+    }
+
+    public DataTable AdministrativeMaterialPurpoase(string entitycode)
+    {
+        ObjHealthCampBillRequestDAL = new HealthCampBillRequestDAL();
+        DataTable dt = null;
+        try
+        {
+            dt = new DataTable();
+            dt = ObjHealthCampBillRequestDAL.AdministrativeMaterialPurpoase(entitycode);
+            string cachekey = "HCAdministrativeMaterialPurpoase";
+            HttpRuntime.Cache.Insert(cachekey, dt, null, DateTime.MaxValue, TimeSpan.FromDays(1));
+        }
+        catch (Exception ex)
+        {
+            throw ex;
+        }
+        finally
+        {
+            ObjHealthCampBillRequestDAL = null;
+        }
+        return dt;
+    }
+
+    public void InsertHealthCampBillRequestDetails(HealthCampBillRequestBO objHealthCampBillRequestBO, string userid)
+    {
+        ObjHealthCampBillRequestDAL = new HealthCampBillRequestDAL();
+        try
+        {
+            ObjHealthCampBillRequestDAL.InsertHealthCampBillRequestDetails(objHealthCampBillRequestBO, userid);
+        }
+        catch (Exception ex)
+        {
+            throw ex;
+        }
+        finally
+        {
+            ObjHealthCampBillRequestDAL = null;
+        }
+    }
+
+    public void SaveFunctionaryDetails(HealthCampBillRequestBO objHealthCampBillRequestBO, string userid)
+    {
+        ObjHealthCampBillRequestDAL = new HealthCampBillRequestDAL();
+        try
+        {
+            ObjHealthCampBillRequestDAL.SaveFunctionaryDetails(objHealthCampBillRequestBO, userid);
+        }
+        catch (Exception ex)
+        {
+            throw ex;
+        }
+        finally
+        {
+            ObjHealthCampBillRequestDAL = null;
+        }
+    }
+
+    public void SaveSpecialities(HealthCampBillRequestBO objHealthCampBillRequestBO, string userid)
+    {
+        ObjHealthCampBillRequestDAL = new HealthCampBillRequestDAL();
+        try
+        {
+            ObjHealthCampBillRequestDAL.SaveSpecialities(objHealthCampBillRequestBO, userid);
+        }
+        catch (Exception ex)
+        {
+            throw ex;
+        }
+        finally
+        {
+            ObjHealthCampBillRequestDAL = null;
+        }
+    }
+
+    public void SaveSpecialist(HealthCampBillRequestBO objHealthCampBillRequestBO, string userid)
+    {
+        ObjHealthCampBillRequestDAL = new HealthCampBillRequestDAL();
+        try
+        {
+            ObjHealthCampBillRequestDAL.SaveSpecialist(objHealthCampBillRequestBO, userid);
+        }
+        catch (Exception ex)
+        {
+            throw ex;
+        }
+        finally
+        {
+            ObjHealthCampBillRequestDAL = null;
+        }
+    }
+
+    public void SaveOtherStaffDetails(HealthCampBillRequestBO objHealthCampBillRequestBO, string userid)
+    {
+        ObjHealthCampBillRequestDAL = new HealthCampBillRequestDAL();
+        try
+        {
+            ObjHealthCampBillRequestDAL.SaveOtherStaffDetails(objHealthCampBillRequestBO, userid);
+        }
+        catch (Exception ex)
+        {
+            throw ex;
+        }
+        finally
+        {
+            ObjHealthCampBillRequestDAL = null;
+        }
+    }
+
+    public void SaveLabEquipmentDetails(HealthCampBillRequestBO objHealthCampBillRequestBO, string userid)
+    {
+        ObjHealthCampBillRequestDAL = new HealthCampBillRequestDAL();
+        try
+        {
+            ObjHealthCampBillRequestDAL.SaveLabEquipmentDetails(objHealthCampBillRequestBO, userid);
+        }
+        catch (Exception ex)
+        {
+            throw ex;
+        }
+        finally
+        {
+            ObjHealthCampBillRequestDAL = null;
+        }
+    }
+
+    public void SaveDrugListDetails(HealthCampBillRequestBO objHealthCampBillRequestBO, string userid)
+    {
+        ObjHealthCampBillRequestDAL = new HealthCampBillRequestDAL();
+        try
+        {
+            ObjHealthCampBillRequestDAL.SaveDrugListDetails(objHealthCampBillRequestBO, userid);
+        }
+        catch (Exception ex)
+        {
+            throw ex;
+        }
+        finally
+        {
+            ObjHealthCampBillRequestDAL = null;
+        }
+    }
+
+    public void SavePROMOTIONALMATERIALS(HealthCampBillRequestBO objHealthCampBillRequestBO, string userid)
+    {
+        ObjHealthCampBillRequestDAL = new HealthCampBillRequestDAL();
+        try
+        {
+            ObjHealthCampBillRequestDAL.SavePROMOTIONALMATERIALS(objHealthCampBillRequestBO, userid);
+        }
+        catch (Exception ex)
+        {
+            throw ex;
+        }
+        finally
+        {
+            ObjHealthCampBillRequestDAL = null;
+        }
+    }
+
+    public void InsertBillReq(string RefNo, int Hid, DataTable SpDt, string userid, string entitycode)
+    {
+        ObjHealthCampBillRequestDAL = new HealthCampBillRequestDAL();
+        DataTable dt = null;
+        try
+        {
+            ObjHealthCampBillRequestDAL.InsertBillReq(RefNo, Hid, SpDt, userid, entitycode);
+
+        }
+        catch (Exception ex)
+        {
+            throw ex;
+        }
+        finally
+        {
+            ObjHealthCampBillRequestDAL = null;
+        }
+    }
+
+    public void InsertBillRequestFunctionaryDetails(string RefNo, int Hid, DataTable SpDt, string userid, string EntityCode)
+    {
+        ObjHealthCampBillRequestDAL = new HealthCampBillRequestDAL();
+        DataTable dt = null;
+        try
+        {
+            ObjHealthCampBillRequestDAL.InsertBillRequestFunctionaryDetails(RefNo, Hid, SpDt, userid, EntityCode);
+
+        }
+        catch (Exception ex)
+        {
+            throw ex;
+        }
+        finally
+        {
+            ObjHealthCampBillRequestDAL = null;
+        }
+    }
+
+    public void InsertBillRequestHCSpecialities(string RefNo, int Hid, DataTable SpDt, string userid, string EntityCode)
+    {
+        ObjHealthCampBillRequestDAL = new HealthCampBillRequestDAL();
+        DataTable dt = null;
+        try
+        {
+            ObjHealthCampBillRequestDAL.InsertBillRequestHCSpecialities(RefNo, Hid, SpDt, userid, EntityCode);
+
+        }
+        catch (Exception ex)
+        {
+            throw ex;
+        }
+        finally
+        {
+            ObjHealthCampBillRequestDAL = null;
+        }
+    }
+
+    public void InsertBillRequestHCSpecialist(string RefNo, int Hid, DataTable SpDt, string userid, string EntityCode)
+    {
+        ObjHealthCampBillRequestDAL = new HealthCampBillRequestDAL();
+        DataTable dt = null;
+        try
+        {
+            ObjHealthCampBillRequestDAL.InsertBillRequestHCSpecialist(RefNo, Hid, SpDt, userid, EntityCode);
+
+        }
+        catch (Exception ex)
+        {
+            throw ex;
+        }
+        finally
+        {
+            ObjHealthCampBillRequestDAL = null;
+        }
+    }
+
+    public void InsertBillRequestHCOtherStaffDetails(string RefNo, int Hid, DataTable SpDt, string userid, string EntityCode)
+    {
+        ObjHealthCampBillRequestDAL = new HealthCampBillRequestDAL();
+        DataTable dt = null;
+        try
+        {
+            ObjHealthCampBillRequestDAL.InsertBillRequestHCOtherStaffDetails(RefNo, Hid, SpDt, userid, EntityCode);
+
+        }
+        catch (Exception ex)
+        {
+            throw ex;
+        }
+        finally
+        {
+            ObjHealthCampBillRequestDAL = null;
+        }
+    }
+
+    public void InsertBillRequestHCLabEquipment(string RefNo, int Hid, DataTable SpDt, string userid, string EntityCode)
+    {
+        ObjHealthCampBillRequestDAL = new HealthCampBillRequestDAL();
+        DataTable dt = null;
+        try
+        {
+            ObjHealthCampBillRequestDAL.InsertBillRequestHCLabEquipment(RefNo, Hid, SpDt, userid, EntityCode);
+
+        }
+        catch (Exception ex)
+        {
+            throw ex;
+        }
+        finally
+        {
+            ObjHealthCampBillRequestDAL = null;
+        }
+    }
+
+    public void InsertPromotionalMaterials(string RefNo, int Hid, DataTable SpDt, string userid, string entitycode)
+    {
+        ObjHealthCampBillRequestDAL = new HealthCampBillRequestDAL();
+        DataTable dt = null;
+        try
+        {
+            ObjHealthCampBillRequestDAL.InsertPromotionalMaterials(RefNo, Hid, SpDt, userid, entitycode);
+
+        }
+        catch (Exception ex)
+        {
+            throw ex;
+        }
+        finally
+        {
+            ObjHealthCampBillRequestDAL = null;
+        }
+    }
+    #endregion
+
+    #endregion
+}

@@ -1,0 +1,17 @@
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeFile="Showpdf.aspx.cs" Inherits="DownLoad_Showpdf" %>
+
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <title>View PDF</title>
+    
+</head>
+<body>
+    <form id="form1" runat="server">
+    <div runat="server" id="showpdf" style="width: 100%; position: absolute; top: 0px; bottom: 0; overflow: hidden; max-height: 655px;">
+    <asp:Literal ID="ltEmbed" runat="server" />
+    </div>
+    </form>
+</body>
+</html>

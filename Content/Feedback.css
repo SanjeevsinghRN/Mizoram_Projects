@@ -1,0 +1,161 @@
+﻿body {
+    font-family: Arial, sans-serif;
+    background-color: #4682b4;
+    margin: 0;
+    padding: 20px;
+}
+
+h2 {
+    text-align: center;
+}
+
+.star-rating {
+    direction: rtl; /* Right to left for easy selection */
+    display: flex;
+    justify-content: left;
+    padding: 10px;
+}
+
+    .star-rating input[type="radio"] {
+        display: none; /* Hide radio buttons */
+    }
+
+    .star-rating label {
+        font-size: 2em; /* Size of stars */
+        color: #ccc; /* Inactive color (blank stars) */
+        cursor: pointer;
+        transition: color 0.2s ease;
+    }
+
+    .star-rating input[type="radio"]:checked ~ label {
+        color: #4682b4; /* Active color for selected stars */
+    }
+
+    .star-rating input[type="radio"]:hover ~ label,
+    .star-rating label:hover {
+        color: #4682b4; /* Hover color for stars */
+    }
+
+
+
+.btn-submit {
+    display: block;
+    margin: 20px auto;
+    padding: 5px 10px;
+    font-size: 1em;
+    color: white;
+    background-color: #007bff; /* Button color */
+    border: none;
+    border-radius: 35px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    width:14%;
+}
+
+    .btn-submit:hover {
+        background-color: #0056b3; /* Darker shade on hover */
+    }
+
+/* Responsive styles */
+@media (max-width: 600px) {
+    .star-rating label {
+        font-size: 1.5em; /* Smaller stars on smaller screens */
+    }
+
+    .btn-submit {
+        width: 100%; /* Full width button on small screens */
+    }
+}
+
+.radio-options {
+    margin: 0;
+}
+
+    .radio-options input {
+        margin-right: 10px; /* Space between the radio button and the label */
+    }
+
+    .radio-options label {
+        margin-right: 20px; /* Space between each option */
+    }
+body, html {
+    margin: 0;
+    padding: 0;
+    height: auto;
+}
+body {
+    line-height: 1
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    background-color: #1b6599;
+    /* padding: 10px; */ /* Increased padding for better spacing */
+    color: white;
+    flex-wrap: wrap;
+    position: fixed; /* Make header fixed */
+    top: 0; /* Align to the top of the viewport */
+    left: 0; /* Align to the left edge */
+    width: 100%; /* Full width */
+    z-index: 1000; /* Ensure it stays on top of other content */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Optional: add shadow for separation */
+}
+
+    .header .logo {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        transition: transform 0.3s ease-in-out;
+    }
+
+        .header .logo img {
+            max-width: 100px;
+            height: auto;
+            background-color: rgba(255, 255, 255, 0.3);
+            padding: 1px;
+            border-radius: 5px;
+        }
+
+        .header .logo:hover {
+            transform: scale(0.9) translateX(10px);
+        }
+
+.header-text {
+    flex: 2;
+    text-align: center;
+    font-size: 1.2em;
+    font-weight: bold;
+    margin: 0;
+    line-height: 1.2;
+    padding: 0 10px;
+}
+.input-group {
+    position: relative;
+}
+
+.input-group {
+    display: flex;
+    align-items: center; /* Center items vertically */
+}
+
+.form-control {
+    flex: 1; /* Allow the textbox to take up remaining space */
+    height: 23.6px; /* Set a specific height */
+    padding-right: 45px; /* Space for the image */
+}
+
+.search-btn {
+    /* height: 38px; */ /* Match height with the textbox */
+    height: 23.6px; /* Set a specific width */
+    margin-left: 5px; /* Space between textbox and button */
+    cursor: pointer; /* Pointer cursor */
+    border: none; /* Remove button border */
+    background: transparent; /* Transparent background */
+}
+
+    .search-btn img {
+        max-width: 100%; /* Ensure the image fits within the button */
+        max-height: 100%; /* Ensure the image fits within the button */
+    }
+

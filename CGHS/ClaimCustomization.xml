@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ServiceDescription>
+  <Item Name="Hospital/ Nursing Home Charges" Value="TR_HD1">
+    <Option control="Room Rent" Value="TR1"/>
+    <Option control="Nursing Charges" Value="TR2"/>
+    <Option control="ICU Charges" Value="TR3"/>
+    <Option control="ICU Nursing Charges" Value="TR4"/>
+    <Option control="Labour Room Charges" Value="TR5"/>
+    <Option control="Post operative Charges" Value="TR6"/>
+  </Item>
+  <Item Name="Consultant Charges" Value="TR_HD2">
+    <Option control="Specialist" Value="TR7" />
+    <Option control="Visit Charges" Value="TR8"/>
+    <Option control="DMO Charges" Value="TR9"/>
+    <Option control="Medical Attendance" Value="TR10"/>
+    <Option control="Duty Doctors" Value="TR11"/>
+    <Option control="Surgeon Charges" Value="TR12"/>
+    <Option control="Asistant Surgeon" Value="TR13"/>
+    <Option control="Anaesthaetist Charges" Value="TR14"/>
+    <Option control="Other Consultation Charges" Value="TR15"/>
+  </Item>
+  <Item Name="Investigation / Lab Charges" Value="TR_LabCharges">
+    <Option control="X-Ray" Value="TR16"/>
+    <Option control="ECG" Value="TR17"/>
+    <Option control="USG" Value="TR18"/>
+    <Option control="MRI/CT/PET" Value="TR19"/>
+    <Option control="HPE" Value="TR20"/>
+    <Option control="LAB" Value="TR21"/>
+    <Option control="Biochemistry" Value="TR22"/>
+    <Option control="Haematology" Value="TR23"/>
+    <Option control="Microbiology" Value="TR24"/>
+    <Option control="Other Diagnostic Materials" Value="TR25"/>
+  </Item>
+  <Item Name="Pharmary / Medicine Charges" Value="TR_Pharma">
+    <Option control="Blood Charges" Value="TR26"/>
+    <Option control="Medicines/Drugs" Value="TR27"/>
+    <Option control="OT Consumables" Value="TR28"/>
+    <Option control="Consumables" Value="TR29"/>
+    <Option control="Implants" Value="TR30"/>
+    <Option control="Miscellaneous Pharmacy Bills" Value="TR31"/>
+    <Option control="Artificial Limbs" Value="TR32"/>
+    <Option control="External Durable Appliances" Value="TR33"/>
+    <Option control="IV Fluids" Value="TR34"/>
+  </Item>
+  <Item Name="Surgery Charges" Value="TR_HD3">
+    <Option control="Operation Charges" Value="TR35"/>
+    <Option control="Instrument Charges" Value="TR36"/>
+    <Option control="Surgery Charges" Value="TR37"/>
+    <Option control="OT Charges" Value="TR38"/>
+    <Option control="Other Surgical Items" Value="TR39"/>
+  </Item>
+  <Item Name="Miscellaneous Charges" Value="TR_HD4">
+    <Option control="Dialysis Charges" Value="TR40"/>
+    <Option control="Chemotherapy" Value="TR41"/>
+    <Option control="Radiotherapy" Value="TR42"/>
+    <Option control="Admission" Value="TR43"/>
+    <Option control="Administration" Value="TR44"/>
+    <Option control="Registration" Value="TR45"/>
+    <Option control="Service Charges" Value="TR46"/>
+    <Option control="Telephone Charges" Value="TR47"/>
+    <Option control="Diet Charges" Value="TR48"/>
+    <Option control="Ambulance Charges" Value="TR49"/>
+    <Option control="Procedure Charges" Value="TR50"/>
+    <Option control="MLC Charges" Value="TR51"/>
+    <Option control="Phototherapy" Value="TR52"/>
+    <Option control="Physiotherapy" Value="TR53"/>
+    <Option control="Dressing" Value="TR54"/>
+    <Option control="Nebulization" Value="TR55"/>
+    <Option control="Oxygen Charges" Value="TR56"/>
+    <Option control="Monitor Charges" Value="TR57"/>
+    <Option control="Ventilator Charges" Value="TR58"/>
+    <Option control="Miscellaneous Charges" Value="TR60"/>
+    <Option control="Establishment Charges" Value="TR61"/>
+    <Option control="Other Miscellaneous Charges" Value="TR62"/>
+    <Option control="Documentation Charges" Value="TR63"/>
+    <Option control="TPA Charges" Value="TR64"/>
+    <Option control="Surcharges" Value="TR65"/>
+    <Option control="Luxury Tax" Value="TR66"/>
+    <Option control="Other Taxes Levied By Hospital" Value="TR67"/>
+  </Item>
+  </ServiceDescription>
+  
+

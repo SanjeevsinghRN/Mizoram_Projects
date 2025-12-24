@@ -1,0 +1,46 @@
+<%@ Page Language="C#" AutoEventWireup="true" CodeFile="NewsPopUp.aspx.cs" Inherits="Chatroom" EnableEventValidation="false" viewStateEncryptionMode ="Never" EnableViewState="false" enableViewStateMac="false" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" >
+<head id="Head1" runat="server">
+    <title>MSHCS</title>
+    <link rel="stylesheet" href="../../../Style.css" type="text/css" />
+</head>
+<body ondragstart="return false" draggable="false">
+    <form id="form1" action="HSMessageBox.aspx"  runat="server">
+   
+    <table align="center" width="800" class="content">    
+                        <tr class="gridheader">
+                            <td align="left" style="width: 800px; height: 20px">
+                                Remedinet News </td>
+                        </tr>
+                   
+             <tr>
+            <td align="center"   width="800">
+               
+                    <table style="width: 600px">
+                        <tr >
+                            <td class="bluecontentbold" align="left"  width="100">
+                                Subject:</td>
+                            <td align="left"  width="500">
+                                <asp:Label ID="LblSubject" runat="server"  ></asp:Label></td>
+                        </tr>
+                        <tr >
+                            <td class="bluecontentbold" align="left" style="height: 100px" width="100">
+                                News:
+                            </td>
+                            <td align="left" style="height: 100px" width="500">
+                                <asp:Label ID="LblNews" runat="server" ></asp:Label></td>
+                        </tr>
+                    </table>
+                    
+            </td>
+        </tr>
+        
+        
+        </table>
+    
+       </form>
+ </body>
+</html>

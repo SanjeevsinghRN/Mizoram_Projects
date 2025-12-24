@@ -1,0 +1,1690 @@
+using System;
+using System.Data;
+using System.Configuration;
+using System.Collections;
+using System.Web;
+using System.Web.Security;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+using System.Web.UI.WebControls.WebParts;
+using System.Web.UI.HtmlControls;
+using System.Data.SqlClient;
+using Oracle.ManagedDataAccess.Client;
+using System.Collections.Generic;
+
+using com.healthsprint.hsint;
+using System.EnterpriseServices;
+using System.Runtime.InteropServices;
+using System.Xml.Serialization;
+using System.IO;
+using System.Text;
+using System.ComponentModel;
+
+
+
+public partial class PPN_Hospital_UI_ClaimsSubmissionMultiView : System.Web.UI.Page
+{
+    #region variables
+
+    string refNo;
+    string fn1 = "";
+    string fn2 = "";
+    string fn3 = "";
+    string fn4 = "";
+    string fn5 = "";
+    string fn6 = "";
+    string fn7 = "";
+    string fn8 = "";
+    string fn9 = "";
+    string fn10 = "";
+    string fn11 = "";
+    string fn12 = "";
+    string fn13 = "";
+    string fn14 = "";
+    string fn15 = "";
+    string fn16 = "";
+    string fn17 = "";
+    string fn18 = "";
+    string fn19 = "";
+    string fn20 = "";
+
+
+
+    #endregion
+
+    string connectionString = ConfigurationManager.ConnectionStrings["OracleConn"].ConnectionString;
+    int UploadFileMaxSize = Convert.ToInt32(ConfigurationManager.AppSettings["UploadFile_MaxSize"]);
+    OracleConnection conn = new OracleConnection(ConfigurationManager.ConnectionStrings["OracleConn"].ConnectionString);
+
+    protected void Page_Load(object sender, EventArgs e)
+    {
+        if (Session["userid"] == null)
+        {
+            Response.Redirect("~/hConnect/LoginPPN.aspx");
+        }
+        imgbtnupload4.Attributes.Add("onclick", "return ValidateFileExt();");
+        btnNext.Attributes.Add("onclick", "return FinalValidation();");
+        TxtPackage.Attributes.Add("onBlur", "javascript:ValidatePackagename();");
+        DdlPackageRate1.Attributes.Add("onchange", "javascript:GetSelRate();");
+        TxtPackage.Attributes.Add("onkeyup", "javascript:ResetPRate();");
+        TxtMin.Attributes.Add("OnChange", "javascript:return ValidateMinute();");
+        //ScriptManager.RegisterStartupScript(this, this.GetType(), "myscript", "hidecell();hidepre();hideAll();", true);
+        string userId = Session["userid"].ToString();
+        connectionString = ConfigurationManager.ConnectionStrings["OracleConn"].ConnectionString;
+        refNo = Convert.ToString(Request.QueryString["refno"]);
+
+        ddlsex.Attributes.Add("Onchange", "javascript:return ShowHideMaternity();");
+        if (!IsPostBack)
+        {
+            if (Request.QueryString["refno"] != null)
+            {
+                string refno = Request.QueryString["refno"].ToString();
+
+                if ((refno.Length > 3) && (refno.Length < 25))
+                {
+                    if ((refno.Contains("'")) || (refno.Contains("--")) || (refno.Contains(";")))
+                    {
+                        Session["msg"] = "Invalid Ref No.";
+                        Server.Transfer("HospitalPreauthInbox.aspx", false);
+                    }
+                    else
+                    {
+                        display();
+
+                        string dropDownQuery = "";
+                        FillUploadedFilesGridView();
+
+                        AutoCompletePRate.ContextKey = "H|" + ddltpa.SelectedValue;
+                    }
+                }
+                else
+                {
+                    Session["msg"] = "Invalid Ref No.";
+                    Server.Transfer("HospitalPreauthInbox.aspx", false);
+                }
+            }
+            else
+            {
+                Session["msg"] = "Invalid Ref No.";
+                Server.Transfer("HospitalPreauthInbox.aspx", false);
+            }
+
+
+        }
+    }
+
+    public void display()
+    {
+        string pay = ""; string fir = ""; string drug = "";
+
+        string userID = Session["userid"].ToString();
+        string view = Session["getview"].ToString();
+        string refNo = Convert.ToString(Request.QueryString["refno"]);
+        string entitycode = Session["entitycode"].ToString();
+
+        string query = "select * from COMMONVIEW where refno ='" + refNo + "' AND HOSPCODE='" + entitycode + "'";
+
+        OracleDataAdapter adpt = new OracleDataAdapter(query, conn);
+        DataTable PatDt = new DataTable();
+
+        try
+        {
+
+            adpt.Fill(PatDt);
+            if (PatDt.Rows.Count > 0)
+            {
+                DataRow drpatientinfo = PatDt.Rows[0];
+
+                string dropDownQuery = "";
+                string preauthstatus = drpatientinfo["preauthstatus"].ToString();
+                string tparesponse = drpatientinfo["tparesponse"].ToString();
+
+                //First Page
+                txtpname.Value = drpatientinfo["pr_name"].ToString();
+                txtage.Value = drpatientinfo["pr_age"].ToString();
+                txtcorporate.Value = drpatientinfo["pr_corp"].ToString();
+                txtcid.Value = drpatientinfo["pr_corpid"].ToString();
+                txttpaid.Value = drpatientinfo["pr_tpaid"].ToString();
+                txtpolno.Value = drpatientinfo["pr_polno"].ToString();
+                txtaddr.Value = drpatientinfo["pr_add"].ToString();
+                txtmobile.Value = drpatientinfo["pr_mobile"].ToString();
+                txtmail.Value = drpatientinfo["pr_mailid"].ToString();
+                txtempname.Value = drpatientinfo["EMPLOYEENAME"].ToString();
+
+                DdlRelation.Items.AddRange(Helper.GetRelation());
+                ViewState["relation"] = drpatientinfo["RELATION"].ToString();
+                string[] Relation = drpatientinfo["RELATION"].ToString().Split('|');
+                if (Relation.Length == 2)
+                {
+                    if (DdlRelation.Items.FindByValue(Relation[0]) != null)
+                    {
+                        DdlRelation.Items.FindByValue(Relation[0]).Selected = true;
+                    }
+                }
+
+                //  txtrelation.Value = drpatientinfo["RELATION"].ToString();
+
+
+                lblpreqno.Text = drpatientinfo["refno"].ToString();
+                //SexTB.Text = drpatientinfo["pr_sex"].ToString();
+
+                if (ddlsex.Items.FindByText(drpatientinfo["pr_sex"].ToString()) != null)
+                {
+                    ddlsex.Items.FindByText(drpatientinfo["pr_sex"].ToString()).Selected = true;
+                }
+                Txtpoltype.Text = drpatientinfo["pr_poltype"].ToString();
+                //Second Page
+                txtIPOPNO.Text = drpatientinfo["IP_OPNO"].ToString();
+                txtailment.Value = drpatientinfo["ADAILMENT"].ToString();
+                txtdofpail.Value = drpatientinfo["DURADALIMENT"].ToString();
+                txtehistory.Value = drpatientinfo["EARHISOFAILMENT"].ToString();
+                txtcfinding.Value = drpatientinfo["RELAVENTCLINFIND"].ToString();
+                pay = drpatientinfo["ANYPREDIS"].ToString();
+                Session["TPACODE"] = drpatientinfo["TPACODE"].ToString();
+
+                if (Application["AllInsuranceCompany"] == null)
+                {
+                    Application["AllInsuranceCompany"] = Helper.GetALLInsuranceCompany();
+                }
+                DataTable dt = (DataTable)Application["AllInsuranceCompany"];
+                DdlInsComp.DataSource = dt;
+                DdlInsComp.DataTextField = dt.Columns[1].ToString();
+                DdlInsComp.DataValueField = dt.Columns[0].ToString();
+                DdlInsComp.DataBind();
+                DdlInsComp.Items.Insert(0, "Select Insurance Comp.");
+                dt.Dispose();
+
+                if (DdlInsComp.Items.FindByValue(drpatientinfo["PR_INSCOMP"].ToString()) != null)
+                {
+                    DdlInsComp.Items.FindByValue(drpatientinfo["PR_INSCOMP"].ToString()).Selected = true;
+                }
+
+                char[] ch = new char[] { '-' };
+                string[] temArr = drpatientinfo["ANYPREDIS"].ToString().Split(ch, 2);
+                if (rbPredis.Items.FindByValue(temArr[0].Trim()) != null)
+                {
+                    rbPredis.Items.FindByValue(temArr[0].Trim()).Selected = true;
+                }
+                else
+                {
+                    rbPredis.Items.FindByValue("Not Mentioned").Selected = true;
+                }
+                if (temArr.Length == 2)
+                {
+                    TxtComplication.Text = temArr[1];
+                }
+
+                txtpdiagnosis1.Value = drpatientinfo["PDIAGNOSIS1"].ToString();
+                TxtICD1.Text = drpatientinfo["ICD1"].ToString();
+
+                txtpdiagnosis2.Value = drpatientinfo["PDIAGNOSIS2"].ToString();
+                TxtICD2.Text = drpatientinfo["ICD2"].ToString();
+                txtpdiagnosis3.Value = drpatientinfo["PDIAGNOSIS3"].ToString();
+                TxtICD3.Text = drpatientinfo["ICD3"].ToString();
+                txtpdiagnosis4.Value = drpatientinfo["PDIAGNOSIS4"].ToString();
+                TxtICD4.Text = drpatientinfo["ICD4"].ToString();
+                txtpdiagnosis5.Value = drpatientinfo["PDIAGNOSIS5"].ToString();
+                TxtICD5.Text = drpatientinfo["ICD5"].ToString();
+
+                txtinvest.Value = drpatientinfo["INVESTIGATION"].ToString();
+                TxtCPT1.Text = drpatientinfo["CPTCODE1"].ToString();
+                txtintensive.Value = drpatientinfo["INTENSIVECARE"].ToString();
+                TxtCPT2.Text = drpatientinfo["CPTCODE2"].ToString();
+                txtmedical.Value = drpatientinfo["MEDICALMANGEMENT"].ToString();
+                TxtCPT3.Text = drpatientinfo["CPTCODE3"].ToString();
+                txtsmanage.Value = drpatientinfo["SURGICALMANAGEMENT"].ToString();
+                TxtCPT4.Text = drpatientinfo["CPTCODE4"].ToString();
+                txtprothers.Value = drpatientinfo["PROPOSEDOTHERS"].ToString();
+                TxtCPT5.Text = drpatientinfo["CPTCODE5"].ToString();
+
+
+                txtbp.Value = drpatientinfo["BP"].ToString();
+                txtcvs.Value = drpatientinfo["CSV"].ToString();
+                txtrs.Value = drpatientinfo["RS"].ToString();
+                txtpa.Value = drpatientinfo["PA"].ToString();
+
+
+                temArr = drpatientinfo["HYPERTENSION"].ToString().Split(ch, 2);
+
+                if (rbHT.Items.FindByValue(temArr[0].Trim()) != null)
+                {
+                    rbHT.Items.FindByValue(temArr[0].Trim()).Selected = true;
+                }
+                else
+                {
+                    rbHT.Items.FindByValue("Not Mentioned").Selected = true;
+                }
+                if (temArr.Length == 2)
+                {
+                    txthyper.Value = temArr[1];
+                }
+                else
+                {
+                    txthyper.Value = drpatientinfo["HYPERTENSION"].ToString();
+                }
+
+                temArr = drpatientinfo["DIABETICS"].ToString().Split(ch, 2);
+                if (rbDiabetic.Items.FindByValue(temArr[0].Trim()) != null)
+                {
+                    rbDiabetic.Items.FindByValue(temArr[0].Trim()).Selected = true;
+                }
+                else
+                {
+                    rbDiabetic.Items.FindByValue("Not Mentioned").Selected = true;
+                }
+                if (temArr.Length == 2)
+                {
+                    txtdiabet.Value = temArr[1];
+                }
+                else
+                {
+                    txtdiabet.Value = drpatientinfo["DIABETICS"].ToString();
+                }
+
+                temArr = drpatientinfo["HEARTDISEASE"].ToString().Split(ch, 2);
+                if (rbHeart.Items.FindByValue(temArr[0].Trim()) != null)
+                {
+                    rbHeart.Items.FindByValue(temArr[0].Trim()).Selected = true;
+                }
+                else
+                {
+                    rbHeart.Items.FindByValue("Not Mentioned").Selected = true;
+                }
+                if (temArr.Length == 2)
+                {
+                    txtheart.Value = temArr[1];
+                }
+                else
+                {
+                    txtheart.Value = drpatientinfo["HEARTDISEASE"].ToString();
+                }
+
+                temArr = drpatientinfo["COPD"].ToString().Split(ch, 2);
+                if (rbCOPD.Items.FindByValue(temArr[0].Trim()) != null)
+                {
+                    rbCOPD.Items.FindByValue(temArr[0].Trim()).Selected = true;
+                }
+                else
+                {
+                    rbCOPD.Items.FindByValue("Not Mentioned").Selected = true;
+                }
+                if (temArr.Length == 2)
+                {
+                    txtcopd.Value = temArr[1];
+                }
+                else
+                {
+                    txtcopd.Value = drpatientinfo["COPD"].ToString();
+                }
+
+                temArr = drpatientinfo["ASTHMA"].ToString().Split(ch, 2);
+                if (rbAsthama.Items.FindByValue(temArr[0].Trim()) != null)
+                {
+                    rbAsthama.Items.FindByValue(temArr[0].Trim()).Selected = true;
+                }
+                else
+                {
+                    rbAsthama.Items.FindByValue("Not Mentioned").Selected = true;
+                }
+                if (temArr.Length == 2)
+                {
+                    txtasthma.Value = temArr[1];
+                }
+                else
+                {
+                    txtasthma.Value = drpatientinfo["ASTHMA"].ToString();
+                }
+                temArr = drpatientinfo["STD"].ToString().Split(ch, 2);
+                if (rbSTD.Items.FindByValue(temArr[0].Trim()) != null)
+                {
+                    rbSTD.Items.FindByValue(temArr[0].Trim()).Selected = true;
+                }
+                else
+                {
+                    rbSTD.Items.FindByValue("Not Mentioned").Selected = true;
+                }
+                if (temArr.Length == 2)
+                {
+                    txtstd.Value = temArr[1];
+                }
+
+                temArr = drpatientinfo["PREOTHERS"].ToString().Split(ch, 2);
+                if (rbDiseases.Items.FindByValue(temArr[0].Trim()) != null)
+                {
+                    rbDiseases.Items.FindByValue(temArr[0].Trim()).Selected = true;
+                }
+                else
+                {
+                    rbDiseases.Items.FindByValue("Not Mentioned").Selected = true;
+                }
+                if (temArr.Length == 2)
+                {
+                    TextPreExistingOthers.Value = temArr[1];
+                }
+
+
+                txtinjuri.Value = drpatientinfo["CAUSEOFINJURY"].ToString();
+                txtinjurydate.Value = drpatientinfo["DATEOFINJURY"].ToString();
+                fir = drpatientinfo["FIR"].ToString();
+                if (fir == "YES")
+                {
+                    radfiry.Checked = true;
+                    radfirn.Checked = false;
+                }
+                else
+                {
+                    radfiry.Checked = false;
+                    radfirn.Checked = true;
+                }
+
+                drug = drpatientinfo["ALCOHOL_DRUGS"].ToString();
+
+
+                temArr = drug.Split(ch, 2);
+                if (RbDrug.Items.FindByValue(temArr[0].Trim()) != null)
+                {
+                    RbDrug.Items.FindByValue(temArr[0].Trim()).Selected = true;
+                }
+                else
+                {
+                    RbDrug.Items.FindByValue("NO").Selected = true;
+                }
+                if (temArr.Length == 2)
+                {
+                    txtAlcoholDrug.Text = temArr[1];
+                }
+
+                if (drpatientinfo["pr_sex"].ToString().ToLower().Equals("male"))
+                {
+                    // TRMaternity.Visible = false;
+                    ScriptManager.RegisterStartupScript(this, this.GetType(), "myscript", "hidecell();hidepre();hideAll();document.getElementById('TRMaternity').style.display = 'none';", true);
+                }
+                else
+                {
+                    ScriptManager.RegisterStartupScript(this, this.GetType(), "myscript", "hidecell();hidepre();hideAll();", true);
+                    txtg.Value = drpatientinfo["G"].ToString();
+                    txtp.Value = drpatientinfo["P"].ToString();
+                    txtl.Value = drpatientinfo["L"].ToString();
+                    txta.Value = drpatientinfo["A"].ToString();
+                    txtlmp.Value = drpatientinfo["LMP"].ToString();
+                    txtedd.Value = drpatientinfo["EDD"].ToString();
+                    ddlexpected.SelectedItem.Text = drpatientinfo["EXPECTED"].ToString();
+                }
+
+                //Third Page
+
+                //txtadate.Value = drpatientinfo["adate"].ToString();
+                string admdate = drpatientinfo["ADATE"].ToString().Trim();
+                string[] adate = admdate.Split(' ');
+                txtadate.Value = adate[0];
+                if (adate.Length > 2)
+                {
+                    if (ddlampm.Items.FindByText(adate[2]) != null)
+                    {
+                        ddlampm.Items.FindByText(adate[2]).Selected = true;
+                    }
+                    string[] time = adate[1].Split(':');
+                    if (ddlhour.Items.FindByText(time[0]) != null)
+                    {
+                        ddlhour.Items.FindByText(time[0]).Selected = true;
+                    }
+                    TxtMin.Text = time[1];
+                }
+
+                txtddate.Value = drpatientinfo["ddate"].ToString();
+                txtdurstay.Value = drpatientinfo["durstay"].ToString();
+                txtrtype.Value = drpatientinfo["roomtype"].ToString();
+                txtmedicine.Value = drpatientinfo["medicine"].ToString();
+                txtexpen.Value = drpatientinfo["serexpencies"].ToString();
+                txtdoctor.Value = drpatientinfo["treatdoctor"].ToString();
+                txtdphone.Value = drpatientinfo["docphnno"].ToString();
+                txtdfee.Value = drpatientinfo["docfees"].ToString();
+                txticharge.Value = drpatientinfo["invcharges"].ToString();
+                txttcost.Value = drpatientinfo["treatmentcost"].ToString();
+                rupeesinwordsTB.Text = drpatientinfo["TCInwords"].ToString();
+                txtrrent.Value = drpatientinfo["ROOMRENT"].ToString();
+                txtothers.Value = drpatientinfo["othershosp"].ToString();
+                txtcasheet.Value = drpatientinfo["CASESHEET"].ToString();
+                txttcost.Value = drpatientinfo["TREATMENTCOST"].ToString();
+                //  rupeesinwordsTB.Text = drpatientinfo["TCInwords"].ToString();
+
+
+                ViewState["Treatcost"] = drpatientinfo["TREATMENTCOST"].ToString();
+                ViewState["Totalappamnt"] = drpatientinfo["TOTALAPPAMOUNT"].ToString();
+
+
+                ddltpa.Items.Insert(0, drpatientinfo["pr_tpa"].ToString());
+                ddltpa.Items[0].Value = drpatientinfo["TPACODE"].ToString();
+                Session["PRTPACODE"] = drpatientinfo["TPACODE"].ToString();
+                txtregno.Value = drpatientinfo["PATIENTID"].ToString();
+                fillZone();
+
+                if (DDLtpaZone.Items.FindByText(drpatientinfo["TPAZONE"].ToString()) != null)
+                {
+                    DDLtpaZone.Items.FindByText(drpatientinfo["TPAZONE"].ToString()).Selected = true;
+                }
+                //
+
+                if ((drpatientinfo["PACKAGE_PRO"].ToString().Length > 3) && (drpatientinfo["PACKAGE_RATE"].ToString().Length > 1))
+                {
+                    TxtPackage.Text = drpatientinfo["PACKAGE_PRO"].ToString();
+
+                    DdlPackageRate1.Items.Insert(0, "Select");
+                    DdlPackageRate1.Items[0].Value = "Select";
+
+                    DdlPackageRate1.Items.Insert(1, drpatientinfo["PACKAGE_RATE"].ToString());
+                    DdlPackageRate1.Items[1].Value = drpatientinfo["PACKAGE_RATE"].ToString();
+                    DdlPackageRate1.Items[1].Selected = true;
+
+                    TxtHidRebind.Value = drpatientinfo["PACKAGE_RATE"].ToString();
+                    TxtSelrate.Value = drpatientinfo["PACKAGE_RATE"].ToString();
+
+                }
+
+                TxtImplantName.Text = drpatientinfo["IMPLANTNAME"].ToString();
+                string tpacode = drpatientinfo["TPACODE"].ToString();
+
+                if ((tpacode.Contains("CGHS")) || (tpacode.Contains("ECHS")))
+                {
+                    TxtCGHSValid.Text = drpatientinfo["TOKEN_VAL"].ToString();
+                    ViewState["historyid"] = drpatientinfo["HIST_TABLE_SIZE"].ToString().Trim();
+
+                    query = "SELECT HIGH_ENTITLEMENT,MEM_CONSENT,CONSENT_REASON FROM CGHS_PREAUTH_VALID WHERE REFNO='" + refNo + "' AND HID='" + Convert.ToString(ViewState["historyid"]) + "'";
+
+                    adpt = new OracleDataAdapter(query, conn);
+                    PatDt = new DataTable();
+                    adpt.Fill(PatDt);
+                    if (PatDt.Rows.Count > 0)
+                    {
+                        drpatientinfo = PatDt.Rows[0];
+                        if (drpatientinfo["HIGH_ENTITLEMENT"].ToString().Length > 1)
+                        {
+                            ViewState["High_entitle"] = drpatientinfo["HIGH_ENTITLEMENT"].ToString();
+                            ViewState["mem_consent"] = drpatientinfo["MEM_CONSENT"].ToString();
+                            ViewState["con_reason"] = drpatientinfo["CONSENT_REASON"].ToString();
+                        }
+
+                    }
+
+                }
+                else
+                {
+                    LblCGHSValid.Visible = false;
+                    TxtCGHSValid.Visible = false;
+                }
+
+
+
+                ListItem[] hospstatus = Helper.GetHospitalStatus();
+                ddlreqtype.Items.Add(new ListItem("Select Status", "0"));
+
+                if ((preauthstatus == "APPROVED") || (preauthstatus == "ENHANCED") || (preauthstatus == "ENHANCE") || (preauthstatus == "RECOMMENDED") || (preauthstatus == "ACKNOWLEDGED") || (preauthstatus == "NO COMMENT"))
+                {
+                    foreach (ListItem item in hospstatus)
+                    {
+                        if (item.Value.Equals("4"))
+                        {
+                            ddlreqtype.Items.Add(item);
+                        }
+                    }
+                }
+                else if (((preauthstatus == "DENIED") && (tparesponse.Length > 3)) || (preauthstatus == "RECONSIDER") || (preauthstatus == "NOT ENTITLED"))
+                {
+                    foreach (ListItem item in hospstatus)
+                    {
+                        if (item.Value.Equals("5"))
+                        {
+                            ddlreqtype.Items.Add(item);
+                        }
+                    }
+                }
+                else if (((preauthstatus == "NEED MORE INFO") && (tparesponse.Length > 3)) || ((preauthstatus == "INFO SUBMITTED") && (tparesponse.Length < 3)))
+                {
+                    foreach (ListItem item in hospstatus)
+                    {
+                        if (item.Value.Equals("3"))
+                        {
+                            ddlreqtype.Items.Add(item);
+                        }
+                    }
+                }
+                else if (preauthstatus == "SUBMITTED")
+                {
+                    foreach (ListItem item in hospstatus)
+                    {
+                        if ((item.Value.Equals("1")) || (item.Value.Equals("2")))
+                        {
+                            ddlreqtype.Items.Add(item);
+                        }
+                    }
+                    ddlreqtype.Items[1].Selected = true;
+                }
+                else if (preauthstatus == "EMERGENCY")
+                {
+                    foreach (ListItem item in hospstatus)
+                    {
+                        if (item.Value.Equals("2"))
+                        {
+                            ddlreqtype.Items.Add(item);
+                        }
+                    }
+                }
+                else if (preauthstatus == "REFERRAL")
+                {
+                    foreach (ListItem item in hospstatus)
+                    {
+                        if ((item.Value.Equals("2")) || (item.Value.Equals("6")))
+                        {
+                            ddlreqtype.Items.Add(item);
+                        }
+                    }
+                }
+                else if ((preauthstatus == "CASHLESS REQUEST") || (preauthstatus == "ACCEPTED") || ((preauthstatus == "NEED MORE INFO") && (tparesponse.Length < 3)) || ((preauthstatus == "INFO SUBMITTED") && (tparesponse.Length > 3)))
+                {
+                    foreach (ListItem item in hospstatus)
+                    {
+                        if ((item.Value.Equals("7")) || (item.Value.Equals("8")) || (item.Value.Equals("9")))
+                        {
+                            ddlreqtype.Items.Add(item);
+                        }
+                    }
+                }
+                else if ((preauthstatus == "CANCELLED") || (preauthstatus == "DENIED"))
+                {
+                    btnNext.Visible = false;
+                }
+
+                if (ddlreqtype.Items.Count == 2)
+                {
+                    ddlreqtype.Items[1].Selected = true;
+                }
+            }
+            else
+            {
+                Session["msg"] = "Invalid Ref No.";
+                Server.Transfer("HospitalPreauthInbox.aspx", false);
+            }
+        }
+        finally
+        {
+            if (conn.State != ConnectionState.Closed)
+                conn.Close();
+            if (PatDt != null)
+                PatDt.Dispose();
+            if (adpt != null)
+                adpt.Dispose();
+        }
+    }
+
+    protected void btnBack_Click(object sender, EventArgs e)
+    {
+        MultiView1.ActiveViewIndex--;
+    }
+
+    protected void btnNext_Click(object sender, EventArgs e)
+    {
+        MultiView1.ActiveViewIndex++;
+        if (MultiView1.ActiveViewIndex == 1)
+        {
+            UploadDisplay();
+        }
+        else if (MultiView1.ActiveViewIndex == 2)
+        {
+            FillSummary();
+        }
+        rebindPackageRate();
+    }
+
+    protected void btnSend_Click(object sender, EventArgs e)
+    {
+        long result1;
+        bool flag = true;
+        if (txttcost.Value.Trim().Length > 2)
+        {
+            if (!Int64.TryParse(txttcost.Value.Trim(), out result1))
+            {
+                Response.Write("<script>window.alert('Please Enter Treatment Cost In Numbers !!')</script>");
+                flag = false;
+            }
+        }
+        else
+        {
+            if ((ddlreqtype.SelectedValue.Equals("8")) || (ddlreqtype.SelectedValue.Equals("9")))
+            {
+                txttcost.Value = "0";
+            }
+            else
+            {
+                Response.Write("<script>window.alert('Please Enter Treatment Cost !!')</script>");
+                flag = false;
+            }
+        }
+        if (flag)
+        {
+            UpdateDatabase();
+        }
+    }
+
+    protected void MultiView1_ActiveViewChanged(object sender, EventArgs e)
+    {
+
+    }
+
+    protected override void OnPreRender(EventArgs e)
+    {
+        if (MultiView1.ActiveViewIndex == MultiView1.Views.Count - 1)
+        {
+            //FillSummary();
+        }
+
+        btnBack.Visible = MultiView1.ActiveViewIndex > 0;
+        btnNext.Visible = MultiView1.ActiveViewIndex < MultiView1.Views.Count - 1;
+        btnSend.Visible = MultiView1.ActiveViewIndex == MultiView1.Views.Count - 1;
+        base.OnPreRender(e);
+    }
+
+    private void UploadDisplay()
+    {
+        refNo = Convert.ToString(Request.QueryString["refno"]);
+        string userid = Session["userid"].ToString();
+
+        string selectQuery = "select * from browser where refNo  = '" + refNo + "'";
+
+        OracleCommand selectCmd = new OracleCommand(selectQuery, conn);
+        OracleDataReader dataReader = null;
+        try
+        {
+            conn.Open();
+            dataReader = selectCmd.ExecuteReader();
+            dataReader.Read();
+            if (dataReader.HasRows)
+            {
+                HtmlInputFile[] FileControlsArr = { File1, File2, File3, File4, File5, File6, File7, File8, File9, File10, File11, File12, File13, File14, File15, File16, File17, File18, File19, File20 };
+                HtmlInputText[] FileRemarksArr ={ txtremark1, txtremark2, txtremark3, txtremark4, txtremark5, txtremark6, txtremark7, txtremark8, txtremark9, txtremark10, txtremark11, txtremark12, txtremark13, txtremark14, txtremark15, txtremark16, txtremark17, txtremark18, txtremark19, txtremark20 };
+
+                for (int i = 0; i < 20; i++)
+                {
+                    if (dataReader[i + 1].ToString().Length > 3)
+                    {
+                        FileControlsArr[i].Disabled = true;
+                        FileRemarksArr[i].Disabled = true;
+                    }
+                }
+            }
+            conn.Close();
+            dataReader.Dispose();
+        }
+
+        finally
+        {
+
+            if (conn.State != ConnectionState.Closed)
+                conn.Close();
+            if (dataReader != null)
+                dataReader.Dispose();
+        }
+    }
+
+    protected void FillUploadedFilesGridView()
+    {
+        string refNo = Request.QueryString["refno"];
+
+        string tpaQuery = "select * from browser where refno ='" + refNo + "'";
+
+        OracleCommand Cmd = new OracleCommand(tpaQuery, conn);
+        conn.Open();
+        OracleDataReader Odr = Cmd.ExecuteReader();
+        if (Odr.Read())
+        {
+            DataTable gridDt = new DataTable();
+            gridDt.Columns.Add("uploadedfiles");
+            gridDt.Columns.Add("remarks");
+
+            string[] FileUpload = new string[20];
+            string[] remarksArr = new string[20];
+
+            for (int i = 1; i < 21; i++)
+            {
+                string buff = Odr[i].ToString();
+                int last = buff.LastIndexOf(@"\");
+                int length = buff.Length;
+                FileUpload[i - 1] = buff.Substring(last + 1, (length - last) - 1);
+            }
+            for (int i = 21; i <= 40; i++)
+            {
+                remarksArr[i - 21] = Odr[i].ToString();
+            }
+            for (int i = 0; i < FileUpload.Length; i++)
+            {
+                if (!((FileUpload[i] == null) || (FileUpload[i] == "")))
+                {
+                    string[] tempArr =  { FileUpload[i], remarksArr[i] };
+                    gridDt.LoadDataRow(tempArr, true);
+                }
+            }
+            GridViewShowUploadedFiles.DataSource = gridDt;
+            GridViewShowUploadedFiles.DataBind();
+        }
+        conn.Close();
+        Odr.Dispose();
+
+    }
+
+    protected void FillSummaryFilesGridView()
+    {
+        string refNo = Request.QueryString["refno"];
+        DataTable gridDt = new DataTable();
+        gridDt.Columns.Add("uploadedfiles");
+        gridDt.Columns.Add("remarks");
+
+        string tpaQuery = "select * from browser where refNo ='" + refNo + "'";
+
+        OracleCommand Cmd = new OracleCommand(tpaQuery, conn);
+        conn.Open();
+        OracleDataReader Odr = Cmd.ExecuteReader();
+        Odr.Read();
+
+        string[] FileUpload = new string[20];
+        string[] remarksArr = new string[20];
+
+        for (int i = 1; i < 21; i++)
+        {
+            string buff = Odr[i].ToString();
+            int last = buff.LastIndexOf(@"\");
+            int length = buff.Length;
+            FileUpload[i - 1] = buff.Substring(last + 1, (length - last) - 1);
+        }
+        for (int i = 21; i <= 40; i++)
+        {
+            remarksArr[i - 21] = Odr[i].ToString();
+        }
+        for (int i = 0; i < FileUpload.Length; i++)
+        {
+            if (!((FileUpload[i] == null) || (FileUpload[i] == "")))
+            {
+                string[] tempArr =  { FileUpload[i], remarksArr[i] };
+                gridDt.LoadDataRow(tempArr, true);
+            }
+        }
+        GridView1.DataSource = gridDt;
+        GridView1.DataBind();
+
+        conn.Close();
+        Odr.Dispose();
+
+    }
+
+    private void InfoInsert()
+    {
+        string fileNameToDispaly = "";
+        MessageLBL.Text = "";
+        string SaveLocationDir = ConfigurationManager.AppSettings["PreAuthFilesLocation"] + "\\";
+        int count = 0;
+        HtmlInputFile[] FileControlsArr = { File1, File2, File3, File4, File5, File6, File7, File8, File9, File10, File11, File12, File13, File14, File15, File16, File17, File18, File19, File20 };
+
+        string fileQuery = "";
+        string[] fnArr = new string[20];
+        if (ViewState["fileArray"] != null)
+        {
+            fnArr = (string[])ViewState["fileArray"];
+        }
+        if (ViewState["fileQuery"] != null)
+        {
+            if (Convert.ToString(ViewState["fileQuery"]).Length > 3)
+            {
+                fileQuery = Convert.ToString(ViewState["fileQuery"]) + ",";
+            }
+        }
+
+        try
+        {
+            for (int i = 0; i < 20; i++)
+            {
+                if (fnArr[i] == null)
+                {
+                    fnArr[i] = "";
+                }
+            }
+
+            for (int i = 0; i < 20; i++)
+            {
+                if (!FileControlsArr[i].Disabled)
+                {
+                    if (FileControlsArr[i].PostedFile.FileName.Length > 0)
+                    {
+                        fileNameToDispaly = System.IO.Path.GetFileName(FileControlsArr[i].PostedFile.FileName);
+                        if ((FileControlsArr[i].PostedFile.ContentLength < UploadFileMaxSize))
+                        {
+                            string message = System.IO.Path.GetFileName(FileControlsArr[i].PostedFile.FileName);
+                            if (message.Contains("&"))
+                            {
+                                message = message.Replace("&", "_");
+                            }
+                            if (message.Contains("'"))
+                            {
+                                message = message.Replace("'", "_");
+                            }
+                            int last = message.LastIndexOf(@"\");
+                            int length = message.Length;
+                            string localPath = message.Substring(last + 1, (length - last) - 1);
+                            if (localPath.Contains("&"))
+                            {
+                                localPath = localPath.Replace("&", "_");
+                            }
+                            string SaveLocation = SaveLocationDir + refNo + "_" + localPath;
+                            try
+                            {
+                                FileControlsArr[i].PostedFile.SaveAs(SaveLocation);
+                                count++;
+                                fnArr[i] = refNo + "_" + localPath;
+                            }
+                            catch (System.Exception ex)
+                            {
+                                //Response.Write("Error: " + ex.Message);
+                                MessageLBL.Text = "File Cannot be Uploaded ... Please Re-Try !!";
+                            }
+                        }
+                        else
+                        {
+                            MessageLBL.Text = "Size of  '" + fileNameToDispaly + "' is more than 4MB ... Cannot be uploaded";
+                        }
+                    }
+                }
+            }
+
+            HtmlInputControl[] fileremarks ={ txtremark1, txtremark2, txtremark3, txtremark4, txtremark5, txtremark6, txtremark7, txtremark8, txtremark9, txtremark10, txtremark11, txtremark12, txtremark13, txtremark14, txtremark15, txtremark16, txtremark17, txtremark18, txtremark19, txtremark20 };
+            string checkQuery = "select * from browser where refNo=:vrefNo";
+
+            OracleCommand cmd = new OracleCommand(checkQuery, conn);
+            cmd.Parameters.AddWithValue("@vrefNo", refNo);
+            OracleDataAdapter adpt = new OracleDataAdapter(cmd);
+            DataTable filedt = new DataTable();
+            adpt.Fill(filedt);
+
+            if (filedt.Rows.Count > 0)
+            {
+                DataRow filerow = filedt.Rows[0];
+
+                string updateQuery = "Update browser set ";
+                string filerem = "";
+
+                for (int i = 1; i <= 20; i++)
+                {
+                    if ((filerow[i].ToString().Length < 3) && (fnArr[i - 1].ToString().Length > 3))
+                    {
+                        filerem = fileremarks[i - 1].Value.Trim();
+                        if (filerem.Contains("'"))
+                        {
+                            filerem = filerem.Replace("'", " ");
+                        }
+                        fileQuery += filedt.Columns[i].ColumnName + "='" + fnArr[i - 1].ToString() + "'," + filedt.Columns[i + 20].ColumnName + "='" + filerem + "',";
+                        updateQuery += filedt.Columns[i].ColumnName + "=:files," + filedt.Columns[i + 20].ColumnName + "=:remarks,";
+                    }
+                }
+
+                updateQuery = updateQuery.TrimEnd(',');
+                updateQuery += " where refNo =:refno";
+
+                fileQuery = fileQuery.TrimEnd(',');
+
+                cmd = new OracleCommand(updateQuery, conn);
+                for (int i = 1; i <= 20; i++)
+                {
+                    if ((filerow[i].ToString().Length < 3) && (fnArr[i - 1].ToString().Length > 3))
+                    {
+                        cmd.Parameters.AddWithValue("@files", fnArr[i - 1].ToString());
+                        cmd.Parameters.AddWithValue("@remarks", fileremarks[i - 1].Value.Trim());
+                    }
+                }
+                cmd.Parameters.AddWithValue("@refno", refNo);
+
+                conn.Open();
+                cmd.ExecuteNonQuery();
+                conn.Close();
+                filedt.Dispose();
+
+                //for Postpreauth
+                //ViewState["fileQuery"] = fileQuery + "where refNo  ='" + refNo.ToString() + "'";
+
+                ViewState["fileQuery"] = fileQuery;
+                ViewState["fileArray"] = fnArr;
+
+                lbl4no.Text = count + " Files have been Uploaded";
+                UploadDisplay();
+
+            }
+        }
+        catch (Exception ex)
+        {
+            ScriptManager.RegisterStartupScript(this, this.GetType(), "myscript", "alert('Files Cannot be Uploaded... !!');", true);
+        }
+        finally
+        {
+            if (conn.State != ConnectionState.Closed)
+            {
+                conn.Close();
+            }
+        }
+    }
+
+    private void FillSummary()
+    {
+
+        lblConfirmPName.Text = txtpname.Value;
+        lblConfirmAge.Text = txtage.Value;
+        lblConfirmCorporate.Text = txtcorporate.Value;
+        //lblConfirmSex.Text = SexTB.Text;
+        lblConfirmSex.Text = ddlsex.SelectedItem.Text;
+
+        lblConfirmCID.Text = txtcid.Value;
+        lblConfirmEmpName.Text = txtempname.Value;
+        lblConfirmTPA.Text = ddltpa.SelectedItem.Text;
+        lblConfirmTPAID.Text = txttpaid.Value;
+        //lblConfirmRelation.Text = txtrelation.Value;
+
+        if (DdlRelation.SelectedIndex > 0)
+        {
+            lblConfirmRelation.Text = DdlRelation.SelectedItem.Text;
+        }
+        else
+        {
+            lblConfirmRelation.Text = Convert.ToString(ViewState["relation"]);
+        }
+        lblConfirmPolNo.Text = txtpolno.Value;
+        lblConfirmPReqNo.Text = refNo.ToString();
+        lblConfirmRegistrationNo.Text = txtregno.Value;
+
+
+        if (DdlInsComp.SelectedIndex > 0)
+        {
+            LblInscompname.Text = DdlInsComp.SelectedItem.Text;
+        }
+        lblConfirmMail.Text = txtmail.Value;
+        lblConfirmMobile.Text = txtmobile.Value;
+        lblconfIpopno.Text = txtIPOPNO.Text;
+        lblConfirmAddr.Text = txtaddr.Value;
+        lblConfirmAail.Text = txtailment.Value;
+        lblConfirmBP.Text = txtbp.Value;
+        lblConfirmDurPAil.Text = txtdofpail.Value;
+        lblConfirmCSV.Text = txtcvs.Value;
+        lblConfirmEHPail.Text = txtehistory.Value;
+        lblConfirmPA.Text = txtpa.Value;
+        lblConfirmRCF.Text = txtcfinding.Value;
+        lblConfirmRS.Text = txtrs.Value;
+        lblConfirmProDiag1.Text = txtpdiagnosis1.Value;
+
+        //pre existing--coplication
+
+        string tempval = rbPredis.SelectedValue + "-" + TxtComplication.Text.Trim();
+        char[] ch = new char[] { '-' };
+        lblConfirmCompPreDisease.Text = tempval.Trim(ch);
+
+
+        lblConfirmProDiag2.Text = txtpdiagnosis2.Value;
+        lblConfirmProDiag3.Text = txtpdiagnosis3.Value;
+        lblConfirmProDiag4.Text = txtpdiagnosis4.Value;
+        lblConfirmProDiag5.Text = txtpdiagnosis5.Value;
+
+        lblConfirmICD1.Text = TxtICD1.Text.Trim();
+        lblConfirmICD2.Text = TxtICD2.Text.Trim();
+        lblConfirmICD3.Text = TxtICD3.Text.Trim();
+        lblConfirmICD4.Text = TxtICD4.Text.Trim();
+        lblConfirmICD5.Text = TxtICD5.Text.Trim();
+
+        lblConfirmInvestigation.Text = txtinvest.Value;
+        lblConfirmIntensive.Text = txtintensive.Value;
+        lblConfirmMedical.Text = txtmedical.Value;
+        lblConfirmSurgical.Text = txtsmanage.Value;
+        lblConfirmOthers1.Text = txtprothers.Value;
+
+
+        lblConfirmCPT1.Text = TxtCPT1.Text.Trim();
+        lblConfirmCPT2.Text = TxtCPT2.Text.Trim();
+        lblConfirmCPT3.Text = TxtCPT3.Text.Trim();
+        lblConfirmCPT4.Text = TxtCPT4.Text.Trim();
+        lblConfirmCPT5.Text = TxtCPT5.Text.Trim();
+
+
+        tempval = rbHT.SelectedValue + "-" + txthyper.Value;
+        lblConfirmHyper.Text = tempval.Trim(ch);
+        tempval = rbDiabetic.SelectedValue + "-" + txtdiabet.Value;
+        lblConfirmDiabetes.Text = tempval.Trim(ch);
+        tempval = rbHeart.SelectedValue + "-" + txtheart.Value;
+        lblConfirmHeartDisease.Text = tempval.Trim(ch);
+        tempval = rbCOPD.SelectedValue + "-" + txtcopd.Value;
+        lblConfirmCOPD.Text = tempval.Trim(ch);
+        tempval = rbAsthama.SelectedValue + "-" + txtasthma.Value;
+        lblConfirmAsthma.Text = tempval.Trim(ch);
+        tempval = rbSTD.SelectedValue + "-" + txtstd.Value;
+        lblConfirmSTD.Text = tempval.Trim(ch);
+        tempval = rbDiseases.SelectedValue + "-" + TextPreExistingOthers.Value;
+        lblConfirmOthers.Text = tempval.Trim(ch);
+
+
+        lblConfirmADate.Text = "";
+        lblConfirmDDate.Text = "";
+        lblConfirmDoctor.Text = txtdoctor.Value;
+        lblConfirmRegistrationNo.Text = txtregno.Value;
+        lblConfirmDPhone.Text = txtdphone.Value;
+        lblConfirmRequestType.Text = ddlreqtype.SelectedItem.Text;
+
+        lblConfirmRType.Text = txtrtype.Value;
+        lblConfirmRRent.Text = txtrrent.Value;
+        lblConfirmDFee.Text = txtdfee.Value;
+        lblConfirmICharge.Text = txticharge.Value;
+        lblConfirmMedicine.Text = txtmedicine.Value;
+        lblConfirmSurgicalExpen.Text = txtexpen.Value;
+        lblConfirmOthersExpense.Text = txtothers.Value;
+        lblConfirmTCost.Text = txttcost.Value;
+        lblConfirmCaseSheet.Text = txtcasheet.Value;
+        lblConfirmCInWords.Text = rupeesinwordsTB.Text;
+
+        if (ddlsex.SelectedItem.Text.Trim().ToLower().Equals("male"))
+        {
+            TABLEConfirmMaternity.Visible = false;
+        }
+        else
+        {
+            LBLMaternityA.Text = txta.Value;
+            LBLMaternityG.Text = txtg.Value;
+            LBLMaternityP.Text = txtp.Value;
+            LBLMaternityL.Text = txtl.Value;
+            LBLMaternityLMP.Text = txtlmp.Value;
+            LBLMaternityEDD.Text = txtedd.Value;
+        }
+
+        LBLMaternityExpected.Text = ddlexpected.SelectedItem.Text;
+
+        LBLConfirmCauseOfInjury.Text = txtinjuri.Value;
+        LBLConfirmDateOfAccident.Text = txtinjurydate.Value;
+        LBLConfirmFIR.Text = "";
+        LBLConfirmAlcoholDrug.Text = "";
+        string addate = "";
+        if (txtadate.Value.Trim().Length > 5)
+        {
+            addate = txtadate.Value.Trim() + " " + ddlhour.SelectedValue + ":" + TxtMin.Text.Trim() + " " + ddlampm.SelectedItem.Text;
+        }
+        lblConfirmADate.Text = addate;
+        lblConfirmDDate.Text = txtddate.Value;
+
+        //lblConfirmCompPreDisease.Text = (radwethy.Checked) ? "YES" : "NO";
+        //LBLConfirmAlcoholDrug.Text = (raddrugy.Checked) ? "YES" : "NO";
+        tempval = RbDrug.SelectedValue + "-" + txtAlcoholDrug.Text;
+        LBLConfirmAlcoholDrug.Text = tempval.Trim(ch);
+
+        LBLConfirmFIR.Text = (radfiry.Checked) ? "YES" : "NO";
+        lblConfirmDurStay.Text = txtdurstay.Value;
+
+        if ((TxtPackage.Text.Trim().Length > 3) && (DdlPackageRate1.SelectedIndex > 0))
+        {
+            lblPackageRate.Text = TxtPackage.Text.Trim() + " :" + DdlPackageRate1.SelectedItem.Text;
+        }
+
+        lblImplantName.Text = TxtImplantName.Text.Trim();
+        lblConfirmPolType.Text = Txtpoltype.Text.Trim();
+        string tpa = ddltpa.SelectedItem.Text;
+        if ((tpa.Contains("CGHS")) || (tpa.Contains("ECHS")))
+        {
+            LblCGHSToken.Text = TxtCGHSValid.Text.Trim();
+
+            if (tpa.Contains("CGHS"))
+            {
+                LblTpaIDH.Text = "Patient CGHS ID";
+            }
+            else
+            {
+                LblTpaIDH.Text = "Patient ECHS ID";
+            }
+        }
+        else
+        {
+            LblTpaIDH.Text = "Patient TPA ID";
+            LblCGHSToken.Visible = false;
+
+        }
+
+        FillSummaryFilesGridView();
+    }
+
+    protected void imgbtnupload4_Click(object sender, ImageClickEventArgs e)
+    {
+        InfoInsert();
+    }
+
+    protected void UpdateDatabase()
+    {
+        OracleTransaction txn = null;
+        try
+        {
+            refNo = Request.QueryString["refno"].ToString().Trim();
+            string pay = lblConfirmCompPreDisease.Text.Trim();
+            string fir = ""; string drug = "";
+
+            if (radfiry.Checked)
+            {
+                fir = "YES";
+            }
+            else
+            {
+                fir = "NO";
+            }
+
+            drug = LBLConfirmAlcoholDrug.Text;
+
+            if (ddltpa.SelectedItem.ToString() == "--Select T.P.A--")
+            {
+                Response.Write("<script>window.alert('Please Select TPA')</script>");
+            }
+            else if (ddlreqtype.SelectedIndex < 1)
+            {
+                Response.Write("<script>window.alert('Please Select Response Status')</script>");
+            }
+            else
+            {
+
+                string dt = System.DateTime.Now.ToString();
+                string requestDT = System.DateTime.Now.ToString();
+                OracleCommand cmdupdate = new OracleCommand("Insert_Preauth_Re_Request", conn);
+                cmdupdate.CommandType = CommandType.StoredProcedure;
+
+
+                cmdupdate.Parameters.AddWithValue("@vREFNo", refNo);
+                cmdupdate.Parameters.AddWithValue("@vPR_NAME", txtpname.Value.Trim());
+                cmdupdate.Parameters.AddWithValue("@vPR_AGE", txtage.Value.Trim());
+                // cmdupdate.Parameters.AddWithValue("@vPR_SEX", Convert.ToString(SexTB.Text));
+                cmdupdate.Parameters.AddWithValue("@vPR_SEX", Convert.ToString(ddlsex.SelectedItem.Text));
+                cmdupdate.Parameters.AddWithValue("@vPR_CORP", Convert.ToString(txtcorporate.Value));
+                cmdupdate.Parameters.AddWithValue("@vPR_CORPID", txtcid.Value.Trim());
+                cmdupdate.Parameters.AddWithValue("@vPR_TPA", Convert.ToString(ddltpa.SelectedItem));
+                cmdupdate.Parameters.AddWithValue("@vPR_TPAID", txttpaid.Value.Trim());
+                cmdupdate.Parameters.AddWithValue("@vPR_MOBILE", txtmobile.Value.Trim());
+                cmdupdate.Parameters.AddWithValue("@vPR_POLTYPE", lblConfirmPolType.Text.Trim());
+                cmdupdate.Parameters.AddWithValue("@vPR_POLNO", txtpolno.Value);
+                cmdupdate.Parameters.AddWithValue("@vDATETIME", requestDT.ToString());
+                cmdupdate.Parameters.AddWithValue("@vPR_ADD", txtaddr.Value.Trim());
+                cmdupdate.Parameters.AddWithValue("@vPR_MAILID", txtmail.Value.Trim());
+                cmdupdate.Parameters.AddWithValue("@vEMPLOYEENAME", txtempname.Value.Trim());
+                //cmdupdate.Parameters.AddWithValue("@vRELATION", txtrelation.Value);
+
+                string relation = Convert.ToString(ViewState["relation"]);
+                if (DdlRelation.SelectedIndex > 0)
+                {
+                    relation = DdlRelation.SelectedItem.Value + "|" + DdlRelation.SelectedItem.Text;
+                }
+                cmdupdate.Parameters.AddWithValue("@vRELATION", relation);
+                cmdupdate.Parameters.AddWithValue("@vIP_OPNO", txtIPOPNO.Text.ToString());
+
+                string inscompcode = "";
+                if (DdlInsComp.SelectedIndex > 0)
+                {
+                    inscompcode = DdlInsComp.SelectedValue;
+                }
+                cmdupdate.Parameters.Add("vINSCOMP", inscompcode);
+
+                cmdupdate.Parameters.AddWithValue("@vAdAILMENT", txtailment.Value);
+                cmdupdate.Parameters.AddWithValue("@vDurAdAliment", txtdofpail.Value);
+                cmdupdate.Parameters.AddWithValue("@vEarHisofAilment", txtehistory.Value);
+                cmdupdate.Parameters.AddWithValue("@vRelaventclinfind", txtcfinding.Value);
+                cmdupdate.Parameters.AddWithValue("@vAnyPredis", lblConfirmCompPreDisease.Text);
+                cmdupdate.Parameters.AddWithValue("@vPDIAGNOSIS1", Convert.ToString(txtpdiagnosis1.Value));
+                cmdupdate.Parameters.AddWithValue("@vIcd1", Convert.ToString(TxtICD1.Text.Trim()));
+                cmdupdate.Parameters.AddWithValue("@vPDIAGNOSIS2", Convert.ToString(txtpdiagnosis2.Value));
+                cmdupdate.Parameters.AddWithValue("@vIcd2", Convert.ToString(TxtICD2.Text.Trim()));
+                cmdupdate.Parameters.AddWithValue("@vPDIAGNOSIS3", txtpdiagnosis3.Value);
+                cmdupdate.Parameters.AddWithValue("@vIcd3", Convert.ToString(TxtICD3.Text.Trim()));
+                cmdupdate.Parameters.AddWithValue("@vPDIAGNOSIS4", txtpdiagnosis4.Value);
+                cmdupdate.Parameters.AddWithValue("@vIcd4", Convert.ToString(TxtICD5.Text.Trim()));
+                cmdupdate.Parameters.AddWithValue("@vPDIAGNOSIS5", txtpdiagnosis5.Value);
+                cmdupdate.Parameters.AddWithValue("@vIcd5", Convert.ToString(TxtICD5.Text.Trim()));
+                cmdupdate.Parameters.AddWithValue("@vInvestigation", txtinvest.Value);
+                cmdupdate.Parameters.AddWithValue("@vCptCode1", Convert.ToString(TxtCPT1.Text.Trim()));
+                cmdupdate.Parameters.AddWithValue("@vIntensiveCare", txtintensive.Value);
+                cmdupdate.Parameters.AddWithValue("@vCptCode2", Convert.ToString(TxtCPT2.Text.Trim()));
+                cmdupdate.Parameters.AddWithValue("@vMedicalMangement", txtmedical.Value);
+                cmdupdate.Parameters.AddWithValue("@vCptCode3", Convert.ToString(TxtCPT3.Text.Trim()));
+                cmdupdate.Parameters.AddWithValue("@vSurgicalmanagement", txtsmanage.Value);
+                cmdupdate.Parameters.AddWithValue("@vCPTCode4", Convert.ToString(TxtCPT4.Text.Trim()));
+                cmdupdate.Parameters.AddWithValue("@vProposedOthers", txtprothers.Value);
+                cmdupdate.Parameters.AddWithValue("@vCptCode5", Convert.ToString(TxtCPT5.Text.Trim()));
+                cmdupdate.Parameters.AddWithValue("@vBP", txtbp.Value);
+                cmdupdate.Parameters.AddWithValue("@vCSV", txtcvs.Value);
+                cmdupdate.Parameters.AddWithValue("@vPA", txtpa.Value);
+                cmdupdate.Parameters.AddWithValue("@vRS", txtrs.Value);
+
+
+                cmdupdate.Parameters.AddWithValue("@vHYPERTENSION", lblConfirmHyper.Text);
+                cmdupdate.Parameters.AddWithValue("@vDIABETICS", lblConfirmDiabetes.Text);
+                cmdupdate.Parameters.AddWithValue("@vHEARTDISEASE", lblConfirmHeartDisease.Text);
+                cmdupdate.Parameters.AddWithValue("@vCOPD", lblConfirmCOPD.Text);
+                cmdupdate.Parameters.AddWithValue("@vASTHMA", lblConfirmAsthma.Text);
+                cmdupdate.Parameters.AddWithValue("@vSTD", lblConfirmSTD.Text);
+                cmdupdate.Parameters.AddWithValue("@vPreOTHERS", lblConfirmOthers.Text);
+
+                cmdupdate.Parameters.AddWithValue("@vCauseOFINJURY", txtinjuri.Value);
+                cmdupdate.Parameters.AddWithValue("@vDateOfInjury", txtinjurydate.Value);
+                cmdupdate.Parameters.AddWithValue("@vFIR", fir.ToString());
+                cmdupdate.Parameters.AddWithValue("@vALCOHOL_DRUGS", drug.ToString());
+                cmdupdate.Parameters.AddWithValue("@vG", txtg.Value);
+                cmdupdate.Parameters.AddWithValue("@vP", txtp.Value);
+                cmdupdate.Parameters.AddWithValue("@vL", txtl.Value);
+                cmdupdate.Parameters.AddWithValue("@vA", txta.Value);
+                cmdupdate.Parameters.AddWithValue("@vLMP", txtlmp.Value);
+                cmdupdate.Parameters.AddWithValue("@vEDD", txtedd.Value);
+                cmdupdate.Parameters.AddWithValue("@vEXPECTED", Convert.ToString(ddlexpected.SelectedItem));
+                string addate = "";
+                if (txtadate.Value.Trim().Length > 5)
+                {
+                    addate = txtadate.Value.Trim() + " " + ddlhour.SelectedValue + ":" + TxtMin.Text.Trim() + " " + ddlampm.SelectedItem.Text;
+                }
+
+                cmdupdate.Parameters.AddWithValue("@vADATE", addate);
+                cmdupdate.Parameters.AddWithValue("@vDDATE", txtddate.Value);
+                cmdupdate.Parameters.AddWithValue("@vDURSTAY", txtdurstay.Value);
+                cmdupdate.Parameters.AddWithValue("@vROOMTYPE", txtrtype.Value);
+                cmdupdate.Parameters.AddWithValue("@vROOMRENT", txtrrent.Value);
+                cmdupdate.Parameters.AddWithValue("@vMEDICINE", txtmedicine.Value);
+                cmdupdate.Parameters.AddWithValue("@vSEREXPENCIES", txtexpen.Value);
+                cmdupdate.Parameters.AddWithValue("@vTREATDOCTOR", txtdoctor.Value);
+                cmdupdate.Parameters.AddWithValue("@vDOCPHNNO", txtdphone.Value);
+                cmdupdate.Parameters.AddWithValue("@vREQUESTTYPE", Convert.ToString(ddlreqtype.SelectedItem));
+                cmdupdate.Parameters.AddWithValue("@vDOCFEES", txtdfee.Value);
+                cmdupdate.Parameters.AddWithValue("@vINVCHARGES", txticharge.Value);
+                cmdupdate.Parameters.AddWithValue("@vOTHERS", txtothers.Value);
+                cmdupdate.Parameters.AddWithValue("@vTREATMENTCOST", txttcost.Value);
+                cmdupdate.Parameters.AddWithValue("@vTCINWORDS", rupeesinwordsTB.Text);
+                cmdupdate.Parameters.AddWithValue("@vCASESHEET", txtcasheet.Value);
+                cmdupdate.Parameters.AddWithValue("@vPATIENTID", lblConfirmRegistrationNo.Text);
+
+                string timediff = "";
+                int ap = 0;
+
+                cmdupdate.Parameters.AddWithValue("@vpreauthstatus", Convert.ToString(ddlreqtype.SelectedItem));
+                cmdupdate.Parameters.AddWithValue("@vtparesponse", null);
+                cmdupdate.Parameters.AddWithValue("@vauthorizedtime", null);
+                cmdupdate.Parameters.AddWithValue("@vTIMEDIFF", timediff);
+                cmdupdate.Parameters.AddWithValue("@vAPPAMOUNT", ap);
+                string packageproc = "";
+                string packagerate = "";
+
+                if ((TxtPackage.Text.Trim().Length > 3) && (DdlPackageRate1.SelectedIndex > 0))
+                {
+                    packageproc = TxtPackage.Text.Trim();
+                    packagerate = DdlPackageRate1.SelectedItem.Text;
+                }
+
+                cmdupdate.Parameters.Add("vPACKAGE_PROC", packageproc);
+                cmdupdate.Parameters.Add("vPACKAGE_RATE", packagerate);
+                cmdupdate.Parameters.Add("vIMPLANTNAME", lblImplantName.Text);
+                cmdupdate.Parameters.Add("vTOKEN_VAL", LblCGHSToken.Text);
+                cmdupdate.Parameters.Add("vTPAZONE", DDLtpaZone.SelectedItem.Text);
+                string tpacode = ddltpa.SelectedValue;
+
+                conn.Open();
+                txn = conn.BeginTransaction();
+                cmdupdate.ExecuteNonQuery();
+
+                if ((tpacode.Contains("CGHS")) || (tpacode.Contains("ECHS")))
+                {
+                    string high_entitlement = Convert.ToString(ViewState["High_entitle"]);
+                    string member_consent = Convert.ToString(ViewState["mem_consent"]);
+                    string consent_reason = Convert.ToString(ViewState["con_reason"]);
+                    if (high_entitlement.Length > 1)
+                    {
+                        int hid = Convert.ToInt32(ViewState["historyid"]);
+                        hid = hid + 1;
+                        string cghs_query = "INSERT INTO CGHS_PREAUTH_VALID(REFNO,HID,HIGH_ENTITLEMENT,MEM_CONSENT,CONSENT_REASON) VALUES(:vREFNO,:vHID,:vHIGH_ENTITLEMENT,:vMEM_CONSENT,:vCONSENT_REASON)";
+                        cmdupdate = new OracleCommand(cghs_query, conn);
+                        cmdupdate.Parameters.Add("vREFNO", refNo);
+                        cmdupdate.Parameters.Add("vHID", hid.ToString());
+                        cmdupdate.Parameters.Add("vHIGH_ENTITLEMENT", high_entitlement);
+                        cmdupdate.Parameters.Add("vMEM_CONSENT", member_consent);
+                        cmdupdate.Parameters.Add("vCONSENT_REASON", consent_reason);
+                        cmdupdate.ExecuteNonQuery();
+                    }
+                }
+
+                conn.Close();
+                cmdupdate.Dispose();
+                string msg = "Re-Request/Enhance For  " + lblConfirmPName.Text + " Is Submitted To " + lblConfirmTPA.Text + "";
+                Session.Add("msg", msg);
+
+                bool IntTPA = false;
+                string[] tpaArray = (string[])Helper.GetPPNInt();
+                for (int i = 0; i < tpaArray.Length; i++)
+                {
+                    if (tpacode == tpaArray[i])
+                    {
+                        IntTPA = true;
+                        break;
+                    }
+                }
+                if (IntTPA)
+                {
+                    postPreAuth(requestDT, timediff, pay, fir, drug);
+                }
+                Response.Redirect("HospitalPreauthInbox.aspx");
+
+            }
+        }
+        catch (System.Exception ex)
+        {
+            Response.Write("<script>window.alert('Request could not be submitted. Please check the Information Data !!" + ex.Message + "')</script>");
+        }
+        finally
+        {
+            if (conn.State != ConnectionState.Closed)
+            {
+                conn.Close();
+            }
+        }
+    }
+
+    private void postPreAuth(string requestDT, string timediff, string pay, string fir, string drug)
+    {
+        String progID;
+        com.healthsprint.hsint.WebCOM iweb;
+        StringWriter writer;
+        XmlSerializer ser;
+        string Userid = Session["userid"].ToString();
+        string[] fnArr;
+
+        if (ViewState["fileArray"] != null)
+        {
+            fnArr = (string[])ViewState["fileArray"];
+        }
+        else
+        {
+            fnArr = new string[20];
+
+            for (int i = 0; i < 20; i++)
+            {
+                fnArr[i] = "";
+            }
+        }
+
+        PreAuth pAuth = new PreAuth();
+
+        try
+        {
+            string TPACode = Session["TPACODE"].ToString();
+            pAuth.InstrumentType = "REREQUEST";
+
+            pAuth.REFNO_Var = lblpreqno.Text;
+            pAuth.PR_NAME_Var = txtpname.Value;
+            pAuth.PR_AGE_Var = txtage.Value;
+            // pAuth.PR_SEX_Var = Convert.ToString(SexTB.Text);
+            pAuth.TPAZONE_Var = DDLtpaZone.SelectedItem.Text;
+            pAuth.PR_SEX_Var = Convert.ToString(ddlsex.SelectedItem.Text);
+            pAuth.PR_CORP_Var = Convert.ToString(txtcorporate.Value);
+            pAuth.PR_CORPID_Var = txtcid.Value;
+            pAuth.PR_TPA_Var = Convert.ToString(ddltpa.SelectedItem);
+            pAuth.PR_TPAID_Var = txttpaid.Value;
+            pAuth.PR_MOBILE_Var = txtmobile.Value;
+            pAuth.PR_POLTYPE_Var = Convert.ToString(Txtpoltype.Text.Trim());
+            pAuth.PR_POLNO_Var = txtpolno.Value;
+            pAuth.USERID_Var = Userid;
+            pAuth.DATETIME_Var = requestDT;
+            pAuth.PR_ADD_Var = txtaddr.Value;
+            pAuth.PR_MAILID_Var = lblConfirmMail.Text;
+            pAuth.EMPLOYEENAME_Var = txtempname.Value;
+            string relation = "";
+            if (DdlRelation.SelectedIndex > 0)
+            {
+                relation = DdlRelation.SelectedItem.Value;
+            }
+            pAuth.RELATION_Var = relation;
+            pAuth.TPACODE_Var = TPACode;
+
+            pAuth.PR_CORPID_Var = lblConfirmCID.Text.Trim(); //Newly Added
+            string inscompcode = "";
+            if (DdlInsComp.SelectedIndex > 0)
+            {
+                inscompcode = DdlInsComp.SelectedValue;
+            }
+            pAuth.INSCOMPANY_Var = inscompcode; //Newly Added
+            pAuth.PACKAGENAME_Var = TxtPackage.Text.Trim(); //Newly Added
+            pAuth.PACKAGERATE_Var = TxtSelrate.Value.Trim(); //Newly Added
+            pAuth.IMPLANTNAME_Var = lblImplantName.Text.Trim(); //Newly Added
+            pAuth.TOKEN_VAL_Var = ""; //For CGHS
+            pAuth.HOSPCODE_Var = Convert.ToString(Session["entitycode"]);
+            pAuth.HOSPNAME_Var = Convert.ToString(Session["entityname"]);
+            pAuth.IP_OPNO_Var = txtIPOPNO.Text.ToString();
+            pAuth.ADAILMENT_Var = txtailment.Value;
+            pAuth.DURADALIMENT_Var = txtdofpail.Value;
+            pAuth.EARHISOFAILMENT_Var = txtehistory.Value;
+            pAuth.RELAVENTCLINFIND_Var = txtcfinding.Value;
+            pAuth.ANYPREDIS_Var = pay.ToString();
+            pAuth.PDIAGNOSIS1_Var = Convert.ToString(txtpdiagnosis1.Value);
+            pAuth.ICD1_Var = Convert.ToString(TxtICD1.Text.Trim());
+            pAuth.PDIAGNOSIS2_Var = Convert.ToString(txtpdiagnosis2.Value);
+            pAuth.ICD2_Var = Convert.ToString(TxtICD2.Text.Trim());
+            pAuth.PDIAGNOSIS3_Var = txtpdiagnosis3.Value;
+            pAuth.ICD3_Var = Convert.ToString(TxtICD3.Text.Trim());
+            pAuth.PDIAGNOSIS4_Var = txtpdiagnosis4.Value;
+            pAuth.ICD4_Var = Convert.ToString(TxtICD4.Text.Trim());
+            pAuth.PDIAGNOSIS5_Var = txtpdiagnosis5.Value;
+            pAuth.ICD5_Var = Convert.ToString(TxtICD5.Text.Trim());
+            pAuth.INVESTIGATION_Var = txtinvest.Value;
+
+            pAuth.CPTCODE1_Var = Convert.ToString(TxtCPT1.Text.Trim());
+            pAuth.INTENSIVECARE_Var = txtintensive.Value;
+            pAuth.CPTCODE2_Var = Convert.ToString(TxtCPT2.Text.Trim());
+            pAuth.MEDICALMANGEMENT_Var = Convert.ToString(txtmedical.Value);
+            pAuth.CPTCODE3_Var = Convert.ToString(TxtCPT3.Text.Trim());
+            pAuth.SURGICALMANAGEMENT_Var = txtsmanage.Value;
+            pAuth.CPTCODE4_Var = Convert.ToString(TxtCPT4.Text.Trim());
+            pAuth.PROPOSEDOTHERS_Var = txtprothers.Value;
+            pAuth.CPTCODE5_Var = Convert.ToString(TxtCPT5.Text.Trim());
+            pAuth.BP_Var = txtbp.Value;
+            pAuth.CSV_Var = txtcvs.Value;
+            pAuth.PA_Var = txtpa.Value;
+            pAuth.RS_Var = txtrs.Value;
+
+            pAuth.HYPERTENSION_Var = lblConfirmHyper.Text.Trim();
+            pAuth.DIABETICS_Var = lblConfirmDiabetes.Text.Trim();
+            pAuth.HEARTDISEASE_Var = lblConfirmHeartDisease.Text.Trim();
+            pAuth.COPD_Var = lblConfirmCOPD.Text.Trim();
+            pAuth.ASTHMA_Var = lblConfirmAsthma.Text.Trim();
+            pAuth.STD_Var = lblConfirmSTD.Text.Trim();
+            pAuth.PREOTHERS_Var = lblConfirmOthers.Text.Trim();
+            pAuth.CAUSEOFINJURY_Var = txtinjuri.Value;
+            pAuth.DATEOFINJURY_Var = txtinjurydate.Value;
+            pAuth.FIR_Var = fir.ToString();
+            pAuth.ALCOHOL_DRUGS_Var = drug.ToString();
+            pAuth.G_Var = txtg.Value;
+            pAuth.P_Var = txtp.Value;
+            pAuth.L_Var = txtl.Value;
+            pAuth.A_Var = txta.Value;
+            pAuth.LMP_Var = txtlmp.Value;
+            pAuth.EDD_Var = txtedd.Value;
+            pAuth.EXPECTED_Var = Convert.ToString(ddlexpected.SelectedItem);
+            string addate = "";
+            if (txtadate.Value.Trim().Length > 5)
+            {
+                addate = txtadate.Value.Trim() + " " + ddlhour.SelectedValue + ":" + TxtMin.Text.Trim() + " " + ddlampm.SelectedItem.Text;
+            }
+
+            pAuth.ADATE_Var = addate;
+            pAuth.DDATE_Var = txtddate.Value;
+            pAuth.DURSTAY_Var = txtdurstay.Value;
+            pAuth.ROOMTYPE_Var = txtrtype.Value;
+            pAuth.ROOMRENT_Var = txtrrent.Value;
+            pAuth.MEDICINE_Var = txtmedicine.Value;
+            pAuth.SEREXPENCIES_Var = txtexpen.Value;
+            pAuth.TREATDOCTOR_Var = txtdoctor.Value;
+            pAuth.DOCPHNNO_Var = txtdphone.Value;
+            pAuth.HOSPREQUEST_Var = Convert.ToString(ddlreqtype.SelectedItem);
+            pAuth.DOCFEES_Var = txtdfee.Value;
+            pAuth.INVCHARGES_Var = lblConfirmICharge.Text;
+            pAuth.OTHERS_Var = txtothers.Value;
+            pAuth.TREATMENTCOST_Var = txttcost.Value;
+            pAuth.TCINWORDS_Var = rupeesinwordsTB.Text;
+            pAuth.CASESHEET_Var = txtcasheet.Value;
+            pAuth.PATIENTID_Var = lblConfirmRegistrationNo.Text;
+            int hsize = Convert.ToInt32(ViewState["historyid"]) + 1;
+            pAuth.HIST_TABLE_SIZE_Var = Convert.ToString(hsize);
+
+            pAuth.PREAUTHSTATUS_Var = Convert.ToString(ddlreqtype.SelectedItem);  //at hospital       
+            pAuth.TPARESPONSE_Var = null;
+            pAuth.AUTHORIZEDTIME_Var = null;
+
+            pAuth.TIMEDIFF_Var = timediff;
+
+            string updateQuery = "UPDATE BROWSER SET " + Convert.ToString(ViewState["fileQuery"]) + " WHERE REFNO='" + lblpreqno.Text + "'";
+            pAuth.File_Query = updateQuery;
+
+            pAuth.FILE1_Var = fnArr[0];
+            pAuth.FILE2_Var = fnArr[1];
+            pAuth.FILE3_Var = fnArr[2];
+            pAuth.FILE4_Var = fnArr[3];
+            pAuth.FILE5_Var = fnArr[4];
+            pAuth.FILE6_Var = fnArr[5];
+            pAuth.FILE7_Var = fnArr[6];
+            pAuth.FILE8_Var = fnArr[7];
+            pAuth.FILE9_Var = fnArr[8];
+            pAuth.FILE10_Var = fnArr[9];
+            pAuth.FILE11_Var = fnArr[10];
+            pAuth.FILE12_Var = fnArr[11];
+            pAuth.FILE13_Var = fnArr[12];
+            pAuth.FILE14_Var = fnArr[13];
+            pAuth.FILE15_Var = fnArr[14];
+            pAuth.FILE16_Var = fnArr[15];
+            pAuth.FILE17_Var = fnArr[16];
+            pAuth.FILE18_Var = fnArr[17];
+            pAuth.FILE19_Var = fnArr[18];
+            pAuth.FILE20_Var = fnArr[19];
+
+            //new add field for mediassist integration
+            pAuth.REMARKS1_Var = txtremark1.Value.Trim();
+            pAuth.REMARKS2_Var = txtremark2.Value.Trim();
+            pAuth.REMARKS3_Var = txtremark3.Value.Trim();
+            pAuth.REMARKS4_Var = txtremark4.Value.Trim();
+            pAuth.REMARKS5_Var = txtremark5.Value.Trim();
+            pAuth.REMARKS6_Var = txtremark6.Value.Trim();
+            pAuth.REMARKS7_Var = txtremark7.Value.Trim();
+            pAuth.REMARKS8_Var = txtremark8.Value.Trim();
+            pAuth.REMARKS9_Var = txtremark9.Value.Trim();
+            pAuth.REMARKS10_Var = txtremark10.Value.Trim();
+            pAuth.REMARKS11_Var = txtremark11.Value.Trim();
+            pAuth.REMARKS12_Var = txtremark12.Value.Trim();
+            pAuth.REMARKS13_Var = txtremark13.Value.Trim();
+            pAuth.REMARKS14_Var = txtremark14.Value.Trim();
+            pAuth.REMARKS15_Var = txtremark15.Value.Trim();
+            pAuth.REMARKS16_Var = txtremark16.Value.Trim();
+            pAuth.REMARKS17_Var = txtremark17.Value.Trim();
+            pAuth.REMARKS18_Var = txtremark18.Value.Trim();
+            pAuth.REMARKS19_Var = txtremark19.Value.Trim();
+            pAuth.REMARKS20_Var = txtremark20.Value.Trim();
+
+            pAuth.AMOUNT_Var = Convert.ToString(ViewState["Totalappamnt"]);
+            pAuth.ADVISEDBY_var = Convert.ToString(ViewState["Treatcost"]);
+
+            writer = new StringWriter();
+            ser = new XmlSerializer(pAuth.GetType());
+            ser.Serialize(writer, pAuth);
+
+            iweb = new com.healthsprint.hsint.WebCOM();
+            iweb.postPreAuth(TPACode, writer.ToString());
+
+        }
+        catch (System.Exception ex)
+        {
+            throw (ex);
+
+            Response.Write(ex.ToString());
+        }
+    }
+
+    private void rebindPackageRate()
+    {
+        DdlPackageRate1.Items.Clear();
+        string selrate = TxtSelrate.Value.Trim();
+        string avalrates = TxtHidRebind.Value.Trim();
+        char[] ch = new char[] { '|' };
+        string[] Allrates = avalrates.Split(ch);
+        DdlPackageRate1.Items.Insert(0, "Select");
+        DdlPackageRate1.Items[0].Value = "Select";
+        for (int i = 0; i < Allrates.Length; i++)
+        {
+            DdlPackageRate1.Items.Insert(i + 1, Allrates[i].Trim());
+            DdlPackageRate1.Items[i + 1].Value = Allrates[i].Trim();
+        }
+        if (DdlPackageRate1.Items.FindByText(selrate) != null)
+        {
+            DdlPackageRate1.Items.FindByText(selrate).Selected = true;
+        }
+    }
+
+    private void fillZone()
+    {
+        DDLtpaZone.Items.Clear();
+
+        string payercode = ddltpa.SelectedValue;
+        if (Cache["AffZone"] == null)
+        {
+            Helper.GetAffZone();
+        }
+        DataTable zonedt = (DataTable)Cache["AffZone"];
+        int i = 0;
+        if (payercode.Contains("CGHS"))
+        {
+            DDLtpaZone.Items.Insert(i, "Select CGHS Zone");
+            DDLtpaZone.Items[i].Value = "0";
+            foreach (DataRow row in zonedt.Rows)
+            {
+                if (row["PAYERCODE"].ToString().Contains("CGHS"))
+                {
+                    i++;
+                    string[] Zonename = row["ZONENAME"].ToString().Split('|');
+                    for (int j = 0; j < Zonename.Length; j++)
+                    {
+                        DDLtpaZone.Items.Insert(i, Zonename[j]);
+                        DDLtpaZone.Items[i].Value = Zonename[j];
+                    }
+                }
+            }
+        }
+        else if (payercode.Contains("ECHS"))
+        {
+            DDLtpaZone.Items.Insert(i, "Select ECHS Zone");
+            DDLtpaZone.Items[i].Value = "0";
+            foreach (DataRow row in zonedt.Rows)
+            {
+                if (row["PAYERCODE"].ToString().Contains("ECHS"))
+                {
+                    i++;
+                    string[] Zonename = row["ZONENAME"].ToString().Split('|');
+                    for (int j = 0; j < Zonename.Length; j++)
+                    {
+                        DDLtpaZone.Items.Insert(i, Zonename[j]);
+                        DDLtpaZone.Items[i].Value = Zonename[j];
+                    }
+                }
+            }
+        }
+        else
+        {
+            if (Application["TPAZONE"] == null)
+            {
+                Application["TPAZONE"] = Helper.GetTPAZone();
+            }
+            zonedt = (DataTable)Application["TPAZONE"];
+            DDLtpaZone.DataSource = zonedt;
+            DDLtpaZone.DataTextField = zonedt.Columns[0].ToString();
+            DDLtpaZone.DataValueField = zonedt.Columns[0].ToString();
+            DDLtpaZone.DataBind();
+
+
+            DDLtpaZone.Items.Insert(0, "Select TPA Zone");
+            DDLtpaZone.Items[0].Value = "0";
+
+        }
+
+    }
+
+}
+
+
+
+
+    

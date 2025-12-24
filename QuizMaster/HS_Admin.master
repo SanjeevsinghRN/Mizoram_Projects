@@ -1,0 +1,243 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeFile="HS_Admin.master.cs"
+ Inherits="HS_Hosp_Admin" %>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head id="Head1" runat="server">
+ <title>MSHCS &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</title>
+ <link rel="stylesheet" href="../Style.css" type="text/css" />
+ <link href="/aspnet_client/System_Web/2_0_50727/CrystalReportWebFormViewer3/css/default.css"
+ rel="stylesheet" type="text/css" />
+ <link type="text/css" href="../Progress.css" rel="stylesheet" />
+ <!--#include file="../scriptHS.js"-->
+</head>
+
+<body ondragstart="return false" draggable="false" >
+<form id="Form1" runat="server">
+ <table width="990">
+ <tr>
+ <td valign="top" >
+ <table cellpadding="0" cellspacing="0" width="100%" id="Table1">
+ <tr>
+ <td >
+ <img alt="" src=" ../images/logo.png" /></td>
+ <td class="stripimage" >
+ <table style="width: 900px; ">
+ <tr style="height:30px">
+ <td style="width: 100px;" align="right" class="contentField">
+ Welcome </td>
+ <td style="width: 140px;">
+ <asp:Label ID="usernamelbl" runat="server" CssClass="content" ></asp:Label></td>
+ <td style="width: 126px;" align="right" class="contentField">
+ Last Login Time &nbsp;</td>
+ <td style="width: 144px;">
+ <asp:Label ID="lastloggedinlbl" runat="server" CssClass="content" ></asp:Label></td>
+ <td style="width: 100px;" align="right" class="contentField">Organization
+ </td>
+ <td style="width: 180px;">
+ <asp:Label ID="tpanamelbl" runat="server" CssClass="content" ></asp:Label></td>
+ </tr>
+ <tr style="height:18px">
+ <td >
+ </td>
+ <td >
+ </td>
+ <td >
+ </td>
+ <td >
+ </td>
+ <td >
+ </td>
+ <td >
+ </td>
+ </tr>
+ <tr style="height:30px">
+ <td style="width: 100px;" align="right" class="contentField">
+ Role&nbsp;</td>
+ <td >
+ <asp:Label ID="rolenamelbl" runat="server" CssClass="content" ></asp:Label></td>
+ <td style="width: 126px;" align="right" class="contentField">
+ Current Login Time &nbsp;</td>
+ <td >
+ <asp:Label ID="currenttimelbl" runat="server" CssClass="content" ></asp:Label></td>
+ <td >
+ </td>
+ <td >
+ </td>
+ </tr>
+ </table>
+</td> 
+ </tr>
+ <tr>
+ <td colspan="4" >
+ <table cellpadding="0" cellspacing="0" width="100%" id="Table2"
+ >
+ <tr style="height:26px">
+ <td width="2" >
+ <img alt="" src=" ../images/mainnavleft.png" /></td>
+ <td align="center" width="10%" class="inactive" onmouseover="this.className='active'" onmouseout="this.className='inactive'">
+ <a href="Inbox.aspx" class="contentPurpleLink"> Home</a></td>
+ <td style=" width: 2px;" class="inactive">
+ <img alt="" src=" ../images/mainnavline.gif"/></td>
+ <td align="center" class="inactive" onmouseover="this.className='active';dropdownmenu(this, event, menuHSSuper17, '160px')"
+ onmouseout="this.className='inactive';delayhidemenu()" style="width: 13%; ">
+ Settings</td>
+ <td width="2" class="inactive">
+ <img alt="" src=" ../images/mainnavline.gif"/></td>
+ <td align="center" class="inactive" onmouseover="this.className='active';dropdownmenu(this, event, menuHSSuper16, '160px')"
+ onmouseout="this.className='inactive';delayhidemenu()" style=" width:13%">
+ Alerts</td>
+ <td width="2" class="inactive">
+ <img alt="" src=" ../images/mainnavline.gif"/></td>
+ <td align="center" class="inactive" width="15%" onmouseover="this.className='active';dropdownmenu(this, event, menuHSSuper11, '160px')"
+ onmouseout="this.className='inactive';delayhidemenu()" >
+ Communication</td>
+ <td width="2" class="inactive">
+ <img alt="" src=" ../images/mainnavline.gif" /></td>
+ <td align="center" width="12%" class="inactive" onmouseover="this.className='active';dropdownmenu(this, event, menu23, '160px')"
+ onmouseout="this.className='inactive';delayhidemenu()" >
+ Users</td>
+ <td width="2" style="width: 2px; " class="inactive">
+ <img alt=""src=" ../images/mainnavline.gif"/></td>
+ <td align="center" class="inactive" onmouseover="this.className='active';dropdownmenu(this, event, menuHSSuper13, '160px')"
+ onmouseout="this.className='inactive';delayhidemenu()" style="width: 13%; ">
+ Audit Trail</td>
+ <td width="2" class="inactive">
+ <img alt="" src=" ../images/mainnavline.gif"/></td>
+ <td align="center" class="inactive" onmouseover="this.className='active';dropdownmenu(this, event, menu24, '160px')"
+ onmouseout="this.className='inactive';delayhidemenu()" style="width:13%; ">
+ Billing Information</td>
+ <td style=" width: 2px;" class="inactive">
+ <img alt="" src=" ../images/mainnavline.gif"/></td>
+ 
+ <td align="center" class="inactive" onmouseover="this.style.cursor='hand';this.classname='active'" onmouseout="this.className='inactive'" style=" width:11%;">
+ <asp:HyperLink ID="HyperLink1" runat="server"  CssClass="contentPurpleLink"
+ NavigateUrl="~/UserManagement/Logout.aspx" Width="100px" >Logout</asp:HyperLink>
+ </td>
+ <td align="right" >
+ <img alt="" src=" ../images/mainnavright.png" /></td>
+ </tr>
+ </table>
+ </td>
+ </tr>
+ <tr>
+ <td colspan="4" class="content" valign="top" >
+ <table cellpadding="0" cellspacing="1" width="100%" height="350">
+ <tr>
+ <td valign="top"  style="width: 25px;">
+ &nbsp;</td>
+ <td valign="top" bgcolor="e3dbea" style="width: 150px;">
+ 
+ <table id="Table3" background="../images/navbg.gif" cellpadding="0" cellspacing="0"
+ width="150">
+ <tr>
+ <td style="height:20px" bgcolor="e3dbea">
+ </td>
+ </tr>
+ 
+ <tr>
+ <td >
+ <img alt="" height="2" src="../images/navhr.jpg" width="150" /></td>
+ </tr>
+ 
+ <tr>
+ <td class="content">
+ <asp:Menu Style="text-align: left; cursor: hand;" ID="Menu3" Width="150px"
+ runat="server" ItemWrap="True" >
+ <DynamicHoverStyle Font-Names="Tahoma"  CssClass="active" />
+ <DynamicMenuItemStyle  Width="150px"  CssClass="menuDynamic"/>
+ <DynamicMenuStyle CssClass="menuDynamic" />
+ <StaticMenuStyle  CssClass="menuStatic"/>
+ <Items>
+ <asp:MenuItem Text="Quiz Management" Value="Entity Management" NavigateUrl="Inbox.aspx" >
+ <asp:MenuItem NavigateUrl="Create_quiz.aspx" Text="Compose New Quiz"
+ Value="Add"></asp:MenuItem>
+     <asp:MenuItem NavigateUrl ="~/QuizMaster/QuiztypeManagement.aspx" Text="Manage Quiz Type" Value="Manage Quiz Type"></asp:MenuItem>
+ 
+ </asp:MenuItem>
+ <asp:MenuItem Text="Quizzes" NavigateUrl="~/QuizMaster/Quizpage.aspx" Value="Quizzes"/> 
+ </Items>
+
+ </asp:Menu>
+ 
+  </td> 
+ </tr> 
+ 
+ <tr>
+ <td>
+ <img alt="" height="2" src="../images/navhr.jpg" width="150" /></td>
+ </tr>
+ </table>
+ <br />
+ <br />
+ 
+ </td>
+ <td valign="top" class="content" >
+ <img alt="" src="../images/innerban.jpg" width="800" />
+ <ajaxToolkit:ToolkitScriptManager ID="ScriptManager1" runat="server"></ajaxToolkit:ToolkitScriptManager>
+ <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+ </asp:ContentPlaceHolder>
+ </td>
+ </tr>
+ </table>
+ </td>
+ </tr>
+ 
+ </table>
+ 
+ 
+ <img alt="" src=" ../images/footershade.png" height="12" width="990" />
+</td></tr></table>
+ <script language="javascript" type="text/javascript">
+function enter()
+{
+ if(event.keyCode==13)
+	event.keyCode=9;
+}
+
+function enter1()
+{
+ if(event.keyCode==13)
+	check();
+	
+}
+
+function check()
+{	
+
+ if (chkName(document.form1.UserName.value,"User Name")==false)
+		document.form1.UserName.focus();
+ else if (chkName(document.form1.password.value,"Password")==false)
+ 	document.form1.password.focus();
+ else
+		document.form1.submit();
+}
+
+function chkName(val,title)
+{
+	if (val.length==0)
+	{	alert("Please enter the "+title);
+		return false 
+	}
+	else
+	{	var ptn = /^[-_\w\.]+$/;
+		if (ptn.test(val))
+			return true
+		else
+		{	alert("Please enter AlphaNumeric characters only in "+title);
+			return false 
+		}	
+	}
+}	
+function check1()
+{	
+
+ document.form1.UserName.value="";
+ document.form1.password.value="";
+
+ }		
+ </script>
+
+ 
+ </form>
+</body>
+</html>

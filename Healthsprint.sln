@@ -1,0 +1,74 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.13.35931.197 d17.13
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{E24C65DC-7377-472B-9ABA-BC803B73C61A}") = "CMCHISTN_App", "..\CMCHISTN_App", "{346B0AB1-25E2-4F43-BE16-29D22F8DC614}"
+	ProjectSection(ProjectDependencies) = postProject
+		{2F01C561-150C-4094-8675-440D24E592B3} = {2F01C561-150C-4094-8675-440D24E592B3}
+		{73029E93-CB54-4AC7-9DAF-CCC9B7EE07EB} = {73029E93-CB54-4AC7-9DAF-CCC9B7EE07EB}
+	EndProjectSection
+	ProjectSection(WebsiteProperties) = preProject
+		TargetFrameworkMoniker = ".NETFramework,Version%3Dv4.8.1"
+		ProjectReferences = "{2f01c561-150c-4094-8675-440d24e592b3}|RN.CLAIM_COMMON.dll;{73029e93-cb54-4ac7-9daf-ccc9b7ee07eb}|RN.CLAIM_MODEL.dll;"
+		Debug.AspNetCompiler.VirtualPath = "/Work1"
+		Debug.AspNetCompiler.PhysicalPath = "..\CMCHISTN_App\"
+		Debug.AspNetCompiler.TargetPath = "PrecompiledWeb\Work1\"
+		Debug.AspNetCompiler.Updateable = "true"
+		Debug.AspNetCompiler.ForceOverwrite = "true"
+		Debug.AspNetCompiler.FixedNames = "false"
+		Debug.AspNetCompiler.Debug = "True"
+		Release.AspNetCompiler.VirtualPath = "/Work1"
+		Release.AspNetCompiler.PhysicalPath = "..\CMCHISTN_App\"
+		Release.AspNetCompiler.TargetPath = "PrecompiledWeb\Work1\"
+		Release.AspNetCompiler.Updateable = "true"
+		Release.AspNetCompiler.ForceOverwrite = "true"
+		Release.AspNetCompiler.FixedNames = "false"
+		Release.AspNetCompiler.Debug = "False"
+		VWDPort = "3941"
+		SlnRelativePath = "..\CMCHISTN_App\"
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RN.CLAIM_COMMON", "..\TNAPI\RN.CLAIM_COMMON\RN.CLAIM_COMMON.csproj", "{2F01C561-150C-4094-8675-440D24E592B3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RN.CLAIM_MODEL", "..\TNAPI\RN.CLAIM_MODEL\RN.CLAIM_MODEL.csproj", "{73029E93-CB54-4AC7-9DAF-CCC9B7EE07EB}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|.NET = Debug|.NET
+		Debug|Any CPU = Debug|Any CPU
+		Release|.NET = Release|.NET
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{346B0AB1-25E2-4F43-BE16-29D22F8DC614}.Debug|.NET.ActiveCfg = Debug|Any CPU
+		{346B0AB1-25E2-4F43-BE16-29D22F8DC614}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{346B0AB1-25E2-4F43-BE16-29D22F8DC614}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{346B0AB1-25E2-4F43-BE16-29D22F8DC614}.Release|.NET.ActiveCfg = Debug|Any CPU
+		{346B0AB1-25E2-4F43-BE16-29D22F8DC614}.Release|.NET.Build.0 = Debug|Any CPU
+		{346B0AB1-25E2-4F43-BE16-29D22F8DC614}.Release|Any CPU.ActiveCfg = Debug|Any CPU
+		{346B0AB1-25E2-4F43-BE16-29D22F8DC614}.Release|Any CPU.Build.0 = Debug|Any CPU
+		{2F01C561-150C-4094-8675-440D24E592B3}.Debug|.NET.ActiveCfg = Debug|Any CPU
+		{2F01C561-150C-4094-8675-440D24E592B3}.Debug|.NET.Build.0 = Debug|Any CPU
+		{2F01C561-150C-4094-8675-440D24E592B3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2F01C561-150C-4094-8675-440D24E592B3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2F01C561-150C-4094-8675-440D24E592B3}.Release|.NET.ActiveCfg = Release|Any CPU
+		{2F01C561-150C-4094-8675-440D24E592B3}.Release|.NET.Build.0 = Release|Any CPU
+		{2F01C561-150C-4094-8675-440D24E592B3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2F01C561-150C-4094-8675-440D24E592B3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{73029E93-CB54-4AC7-9DAF-CCC9B7EE07EB}.Debug|.NET.ActiveCfg = Debug|Any CPU
+		{73029E93-CB54-4AC7-9DAF-CCC9B7EE07EB}.Debug|.NET.Build.0 = Debug|Any CPU
+		{73029E93-CB54-4AC7-9DAF-CCC9B7EE07EB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{73029E93-CB54-4AC7-9DAF-CCC9B7EE07EB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{73029E93-CB54-4AC7-9DAF-CCC9B7EE07EB}.Release|.NET.ActiveCfg = Release|Any CPU
+		{73029E93-CB54-4AC7-9DAF-CCC9B7EE07EB}.Release|.NET.Build.0 = Release|Any CPU
+		{73029E93-CB54-4AC7-9DAF-CCC9B7EE07EB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{73029E93-CB54-4AC7-9DAF-CCC9B7EE07EB}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {96020AC5-678B-4755-A8DB-7BF4B1D00D32}
+	EndGlobalSection
+EndGlobal

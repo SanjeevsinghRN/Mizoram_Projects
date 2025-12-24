@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsp1_2="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:tns="http://sms.uiic.com/" xmlns:wsp="http://www.w3.org/ns/ws-policy" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" name="HealthSMSService" targetNamespace="http://sms.uiic.com/" xmlns="http://schemas.xmlsoap.org/wsdl/">
+  <types>
+    <xsd:schema>
+      <xsd:import schemaLocation="https://portal.uiic.in:443/UiicSMSforHealth/HealthSMS?xsd=1" namespace="http://sms.uiic.com/" />
+    </xsd:schema>
+  </types>
+  <message name="SMSDataPopulation">
+    <part name="parameters" element="tns:SMSDataPopulation" />
+  </message>
+  <message name="SMSDataPopulationResponse">
+    <part name="parameters" element="tns:SMSDataPopulationResponse" />
+  </message>
+  <portType name="HealthSMS">
+    <operation name="SMSDataPopulation">
+      <input wsam:Action="http://sms.uiic.com/HealthSMS/SMSDataPopulationRequest" message="tns:SMSDataPopulation" />
+      <output wsam:Action="http://sms.uiic.com/HealthSMS/SMSDataPopulationResponse" message="tns:SMSDataPopulationResponse" />
+    </operation>
+  </portType>
+  <binding name="HealthSMSPortBinding" type="tns:HealthSMS">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <operation name="SMSDataPopulation">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+  </binding>
+  <service name="HealthSMSService">
+    <port name="HealthSMSPort" binding="tns:HealthSMSPortBinding">
+      <soap:address location="https://portal.uiic.in:443/UiicSMSforHealth/HealthSMS" />
+    </port>
+  </service>
+</definitions>

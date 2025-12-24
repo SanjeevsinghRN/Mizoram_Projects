@@ -1,0 +1,92 @@
+<%@ Page Language="C#" AutoEventWireup="true" CodeFile="LoginhCon.aspx.cs" Inherits="hConnect_hConnectLogin" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" >
+<head id="Head1" runat="server">
+ <title>remedinet.com: Online Payer-Provider Healthcare Data Exchange Platform </title>
+ <link rel="stylesheet" href="" type="text/css" id="hConStyle" runat="server"/>
+<script type="text/javascript" language="javascript" src="../LoginValidate.js"></script>
+</head>
+<body>
+ <form id="form1" runat="server">
+ <br />
+ 
+ <center>
+ <table style="width: 820px" cellpadding="0" cellspacing="0" id="Table1" >
+ <tr >
+ <td >
+ <img alt="" src="../images_hcon/tamilnadu5.gif" id="hconlogo1" />
+ </td>
+ <td class="headerContent2" style="width:720px">
+ TAMILNADU CHIEF MINISTER KALAIGNAR'S INSURANCE SCHEME FOR LIFE SAVING TREATMENTS 
+
+ </td> 
+ <td>
+ <img alt="" src="" runat="server" id="hconlogo" />
+ </td>
+ </tr> 
+ <tr class="contentBack" >
+ <td colspan="3" valign="middle" align="center" style="width:100%;height:180px;" >
+ <br />
+ <table style="text-align:left; width:35%" >
+ <tr >
+ <td>
+ User Id:
+ </td>
+ <td >
+ <input id="txtusername" type="text" runat="server" maxlength="50" />
+ </td>
+ </tr>
+ <tr>
+ <td>
+ Password:
+ </td>
+ <td style="width: 198px">
+ <input id="txtpassword" type="password" runat="server" maxlength="50" /></td>
+ </tr>
+ <tr>
+ <td> </td>
+ <td style="width: 198px"> 
+ <input id="Submit1" type="submit" value="Log-In" class="formbutton" runat="server" onserverclick="Submit1_ServerClick" />&nbsp;
+ <input id="Reset1" type="reset" value="Reset" class="formbutton" onclick="Reset_TextBoxes(txtusername,txtpassword);"/></td>
+ </tr>
+ <tr >
+ <td colspan="2">
+  <a href="ForgotPassword.aspx" >Forgot Password?</a><br />
+    <a href="../HospEmpanel/Stage1.aspx" id="a_newempanel" runat="server" > New Empanelment Request</a><br />
+  <a href="../LabSync/SearchOnlineEmpanellmentRequest.aspx">Search Empanelment Request</a>
+ </td>
+ 
+ </tr>
+ 
+ <tr>
+ <td colspan="2"> 
+ <br />
+ 
+ <ajaxToolkit:ToolkitScriptManager ID="ScriptManager1" runat="server"></ajaxToolkit:ToolkitScriptManager> 
+<asp:UpdatePanel id="UpdatePanel1" runat="server" UpdateMode="Conditional">
+ <contenttemplate> 
+ <asp:Label ID="LBLMessage" runat="server" ForeColor="Red" ></asp:Label>
+ </contenttemplate>
+ <Triggers>
+ <asp:AsyncPostBackTrigger ControlID="Submit1" /> 
+ </Triggers>
+ </asp:UpdatePanel> 
+ </td>
+ </tr>
+ </table>
+ </td>
+ 
+ </tr>
+ <tr style="border-top-color:#7e9fff">
+ <td colspan="3" align="right" class="bluecontent" style="background-image:url('ajaxtabs/shade.gif')">
+ Powered By <a href="hConnectLogin.aspx"> remedinet.com <img alt="Remedinet" src="../images/logo.png" style="border:0;" /></a>
+ </td>
+ </tr>
+ </table>
+ 
+ </center>
+ </form>
+</body>
+</html>

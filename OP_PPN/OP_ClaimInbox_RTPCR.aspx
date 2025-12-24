@@ -1,0 +1,261 @@
+<%@ Page Language="C#" MasterPageFile="~/PPN/MasterPages/TPA/HS_TPA_User.master" AutoEventWireup="true"
+    CodeFile="OP_ClaimInbox_RTPCR.aspx.cs" Inherits="OP_PPN_OP_ClaimInbox_RTPCR" EnableEventValidation="false" ViewStateEncryptionMode="Never" EnableViewStateMac="false" ValidateRequest="false" %>
+
+<asp:Content ID="Content1" ContentPlaceHolderID="head" runat="Server">
+    <title>Claim Inbox</title>
+    <link type="text/css" href="../Content/bootstrap.css" rel="stylesheet" />
+    <link type="text/css" href="../Content/Custom.css" rel="stylesheet" />
+    <script type="text/javascript" language="javascript" src="../LoginValidate.js"></script>
+    <script type="text/javascript" src="../dhtmlwindow/dhtmlwindow_1.js"></script>
+    <script type="text/javascript" language="javascript">
+        function onUpdating() {
+            var pnlPopup = $get('<%= this.pnlPopup.ClientID %>');
+            pnlPopup.style.display = '';
+            var x = 400;
+            var y = 140;
+            Sys.UI.DomElement.setLocation(pnlPopup, x, y);
+        }
+        function onUpdated() {
+            var pnlPopup = $get('<%= this.pnlPopup.ClientID %>');
+            pnlPopup.style.display = 'none';
+        }
+
+
+        function Validatesearch() {
+            var IsValid = false;
+            if (document.getElementById('<%=txtRefNo.ClientID%>').value.length > 0) {
+                IsValid = true;
+            }
+            if (document.getElementById('<%=txtname.ClientID%>').value.length > 0) {
+                IsValid = true;
+            }
+            if (document.getElementById('<%=txtUrnNo.ClientID%>').value.length > 0) {
+                IsValid = true;
+            }
+
+            if (document.getElementById('<%=txtCardNo.ClientID%>').value.length > 0) {
+                IsValid = true;
+            }
+            if (document.getElementById('<%=ddltpa.ClientID%>').value != '  All ') {
+                IsValid = true;
+            }
+
+            if (document.getElementById('<%=statusDDL.ClientID%>').value != 'Select PreAuth Status') {
+                IsValid = true;
+            }
+
+            if (!IsValid) {
+                alert("Please Enter correct value for search");
+            }
+
+            if (IsValid && document.getElementById('<%=txtUrnNo.ClientID %>').value.length > 0 && document.getElementById('<%=txtUrnNo.ClientID %>').value.length != 22) {
+                alert("Please Enter URN (22 digit)");
+                IsValid = false;
+            }
+
+            if (IsValid && document.getElementById('<%=txtUrnNo.ClientID %>').value.length > 0) {
+                IsValid = isNumeric(document.getElementById("<%=txtUrnNo.ClientID%>").value, "URN");
+            }
+
+            if (IsValid && document.getElementById('<%=txtRefNo.ClientID%>').value.length > 0) {
+                IsValid = chkSpecialCharsByCntrl(document.getElementById("<%=txtRefNo.ClientID%>").value, "RefNo");
+            }
+            if (IsValid && document.getElementById('<%=txtname.ClientID%>').value.length > 0) {
+                IsValid = chkSpecialCharsByCntrl(document.getElementById("<%=txtname.ClientID%>").value, "Name");
+            }
+            if (IsValid && document.getElementById('<%=txtUrnNo.ClientID%>').value.length > 0) {
+                IsValid = chkSpecialCharsByCntrl(document.getElementById("<%=txtUrnNo.ClientID%>").value, "URN");
+            }
+            if (IsValid && document.getElementById('<%=txtCardNo.ClientID%>').value.length > 0) {
+                IsValid = chkSpecialCharsByCntrl(document.getElementById("<%=txtCardNo.ClientID%>").value, "Card No");
+            }
+
+            return IsValid;
+        }
+
+        function loadRevertClaimsStatus(reqtype, refno, Patientname) {
+            dhtmlwindow.open("googlebox", "iframe", "../CGHS/ClaimsRevert.aspx?reqtype=" + reqtype + "&refno=" + refno + "&Patientname=" + Patientname + "", "Revert Claims Status", "width=890px,height=350px,resize=1,scrolling=1,center=1", "recal")
+        }
+
+    </script>
+</asp:Content>
+<asp:Content ID="Content2" ContentPlaceHolderID="CPB" runat="Server">
+    <body ondragstart="return false" draggable="false" onload="if(top.location!=document.location){parent.resizeCaller();}" id="yahoo-com" class=" yui-skin-sam">
+        <div class="form-header" id="myHeader">
+            <h6>Claims RTPCR Inbox</h6>
+        </div>
+        <div class="container-fluid">
+            <div id="accordion1">
+                <div class="card">
+                    <div class="card-header">
+                        <a data-bs-toggle="collapse" href="#collapse1"></a>
+                    </div>
+                    <div id="collapse1" class="collapse show" data-bs-parent="#accordion1">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-sm-3">
+                                    <asp:Label CssClass="form-label small" ID="Label3" runat="server">Ref No.</asp:Label>
+                                    <input id="txtRefNo" type="text" class="form-control small" runat="server" maxlength="100" />
+                                </div>
+                                <div class="col-sm-3">
+                                    <asp:Label CssClass="form-label small" ID="Label1" runat="server">Name</asp:Label>
+                                    <input id="txtname" type="text" class="form-control small" runat="server" maxlength="30" />
+                                </div>
+                                <div class="col-sm-3">
+                                    <asp:Label CssClass="form-label small" ID="Label2" runat="server">URN No.</asp:Label>
+                                    <input id="txtUrnNo" type="text" class="form-control small" runat="server" maxlength="100" />
+                                </div>
+                                <div class="col-sm-3">
+                                    <asp:Label CssClass="form-label small" ID="Label4" runat="server">Card No.</asp:Label>
+                                    <input id="txtCardNo" type="text" class="form-control small" runat="server" maxlength="100" />
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-3">
+                                    <asp:Label CssClass="form-label small" ID="lblEntityTypeLabel" runat="server">Diagnostic Center</asp:Label>
+                                    <asp:DropDownList ID="ddltpa" runat="server" CssClass="form-select small"></asp:DropDownList>
+                                </div>
+                                <div class="col-sm-3">
+                                    <asp:Label CssClass="form-label small" ID="Label5" runat="server">Status</asp:Label>
+                                    <asp:DropDownList ID="statusDDL" runat="server" CssClass="form-select small"></asp:DropDownList>
+                                </div>
+                                <div class="col-sm-3">
+                                    <asp:Label CssClass="form-label small" ID="Label6" runat="server">TPA Name</asp:Label>
+                                    <asp:DropDownList ID="ddlTPAName" runat="server" CssClass="form-select small">
+                                        <asp:ListItem>-Select-</asp:ListItem>
+                                        <asp:ListItem>MDI</asp:ListItem>
+                                        <asp:ListItem>VIDAL</asp:ListItem>
+                                        <asp:ListItem>MEDIASSIST</asp:ListItem>
+                                    </asp:DropDownList>
+                                </div>
+                                <div class="col-sm-3">
+                                    <asp:Label CssClass="form-label small" ID="Label7" runat="server">Zone</asp:Label>
+                                    <asp:DropDownList ID="DDLtpaZone" runat="server" CssClass="form-select small" Visible="false" AutoPostBack="True" OnSelectedIndexChanged="DDLtpaZone_SelectedIndexChanged"></asp:DropDownList>
+                                </div>
+                            </div>
+                            <div class="row" style="display: none">
+                                <div class="col-sm-3">
+                                    <asp:Label CssClass="form-label small" ID="LblSearchH" runat="server">Name/Ref No./Card No.</asp:Label>
+                                    <input class="form-control small" id="txtname1" type="text" runat="server" />
+                                </div>
+                            </div>
+                            <br />
+                            <div class="row">
+                                <div class="col-sm-12 mt-auto text-center">
+                                    <asp:Button ID="btnUnSubmitted" runat="server" Text="UnSubmitted" CssClass="btn btn-primary btn-sm" OnClick="btnUnSubmitted_Click" Visible="false" />
+                                    <asp:Button ID="btnSubmitted" runat="server" Text="Submitted" CssClass="btn btn-primary btn-sm" OnClick="btnSubmitted_Click" Visible="false" />
+                                    <asp:Button ID="BTNUnProcessed" runat="server" Text="UnProcessed" CssClass="btn btn-primary btn-sm" OnClick="BTNUnProcessed_Click" />
+                                    <asp:Button ID="BTNProcessed" runat="server" Text="Processed" CssClass="btn btn-primary btn-sm" OnClick="BTNProcessed_Click" />
+                                    <asp:ImageButton ID="ImageButton1" OnClientClick="return Validatesearch();" runat="server" ImageUrl="../images/search.gif" OnClick="BTNsearch_Click1" ImageAlign="AbsMiddle"></asp:ImageButton>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <asp:UpdatePanel ID="UpdatePanel1" runat="server" UpdateMode="Conditional">
+                                        <ContentTemplate>
+                                            <asp:Label CssClass="form-label small" ID="message" runat="server"></asp:Label>
+                                            <asp:ObjectDataSource ID="ObjectDataSource1" runat="server" />
+                                            <asp:GridView CssClass="gridView" ID="dgrdsearch" runat="server" AutoGenerateColumns="False" AllowSorting="True" HorizontalAlign="Left" CaptionAlign="Left"
+                                                AllowPaging="True" OnPageIndexChanging="dgrdsearch_PageIndexChanging1" PageSize="10" OnRowDataBound="dgrdsearch_RowDataBound" OnRowCommand="dgrdsearch_OnRowCommand" DataKeyNames="refno">
+                                                <Columns>
+                                                    <asp:TemplateField HeaderText="Lock">
+                                                        <ItemTemplate>
+                                                            <asp:Image runat="server" ID="ImgLock" />
+                                                            <asp:HyperLink NavigateUrl="" ID="HlinkBlock" runat="server" ForeColor="red" Visible="false" Target="_blank"></asp:HyperLink>
+                                                            <asp:Button ID="lnkUnLock" Text="UnLock" runat="server" Visible="false" CommandName="UnLock" CssClass="formbutton" Width="55px"></asp:Button>
+                                                        </ItemTemplate>
+                                                        <ItemStyle HorizontalAlign="Center" />
+                                                        <HeaderStyle HorizontalAlign="Center" />
+                                                    </asp:TemplateField>
+                                                    <%--Karthick changed on flagging start 23-05-2018--%>
+                                                    <asp:TemplateField HeaderText="Msg" Visible="true">
+                                                        <ItemTemplate>
+
+                                                            <asp:ImageButton runat="server" ID="imgbtn_msg" ImageUrl="~/images/blank.png" CommandName="" CommandArgument="" />
+                                                            <asp:ImageButton runat="server" ID="imgbtn_msgU" ImageUrl="~/images/blank.png" CommandName="" CommandArgument="" />
+                                                            <asp:ImageButton runat="server" ID="imgbtn_msgD" ImageUrl="~/images/blank.png" CommandName="" CommandArgument="" />
+                                                        </ItemTemplate>
+                                                        <ItemStyle HorizontalAlign="Center" />
+                                                        <HeaderStyle HorizontalAlign="Center" />
+                                                    </asp:TemplateField>
+                                                    <%--Karthick changed on flagging end 23-05-2018--%>
+                                                    <asp:HyperLinkField DataTextField="refno" HeaderText="Ref ID" DataNavigateUrlFields="refno" DataNavigateUrlFormatString="~/OP_CGHS/OP_ClaimProcessView.aspx?refno={0}" SortExpression="refno" />
+                                                    <%--<asp:HyperLinkField DataTextField="refno" HeaderText="Ref ID" DataNavigateUrlFields="refno" SortExpression="refno" />--%>
+                                                    <asp:BoundField HeaderText="Patient Name" DataField="pr_name" SortExpression="pr_name">
+                                                        <ItemStyle Width="120px" />
+                                                    </asp:BoundField>
+                                                    <asp:BoundField HeaderText="Card No" DataField="pr_polno" SortExpression="pr_polno" />
+                                                    <asp:BoundField HeaderText="Zone" DataField="tpazone" SortExpression="tpazone" />
+                                                    <asp:BoundField HeaderText="DC Name" DataField="hospname" SortExpression="hospname">
+                                                        <ItemStyle Width="130px" />
+                                                    </asp:BoundField>
+                                                    <asp:BoundField HeaderText="Payer" DataField="pr_tpa" SortExpression="pr_tpa" />
+                                                    <asp:BoundField HeaderText="Submit Time" DataField="CLAIMSUBMIT_DATE" SortExpression="CLAIMSUBTIME" />
+                                                    <asp:BoundField HeaderText="Process Time" DataField="CLAIMPROCESS_DATE" SortExpression="CLAIMPROTIME" />
+                                                    <asp:BoundField HeaderText="Claim Status" DataField="CLAIMSTATUS" SortExpression="CLAIMSTATUS" />
+                                                    <asp:BoundField HeaderText="App Amt." DataField="claimappamount" SortExpression="claimappamount" />
+                                                    <asp:BoundField HeaderText="Aging (Days)" DataField="AGING" SortExpression="AGING"></asp:BoundField>
+                                                    <asp:BoundField HeaderText="Total Aging (Days)" DataField="TOTAGING" SortExpression="TOTAGING"></asp:BoundField>
+                                                    <asp:BoundField HeaderText="Package" DataField="PACKAGE_PRO" SortExpression="PACKAGE_PRO" />
+                                                    <%--<asp:BoundField HeaderText="Category" DataField="PKG_CATEGORY" SortExpression="PKG_CATEGORY" visible="false"/>--%>
+                                                    <%--Karthick changed on flagging start 23-05-2018--%>
+                                                    <asp:BoundField DataField="INT_MSG_STATUS" Visible="False" />
+                                                    <asp:BoundField DataField="INT_MSG_LASTPOSTEDBY" Visible="False" />
+                                                    <asp:BoundField DataField="CLAIM_HIST_TABLE_SZ" Visible="False" />
+                                                    <%--Karthick changed on flagging end 23-05-2018--%>
+                                                    <asp:TemplateField>
+                                                        <HeaderTemplate>Revert</HeaderTemplate>
+                                                        <ItemTemplate>
+                                                            <asp:HyperLink ID="lnkRevert" runat="server" Text="Revert" NavigateUrl="" />
+                                                        </ItemTemplate>
+                                                    </asp:TemplateField>
+                                                </Columns>
+                                                <HeaderStyle CssClass="form-label-smallgrid small" />
+                                                <PagerStyle CssClass="btn_gridpage" BorderStyle="None" />
+                                            </asp:GridView>
+                                        </ContentTemplate>
+                                        <Triggers>
+                                            <asp:AsyncPostBackTrigger ControlID="BTNUnProcessed" />
+                                            <asp:AsyncPostBackTrigger ControlID="BTNProcessed" />
+                                            <asp:AsyncPostBackTrigger ControlID="btnUnSubmitted" />
+                                            <asp:AsyncPostBackTrigger ControlID="btnSubmitted" />
+                                        </Triggers>
+                                    </asp:UpdatePanel>
+                                    <ajaxToolkit:UpdatePanelAnimationExtender ID="UpdatePanelAnimationExtender1" runat="server" TargetControlID="UpdatePanel1">
+                                        <Animations>
+<OnUpdating>
+<Parallel duration="0"> 
+<ScriptAction Script="onUpdating();" /> 
+</Parallel>
+</OnUpdating>
+<OnUpdated>
+<Parallel duration="0"> 
+<ScriptAction Script="onUpdated();" /> 
+</Parallel> 
+</OnUpdated>
+                                        </Animations>
+                                    </ajaxToolkit:UpdatePanelAnimationExtender>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <asp:Panel ID="pnlPopup" runat="server" CssClass="progress" Style="display: none;">
+            <div class="container">
+                <div class="header">Loading...</div>
+                <div class="body">
+                    <img src="../imagesNew/activity.gif" alt="" />
+                </div>
+            </div>
+        </asp:Panel>
+        <div class="container-fluid">
+            <br />
+            <br />
+            <br />
+            &nbsp;&nbsp;
+        </div>
+    </body>
+</asp:Content>

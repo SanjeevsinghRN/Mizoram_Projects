@@ -1,0 +1,55 @@
+# Azure DevOps YAML Pipeline for ASP.NET project
+trigger:
+  branches:
+    include:
+      - main    # or master branch
+
+pool:
+  name: Default       # Your agent pool name where RN-TECH-SANJEEV is
+  demands:
+    - agent.name -equals RN-TECH-SANJEEV
+
+variables:
+  buildConfiguration: 'Release'
+  solution: '**/*.sln'
+  buildPlatform: 'Any CPU'
+
+steps:
+
+# Step 1: Use NuGet to restore packages
+- task: NuGetToolInstaller@1
+
+- task: NuGetCommand@2
+  inputs:
+    restoreSolution: '$(solution)'
+
+# Step 2: Build the solution using MSBuild
+- task: VSBuild@1
+  inputs:
+    solution: '$(solution)'
+    configuration: '$(buildConfiguration)'
+    msbuildArgs: '/p:Platform="$(buildPlatform)"'
+    clean: true
+    maximumCpuCount: true
+
+# Step 3: Optional - Run unit tests
+- task: VSTest@2
+  inputs:
+    platform: '$(buildPlatform)'
+    configuration: '$(buildConfiguration)'
+    testAssemblyVer2: |
+      **\*test*.dll
+      !**\*TestAdapter.dll
+      !**\obj\**
+
+# Step 4: Publish build artifacts
+- task: CopyFiles@2
+  inputs:
+    SourceFolder: '$(Build.SourcesDirectory)'
+    Contents: '**\bin\$(buildConfiguration)\**'
+    TargetFolder: '$(Build.ArtifactStagingDirectory)'
+
+- task: PublishBuildArtifacts@1
+  inputs:
+    PathtoPublish: '$(Build.ArtifactStagingDirectory)'
+    ArtifactName: 'drop'

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="ClaimReMISRepot" targetNamespace="http://tempuri.org/ClaimReMISRepot.xsd" elementFormDefault="qualified" xmlns="http://tempuri.org/ClaimReMISRepot.xsd" xmlns:mstns="http://tempuri.org/ClaimReMISRepot.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:element name="ClaimReMisTable">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="refno" type="xs:string" />
+        <xs:element name="pr_name" type="xs:string" />
+        <xs:element name="hospname" type="xs:string" />
+        <xs:element name="tpazone" type="xs:string" />
+        <xs:element name="PR_TPAID" type="xs:string" />
+        <xs:element name="CLAIMTYPE" type="xs:string" />
+        <xs:element name="TREATMENTCOST" type="xs:string" />
+        <xs:element name="TOTALAPPAMOUNT" type="xs:string" />
+        <xs:element name="CLAIMSTATUS" type="xs:string" />
+        <xs:element name="REQTIME" type="xs:string" />
+        <xs:element name="AUTHORIZEDTIME" type="xs:string" />
+        <xs:element name="TIMEDIFF" type="xs:string" />
+        <xs:element name="APPROVEDBY" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

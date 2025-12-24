@@ -1,0 +1,119 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeFile="~/PPN/MasterPages/HS/HS_Master_Gen.master.cs"
+ Inherits="HS_Master_Gen" %>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head id="Head1" runat="server">
+ <title>MSHCS &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</title>
+ <meta name="GENERATOR" content="Microsoft Visual Studio .NET 7.1" />
+ <meta name="vs_targetSchema" content="http://schemas.microsoft.com/intellisense/ie5" />
+ <link rel="stylesheet" href="../Style.css" type="text/css" />
+ 
+</head>
+<body ondragstart="return false" draggable="false" onselectstart="return false" oncontextmenu="return false">
+ <table cellpadding="1" cellspacing="0" width="830" align="center">
+  <tr>
+  <td >
+   <table cellpadding="0" cellspacing="0" id="Table1" style="width: 93%">
+    <tr>
+    <td>
+     <img alt="" src="../images/logo.png" id="IMG1"  /></td>
+    <td>
+     <img alt="" src=" ../images/strip1.gif" style="width: 758px;"
+      height="92" /></td>
+    </tr>
+    <tr>
+    <td colspan="4">
+     <table cellpadding="0" cellspacing="0" class="inactive" width="100%" id="Table2">
+     <tr style="height:26px">
+<td style=" width: 35px;" class="leftnav"></td>
+      <td class="inactive" align="center" width="10%" onmouseover="this.style.cursor='hand';this.className='active'"
+       onmouseout="this.className='inactive'" onclick="ReDirectToHome();" >   
+       Home
+      </td>
+<td style=" width: 2px;" class="navline">
+ </td>
+   <td class="inactive" align="center" width="11%" onmouseover="this.style.cursor='hand';this.className='active';dropdownmenu(this, event, menu2, '214px');"
+       onmouseout="this.className='inactive';delayhidemenu()" >
+       About Us</td>
+    <td style=" width: 2px;" class="navline">
+ </td>
+  <td align="center" width="13%" onmouseover="this.style.cursor='hand';this.className='active';dropdownmenu(this, event, menu3, '214px')"
+       onmouseout="this.className='inactive';delayhidemenu()" >
+       Solution/Services</td>
+<td style=" width: 2px;" class="navline">
+ </td>
+   <td class="inactive" align="center" width="13%" onmouseover="this.style.cursor='hand';this.className='active';dropdownmenu(this, event, menu4, '214px')"
+       onmouseout="this.className='inactive';delayhidemenu()" >
+       Customer/Market</td>
+ <td style=" width: 2px;" class="navline">
+ </td>
+    <td class="inactive" align="center" width="11%" onmouseover="this.style.cursor='hand';this.className='active';dropdownmenu(this, event, menu7, '202px')"
+       onmouseout="this.className='inactive';delayhidemenu()" >
+       Partners</td>
+<td style=" width: 2px;" class="navline">
+ </td>
+   <td class="inactive" align="center" width="11%" onmouseover="this.style.cursor='hand';this.className='active';dropdownmenu(this, event, menu5, '214px')"
+       onmouseout="this.className='inactive';delayhidemenu()" >
+       Careers</td>
+<td style=" width: 2px;" class="navline">
+ </td>
+     <td class="inactive" align="center" width="11%" onmouseover="this.style.cursor='hand';this.className='active';dropdownmenu(this, event, menu6, '209px')"
+       onmouseout="this.className='inactive';delayhidemenu()" >
+       Contact Us</td>
+<td style=" width: 2px;" class="navline">
+ </td>
+     <td class="inactive" align="center" width="10%" onmouseover="this.style.cursor='hand';this.className='active'"
+       onmouseout="this.className='inactive'" onclick="ReDirectToSearch();" >
+       Search</td>
+   <td style="width: 34px" class="rightnav">
+</td>
+      </tr>
+     </table>
+    </td>
+    </tr>
+    <tr>
+    <td colspan="4" class="content" valign="top" style="height: 393px">
+     <table cellpadding="1" cellspacing="1" width="100%" >
+      <tr>
+      <td align="center" valign="top" class="content" colspan="2" >
+       <img alt="" src=" ../images/innerban.jpg" style="width: 830px;height: 67px" />
+       <center style="vertical-align: top;">
+        <table id="Table4" style="width: 830px">
+        <tr>
+         <td align="center" valign="top" bgcolor="ghostwhite" class="content">
+          <center>
+          <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+          </asp:ContentPlaceHolder>
+          </center>
+          </td>
+        </tr>
+        </table>
+       </center>
+      </td>
+ </tr>
+ </table> 
+    </td>
+    </tr>
+   </table>
+   
+  </td>
+  </tr>
+  <tr bgcolor="#f8f8ff" >
+  <td colspan="4">
+  <img alt="" src="../images/footershade.png" height="12" style="width:100%" />
+   <center>
+    <a href="../home.aspx" class="default">Home</a> | <a href="../iSprint_sitemap.aspx"
+    class="default">Sitemap</a> | <a href="../General/contactus.aspx" class="default">Contact
+     Us</a> | <a href="../General/privacysecurity.aspx" class="default">Privacy and Security</a>
+    | <a href="../General/WebSiteUsageTerms_New.aspx" class="default">Website Usage Terms</a>
+    <br />
+    <span class="content">Registered address: Remedinet Technologies Private Limited., #829, 17th
+     F Main, Koramangala, Bangalore-560095<br />
+     © 2006 Health Sprint Networks Pvt. Ltd. All rights reserved. </span>
+     
+   </center>
+  </td>
+  </tr>
+ </table>
+</body>
+</html>

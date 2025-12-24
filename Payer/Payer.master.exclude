@@ -1,0 +1,19 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeFile="Payer.master.cs" Inherits="Payer_MasterPage"  %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" >
+<head runat="server">
+    <title>Health Insurance Payer Information System</title>
+    <link rel="stylesheet" href="" type="text/css" runat="server" id="hConStyle" />
+  <link type="text/css" href="../Progress.css" rel="stylesheet" />
+</head>
+<body ondragstart="return false" draggable="false">
+    <form id="form1" runat="server">
+    <div>
+        <asp:contentplaceholder id="ContentPlaceHolder1" runat="server">
+        </asp:contentplaceholder>
+    </div>
+    </form>
+</body>
+</html>

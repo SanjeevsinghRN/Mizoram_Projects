@@ -1,0 +1,240 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeFile="HS_HIS_User.master.cs" Inherits="HS_Hosp_User" %>
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head id="Head1" runat="server">
+ <title>hComm: Online WebHMS and EMR</title>
+ <link type="text/css" href="../Progress.css" rel="stylesheet" />
+ <link rel="stylesheet" href="" type="text/css" runat="server" id="hConStyle" />
+
+ <!--#include file="../scriptHIS.js"-->
+</head>
+<body ondragstart="return false" draggable="false" onselectstart="return false" oncontextmenu="return false">
+ <form id="Form1" runat="server">
+ 
+<table cellpadding="0" cellspacing="0" align="center" style="width: 850px">
+<tr>
+ <td style="width: 87px; height: 92px;">
+ <img alt="" src="" runat="server" id="hconlogo" />
+ </td>
+ 
+ <td style="height: 92px;" width="900" class="stripimage">
+ <table style="width: 900px;height: 92px;">
+
+ <tr style="height:30px">
+ <td style="width: 100px; text-align:right" class="contentField">
+ Welcome&nbsp;</td>
+ <td style="width: 120px;">
+ <asp:Label ID="usernamelbl" runat="server" CssClass="content" ></asp:Label></td>
+ <td style="width: 126px; text-align:right" class="contentField">
+ Last Login Time&nbsp;</td>
+ <td style="width: 150px;">
+ <asp:Label ID="lastloggedinlbl" runat="server" CssClass="content" ></asp:Label></td>
+ <td style="width: 100px;text-align:right" class="contentField">
+ Organization&nbsp;</td>
+ <td style="width: 180px;">
+ <asp:Label id="hospitalnamelbl" runat="server" CssClass="content"></asp:Label></td>
+ </tr>
+ <tr style="height:18px">
+ <td>
+ </td>
+ <td>
+ </td>
+ <td >
+ </td>
+ <td >
+ </td>
+ <td >
+ </td>
+ <td >
+ </td>
+ </tr>
+ <tr style="height:30px">
+ <td style="width: 100px;text-align:right" class="contentField">
+ Role&nbsp;</td>
+ <td>
+ <asp:Label ID="rolenamelbl" runat="server" CssClass="content" ></asp:Label></td>
+ <td style="width: 126px;text-align:right" class="contentField">Current Login Time&nbsp;</td>
+ <td>
+ <asp:Label ID="currenttimelbl" runat="server" CssClass="content" ></asp:Label></td>
+ <td >
+ </td>
+ <td>
+ </td>
+ </tr>
+ </table>
+ </td>
+ 
+</tr>
+
+<tr>
+ <td colspan="4" style="height:2px">
+ <table cellpadding="0" cellspacing="0" class="inactive" width="100%" id="Table2">
+ <tr style="height:26px">
+ <td style=" width: 35px;" class="leftnav">
+ 
+ </td>
+ <td class="inactive" align="center" onmouseover="this.style.cursor='hand';this.classname='active'"
+ onmouseout="this.classname='inactive'" style=" width: 13%">
+ Home</td>
+ <td style=" width: 2px;" class="navline">
+ </td>
+ <td class="inactive" align="center" onmouseover="this.style.cursor='hand';this.className='active';dropdownmenu(this, event, menuHIS16, '160px')"
+ onmouseout="this.className='inactive';delayhidemenu()" style=" width: 13%">
+ Alerts</td>
+ <td style=" width: 2px;" class="navline">
+ </td>
+ <td class="inactive" align="center" onmouseover="this.style.cursor='hand';this.className='active';dropdownmenu(this, event, menuHIS17, '160px')"
+ onmouseout="this.className='inactive';delayhidemenu()" style=" width: 13%;">
+ Settings</td>
+ <td style=" width: 2px;" class="navline">
+ </td>
+ <td class="inactive" align="center" onmouseover="this.style.cursor='hand';this.className='active';dropdownmenu(this, event, menuHIS13, '160px')"
+ onmouseout="this.className='inactive';delayhidemenu()" style=" width: 13%;">
+ Audit Trail</td>
+ <td style=" width: 2px;" class="navline">
+ </td>
+ <td class="inactive" align="center" onmouseover="this.style.cursor='hand';this.className='active';dropdownmenu(this, event, menuHIS11, '160px')"
+ onmouseout="this.className='inactive';delayhidemenu()" style=" width: 13%;">
+ Communication</td>
+ <td style=" width: 2px;" class="navline">
+ </td>
+ <td class="inactive" align="center" onmouseover="this.style.cursor='hand';this.classname='active';dropdownmenu(this, event, menuHIS20, '160px')"
+ onmouseout="this.classname='inactive'" style=" width: 13%;" >
+ Search</td>
+ <td style=" width: 2px;" class="navline">
+ </td>
+ <td class="inactive" align="center" onmouseover="this.style.cursor='hand';this.classname='active'"
+ style=" width: 13%;">
+ <asp:HyperLink ID="HyperLink1" runat="server" CssClass="contentPurpleLink" NavigateUrl="~/UserManagement/Logout.aspx">Logout</asp:HyperLink>
+ </td>
+ <td style="width: 34px" class="rightnav">
+ </td>
+ </tr>
+ </table>
+ </td>
+</tr>
+<tr>
+ <td colspan="4" class="content" valign="top">
+ <table cellpadding="0" cellspacing="1" width="100%" height="350" class="content">
+ <tr>
+ <td valign="top" class="content" style="height: 333px; width: 20px;">
+ &nbsp;</td>
+ <td valign="top" width="150" class="contentPurple">
+ <span class="contentbold" style="height: 20px">
+ &nbsp;
+ </span>
+ <table cellpadding="0" cellspacing="0" width="150" id="Table3" class="contentPurpleImage">
+ <tr>
+ <td height="2px" class="navlineh">
+ </td>
+ </tr>
+ <tr id="TR_FrontDesk" runat="server">
+ <td class="menuLink" >
+ <a href="HISInbox.aspx" >Patient Registration</a><br />
+ <a href="HISPatientRegistration.aspx" >&nbsp;- New Registration</a> <br />
+ <a href="../hConnect/hConnectHomeHosp.aspx" target="_blank" > Appointment Management</a> 
+ </td>
+ </tr>
+ <tr id="TR_Ward" runat="server" class="navlineh">
+ <td class="menuLink" >
+ <a href="HIS_WardInbox.aspx" >Wards Management</a><br />
+ <a href="HIS_WardRoomBedManage.aspx" >&nbsp;- Create New Ward</a> <br />
+ <a href="HSSuperUserInbox.aspx" id="a_Employee" runat="server"> Employee Management</a> 
+ </td>
+ </tr>
+ <tr id="TR_DocBench" runat="server" class="navlineh">
+ <td class="menuLink" >
+ <a href="HISDocBench.aspx" >Doctors Workbench</a><br />
+ <a href="HISNurseBench.aspx" > Nursing Workbench</a> 
+ </td>
+ </tr>
+ <tr id="TR_OT" runat="server" class="navlineh">
+ <td class="menuLink" >
+ <a href="HISOTSchedule.aspx" >Operation Theater </a><br />
+ <a href="HIS_OTCreate.aspx" >&nbsp;- Create New OT</a> <br />
+ <a href="AsscociateSurgeryProcedures.aspx" target="_blank">&nbsp;- Associate Procedures</a>
+ </td>
+ </tr>
+ 
+ <tr id="TR_BioLab" runat="server" class="navlineh">
+ <td class="menuLink" >
+ <a href="HISLabInbox.aspx" >Bio & Micro Lab System</a><br />
+ <a href="HISLabRequest.aspx" target="_top" >&nbsp;- Compose New Request</a><br />
+ <a href="HISBioMaster.aspx" >&nbsp;- BioLab Administration</a><br />
+ <a href="HIS_BactLabMaster.aspx" >&nbsp;- MicroLab Administration</a> 
+ </td>
+ </tr>
+ <tr id="TR_Path" runat="server" class="navlineh">
+ <td class="menuLink" >
+ <a href="HIS_PathLab_Inbox.aspx" >Pathology Lab System</a><br />
+ <a href="HIS_PathLab_TestRequest.aspx" >&nbsp;- Compose New Request</a> <br />
+ <a >&nbsp;- PathLab Administration</a> 
+ </td>
+ </tr>
+ <tr id="TR_Blood" runat="server" class="navlineh">
+ <td class="menuLink" >
+ <a href="HIS_BloodBank_Inbox.aspx" >Blood Bank System</a><br />
+ <a href="HIS_BloodBank_TestRequest.aspx" >&nbsp;- Compose New Request</a> <br />
+ <a href="HIS_BloodBankMaster.aspx" >&nbsp;- BloodBank Administration</a> 
+ </td>
+ </tr>
+ 
+ <tr id="TR_Pharma" runat="server" class="navlineh">
+ <td class="menuLink" >
+ <a href="../hConnect/hConnectHomePharma.aspx" target="_blank" >Pharmacy</a>
+ </td>
+ </tr>
+
+ <tr id="TR_Bill" runat="server" class="navlineh">
+ <td class="menuLink" >
+ <a href="HISPatientBillInbox.aspx" runat="server" id="A_hComm_PBill" >Patient Billing</a><br />
+ <a href="HIS_ServiceBillMaster.aspx" runat="server" id="A_Service_Bill" >Service Bill Administration</a><br />
+ 
+ <a href="HIS_MIS_Ajax.aspx" runat="server" id="A_MIS" >Management Information System (MIS)</a><br />
+ <a href="HISReports.aspx" runat="server" id="A_hComReport" >Platform Usage Report</a>
+ </td>
+ </tr>
+ <tr id="TR_CustFeed" runat="server" class="navlineh">
+ <td class="menuLink" >
+ <a href="HIS_CustFeedbackTotal.aspx" >Customer Feedback</a><br />
+ <a href="HIS_CustFeedback.aspx" >&nbsp;- Compose New Feedback</a><br />
+ <a href="CRM_SMS.aspx" target="_blank" >&nbsp;- CRM SMS</a>
+ </td>
+ </tr>
+ <tr class="navlineh">
+ <td class="menuLink">
+ <a href="NewsRoom.aspx" target="_blank" >News Bulletin</a> <br />
+ <a href="HelphCommManual.htm" target="_blank" >User Help Manual <img alt="Remedinet" src="../images/help1.gif" style="border:0; height:16px" /> </a>
+ </td>
+ </tr>
+ <tr>
+ <td height="2px" class="navlineh">
+ </td>
+ </tr>
+ </table>
+ <br />
+ </td>
+ <td valign="top" class="content" style="width: 800px;">
+ <img alt="" src="" width="800" id="hConInnerban" runat="server" /> 
+ <ajaxToolkit:ToolkitScriptManager ID="ScriptManager1" runat="server">
+ </ajaxToolkit:ToolkitScriptManager>
+ <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+ </asp:ContentPlaceHolder>
+ </td>
+ </tr>
+ </table>
+ 
+ </td>
+</tr>
+ 
+<tr> <td colspan="4" class="footershade"> 
+</td> 
+ </tr>
+</table> 
+ 
+ </form> 
+ 
+ 
+</body>
+</html>

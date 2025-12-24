@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<siteMap xmlns="http://schemas.microsoft.com/AspNet/SiteMap-File-1.0" >
+    <siteMapNode  title="PreAuth"  description="PreAuthorization">
+        <siteMapNode url="../Hospital/UI/ManPreauthinbox.aspx" title="PreauthRequests"  description="PreauthRequests" />
+        <siteMapNode url="../Hospital/UI/Manpatientinfodetails.aspx" title="NewRequest"  description="NewRequest" />
+    </siteMapNode>
+</siteMap>

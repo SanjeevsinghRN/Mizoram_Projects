@@ -1,0 +1,241 @@
+
+
+BODY
+{
+	font-family: Tahoma;
+	font-size: 8px;
+}
+.TDcontent, .user
+{
+	font-family: Tahoma;
+	font-size: 12px;
+	color: Black;
+	padding-left: 3px;
+	background-image: url(images/titleborderblue.jpg);
+}
+.user
+{
+	padding-bottom: 8px;
+}
+.header
+{
+	font-family: Tahoma;
+	font-size: 12px;
+	font-weight: bold;
+}
+
+.content, .title, .contentbold, .oddrow, .red
+{
+	font-family: Tahoma;
+	font-size: 11px;
+}
+.contentbold
+{
+	font-weight: bold;
+}
+.title
+{
+	font-weight: bold;
+	background-image: url('images\titlebg.gif');
+	padding-top: 3px;
+	padding-left: 3px;
+	padding-bottom: 3px;
+}
+sup
+{
+	color: Red;
+}
+.subtitle
+{
+	font-weight: bold;
+	background-image: url(images/subtitle.gif);
+	padding-top: 3px;
+	padding-left: 3px;
+	padding-bottom: 3px;
+}
+.active
+{
+	font-size: 12px;
+	background-image: url(images/mainnavactive.jpg);
+	color: #ffffff;
+}
+
+
+.inactive
+{
+	font-size: 12px;
+	color: #6C4B84;
+	background-image: url(images/mainnavbg.jpg);
+}
+
+.titleborder
+{
+	font-weight: bold;
+	background-image: url(images/titleborder.jpg);
+	padding-top: 3px;
+	padding-left: 3px;
+	padding-bottom: 3px;
+}
+.titleborderblue
+{
+	font-weight: bold;
+	background-image: url(images/titleborderblue.jpg);
+	padding-top: 3px;
+	padding-left: 3px;
+	padding-bottom: 3px;
+}
+
+.evenrow
+{
+	font-weight: normal;
+	background-color: #ffffff;
+	padding-top: 3px;
+	padding-left: 3px;
+	padding-bottom: 3px;
+	height: 20px;
+}
+a:link.default
+{
+	font-family: Tahoma;
+	font-size: 11px;
+	color: #000000;
+	text-decoration: underline;
+}
+a:active.default
+{
+	font-family: Tahoma;
+	font-size: 11px;
+	color: #000000;
+	text-decoration: underline;
+}
+a:visited.default
+{
+	font-family: Tahoma;
+	font-size: 11px;
+	color: #000000;
+	text-decoration: underline;
+}
+a:hover.default
+{
+	font-family: Tahoma;
+	font-size: 11px;
+	color: #000000;
+	text-decoration: none;
+}
+
+a:link.bold
+{
+	font-family: Tahoma;
+	font-size: 11px;
+	color: #ffffff;
+	text-decoration: none;
+	font-weight: bold;
+}
+a:active.bold
+{
+	font-family: Tahoma;
+	font-size: 11px;
+	color: #ffffff;
+	text-decoration: none;
+	font-weight: bold;
+}
+a:visited.bold
+{
+	font-family: Tahoma;
+	font-size: 11px;
+	color: #ffffff;
+	text-decoration: none;
+	font-weight: bold;
+}
+a:hover.bold
+{
+	font-family: Tahoma;
+	font-size: 11px;
+	color: #ffffff;
+	text-decoration: none;
+	font-weight: bold;
+}
+.red
+{
+	color: Red;
+}
+
+a:link.normal
+{
+	font-family: Tahoma;
+	font-size: 11px;
+	color: #000000;
+	text-decoration: none;
+}
+a:active.normal
+{
+	font-family: Tahoma;
+	font-size: 11px;
+	color: #000000;
+	text-decoration: none;
+}
+a:visited.normal
+{
+	font-family: Tahoma;
+	font-size: 11px;
+	color: #000000;
+	text-decoration: none;
+}
+a:hover.normal
+{
+	font-family: Tahoma;
+	font-size: 11px;
+	color: #000000;
+	text-decoration: underline;
+}
+.verticalparallerborders
+{
+	float: right;
+	border-left: 1px;
+	border-right: 1px;
+	border-top: 0px;
+	border-bottom: 0px;
+	border-color: #b2acb6;
+	border-style: solid;
+}
+li
+{
+	color: #9889a0;
+}
+.specialtitles
+{
+	font-weight: bold;
+	width: 170px;
+	color: #ffffff;
+	background-color: #9889a0;
+	padding-top: 3px;
+	padding-left: 3px;
+	padding-bottom: 3px;
+	padding-right: 3px;
+}
+#dropmenudiv
+{
+	position: absolute;
+	border: 1px solid black;
+	border-bottom-width: 0;
+	font: normal 12px Tahoma;
+	line-height: 18px;
+	z-index: 100;
+	color: #6C4B84;
+}
+#dropmenudiv a
+{
+	width: 100%;
+	display: block;
+	text-indent: 3px;
+	border-bottom: 1px solid black;
+	padding: 1px 0;
+	text-decoration: none;
+	color: #6C4B84;
+}
+#dropmenudiv a:hover
+{
+	/*hover background color*/
+	color: #6C4B84;
+	background-color: #ffffff;
+}

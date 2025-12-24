@@ -1,0 +1,56 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeFile="~/UserManagement/HS_Insurance_Login.master.cs" Inherits="HS_Insurance_Login" %>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+ <title>MSHCS &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</title>
+ <link rel="stylesheet" href="../StyleHiway.css" type="text/css" />
+ </head>
+<body ondragstart="return false" draggable="false" onselectstart="return false" oncontextmenu="return false">
+ <table cellpadding="0" cellspacing="0" width="830" align="center">
+ <tr>
+  <td valign="top" style="width: 826px" align="center">
+  <table cellpadding="0" cellspacing="0" id="Table1">
+   <tr>  
+   <td colspan="4" class="content" valign="top" style="height: 363px">
+    <table cellpadding="2" cellspacing="2" width="100%" height="350">
+    <tr><td>
+    <img alt="" align="left" src="../images/hiway_logo1H.gif" id="IMG4"/>   
+    <img alt="" align="right" src="../images/hiway_logoH.gif" id="IMG3"/>
+    </td> </tr>
+    <tr>
+     <td valign="top" class="content">
+     <img alt="" src="../images/hiwayheader2.gif" id="IMG2"/>
+     <div class="titleborderblue" style="text-align: center">
+      HealthHiway Login
+     </div>
+     <br />
+     <center>
+      <table cellpadding="1" cellspacing="1" bgcolor="gray" id="Table4" border="0">
+      <tr>
+       <td bgcolor="ghostwhite" class="content" style="width: 489px; height: 203px">
+       <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+       </asp:ContentPlaceHolder>
+       </td>
+      </tr>
+      </table>
+     </center>
+     </td>
+     </tr>
+     </table>
+     
+     <img id="Img1" alt="" src="../images/footershadeH.png" height="12" style="width: 100%" />
+    
+   </td>
+   </tr>
+   <tr class="bluecontent" align="right">
+   <td colspan="4" >
+   Powered By <a href="../home.aspx" class="default">Remedinet Technologies</a>
+   </td>
+   </tr>
+  </table>
+  </td>
+ </tr>
+   
+ </table>
+</body>
+</html>

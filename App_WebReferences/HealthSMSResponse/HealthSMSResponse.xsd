@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://sms.uiic.com/" targetNamespace="http://sms.uiic.com/" version="1.0" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:element name="getResponse" type="tns:getResponse" />
+  <xs:element name="getResponseResponse" type="tns:getResponseResponse" />
+  <xs:complexType name="getResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="unique_reference_number" type="xs:string" />
+      <xs:element minOccurs="0" name="txt_user_id" type="xs:string" />
+      <xs:element minOccurs="0" name="txt_password" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="getResponseResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="return" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+</xs:schema>

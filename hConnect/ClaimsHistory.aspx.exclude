@@ -1,0 +1,881 @@
+<%@ Page Language="C#" AutoEventWireup="true" CodeFile="ClaimsHistory.aspx.cs" Inherits="CGHS_CGHS_AuthorizationReq" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" >
+<head runat="server">
+ <title> MSHCS : Claims Management Platform </title>
+ <link rel="stylesheet" href="../Stylehcon.css" type="text/css" />
+</head>
+
+<body ondragstart="return false" draggable="false" onload="if(top.location!=document.location){parent.resizeCaller();}">
+
+ <form id="form1" runat="server">
+ <ajaxToolkit:ToolkitScriptManager ID="ScriptManager1" runat="server"></ajaxToolkit:ToolkitScriptManager> 
+<table width="100%" style="text-align:left" class="content" onmouseover="if(top.location!=document.location){parent.resizeCaller();}">
+<tr>
+ <td colspan="4" align="center"> <asp:Label ID="MessageLBL" runat="server" CssClass="bluecontentbold"></asp:Label>. 
+ &nbsp; <asp:HyperLink ID="HyperLinkRefId" runat="server">< Back</asp:HyperLink> 
+   <asp:UpdatePanel id="UpdatePanel3" runat="server" UpdateMode="Conditional">
+<contenttemplate>
+ <asp:GridView ID="HistoryGridView" runat="server" Width="100%" CssClass="content" RowStyle-HorizontalAlign="Center" OnRowDataBound="HistoryGridView_RowDataBound"
+ AutoGenerateColumns="False">
+ <HeaderStyle CssClass="headerContent" />
+ <AlternatingRowStyle BackColor="GhostWhite" />
+ <Columns> 
+ <asp:HyperLinkField DataTextField="HID" DataNavigateUrlFields="HID,refno,claimtype"
+ DataNavigateUrlFormatString="ClaimsHistory.aspx?ctype={2}&refno={1}&HID={0}"
+ HeaderText="History Id" />
+ <asp:BoundField DataField="CUS_REQUEST" HeaderText="Request" />
+ <asp:BoundField DataField="tparesponse" HeaderText="Payer Response" />
+ <asp:BoundField DataField="CLAIMSTATUS" HeaderText="Claim Status" />
+ <asp:BoundField DataField="DATETIME" HeaderText="Submission Time" />
+ <asp:BoundField DataField="AUTHORIZEDTIME" HeaderText="Process Time" />
+ <asp:BoundField DataField="TOTALAPPAMOUNT" HeaderText="App. Amt." />
+ <asp:BoundField DataField="approvedby" HeaderText="Processed By" />
+ <asp:TemplateField HeaderText="Letter"> 
+ <ItemTemplate>
+ <asp:LinkButton ID="LBApprovalLetter" runat="server" Text="View" OnClick="LBApprovalLetter_Click"></asp:LinkButton>
+ </ItemTemplate>
+ </asp:TemplateField>
+ </Columns>
+ </asp:GridView> 
+   </contenttemplate>
+ </asp:UpdatePanel>
+ </td>
+ </tr>
+<tr>
+<td colspan="4" class="headerContent" >
+Patient/Member Information
+</td>
+</tr>
+<tr class="contentBack">
+<td class="contentField" style="width:25%" >
+Patient Name</td>
+<td style="width:25%">
+ <asp:Label ID="txtpname" runat="server" ></asp:Label></td>
+<td class="contentField" style="width:25%">
+ Employer/Corporate 
+</td>
+<td style="width:25%">
+<asp:Label ID="txtcorporate" runat="server" ></asp:Label>
+</td>
+</tr>
+<tr>
+<td class="contentField" >
+Age</td>
+<td ><asp:Label ID="txtage" runat="server" ></asp:Label>
+&nbsp; &nbsp;&nbsp; 
+<span class="contentField">Sex</span>&nbsp;<asp:Label ID="ddlsex" runat="server" ></asp:Label>
+</td>
+<td class="contentField" >
+Employee Name
+</td>
+<td ><asp:Label ID="txtEmpName" runat="server" ></asp:Label>
+</td>
+</tr>
+<tr class="contentBack">
+<td class="contentField" >
+ Payer/TPA/CGHS/ECHS</td>
+<td ><asp:Label ID="DdlProvider" runat="server" ></asp:Label>
+
+</td>
+<td class="contentField">
+ Payer/TPA/ECHS/CGHS Zone</td>
+<td ><asp:Label ID="DDLtpaZone" runat="server" ></asp:Label> 
+</td>
+</tr>
+<tr>
+<td class="contentField">
+ Payer/TPA/CGHS/ECHS Id 
+</td>
+<td><asp:Label ID="txttpaid" runat="server" ></asp:Label>
+</td>
+<td class="contentField">
+Relation
+</td>
+<td ><asp:Label ID="txtrelation" runat="server" ></asp:Label>
+</td>
+</tr>
+<tr class="contentBack">
+<td class="contentField"><asp:Label ID="LblTokenVal" runat="server"></asp:Label> Card Validity
+ </td>
+<td ><asp:Label ID="TxtCGHSCardValidity" runat="server" ></asp:Label>
+</td>
+<td class="contentField" >
+Employee ID
+</td>
+<td >
+<asp:Label ID="txtEmpID" runat="server" ></asp:Label></td>
+</tr>
+<tr>
+<td class="contentField" >
+Mobile No.</td>
+<td ><asp:Label ID="txtmobile" runat="server" ></asp:Label>
+</td>
+<td class="contentField" >
+</td>
+<td ></td>
+</tr>
+<tr>
+<td class="contentField" >
+LandLine Phone No.</td>
+<td><asp:Label ID="TxtPhone" runat="server" ></asp:Label></td>
+<td class="contentField" >
+ Policy/Card Type 
+</td>
+<td ><asp:Label ID="txtcardtype" runat="server" ></asp:Label>
+</td>
+</tr>
+<tr class="contentBack">
+<td class="contentField" >
+ Patient IP No.</td>
+ <td ><asp:Label ID="TXTIPNum" runat="server" ></asp:Label>
+ </td>
+<td class="contentField" >
+ Policy/Card No. </td>
+<td ><asp:Label ID="txtpolno" runat="server" ></asp:Label>
+</td>
+</tr>
+ 
+<tr>
+<td class="contentField">
+Address</td>
+<td><asp:Label ID="txtaddr" runat="server" ></asp:Label>
+</td>
+<td class="contentField" >
+E-Mail</td>
+<td ><asp:Label ID="txtmail" runat="server" ></asp:Label>
+</td>
+</tr>
+<tr class="contentBack">
+<td class="contentField" >
+City</td>
+<td ><asp:Label ID="CityTB" runat="server" ></asp:Label>
+</td>
+<td class="contentField" >
+Postal Code</td>
+<td ><asp:Label ID="PostalCodeTB" runat="server" ></asp:Label>
+</td>
+</tr>
+<tr>
+<td class="contentField" >
+Country</td>
+<td ><asp:Label ID="CountryTB" runat="server" ></asp:Label>
+</td>
+<td class="contentField" >
+ Insurance Company </td>
+ <td ><asp:Label ID="DdlInsComp" runat="server" ></asp:Label>
+ </td> 
+</tr>
+<tr class="contentBack">
+ <td class="contentField">
+ Hospital/Lab/Clinic Name</td>
+ <td><asp:Label ID="TxtHospName" runat="server" ></asp:Label>
+ </td>
+ <td class="contentField">
+ Hospital/Lab/Clinic Phone No.
+ </td>
+ <td><asp:Label ID="TxtProviderPhone" runat="server" ></asp:Label>
+ </td>
+ </tr>
+ <tr>
+<td class="contentField" >
+ Hospital/Lab/Clinic Address</td>
+<td ><asp:Label ID="txthospadd" runat="server" ></asp:Label>
+</td>
+<td class="contentField" >
+ Hospital/Lab/Clinic City </td>
+ <td > <asp:Label ID="txthospcity" runat="server" ></asp:Label>
+ </td> 
+</tr>
+<tr class="contentBack">
+<td class="contentField" >
+ Hospital/Lab/Clinic Reg. No.</td>
+<td >
+<asp:Label ID="LblHospregno" runat="server" ></asp:Label></td>
+<td class="contentField" >
+ Hospital/Lab/Clinic Size (No. of Beds)</td>
+ <td ><asp:Label ID="LblHospSize" runat="server" ></asp:Label>
+ </td> 
+</tr>
+<tr class="contentBack">
+<td class="contentField" >
+ Customer's Bank Name</td>
+<td ><asp:Label ID="txtbankname" runat="server" ></asp:Label></td>
+<td class="contentField" >
+ Bank MICR Code </td>
+ <td > <asp:Label ID="txtbankmicr" runat="server" ></asp:Label>
+ </td> 
+</tr>
+<tr >
+ <td class="contentField">
+ Customer Bank A/C No.</td>
+ <td><asp:Label ID="txtbankac" runat="server" ></asp:Label>
+ </td>
+ <td class="contentField">
+ Bank Branch City 
+ </td>
+ <td><asp:Label ID="txtbankcity" runat="server" ></asp:Label>
+ </td>
+ </tr>
+<tr>
+ <td class="headerContent" colspan="4" >
+ Patient Medical Details 
+ </td>
+</tr>
+<tr class="contentBack">
+<td class="contentField">
+ Admission Ailment
+</td>
+<td colspan="3"><asp:Label ID="txtailment" runat="server" ></asp:Label>
+</td>
+</tr>
+<tr  id="TRVisitType" runat="server" visible="false">
+<td class="contentField">
+ Visit Type
+</td>
+<td colspan="3"><asp:Label ID="LblVisitType" runat="server" ></asp:Label> 
+</td>
+</tr>
+<tr>
+ <td class="headerContent" colspan="4" >
+ Patient Medical History
+ </td>
+</tr>
+<tr class="contentBack">
+<td class="contentField">
+Duration of Present Ailment
+</td>
+<td colspan="3"><asp:Label ID="txtdofpail" runat="server" ></asp:Label>
+</td>
+</tr>
+<tr>
+<td class="contentField">
+Earlier History of Present Ailment
+</td>
+<td colspan="3"><asp:Label ID="txtehistory" runat="server" ></asp:Label>
+</td>
+</tr>
+<tr class="contentBack">
+<td class="contentField">
+Relevant Clinical Findings
+</td>
+<td colspan="3"><asp:Label ID="txtcfinding" runat="server" ></asp:Label>
+</td>
+</tr>
+<tr>
+ <td class="contentField">
+ Whether Present Ailment is a Complication of any Chronic/
+ Pre-Existing Disease/
+ Operation
+ </td>
+ <td colspan="3"><asp:Label ID="TxtComplication" runat="server" ></asp:Label>
+ </td>
+ </tr>
+ <tr id="TR_dueAlcohol" runat="server">
+<td class="contentField" style="height: 58px">
+Whether present illness is due to 
+</td>
+<td colspan="3" style="height: 58px" >
+  <asp:CheckBoxList ID="CBLIllnessReasons" runat="server" RepeatDirection="Horizontal" Enabled="false">
+  </asp:CheckBoxList>
+</td>
+</tr>
+<tr class="headerContent" id="TR_provdiag" runat="server">
+ <td colspan="3" >
+ Provisional Diagnosis
+ </td>
+ <td>ICD 10 Code</td>
+</tr>
+<tr id="TR_provdiag1" runat="server">
+<td colspan="3" ><asp:Label ID="txtpdiagnosis1" runat="server" ></asp:Label>
+</td>
+<td><asp:Label ID="TxtICD1" runat="server" ></asp:Label></td>
+</tr>
+<tr class="headerContent" id="TR_provdiag2" runat="server">
+ <td colspan="3" >
+     Differential/Final Diagnosis
+ </td>
+ <td>ICD 10 Code</td>
+</tr>
+<tr id="TR_provdiag3" runat="server">
+<td colspan="3"><asp:Label ID="txtpdiagnosis2" runat="server" ></asp:Label>
+</td>
+<td><asp:Label ID="TxtICD2" runat="server" ></asp:Label>
+</td>
+</tr>
+
+<tr class="headerContent" id="TR_TreatmentLine" runat="server">
+ <td colspan="3" >
+ Proposed Line of Treatment
+ </td>
+ <td>
+     ICD 10 PCS Code</td>
+</tr>
+<tr class="contentBack" id="TR_TreatmentLine1" runat="server">
+<td class="contentField">
+ Investigations
+</td>
+<td colspan="2"><asp:Label ID="txtinvest" runat="server" ></asp:Label>
+</td>
+<td><asp:Label ID="TxtCPT1" runat="server" ></asp:Label>
+</td>
+</tr>
+<tr id="TR_TreatmentLine2" runat="server">
+<td class="contentField">
+ Intensive Care
+</td>
+<td colspan="2"><asp:Label ID="txtintensive" runat="server" ></asp:Label>
+</td>
+<td><asp:Label ID="TxtCPT2" runat="server" ></asp:Label></td>
+</tr>
+<tr class="contentBack" id="TR_TreatmentLine3" runat="server">
+<td class="contentField">
+ Medical Management
+</td>
+<td colspan="2"><asp:Label ID="txtmedical" runat="server" ></asp:Label>
+</td>
+<td><asp:Label ID="TxtCPT3" runat="server" ></asp:Label></td>
+</tr>
+<tr id="TR_TreatmentLine4" runat="server">
+<td class="contentField">
+ Surgical Management
+</td>
+<td colspan="2"><asp:Label ID="txtsmanage" runat="server" ></asp:Label>
+</td>
+<td><asp:Label ID="TxtCPT4" runat="server" ></asp:Label></td>
+</tr>
+<tr class="contentBack" id="TR_TreatmentLine5" runat="server">
+<td class="contentField">
+ Other Treatments
+</td>
+<td colspan="2"><asp:Label ID="txtprothers" runat="server" ></asp:Label>
+</td>
+<td><asp:Label ID="TxtCPT5" runat="server" ></asp:Label></td>
+</tr>
+<tr id="Tr_typeAnesthesia" runat="server">
+<td class="contentField">If surgery, type of Anesthesia
+</td>
+<td colspan="3"> 
+    <asp:CheckBoxList ID="CBLAnesthesiaType" runat="server" RepeatDirection="Horizontal" Enabled="false">
+    </asp:CheckBoxList>
+</td>
+</tr>
+
+<tr id="TR_ClinicalFind" runat="server">
+ <td class="headerContent" colspan="4" >
+ Clinical Findings</td>
+ </tr>
+ <tr class="contentBack" id="TR_BP" runat="server">
+ <td class="contentField" >
+ B.P.: <asp:Label ID="txtBP" runat="server" ></asp:Label> </td>
+ <td class="contentField" style="width: 200px" >
+ C.V.S.: <asp:Label ID="txtCVS" runat="server" ></asp:Label></td>
+ <td class="contentField" >
+ P.A.: <asp:Label ID="txtPA" runat="server" ></asp:Label></td>
+ <td class="contentField" >
+ R.S.: <asp:Label ID="txtRS" runat="server" ></asp:Label></td>
+ </tr>
+ <tr id="TR_Pulse" runat="server">
+ <td class="contentField">
+ Pulse</td>
+ <td >
+ <asp:Label ID="LblPulse" runat="server"></asp:Label></td> 
+ <td class="contentField">CNS </td>
+ <td >
+ <asp:Label ID="LblCNS" runat="server"></asp:Label></td>
+ </tr>
+ <tr class="headerContent" id="TR_Pre" runat="server">
+ <td>
+ Pre-Existing Diseases</td>
+ <td colspan="3"> Since When & Remarks</td>
+ </tr>
+ <tr class="contentBack" id="TR_Pre1" runat="server">
+ <td class="contentField" >
+ Hyper Tension</td>
+ <td colspan="3" > <asp:Label ID="txtHT" runat="server" ></asp:Label>
+ </td>
+ </tr>
+ <tr id="TR_Pre2" runat="server">
+ <td class="contentField" >
+ Diabetic</td>
+ 
+ <td colspan="3" ><asp:Label ID="txtDiabetic" runat="server" ></asp:Label></td>
+ </tr>
+ <tr class="contentBack" id="TR_Pre3" runat="server">
+ <td class="contentField" >
+ Heart</td>
+ 
+ <td colspan="3"><asp:Label ID="txtHeart" runat="server" ></asp:Label></td>
+ </tr>
+ <tr id="TR_Pre4" runat="server">
+ <td class="contentField" >
+ COPD</td>
+ 
+ <td colspan="3"><asp:Label ID="txtcopd" runat="server" ></asp:Label></td>
+ </tr>
+ <tr class="contentBack" id="TR_Pre5" runat="server">
+ <td class="contentField" >
+ S.T.D./HIV</td>
+ <td colspan="3"><asp:Label ID="txtstd" runat="server" ></asp:Label></td>
+ </tr>
+ <tr id="TR_Pre6" runat="server">
+ <td class="contentField" >
+ Bronchail Asthama</td>
+ 
+ <td colspan="3" ><asp:Label ID="txtAsthama" runat="server" ></asp:Label></td>
+ </tr>
+ <tr id="TR_Pre8" runat="server">
+ <td class="contentField" >
+  Epilepsy</td>
+ 
+ <td colspan="3" >
+  <asp:Label ID="lblEpilepsy" runat="server" ></asp:Label>
+
+ </td>
+ </tr>
+ <tr class="contentBack" id="TR_Pre9" runat="server">
+ <td class="contentField" >
+  Cancer</td>
+ 
+ <td colspan="3">
+  <asp:Label ID="LblCancer" runat="server" ></asp:Label>
+ </td>
+ </tr>
+ <tr id="TR_Pre10" runat="server">
+ <td class="contentField" >
+  Arthritis</td>
+  <td colspan="3" >
+ <asp:Label ID="lblarthiritis" runat="server" ></asp:Label>
+ </td>
+ </tr>
+ <tr id="TR_Pre11" runat="server">
+ <td class="contentField">
+ Congenital Disease
+ </td>
+ <td><asp:Label ID="LblCongDisease" runat="server"></asp:Label></td>
+ <td class="contentField" >
+  Consanguineous Marriage
+ </td>
+ <td><asp:Label ID="LblConsagMarriage" runat="server"></asp:Label>
+ </td>
+ </tr>
+ <tr class="contentBack" id="TR_Pre7" runat="server">
+ <td class="contentField" >
+ Other Diseases</td>
+ 
+ <td colspan="3" ><asp:Label ID="txtDiseases" runat="server" ></asp:Label>
+ </td>
+ </tr>
+ <tr>
+ <td colspan="4" class="headerContent">&nbsp;</td>
+ </tr>
+ <tr>
+ <td class="contentField" >
+ Alcohol/Drugs Intoxication
+ </td>
+ 
+ <td colspan="3" ><asp:Label ID="txtAlcoholDrug" runat="server" ></asp:Label> </td>
+ </tr>
+ <tr>
+<td class="contentField" >Smoking History</td>
+<td colspan="3">
+<asp:Label ID="lblsmoking" runat="server"></asp:Label>
+</td>
+</tr>
+ <tr id="TRMAT0" runat="server">
+ <td class="headerContent" colspan="4">
+ Maternity Details</td>
+ </tr> 
+ <tr class="contentBack" id="TRMAT1" runat="server">
+ <td class="contentField">
+G: <asp:Label ID="txtg" runat="server" ></asp:Label>
+ </td>
+ <td class="contentField" >
+ P: <asp:Label ID="txtp" runat="server" ></asp:Label></td>
+ <td class="contentField" >
+ L: <asp:Label ID="txtl" runat="server" ></asp:Label></td>
+ <td class="contentField" >
+ A: <asp:Label ID="txta" runat="server" ></asp:Label></td>
+ </tr>
+ <tr id="TRMAT2" runat="server">
+ <td class="contentField" >
+ &nbsp;LMP</td>
+ <td ><asp:Label ID="txtlmp" runat="server" ></asp:Label></td>
+ <td class="contentField" >
+ &nbsp;EDD</td>
+ <td ><asp:Label ID="txtedd" runat="server" ></asp:Label></td>
+ </tr>
+ <tr class="contentBack" id="TRMAT3" runat="server">
+ <td class="contentField" >
+ &nbsp;Expected</td>
+ <td ><asp:Label ID="ddlexpected" runat="server" ></asp:Label>
+ </td>
+ <td >
+ </td>
+ <td >
+ </td>
+ </tr>
+ <tr>
+ <td class="headerContent" colspan="4" >
+ In case of Accident</td>
+ </tr>
+ <tr class="contentBack">
+ <td class="contentField" >
+ Cause of Injury</td>
+ <td ><asp:Label ID="txtinjuri" runat="server" ></asp:Label>
+ </td>
+ <td class="contentField" >
+ Date of Accident 
+ </td>
+ <td ><asp:Label ID="txtinjurydate" runat="server" ></asp:Label></td>
+ </tr>
+ <tr>
+ <td class="contentField" >
+ F.I.R/M.L.C/ Doc Certificate </td>
+ <td ><asp:Label ID="rbDocCer" runat="server" ></asp:Label>
+ </td>
+ <td></td>
+ <td></td>
+ </tr>
+<tr>
+ <td class="headerContent" colspan="4" >
+ Hospital/Lab/Clinic Details
+ </td>
+</tr>
+<tr class="contentBack">
+<td class="contentField">
+ Admission/Visit Date/Time
+</td>
+<td><asp:Label ID="txtFromDate" runat="server" ></asp:Label>
+</td>
+<td class="contentField">
+Discharge Date
+</td>
+<td><asp:Label ID="txtToDate" runat="server" ></asp:Label>
+</td>
+</tr>
+<tr id="TR_Roomtype" runat="server">
+<td class="contentField">
+Room/Ward Type
+</td>
+<td><asp:Label ID="TxtRoomType" runat="server" ></asp:Label> 
+</td>
+<td class="contentField">
+Room No./Bed No.
+</td>
+<td><asp:Label ID="TxtRoomNo" runat="server" ></asp:Label></td>
+</tr>
+
+<tr class="contentBack">
+ <td class="contentField">
+ Treating Doctor (Dr.)</td>
+ <td ><asp:Label ID="TxtDocName" runat="server" ></asp:Label></td>
+ <td class="contentField" >
+ Doctor fees</td>
+ <td ><asp:Label ID="txtdfee" runat="server" ></asp:Label>
+ </td>
+ </tr>
+ <tr >
+ <td class="contentField" >
+ Doctor's Phone No.</td>
+ <td > <asp:Label ID="txtdphone" runat="server" ></asp:Label></td><td class="contentField" >
+ Doctor Registration No.</td>
+ <td ><asp:Label ID="txtregno" runat="server" ></asp:Label>
+ </td>
+ </tr>
+ 
+ <tr class="contentBack"  id="TR_SurgeonFee" runat="server">
+ <td class="contentField" >
+ Surgeon Fees</td>
+ <td ><asp:Label ID="LblSurgeonfee" runat="server" ></asp:Label>
+ </td>
+ <td class="contentField" >
+ Nursing Charges</td>
+ <td ><asp:Label ID="LblNursefee" runat="server" ></asp:Label>
+ </td>
+ </tr>
+ <tr id="TR_Implant" runat="server">
+ <td class="contentField" >
+ Implant Name</td>
+ <td ><asp:Label ID="TxtImplantName" runat="server" ></asp:Label></td>
+ <td class="contentField" >Implant Charges
+ </td>
+ <td><asp:Label ID="LblImplancharge" runat="server" ></asp:Label>
+ </td>
+ </tr>
+ <tr class="contentBack" id="TR_Roomrent" runat="server">
+ <td class="contentField" >
+ Room Rent
+ </td>
+ <td ><asp:Label ID="txtrrent" runat="server" ></asp:Label></td>
+ <td class="contentField" >
+ Duration of Stay (in Days)</td>
+ <td ><asp:Label ID="txtdurstay" runat="server" ></asp:Label></td>
+ </tr>
+ <tr >
+ <td class="contentField" >
+ Medicine &amp; Consumables Cost</td>
+ <td ><asp:Label ID="txtmedicine" runat="server" ></asp:Label></td>
+ <td class="contentField" >
+ Investigation Charges</td>
+ <td ><asp:Label ID="txticharge" runat="server" ></asp:Label>
+ </td>
+ </tr>
+ <tr id="TR_OTCharge" runat="server">
+ <td class="contentField" >
+ OT Charges</td>
+ <td >
+ <asp:Label ID="LblOTcharge" runat="server" ></asp:Label></td>
+ <td class="contentField" >
+ ICU Charges</td>
+ <td >
+ <asp:Label ID="LblICUCharge" runat="server" ></asp:Label></td>
+ </tr>
+ <tr class="contentBack">
+ <td class="contentField" >
+ Surgical Expenses</td>
+ <td ><asp:Label ID="txtexpen" runat="server" ></asp:Label></td>
+ <td class="contentField" >
+ Other Charges</td>
+ <td ><asp:Label ID="txtothers" runat="server" ></asp:Label></td>
+ </tr>
+<tr id="TR_Packagerate" runat="server" visible="false">
+<td class="contentField" >
+ Package and Rate</td>
+<td colspan="3" ><asp:Label ID="TxtPackage" runat="server" ></asp:Label>
+ </td>
+ </tr>
+ <tr class="contentBack" valign="top" >
+ <td class="contentField" >
+ Treatment Cost</td>
+ <td ><asp:Label ID="txttcost" runat="server" ></asp:Label></td>
+ <td class="contentField" >
+ Cost (In Words)</td>
+ <td ><asp:Label ID="Txttcostwords" runat="server" ></asp:Label>
+ </td>
+ </tr>
+ <tr>
+ <td class="contentField" >
+ Case Sheet/Remarks</td>
+ <td colspan="3"><asp:Label ID="txtcasheet" runat="server" ></asp:Label></td>
+ </tr>
+
+<tr >
+<td colspan="4">
+ <br />
+ <asp:LinkButton ID="LbDownloadAll" Text="Download Consolidated Claims File" runat="server" CssClass="contentbold" Visible="false" OnClick="LbDownloadAll_OnClick" ></asp:LinkButton> <br /> 
+
+ <asp:GridView ID="GVUploadedFiles" runat="server" AutoGenerateColumns="False" CssClass="content" 
+ Width="100%" OnSelectedIndexChanged="GridViewFiles_SelectedIndexChanged" >
+ <AlternatingRowStyle BackColor="GhostWhite" HorizontalAlign="Left" />
+ <Columns>
+ <asp:BoundField DataField="FILENAME" HeaderText="Uploaded Reports/Files" />
+ <asp:BoundField DataField="remarks" HeaderText="Remarks" />
+ <asp:CommandField ShowSelectButton="True" HeaderText="Download" SelectText="Download" />
+ </Columns>
+ <HeaderStyle CssClass="headerContent" HorizontalAlign="Left" />
+ </asp:GridView>
+ 
+ </td>
+ </tr>
+ <tr>
+ <td colspan="4" >
+ <div style="width:100%"  class="headerContent">Enclosed Documents</div> 
+  <asp:Label ID="LblEnloseddoc" runat="server" ></asp:Label>
+ </td> 
+</tr>
+
+<tr id="TR_Package" runat="server">
+ <td colspan="4" >
+ <div style="width:100%"  class="headerContent">Package Description & Rate</div> 
+  <asp:Label ID="lblpackage" runat="server" ></asp:Label>
+ </td> 
+</tr>
+ <tr>
+ <td class="gridheader" colspan="4" >
+ Payer/TPA Approved CAP Details</td>
+ </tr>
+ <tr class="contentBack" id="TR_RoomCap" runat="server" >
+ <td class="contentField" >
+ Room Charges/Day CAP</td>
+ <td >
+ <asp:Label ID="lblClaimroomrent" runat="server" ></asp:Label></td>
+ <td class="contentField" >ICU Charges/Day CAP
+ </td>
+ <td><asp:Label ID="LblICUCap" runat="server" ></asp:Label>
+ </td>
+ </tr>
+ <tr >
+ <td class="contentField">
+ Medicine Charges CAP</td>
+ <td >
+ <asp:Label ID="LblmedicineCAP" runat="server" ></asp:Label></td>
+ <td class="contentField" >
+ Investigation Charges CAP</td>
+ <td >
+ <asp:Label ID="LblInvestigationCAP" runat="server" ></asp:Label></td>
+ </tr>
+ 
+ <tr class="contentBack" id="TR_SurgeonFee1" runat="server"  >
+ <td class="contentField" >
+ Surgeon Charges CAP</td>
+ <td >
+ <asp:Label ID="LblsurgeonCAP" runat="server" ></asp:Label>
+</td>
+ <td class="contentField" >
+ Assistant Surgeon Charges CAP</td>
+ <td>
+ <asp:Label ID="LblAsstSurgeonCAP" runat="server" ></asp:Label>
+ </td>
+ </tr>
+ <tr id="TR_CAP1" runat="server">
+ <td class="contentField" >
+Anesthesia Charges CAP</td>
+ <td >
+ <asp:Label ID="LblAnesthesiaCAP" runat="server" ></asp:Label>
+ </td>
+ <td class="contentField" >
+ OT Charges CAP</td>
+ <td >
+ <asp:Label ID="LblOTCAP" runat="server" ></asp:Label></td>
+ </tr>
+ <tr class="contentBack" >
+ <td class="contentField" >Consultation Charges CAP
+ </td>
+ <td >
+ <asp:Label ID="lbldoctorsfee" runat="server" ></asp:Label></td>
+
+ <td class="contentField" >Other Charges CAP</td>
+ <td><asp:Label ID="lblclaimothers" runat="server" ></asp:Label>
+ </td>
+ </tr>
+ <tr id="TR_Stay_OT" runat="server">
+ <td class="contentField" >
+Duration of Stay(Days) CAP</td>
+ <td >
+ <asp:Label ID="lblDurationCAP" runat="server" ></asp:Label>
+ </td>
+ <td class="contentField" >
+ OT Package  CAP</td>
+ <td >
+ <asp:Label ID="lblOTPackageCAP" runat="server" ></asp:Label></td>
+ </tr>
+ <tr id="TR_Special_Process" runat="server"  visible="false">
+ <td class="contentField">
+ Special Claim Type
+ </td>
+ <td colspan="3">  
+ <asp:GridView ID="GVSpecialClaimType" runat="server" AutoGenerateColumns="False" CssClass="content" 
+ Width="100%" >
+ <AlternatingRowStyle BackColor="GhostWhite" HorizontalAlign="Left" />
+ <Columns>
+ <asp:BoundField DataField="SP_APPCLAIMTYPE" HeaderText="Special Claim Type" />
+ <asp:BoundField DataField="SP_CLAIMTYPECAP" HeaderText="CAP" />
+
+ </Columns>
+ <HeaderStyle CssClass="headerContent" HorizontalAlign="Left" />
+ </asp:GridView>  
+ </td>
+ </tr>
+ 
+ <tr>
+ <td class="headerContent" colspan="4" >
+ Payer Approved Details</td>
+ </tr>
+ 
+ <tr class="contentBack">
+ <td class="contentField">Claims No.
+ </td>
+ <td >
+ <asp:Label ID="lblClaimNum" runat="server" ></asp:Label></td>
+ <td >
+ </td>
+ <td >
+ </td>
+ </tr>
+ <tr>
+ <td class="contentField" >
+ Approved Amount
+ </td>
+ <td class="bluecontentbold" >
+ <asp:Label ID="lblClaimappamt" runat="server" ></asp:Label></td>
+ <td class="contentField">Amount In Words
+ </td>
+ <td class="bluecontentbold" >
+ <asp:Label ID="lblClaimamtinwords" runat="server" ></asp:Label></td>
+ </tr>
+
+ <tr class="contentBack">
+ <td class="contentField" >
+ Claim Status</td>
+ <td class="bluecontentbold" >
+ <asp:Label ID="lblClaimStatus" runat="server" ></asp:Label></td>
+<td class="contentField" >Approved By
+ </td>
+ <td >
+ <asp:Label ID="lblClaimapprovedBy" runat="server" ></asp:Label></td>
+ </tr>
+ <tr>
+ <td class="contentField" >
+ Payer Remarks</td>
+ <td colspan="3" style="height: 60px" >
+ <asp:Label ID="lblClaimremarks" runat="server" ></asp:Label></td>
+ </tr>
+ 
+ <tr runat="server" id="TR_EDC" visible="false">
+ <td colspan="4">
+ <table style="width:100%"> 
+ <tr>
+ <td class="headerContent" colspan="4" >
+Executive Director/Claims Head Approved Details</td>
+ </tr>  
+ <tr>
+ <td class="contentField" style="width:25%" >
+ Approved Amount
+ </td>
+ <td class="bluecontentbold" style="width:25%">
+ <asp:Label ID="lblexedirappamt" runat="server" ></asp:Label></td>
+ <td class="contentField" style="width:25%">Amount In Words
+ </td>
+ <td class="bluecontentbold" style="width:25%">
+ <asp:Label ID="lblexediramtinwords" runat="server" ></asp:Label></td>
+ </tr>
+
+ <tr class="contentBack">
+ <td class="contentField" >
+ Claim Status</td>
+ <td class="bluecontentbold" >
+ <asp:Label ID="lblexedirclaimstatus" runat="server" ></asp:Label></td>
+<td class="contentField" >Approved By
+ </td>
+ <td >
+ <asp:Label ID="lblexedirappby" runat="server" ></asp:Label></td>
+ </tr>
+ <tr>
+ <td class="contentField" >
+ Remarks</td>
+ <td colspan="3" style="height: 60px" >
+ <asp:Label ID="lblexedirremarks" runat="server" ></asp:Label></td>
+ </tr>
+ </table> 
+ </td>
+ </tr>
+ 
+ <tr id="TR_CGHS_ECHS" runat="server" visible="false">
+ <td class="contentField">
+ Claims Validation Remarks <a id="aValidation" href="#" runat="server" target="_blank" >Extended Audit Form</a>
+ </td>
+ <td colspan="3">
+ <asp:TextBox id="TxtValidation" runat="server" TextMode="MultiLine" Width="100%" Rows="7" MaxLength="1000" ReadOnly="true"></asp:TextBox>
+ <asp:Label ID="LblValidatorTime" runat="server" CssClass="bluecontentbold"></asp:Label> 
+ </td>
+ </tr>
+ 
+ 
+</table>
+ </form>
+ 
+</body>
+</html>

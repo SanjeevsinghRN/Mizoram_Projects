@@ -1,0 +1,1127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
+      <s:element name="GetRCDetailsXMLNKD">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="userName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="prcNo" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetRCDetailsXMLNKDResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetRCDetailsXMLNKDResult">
+              <s:complexType mixed="true">
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetRCDetailsCommon">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="userName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="districtCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="talukCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="rcNo" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetRCDetailsCommonResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetRCDetailsCommonResult">
+              <s:complexType mixed="true">
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetRCDetailsCommonDist">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="userName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="districtCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="rcNo" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetRCDetailsCommonDistResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetRCDetailsCommonDistResult">
+              <s:complexType mixed="true">
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetRCPhotoDetailsCommon">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="userName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="districtCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="talukCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="rcNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="mbrId" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetRCPhotoDetailsCommonResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetRCPhotoDetailsCommonResult">
+              <s:complexType mixed="true">
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="aadharRcMatch">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="username" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="rc_no" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="aadhaar_no" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="dist_code" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="aadharRcMatchResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="aadharRcMatchResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchRcByUID">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="username" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="districtCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="aadhaarno" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchRcByUIDResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FetchRcByUIDResult">
+              <s:complexType mixed="true">
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchRcByMbrUID">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="username" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="aadhaarno" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="consent" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchRcByMbrUIDResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FetchRcByMbrUIDResult">
+              <s:complexType mixed="true">
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetRCDetailsByMobileNo">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="username" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="mobile_no" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetRCDetailsByMobileNoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetRCDetailsByMobileNoResult">
+              <s:complexType mixed="true">
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckRCDetailsByRCNO">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="username" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="rcno" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckRCDetailsByRCNOResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CheckRCDetailsByRCNOResult">
+              <s:complexType mixed="true">
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchRCDetailsByRCNO">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="username" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="rcno" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchRCDetailsByRCNOResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FetchRCDetailsByRCNOResult">
+              <s:complexType mixed="true">
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetRationCardHolderCount">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="username" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="district_code" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="block_code" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="panchayat_code" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="village_code" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="rc_area" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetRationCardHolderCountResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetRationCardHolderCountResult">
+              <s:complexType mixed="true">
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetRationCardHolderList">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="username" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="district_code" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="block_code" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="panchayat_code" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="village_code" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="RCTYPE" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="rc_area" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetRationCardHolderListResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetRationCardHolderListResult">
+              <s:complexType mixed="true">
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetRationAvailmentDetails">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="username" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="district_code" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="block_code" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="panchayat_code" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="village_code" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="rc_no" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="rc_area" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetRationAvailmentDetailsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetRationAvailmentDetailsResult">
+              <s:complexType mixed="true">
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetRationShopDetails">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="username" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="district_code" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="block_code" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="panchayat_code" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="village_code" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="rc_area" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetRationShopDetailsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetRationShopDetailsResult">
+              <s:complexType mixed="true">
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetRCHoldersWithoutBioMetric">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="username" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="district_code" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="block_code" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="panchayat_code" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="village_code" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="fpd_id" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="fps_no" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="rc_area" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetRCHoldersWithoutBioMetricResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetRCHoldersWithoutBioMetricResult">
+              <s:complexType mixed="true">
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetShopStockDetails">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="username" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="district_code" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="block_code" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="panchayat_code" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="village_code" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="fpd_id" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="fps_no" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="month" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="year" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetShopStockDetailsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetShopStockDetailsResult">
+              <s:complexType mixed="true">
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetTRansactionDetails">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="username" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="district_code" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="block_code" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="panchayat_code" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="village_code" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="fpd_id" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="fps_no" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetTRansactionDetailsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetTRansactionDetailsResult">
+              <s:complexType mixed="true">
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetShopwiseTransactionList">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="username" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="district_code" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="block_code" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="panchayat_code" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="village_code" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="fpd_id" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="fps_no" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="month" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="year" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="rc_area" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetShopwiseTransactionListResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetShopwiseTransactionListResult">
+              <s:complexType mixed="true">
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetCardHoldersNoRation">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="username" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="district_code" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="block_code" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="panchayat_code" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="village_code" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="fpd_id" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="fps_no" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="month" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="year" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="rc_area" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetCardHoldersNoRationResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetCardHoldersNoRationResult">
+              <s:complexType mixed="true">
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetRCApplicationPendingRejectedDetails">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="username" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="district_code" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="block_code" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="panchayat_code" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="village_code" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="rc_area" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="year" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetRCApplicationPendingRejectedDetailsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetRCApplicationPendingRejectedDetailsResult">
+              <s:complexType mixed="true">
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetShopDetailsForMapService">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="username" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetShopDetailsForMapServiceResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetShopDetailsForMapServiceResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="GetRCDetailsXMLNKDSoapIn">
+    <wsdl:part name="parameters" element="tns:GetRCDetailsXMLNKD" />
+  </wsdl:message>
+  <wsdl:message name="GetRCDetailsXMLNKDSoapOut">
+    <wsdl:part name="parameters" element="tns:GetRCDetailsXMLNKDResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetRCDetailsCommonSoapIn">
+    <wsdl:part name="parameters" element="tns:GetRCDetailsCommon" />
+  </wsdl:message>
+  <wsdl:message name="GetRCDetailsCommonSoapOut">
+    <wsdl:part name="parameters" element="tns:GetRCDetailsCommonResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetRCDetailsCommonDistSoapIn">
+    <wsdl:part name="parameters" element="tns:GetRCDetailsCommonDist" />
+  </wsdl:message>
+  <wsdl:message name="GetRCDetailsCommonDistSoapOut">
+    <wsdl:part name="parameters" element="tns:GetRCDetailsCommonDistResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetRCPhotoDetailsCommonSoapIn">
+    <wsdl:part name="parameters" element="tns:GetRCPhotoDetailsCommon" />
+  </wsdl:message>
+  <wsdl:message name="GetRCPhotoDetailsCommonSoapOut">
+    <wsdl:part name="parameters" element="tns:GetRCPhotoDetailsCommonResponse" />
+  </wsdl:message>
+  <wsdl:message name="aadharRcMatchSoapIn">
+    <wsdl:part name="parameters" element="tns:aadharRcMatch" />
+  </wsdl:message>
+  <wsdl:message name="aadharRcMatchSoapOut">
+    <wsdl:part name="parameters" element="tns:aadharRcMatchResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchRcByUIDSoapIn">
+    <wsdl:part name="parameters" element="tns:FetchRcByUID" />
+  </wsdl:message>
+  <wsdl:message name="FetchRcByUIDSoapOut">
+    <wsdl:part name="parameters" element="tns:FetchRcByUIDResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchRcByMbrUIDSoapIn">
+    <wsdl:part name="parameters" element="tns:FetchRcByMbrUID" />
+  </wsdl:message>
+  <wsdl:message name="FetchRcByMbrUIDSoapOut">
+    <wsdl:part name="parameters" element="tns:FetchRcByMbrUIDResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetRCDetailsByMobileNoSoapIn">
+    <wsdl:part name="parameters" element="tns:GetRCDetailsByMobileNo" />
+  </wsdl:message>
+  <wsdl:message name="GetRCDetailsByMobileNoSoapOut">
+    <wsdl:part name="parameters" element="tns:GetRCDetailsByMobileNoResponse" />
+  </wsdl:message>
+  <wsdl:message name="CheckRCDetailsByRCNOSoapIn">
+    <wsdl:part name="parameters" element="tns:CheckRCDetailsByRCNO" />
+  </wsdl:message>
+  <wsdl:message name="CheckRCDetailsByRCNOSoapOut">
+    <wsdl:part name="parameters" element="tns:CheckRCDetailsByRCNOResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchRCDetailsByRCNOSoapIn">
+    <wsdl:part name="parameters" element="tns:FetchRCDetailsByRCNO" />
+  </wsdl:message>
+  <wsdl:message name="FetchRCDetailsByRCNOSoapOut">
+    <wsdl:part name="parameters" element="tns:FetchRCDetailsByRCNOResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetRationCardHolderCountSoapIn">
+    <wsdl:part name="parameters" element="tns:GetRationCardHolderCount" />
+  </wsdl:message>
+  <wsdl:message name="GetRationCardHolderCountSoapOut">
+    <wsdl:part name="parameters" element="tns:GetRationCardHolderCountResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetRationCardHolderListSoapIn">
+    <wsdl:part name="parameters" element="tns:GetRationCardHolderList" />
+  </wsdl:message>
+  <wsdl:message name="GetRationCardHolderListSoapOut">
+    <wsdl:part name="parameters" element="tns:GetRationCardHolderListResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetRationAvailmentDetailsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetRationAvailmentDetails" />
+  </wsdl:message>
+  <wsdl:message name="GetRationAvailmentDetailsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetRationAvailmentDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetRationShopDetailsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetRationShopDetails" />
+  </wsdl:message>
+  <wsdl:message name="GetRationShopDetailsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetRationShopDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetRCHoldersWithoutBioMetricSoapIn">
+    <wsdl:part name="parameters" element="tns:GetRCHoldersWithoutBioMetric" />
+  </wsdl:message>
+  <wsdl:message name="GetRCHoldersWithoutBioMetricSoapOut">
+    <wsdl:part name="parameters" element="tns:GetRCHoldersWithoutBioMetricResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetShopStockDetailsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetShopStockDetails" />
+  </wsdl:message>
+  <wsdl:message name="GetShopStockDetailsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetShopStockDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetTRansactionDetailsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetTRansactionDetails" />
+  </wsdl:message>
+  <wsdl:message name="GetTRansactionDetailsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetTRansactionDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetShopwiseTransactionListSoapIn">
+    <wsdl:part name="parameters" element="tns:GetShopwiseTransactionList" />
+  </wsdl:message>
+  <wsdl:message name="GetShopwiseTransactionListSoapOut">
+    <wsdl:part name="parameters" element="tns:GetShopwiseTransactionListResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetCardHoldersNoRationSoapIn">
+    <wsdl:part name="parameters" element="tns:GetCardHoldersNoRation" />
+  </wsdl:message>
+  <wsdl:message name="GetCardHoldersNoRationSoapOut">
+    <wsdl:part name="parameters" element="tns:GetCardHoldersNoRationResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetRCApplicationPendingRejectedDetailsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetRCApplicationPendingRejectedDetails" />
+  </wsdl:message>
+  <wsdl:message name="GetRCApplicationPendingRejectedDetailsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetRCApplicationPendingRejectedDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetShopDetailsForMapServiceSoapIn">
+    <wsdl:part name="parameters" element="tns:GetShopDetailsForMapService" />
+  </wsdl:message>
+  <wsdl:message name="GetShopDetailsForMapServiceSoapOut">
+    <wsdl:part name="parameters" element="tns:GetShopDetailsForMapServiceResponse" />
+  </wsdl:message>
+  <wsdl:portType name="ServiceSoap">
+    <wsdl:operation name="GetRCDetailsXMLNKD">
+      <wsdl:input message="tns:GetRCDetailsXMLNKDSoapIn" />
+      <wsdl:output message="tns:GetRCDetailsXMLNKDSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetRCDetailsCommon">
+      <wsdl:input message="tns:GetRCDetailsCommonSoapIn" />
+      <wsdl:output message="tns:GetRCDetailsCommonSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetRCDetailsCommonDist">
+      <wsdl:input message="tns:GetRCDetailsCommonDistSoapIn" />
+      <wsdl:output message="tns:GetRCDetailsCommonDistSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetRCPhotoDetailsCommon">
+      <wsdl:input message="tns:GetRCPhotoDetailsCommonSoapIn" />
+      <wsdl:output message="tns:GetRCPhotoDetailsCommonSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="aadharRcMatch">
+      <wsdl:input message="tns:aadharRcMatchSoapIn" />
+      <wsdl:output message="tns:aadharRcMatchSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchRcByUID">
+      <wsdl:input message="tns:FetchRcByUIDSoapIn" />
+      <wsdl:output message="tns:FetchRcByUIDSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchRcByMbrUID">
+      <wsdl:input message="tns:FetchRcByMbrUIDSoapIn" />
+      <wsdl:output message="tns:FetchRcByMbrUIDSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetRCDetailsByMobileNo">
+      <wsdl:input message="tns:GetRCDetailsByMobileNoSoapIn" />
+      <wsdl:output message="tns:GetRCDetailsByMobileNoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckRCDetailsByRCNO">
+      <wsdl:input message="tns:CheckRCDetailsByRCNOSoapIn" />
+      <wsdl:output message="tns:CheckRCDetailsByRCNOSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchRCDetailsByRCNO">
+      <wsdl:input message="tns:FetchRCDetailsByRCNOSoapIn" />
+      <wsdl:output message="tns:FetchRCDetailsByRCNOSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetRationCardHolderCount">
+      <wsdl:input message="tns:GetRationCardHolderCountSoapIn" />
+      <wsdl:output message="tns:GetRationCardHolderCountSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetRationCardHolderList">
+      <wsdl:input message="tns:GetRationCardHolderListSoapIn" />
+      <wsdl:output message="tns:GetRationCardHolderListSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetRationAvailmentDetails">
+      <wsdl:input message="tns:GetRationAvailmentDetailsSoapIn" />
+      <wsdl:output message="tns:GetRationAvailmentDetailsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetRationShopDetails">
+      <wsdl:input message="tns:GetRationShopDetailsSoapIn" />
+      <wsdl:output message="tns:GetRationShopDetailsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetRCHoldersWithoutBioMetric">
+      <wsdl:input message="tns:GetRCHoldersWithoutBioMetricSoapIn" />
+      <wsdl:output message="tns:GetRCHoldersWithoutBioMetricSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetShopStockDetails">
+      <wsdl:input message="tns:GetShopStockDetailsSoapIn" />
+      <wsdl:output message="tns:GetShopStockDetailsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetTRansactionDetails">
+      <wsdl:input message="tns:GetTRansactionDetailsSoapIn" />
+      <wsdl:output message="tns:GetTRansactionDetailsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetShopwiseTransactionList">
+      <wsdl:input message="tns:GetShopwiseTransactionListSoapIn" />
+      <wsdl:output message="tns:GetShopwiseTransactionListSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCardHoldersNoRation">
+      <wsdl:input message="tns:GetCardHoldersNoRationSoapIn" />
+      <wsdl:output message="tns:GetCardHoldersNoRationSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetRCApplicationPendingRejectedDetails">
+      <wsdl:input message="tns:GetRCApplicationPendingRejectedDetailsSoapIn" />
+      <wsdl:output message="tns:GetRCApplicationPendingRejectedDetailsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetShopDetailsForMapService">
+      <wsdl:input message="tns:GetShopDetailsForMapServiceSoapIn" />
+      <wsdl:output message="tns:GetShopDetailsForMapServiceSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="ServiceSoap" type="tns:ServiceSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetRCDetailsXMLNKD">
+      <soap:operation soapAction="http://tempuri.org/GetRCDetailsXMLNKD" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRCDetailsCommon">
+      <soap:operation soapAction="http://tempuri.org/GetRCDetailsCommon" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRCDetailsCommonDist">
+      <soap:operation soapAction="http://tempuri.org/GetRCDetailsCommonDist" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRCPhotoDetailsCommon">
+      <soap:operation soapAction="http://tempuri.org/GetRCPhotoDetailsCommon" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="aadharRcMatch">
+      <soap:operation soapAction="http://tempuri.org/aadharRcMatch" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchRcByUID">
+      <soap:operation soapAction="http://tempuri.org/FetchRcByUID" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchRcByMbrUID">
+      <soap:operation soapAction="http://tempuri.org/FetchRcByMbrUID" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRCDetailsByMobileNo">
+      <soap:operation soapAction="http://tempuri.org/GetRCDetailsByMobileNo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckRCDetailsByRCNO">
+      <soap:operation soapAction="http://tempuri.org/CheckRCDetailsByRCNO" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchRCDetailsByRCNO">
+      <soap:operation soapAction="http://tempuri.org/FetchRCDetailsByRCNO" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRationCardHolderCount">
+      <soap:operation soapAction="http://tempuri.org/GetRationCardHolderCount" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRationCardHolderList">
+      <soap:operation soapAction="http://tempuri.org/GetRationCardHolderList" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRationAvailmentDetails">
+      <soap:operation soapAction="http://tempuri.org/GetRationAvailmentDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRationShopDetails">
+      <soap:operation soapAction="http://tempuri.org/GetRationShopDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRCHoldersWithoutBioMetric">
+      <soap:operation soapAction="http://tempuri.org/GetRCHoldersWithoutBioMetric" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetShopStockDetails">
+      <soap:operation soapAction="http://tempuri.org/GetShopStockDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTRansactionDetails">
+      <soap:operation soapAction="http://tempuri.org/GetTRansactionDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetShopwiseTransactionList">
+      <soap:operation soapAction="http://tempuri.org/GetShopwiseTransactionList" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCardHoldersNoRation">
+      <soap:operation soapAction="http://tempuri.org/GetCardHoldersNoRation" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRCApplicationPendingRejectedDetails">
+      <soap:operation soapAction="http://tempuri.org/GetRCApplicationPendingRejectedDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetShopDetailsForMapService">
+      <soap:operation soapAction="http://tempuri.org/GetShopDetailsForMapService" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="ServiceSoap12" type="tns:ServiceSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetRCDetailsXMLNKD">
+      <soap12:operation soapAction="http://tempuri.org/GetRCDetailsXMLNKD" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRCDetailsCommon">
+      <soap12:operation soapAction="http://tempuri.org/GetRCDetailsCommon" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRCDetailsCommonDist">
+      <soap12:operation soapAction="http://tempuri.org/GetRCDetailsCommonDist" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRCPhotoDetailsCommon">
+      <soap12:operation soapAction="http://tempuri.org/GetRCPhotoDetailsCommon" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="aadharRcMatch">
+      <soap12:operation soapAction="http://tempuri.org/aadharRcMatch" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchRcByUID">
+      <soap12:operation soapAction="http://tempuri.org/FetchRcByUID" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchRcByMbrUID">
+      <soap12:operation soapAction="http://tempuri.org/FetchRcByMbrUID" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRCDetailsByMobileNo">
+      <soap12:operation soapAction="http://tempuri.org/GetRCDetailsByMobileNo" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckRCDetailsByRCNO">
+      <soap12:operation soapAction="http://tempuri.org/CheckRCDetailsByRCNO" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchRCDetailsByRCNO">
+      <soap12:operation soapAction="http://tempuri.org/FetchRCDetailsByRCNO" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRationCardHolderCount">
+      <soap12:operation soapAction="http://tempuri.org/GetRationCardHolderCount" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRationCardHolderList">
+      <soap12:operation soapAction="http://tempuri.org/GetRationCardHolderList" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRationAvailmentDetails">
+      <soap12:operation soapAction="http://tempuri.org/GetRationAvailmentDetails" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRationShopDetails">
+      <soap12:operation soapAction="http://tempuri.org/GetRationShopDetails" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRCHoldersWithoutBioMetric">
+      <soap12:operation soapAction="http://tempuri.org/GetRCHoldersWithoutBioMetric" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetShopStockDetails">
+      <soap12:operation soapAction="http://tempuri.org/GetShopStockDetails" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTRansactionDetails">
+      <soap12:operation soapAction="http://tempuri.org/GetTRansactionDetails" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetShopwiseTransactionList">
+      <soap12:operation soapAction="http://tempuri.org/GetShopwiseTransactionList" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCardHoldersNoRation">
+      <soap12:operation soapAction="http://tempuri.org/GetCardHoldersNoRation" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRCApplicationPendingRejectedDetails">
+      <soap12:operation soapAction="http://tempuri.org/GetRCApplicationPendingRejectedDetails" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetShopDetailsForMapService">
+      <soap12:operation soapAction="http://tempuri.org/GetShopDetailsForMapService" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="Service">
+    <wsdl:port name="ServiceSoap" binding="tns:ServiceSoap">
+      <soap:address location="https://ahara.karnataka.gov.in/fcsprocess/FCSprocess.asmx" />
+    </wsdl:port>
+    <wsdl:port name="ServiceSoap12" binding="tns:ServiceSoap12">
+      <soap12:address location="https://ahara.karnataka.gov.in/fcsprocess/FCSprocess.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

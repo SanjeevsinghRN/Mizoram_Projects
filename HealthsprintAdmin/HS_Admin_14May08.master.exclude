@@ -1,0 +1,317 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeFile="HS_Admin_14May08.master.cs"
+ Inherits="HS_Hosp_Admin" %>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head id="Head1" runat="server">
+ <title>MSHCS &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</title>
+ 
+ <link rel="stylesheet" href="../Style.css" type="text/css" />
+ <link href="/aspnet_client/System_Web/2_0_50727/CrystalReportWebFormViewer3/css/default.css"
+ rel="stylesheet" type="text/css" />
+ <link type="text/css" href="../Progress.css" rel="stylesheet" />
+ <!--#include file="../scriptHS.js"-->
+</head>
+
+<body ondragstart="return false" draggable="false" >
+<form id="Form1" runat="server">
+
+ <table cellpadding="0" cellspacing="0" width="850px" id="Table1">
+ <tr valign="top">
+ <td >
+ <img alt="" src=" ../images/logo.png" /></td>
+ <td style="height: 92px;" width="900" class="stripimage">
+        <table style="width: 900px; height: 90px;">
+        <tr style="height:30px">
+        <td style="width: 100px; text-align:right"  class="contentField">
+            Welcome</td>
+        <td style="width: 120px;">
+            <asp:Label ID="usernamelbl" runat="server" CssClass="content"  ></asp:Label></td>
+        <td style="width: 126px; text-align:right"   class="contentField">
+        Last Login Time&nbsp;</td>
+        <td style="width: 150px;">
+            <asp:Label ID="lastloggedinlbl" runat="server" CssClass="content"  ></asp:Label></td>
+        <td style="width: 100px;text-align:right"  class="contentField">
+            Organization&nbsp;</td>
+        <td style="width: 180px;">
+            <asp:Label ID="tpanamelbl" runat="server" CssClass="content"  ></asp:Label></td>
+        </tr>
+        <tr style="height:18px">
+        <td>
+        </td>
+        <td>
+        </td>
+        <td  >
+        </td>
+        <td  >
+        </td>
+        <td  >
+        </td>
+        <td  >
+        </td>
+        </tr>
+        <tr style="height:30px">
+        <td  style="width: 100px;text-align:right"  class="contentField">
+        Role</td>
+        <td>
+            <asp:Label ID="rolenamelbl" runat="server" CssClass="content"  ></asp:Label></td>
+        <td  style="width: 126px;text-align:right" class="contentField">Current Login Time&nbsp;</td>
+        <td>
+            <asp:Label ID="currenttimelbl" runat="server" CssClass="content"  ></asp:Label></td>
+        <td >
+        </td>
+        <td>
+        </td>
+        </tr>
+        </table>
+        </td>
+ </tr>
+ <tr>
+ <td colspan="4" >
+ <table cellpadding="0" cellspacing="0" width="100%" id="Table2" class="inactive"
+ >
+ <tr style="height:26px">
+ <td style=" width: 35px;" class="leftnav">
+        </td>
+ <td align="center" width="10%" class="inactive" onmouseover="this.className='active'" onmouseout="this.className='inactive'"
+ >
+ Home</td>
+ <td style=" width: 2px;" class="navline">
+        </td>
+ <td align="center" class="inactive" onmouseover="this.className='active';dropdownmenu(this, event, menuHSSuper17, '160px')"
+ onmouseout="this.className='inactive';delayhidemenu()" style="width: 11%; ">
+ Settings</td>
+ <td style=" width: 2px;" class="navline">
+        </td>
+ <td align="center" class="inactive" onmouseover="this.className='active';dropdownmenu(this, event, menuHSSuper16, '160px')"
+ onmouseout="this.className='inactive';delayhidemenu()" style=" width:11%">
+ Alerts</td>
+ <td style=" width: 2px;" class="navline">
+        </td>
+ <td align="center" class="inactive" width="13%" onmouseover="this.className='active';dropdownmenu(this, event, menuHSSuper11, '160px')"
+ onmouseout="this.className='inactive';delayhidemenu()" >
+ Communication</td>
+<td style=" width: 2px;" class="navline">
+        </td>
+ <td align="center" width="11%" class="inactive" onmouseover="this.className='active';dropdownmenu(this, event, menu23, '160px')"
+ onmouseout="this.className='inactive';delayhidemenu()" >
+ Users</td>
+<td style=" width: 2px;" class="navline">
+        </td>
+ <td align="center" class="inactive" onmouseover="this.className='active';dropdownmenu(this, event, menuHSSuper13, '160px')"
+ onmouseout="this.className='inactive';delayhidemenu()" style="width: 12%; ">
+ Audit Trail</td>
+ <td style=" width: 2px;" class="navline">
+        </td>
+ <td align="center" class="inactive" onmouseover="this.className='active';dropdownmenu(this, event, menu24, '160px')"
+ onmouseout="this.className='inactive';delayhidemenu()" style="width:13%; ">
+ Billing Information</td>
+<td style=" width: 2px;" class="navline">
+        </td>
+ 
+ <td align="center" class="inactive" onmouseover="this.style.cursor='hand';this.classname='active'" onmouseout="this.className='inactive'" style=" width:10%;">
+ <asp:HyperLink ID="HyperLink1" runat="server" CssClass="contentPurpleLink"  NavigateUrl="~/UserManagement/Logout.aspx">Logout</asp:HyperLink>
+        </td>
+        <td style="width: 34px" class="rightnav">
+        </td>
+ </tr>
+ </table>
+ </td>
+ </tr>
+ <tr>
+ <td colspan="4" class="content" valign="top" style="height: 357px">
+ <table cellpadding="0" cellspacing="1" width="100%" height="350">
+ <tr>
+ <td valign="top" class="content" style="width: 25px;">
+ &nbsp;</td>
+ <td valign="top" class="contentPurple" style="width: 150px;">
+ <span class="contentbold"  > &nbsp;                               
+ </span>
+ <table id="Table3" class="contentPurpleImage" cellpadding="0" cellspacing="0"
+ width="150">
+ 
+ <tr>
+ <td height="2px" class="navlineh"></td>
+ </tr>
+ 
+ <tr>
+ <td class="content">
+ <asp:Menu Style="text-align: left; cursor: hand;" ID="Menu3" runat="server"  
+ ItemWrap="True" Width="100%" > 
+ <StaticMenuItemStyle CssClass="menuStatic"/>
+  <DynamicHoverStyle Font-Names="Tahoma" CssClass="active" />
+  <DynamicMenuStyle  CssClass="menuDynamic" />
+  <DynamicMenuItemStyle Width="150px" CssClass="menuDynamic"/>
+ <Items>
+ <asp:MenuItem Text="Entity Management" Value="Entity Management" NavigateUrl="~/HealthsprintAdmin/EntityManagement.aspx" >
+ <asp:MenuItem NavigateUrl="~/HealthsprintAdmin/CreateEntityMultiview.aspx" Text="Create Entity"
+ Value="Add"></asp:MenuItem>
+ <asp:MenuItem NavigateUrl="~/HealthsprintAdmin/EntityManagement.aspx" Text="Enable/Disable"
+ Value="Enable/Disable"></asp:MenuItem>
+ <asp:MenuItem NavigateUrl="~/HealthsprintAdmin/EntityManagement.aspx" Text="Modify/Delete"
+ Value="Modify/Delete"></asp:MenuItem>
+ <asp:MenuItem NavigateUrl="~/HealthsprintAdmin/UpdateAffiliation.aspx" Text="Update Affiliation"
+ Value="Update Affiliation"></asp:MenuItem>
+ </asp:MenuItem>
+ 
+ </Items>
+ 
+ </asp:Menu></td> 
+ </tr> 
+ <tr> 
+ <td class="content">
+ <asp:Menu Style=" text-align: left; cursor: hand;" ID="Menu4" Width="100%"
+ runat="server"  
+ ItemWrap="True" >
+  <StaticMenuItemStyle CssClass="menuStatic"/>
+  <DynamicHoverStyle Font-Names="Tahoma" CssClass="active" />
+  <DynamicMenuStyle  CssClass="menuDynamic" />
+  <DynamicMenuItemStyle Width="150px" CssClass="menuDynamic"/>
+ <Items>
+ <asp:MenuItem Text="Role Management" Value="Role Management" NavigateUrl="~/HealthsprintAdmin/RoleManagement.aspx" >
+ <asp:MenuItem NavigateUrl="~/HealthsprintAdmin/CreateRole.aspx" Text="Create Role" Value="Create">
+ </asp:MenuItem>
+ <asp:MenuItem NavigateUrl="~/HealthsprintAdmin/RoleManagement.aspx" Text="Enable/Disable"
+ Value="Enable/Disable"></asp:MenuItem>
+ <asp:MenuItem NavigateUrl="~/HealthsprintAdmin/UpdateRole.aspx" Text="Update/Delete"
+ Value="Update/Delete"></asp:MenuItem>
+ </asp:MenuItem>
+ 
+ </Items>
+ </asp:Menu></td>
+ </tr>
+ 
+ <tr>
+ <td class="content">
+ <asp:Menu Style=" text-align: left; cursor: hand;" ID="Menu1" Width="100%"
+ runat="server"  
+ ItemWrap="True" >
+  <StaticMenuItemStyle CssClass="menuStatic"/>
+  <DynamicHoverStyle Font-Names="Tahoma" CssClass="active" />
+  <DynamicMenuStyle  CssClass="menuDynamic" />
+  <DynamicMenuItemStyle Width="150px" CssClass="menuDynamic"/>
+ <Items>
+ <asp:MenuItem Text=" User Management" Value=" User Management" NavigateUrl="./HSSuperUserInbox.aspx" >
+ <asp:MenuItem NavigateUrl="~/HealthsprintAdmin/CreateUser.aspx" Text="Create User" Value="Add User">
+ </asp:MenuItem>
+ <asp:MenuItem NavigateUrl="~/HealthsprintAdmin/HSSuperUserInbox.aspx" Text="Enable/Disable"
+ Value="Enable/Disable"></asp:MenuItem>
+ <asp:MenuItem NavigateUrl="~/HealthsprintAdmin/HSSuperUserInbox.aspx" Text="Modify/Delete"
+ Value="Modify/Delete"></asp:MenuItem>
+ </asp:MenuItem>
+ 
+ </Items>
+ 
+ </asp:Menu></td>
+ </tr> 
+ 
+ <tr>
+ <td class="content">
+ <asp:Menu Style=" text-align: left; cursor: hand;" ID="Menu5" Width="100%"
+ runat="server"  
+ ItemWrap="True" >
+  <StaticMenuItemStyle CssClass="menuStatic"/>
+  <DynamicHoverStyle Font-Names="Tahoma" CssClass="active" />
+  <DynamicMenuStyle  CssClass="menuDynamic" />
+  <DynamicMenuItemStyle Width="150px" CssClass="menuDynamic"/>
+ <Items>
+ <asp:MenuItem Text="Add Entity Type" Value="User Management" NavigateUrl="./AddEntityType.aspx" >
+ </asp:MenuItem>
+ <asp:MenuItem Text="Add TPA Zone" Value="User Management" NavigateUrl="./AddEntityType.aspx" >
+ </asp:MenuItem>
+ <asp:MenuItem Text="Manage Groups" Value="Manage Group" >
+ <asp:MenuItem Text="Add Group Id" Value="Add Group Id" NavigateUrl="../hConnect/AddGroupID.aspx" Target="_blank"/> 
+ <asp:MenuItem Text="Manage Group Affiliations" Value="Group Aff" NavigateUrl="../hConnect/AffiliateGroupHosp.aspx" Target="_blank"/> 
+ </asp:MenuItem>
+ 
+ <asp:MenuItem Text="Add Diagnostic Test" Value="Add DCTest" NavigateUrl="~/hConnect/ADDDiagnosticTest.aspx" Target="_blank" >
+ </asp:MenuItem>
+ <asp:MenuItem Text="Manage Entity Logo" Value="Manage Entity Logo" NavigateUrl="~/hConnect/hConImageLogo.aspx" Target="_blank" >
+ </asp:MenuItem>
+ <asp:MenuItem Text="Role Approval Limit" Value="RoleAppLimit" NavigateUrl="RoleAppLimit.aspx" Target="_blank" >
+ </asp:MenuItem>
+ <asp:MenuItem Text="Manage Medical Test Grid" Value="ManageMedTestCat" NavigateUrl="ManageMedicalTestGrid.aspx" Target="_blank" >
+ </asp:MenuItem>
+ <asp:MenuItem Text="Manage CGHS Dispensary Data" Value="ManageCGHSDispData" NavigateUrl="CGHS_DispensaryData.aspx" Target="_blank" >
+ </asp:MenuItem>
+ </Items>
+
+ </asp:Menu></td>
+ </tr>
+ <tr>
+ <td height="2px" class="navlineh"></td>
+ </tr>
+ </table>
+ <br />
+ 
+ </td>
+ <td valign="top" class="content" >
+ <img alt="" src="../images/innerban.jpg" width="800" />
+ <ajaxToolkit:ToolkitScriptManager ID="ScriptManager1" runat="server"></ajaxToolkit:ToolkitScriptManager>
+ <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+ </asp:ContentPlaceHolder>
+ </td>
+ </tr>
+ </table>
+ </td>
+ </tr>
+ <tr> <td colspan="4" class="footershade"> 
+        </td> 
+        </tr>
+ </table>
+ 
+ 
+
+ <script language="javascript" type="text/javascript">
+function enter()
+{
+ if(event.keyCode==13)
+	event.keyCode=9;
+}
+
+function enter1()
+{
+ if(event.keyCode==13)
+	check();
+	
+}
+
+function check()
+{	
+
+ if (chkName(document.form1.UserName.value,"User Name")==false)
+		document.form1.UserName.focus();
+ else if (chkName(document.form1.password.value,"Password")==false)
+ 	document.form1.password.focus();
+ else
+		document.form1.submit();
+}
+
+function chkName(val,title)
+{
+	if (val.length==0)
+	{	alert("Please enter the "+title);
+		return false 
+	}
+	else
+	{	var ptn = /^[-_\w\.]+$/;
+		if (ptn.test(val))
+			return true
+		else
+		{	alert("Please enter AlphaNumeric characters only in "+title);
+			return false 
+		}	
+	}
+}	
+function check1()
+{	
+
+ document.form1.UserName.value="";
+ document.form1.password.value="";
+
+ }		
+ </script>
+
+ 
+ </form>
+</body>
+</html>

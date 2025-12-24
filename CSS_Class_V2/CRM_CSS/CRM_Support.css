@@ -1,0 +1,143 @@
+﻿
+
+
+
+
+.CRMTabStyle .ajax__tab_header
+{
+	font-family: "Helvetica" , Arial, Sans-Serif;
+	font-size: 12px;
+	font-weight: bold;
+	margin-left: 10px;
+	cursor: pointer;
+	text-align: left;
+}
+
+.CRMTabStyle .ajax__tab_header .ajax__tab_inner
+{
+	background-color: #eeeeee;
+	/*color: white; */
+	color: Gray;
+	padding: 10px 10px 2px 10px;
+	margin-top:-2px;
+}
+
+.CRMTabStyle .ajax__tab_active .ajax__tab_outer
+{
+	background-color: #FF9933;
+	margin-left: 10px;
+	border-left: 0px solid #FF9933;
+	border-right: 0px solid #FF9933;
+	border-top: 5px solid #FF9933;
+}
+.CRMTabStyle .ajax__tab_active .ajax__tab_tab
+{
+	padding: 5px;
+	position: relative;
+	color: white;
+}
+.CRMTabStyle .ajax__tab_tab
+{
+	
+	position: relative;
+	color:  #808080;
+	font-weight: bold;
+	margin-bottom: 5px;
+	border-top: solid 4px #FF9933;
+	
+}
+.CRMTabStyle .ajax__tab_active .ajax__tab_inner
+{
+	color: green;
+	background-color: #FF9933;
+	border-top: solid 4px #FF9933;
+	border-left: solid 1px #FF9933;
+	border-right: solid 1px #FF9933;
+	border-bottom: 0px;
+}
+.CRMTabStyle .ajax__tab_outer
+{
+	margin-left: 10px;
+}
+.CRMTabStyle .ajax__tab_body
+{
+	background-color: #EEEEEE;
+	border: solid 2px #FF9933;
+	border-left: solid 4px #FF9933;
+}
+.CRM_bottom_Table
+{
+	height: 25px;
+	border: 1px solid #D2CAA6;
+	float: left;
+	width: 670px;
+	margin-left: 20px;
+	background-color: #EEEEEE;
+}
+  /* Provider side CSS For CRM */
+   .Contnt_Status_Form 
+   {
+    background-color: #EEEEEE;
+    border: 1px solid #D2CAA6;
+    float: left;
+    width: 720px;
+   }
+   .Contnt_Status_Form1 
+    {
+    background-color: #EEEEEE;
+    border: 1px solid #D2CAA6;
+    float: left;
+    width: 720px;
+    }
+    .Contnt_Status_Tab_Panel_CRM {
+    background-color: #FFFFFF;
+    height: 650px;
+    width: 730px;
+    overflow: visible !important;
+    clear:both !important;
+    border: 1px solid #D2CAA6;
+}  
+/*Adding CRM Grid CSS*/
+
+    .GridItemClass1{            
+    border-right:1px solid #ffffff;
+    border-bottom:1px solid #000000;
+    font-size: 10px;
+    border:1px solid Black;
+    height:9px;
+    text-decoration:none;
+    white-space: nowrap;
+    overflow: hidden; 
+    text-overflow: ellipsis;
+    }   
+    .GridHeaderClass1{
+    background-color: #ff9933;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 10px;  
+    font-weight: bold;  
+    color : #FFFFFF; 
+    border:1px solid Black;
+    text-decoration:none;
+    text-align: Left;
+    white-space: nowrap;
+    overflow: hidden; 
+    text-overflow: ellipsis;
+    }
+    .gridview1 {
+    background-color:#FFFFFF;
+    table-layout:fixed;
+    }
+    
+    /*Mandatory fields */
+ .TextBox_CustomStyle_2
+    {
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 11px;
+        height: 13px;
+        padding-bottom: 3px;	
+        border:solid 1px #000000;
+        border-color: red;
+        border-style: solid;
+        border-width: 1px;
+    }
+   

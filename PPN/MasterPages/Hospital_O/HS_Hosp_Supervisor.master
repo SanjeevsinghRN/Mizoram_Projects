@@ -1,0 +1,283 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeFile="HS_Hosp_Supervisor.master.cs"
+    Inherits="HS_Hosp_User" %>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head id="Head1" runat="server">
+    <title>MSHCS &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</title>
+    <meta name="GENERATOR" content="Microsoft Visual Studio .NET 7.1" />
+    <meta name="vs_targetSchema" content="http://schemas.microsoft.com/intellisense/ie5" />
+    <link rel="stylesheet" href="../../../Style.css" type="text/css" />
+    <link href="/aspnet_client/System_Web/2_0_50727/CrystalReportWebFormViewer3/css/default.css"
+        rel="stylesheet" type="text/css" />
+    <link rel="StyleSheet" href="../../../calendar.css" type="text/css" />
+     
+     
+    <!--#include file="../../../scriptPPN.js"-->
+
+    <script language="javascript" type="text/javascript">
+        function Logout()
+        {
+            Response.Redirect("../../UserManagement/Logout.aspx");
+        }
+    </script>
+    
+    <script language="javascript" type="text/javascript">
+		       		
+		function hidepre(eId, thisImg, state)
+        {
+        if (e = document.getElementById(eId)) 
+        {
+        if (state == null) {
+        //state = e.style.display == 'none';
+        e.style.display = (state ? '' : 'none');
+        }
+        }
+        }
+        
+        function showpre(eId, thisImg, state)
+        {
+        if (e = document.getElementById(eId)) {
+        if (state == null) {
+
+        e.style.display = (state ? 'none' : '');
+        state = e.style.display == 'none';
+        }
+
+        }
+        }
+        
+        function showOrHide(eId, thisImg, state)
+        {
+        if (e = document.getElementById(eId)) {
+        if (state == null) {
+        state = e.style.display == 'none';
+        e.style.display = (state ? '' : 'none');
+        }
+        if (state == true){ 
+        document.getElementById(thisImg).src="media/minus.gif";
+        }
+        if (state == false){
+        document.getElementById(thisImg).src="media/plus.gif";
+        }
+        }
+        }
+        
+        function hideAll(){
+//        document.getElementById('box1').style.display = 'none';
+//        document.getElementById('box2').style.display = 'none';
+//        document.getElementById('box3').style.display = 'none';
+//        document.getElementById('box4').style.display = 'none';
+//        //document.getElementById('box5').style.display = 'none';
+//        document.getElementById('ConfirmMaternityDiv').style.display = 'none';
+//        document.getElementById('ConfirmInCaseOfRTADiv').style.display = 'none';
+        }
+
+        function hidecell(){
+        //document.getElementById('div1').style.display = 'none';
+        //document.getElementById('div2').style.display = 'none';
+        //document.getElementById('div3').style.display = 'none';
+        //document.getElementById('div4').style.display = 'none';
+        //document.getElementById('div5').style.display = 'none';
+        //document.getElementById('div6').style.display = 'none';
+        //document.getElementById('div7').style.display = 'none';
+        document.getElementById('div8').style.display = 'none';
+        document.getElementById('div9').style.display = 'none';
+        document.getElementById('div10').style.display = 'none';
+        document.getElementById('div11').style.display = 'none';
+        
+        }
+
+
+    </script>
+</head>
+<body ondragstart="return false" draggable="false" onload="hidecell();hideAll();" ondragstart="return false" onselectstart="return false" oncontextmenu="return false">
+    <form id="Form1" runat="server">
+        <table cellpadding="0" cellspacing="0" align="center" style="width: 850px">
+            <tr>
+                <td valign="top" style="width: 87px; height: 92px;">
+                    <%--<table cellpadding="0" cellspacing="0" width="100%" id="Table1">--%>
+                       <%-- <tr>
+                            <td style="height: 92px; width: 86px;">--%>
+                                <img alt="" src="../../../images/logo.png" />
+                                </td>
+                            <%-- <td width="140" style="height: 92px">
+                                <!-- your Clients logo goes here Make sure it doesnt exceed 140 x 90-->
+                                <img  alt="" src="../../../images/strip2.gif" /></td>--%>
+                            <td style="height: 92px;" width="900">
+                                <img id="Img1" alt="" src="../../../images/strip1.gif" style="width: 900px; height: 92px;"  />
+                      
+                    <%--<input id="Button1" type="button" value="button" onclick="<script>window.location=http://192.168.1.20/hsppn/UserManagement/Logout.aspx</script>" />--%>
+                </td>
+                  
+            </tr>
+         
+                        <tr>
+                            <td colspan="4" style="height: 2px">
+                                <table cellpadding="0" cellspacing="0" class="inactive" width="100%" id="Table2">
+                                    <tr>
+                                        <td style="height: 26px; width: 35px;">
+                                            <img  runat="server" alt="" src="../../../images/mainnavleft.png" id="Img2" /></td>
+                                        <td class="inactive" align="center" onmouseover="this.style.cursor='hand';this.classname='active'"
+                                            onmouseout="this.classname='inactive'" style="height: 26px; width: 13%">
+                                            Home</td>
+                                        <td style="height: 26px; width: 2;">
+                                            <img alt="" src="../../../images/mainnavline.gif" /></td>
+                                        <td class="inactive" align="center" onmouseover="this.style.cursor='hand';this.className='active';dropdownmenu(this, event, menu16, '160px')"
+                                            onmouseout="this.className='inactive';delayhidemenu()" style="height: 26px; width: 13%">
+                                            Alerts</td>
+                                        <td style="height: 26px; width: 2;">
+                                            <img alt="" src="../../../images/mainnavline.gif" /></td>
+                                        <td class="inactive" align="center" onmouseover="this.style.cursor='hand';this.className='active';dropdownmenu(this, event, menu17, '160px')"
+                                            onmouseout="this.className='inactive';delayhidemenu()" style="height: 26px; width: 13%;">
+                                            Settings</td>
+                                        <td style="height: 26px; width: 2;">
+                                            <img alt="" src="../../../images/mainnavline.gif" /></td>
+                                        <td class="inactive" align="center" onmouseover="this.style.cursor='hand';this.className='active';dropdownmenu(this, event, menu13, '160px')"
+                                            onmouseout="this.className='inactive';delayhidemenu()" style="height: 26px; width: 13%;">
+                                            Audit Trail</td>
+                                        <td style="height: 26px; width: 2;">
+                                            <img alt="" src="../../../images/mainnavline.gif" /></td>
+                                        <td class="inactive" align="center" onmouseover="this.style.cursor='hand';this.className='active';dropdownmenu(this, event, menu11, '160px')"
+                                            onmouseout="this.className='inactive';delayhidemenu()" style="height: 26px; width: 13%;">
+                                            Communication</td>
+                                        <td style="height: 26px; width: 2;">
+                                            <img alt="" src="../../../images/mainnavline.gif" /></td>
+                                        <td class="inactive" align="center" onmouseover="this.style.cursor='hand';this.classname='active'"
+                                            onmouseout="this.classname='inactive'" style="height: 26px; width: 13%;" onclick="AdvancedHospSearch();">
+                                            Search</td>
+                                        <td style="height: 26px; width: 2px;">
+                                            <img alt="" src="../../../images/mainnavline.gif" /></td>
+                                        <td class="inactive" align="center" onmouseover="this.style.cursor='hand';this.classname='active'"
+                                            style="height: 26px; width: 13%;">
+                                            <asp:HyperLink ID="HyperLink1" runat="server" BorderStyle="None" Font-Strikeout="False"
+                                                ForeColor="MediumPurple" NavigateUrl="~/UserManagement/Logout.aspx">Logout</asp:HyperLink></td>
+                                        <td align="right" style="height: 26px">
+                                            <img alt="" src="../../../images/mainnavright.png" /></td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="4" class="content" valign="top">
+                                <table cellpadding="0" cellspacing="1" width="100%" height="350">
+                                    <tr>
+                                        <td valign="top" class="content" style="height: 333px; width: 28px;">
+                                            &nbsp;</td>
+                                        <td valign="top" width="140" class="content" bgcolor="e3dbea">
+                                            <span class="contentbold"  >
+                                                <!--&nbsp;&nbsp;Left nav Header-->
+                                            </span>
+                                            <table cellpadding="0" cellspacing="0" width="150" id="Table3" background="../../../images/navbg.gif">
+                                                <tr>
+                                                    <td height="2">
+                                                        <img alt="" src="../../../images/navhr.gif" height="2" width="150" /></td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="content">
+                                                        <asp:Menu Style="text-align: center; cursor: hand;" ID="Menu1" runat="server" ForeColor="#6C4B84"
+                                                            Font-Size="12px" ScrollUp  ScrollDown  ItemWrap="True" Width="120px"
+                                                              DynamicEnableDefaultPopOutImage="False">
+                                                            <StaticMenuItemStyle ItemSpacing="1px" VerticalPadding="3px" />
+                                                            <DynamicHoverStyle Font-Names="Tahoma" Font-Size="12px" CssClass="active" />
+                                                            <DynamicMenuStyle HorizontalPadding="2px" BackColor="#BAA5C6" VerticalPadding="2px" />
+                                                            <StaticSelectedStyle BorderStyle="Solid" />
+                                                            <DynamicMenuItemStyle VerticalPadding="3px" ItemSpacing="1px" Width="150px" HorizontalPadding="2px" />
+                                                            <Items>
+                                                                <asp:MenuItem Text="PreAuth" Value="PreAuth" NavigateUrl="~/PPN/Hospital/UI/HospitalPreauthInbox.aspx">
+                                                                    <asp:MenuItem Text="Processed Request" Value="Processed Request" NavigateUrl="~/PPN/Hospital/UI/HospitalPreauthInbox.aspx" />
+                                                                    <%--<asp:MenuItem Text="Compose New Request" Value="New Request" NavigateUrl="~/PPN/Hospital/UI/MultiViewCheck.aspx" />--%>
+                                                                </asp:MenuItem>
+                                                                <asp:MenuItem Text="Claims" Value="Claims">
+                                                                    <asp:MenuItem Text="Claims" Value="Claims" NavigateUrl="~/PPN/Hospital/UI/HospitalClaimInbox.aspx">
+                                                                    </asp:MenuItem>                                                                    
+                                                                </asp:MenuItem>
+                                                                <asp:MenuItem Text="iSprint Usage Report" Value="iSprint Usage Report" NavigateUrl="~/PPN/Hospital/UI/HospitalReports.aspx">
+                                                                </asp:MenuItem>
+                                                            </Items>
+                                                        </asp:Menu>
+                                                        &nbsp;
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td style="height: 2;">
+                                                        <img alt="" src="../../../images/navhr.gif" height="2" width="150" /></td>
+                                                </tr>
+                                            </table>
+                                        </td>
+                                        <td valign="top" class="content" style="width: 800px;">
+                                            <img alt="" src="../../../images/innerban.jpg" width="796" />
+                                            <!--<div class="titleborder">Page title goes here</div>-->
+                                            <!--<div class=spacer>.</div>-->
+                                            <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+                                            </asp:ContentPlaceHolder>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                    
+     
+   
+    <tr> <td colspan="4"> 
+    
+      <center>
+    <img alt="" src="../../../images/footershade.png" height="12" style="width: 990px" />
+       
+    </center>
+    </td> 
+    </tr>
+     </table>  
+     
+      </form>       
+    <center>
+    <div style="z-index: 101; left: 90px; width: 850px; position: absolute; top: 15px;
+            height: 90px">
+           <table style="left: 7px; width: 900px; position: relative;  height: 90px; top: 0px;">
+                            <tr>
+                                <td style="width: 100px;" align="right">
+                                            <asp:Label ID="Welcomlbl" Text="Welcome" runat="server" CssClass="contentField"  ></asp:Label></td>
+                                <td style="width: 100px;">
+                                            <asp:Label ID="usernamelbl" runat="server" CssClass="content"  ></asp:Label></td>
+                                <td style="width: 126px;" align="right">
+                                            <asp:Label ID="lastlogintimedislbl" runat="server" Text="Last Login Time" CssClass="contentField"  ></asp:Label></td>
+                                <td style="width: 144px;">
+                                            <asp:Label ID="lastloggedinlbl" runat="server" CssClass="content"  ></asp:Label></td>
+                                <td style="width: 100px;" align="right">
+                                            <asp:Label ID="hospitalnamedislbl" runat="server" Text="Hospital" CssClass="contentField"  ></asp:Label></td>
+                                <td style="width: 100px;">
+                                            <asp:Label ID="hospitalnamelbl" runat="server" CssClass="content"  ></asp:Label></td>
+                            </tr>
+                            <tr>
+                                <td  >
+                                </td>
+                                <td  >
+                                </td>
+                                <td  >
+                                </td>
+                                <td  >
+                                </td>
+                                <td  >
+                                </td>
+                                <td  >
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="width: 100px;" align="right">
+                                            <asp:Label ID="Rolelbl" Text="Role" runat="server" CssClass="contentField"  ></asp:Label></td>
+                                <td style="width: 100px;">
+                                            <asp:Label ID="rolenamelbl" runat="server" CssClass="content"  ></asp:Label></td>
+                                <td style="width: 126px;" align="right">
+                                            <asp:Label ID="currenttimedislbl" runat="server" Text="Current Login Time" CssClass="contentField"  ></asp:Label></td>
+                                <td style="width: 144px;">
+                                            <asp:Label ID="currenttimelbl" runat="server" CssClass="content"  ></asp:Label></td>
+                                <td style="width: 100px;">
+                                </td>
+                                <td style="width: 100px;">
+                                </td>
+                            </tr>
+                        </table> 
+        </div>  
+        </center>
+        
+</body>
+</html>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="CGHSexpMis" targetNamespace="http://tempuri.org/CGHSexpMis.xsd" elementFormDefault="qualified" xmlns="http://tempuri.org/CGHSexpMis.xsd" xmlns:mstns="http://tempuri.org/CGHSexpMis.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:element name="CGHSexpMis">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="refno" type="xs:string" />
+        <xs:element name="hospname" type="xs:string" />
+        <xs:element name="pr_name" type="xs:string" />
+        <xs:element name="TPAZONE" type="xs:string" />
+        <xs:element name="DATETIME" type="xs:string" />
+        <xs:element name="AUTHORIZEDTIME" type="xs:string" />
+        <xs:element name="TIMEDIFF" type="xs:string" />
+        <xs:element name="status" type="xs:string" />
+        <xs:element name="VALID_TIME" type="xs:string" />
+        <xs:element name="TAT_V" type="xs:string" />
+        <xs:element name="Validator_remarks" type="xs:string" />
+        <xs:element name="payer_remarks" type="xs:string" />
+        <xs:element name="vid" type="xs:string" />
+        <xs:element name="FirstDATE" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

@@ -1,0 +1,145 @@
+using System;
+using System.Data;
+using System.Configuration;
+using System.Collections;
+using System.Web;
+using System.Web.Security;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+using System.Web.UI.WebControls.WebParts;
+using System.Web.UI.HtmlControls;
+using Oracle.ManagedDataAccess.Client;
+using System.IO;
+
+public partial class Payer_MasterPage : System.Web.UI.MasterPage
+{
+    string HSlogo = "../images/logo.png";
+    string HSstyle = "../Style.css";
+    string HSinnerban = "../images/innerban.jpg";
+    int w0 = 125;
+    protected void Page_Load(object sender, EventArgs e)
+    {
+        if (Session["userid"] == null)
+        {
+            Response.Redirect("~/hConnect/LoginPPN.aspx");
+        }
+        else
+        {
+            if (!IsPostBack)
+            {
+                string entityType = Session["entitytype"].ToString();
+
+                if ((entityType != "I") && (entityType != "T"))
+                {
+                    Response.Redirect("~/hConnect/LoginPPN.aspx");
+                }
+                else
+                {
+                    string userRole = Session["userRole"].ToString();
+                    //if (userRole != "FinanceManager")
+                    //{
+                    //    A_ePayment.Visible = false;
+                    //}
+
+                    GetUserDetails();
+               //     GetNewsFromDB();
+                    if (Session["logo"] != null)
+                    {
+                        if (Session["logo"].ToString().Length > 3)
+                        {
+                            string imageloc = Server.MapPath("~/images_hcon") + "/" + Session["logo"].ToString();
+                            if (File.Exists(imageloc))
+                            {
+                                hconlogo.Src = "../images_hcon/" + Session["logo"].ToString();
+                                System.Drawing.Image Image1 = System.Drawing.Image.FromFile(imageloc);
+                                double h1 = Image1.PhysicalDimension.Height;
+                                double w1 = Image1.PhysicalDimension.Width;
+                                double ratio = h1 / w1;
+
+                                if (w1 > w0)
+                                {
+                                    w1 = w0;
+                                    h1 = ratio * w0;
+                                }
+                                if (h1 > w0)
+                                {
+                                    h1 = w0;
+                                    w1 = 1 / ratio * w0;
+                                }
+
+                                hconlogo.Width = Convert.ToInt32(w1);
+                                hconlogo.Height = Convert.ToInt32(h1);
+                            }
+                            else
+                            {
+                                hconlogo.Src = HSlogo;
+                            }
+                        }
+                        else
+                        {
+                            hconlogo.Src = HSlogo;
+                        }
+                    }
+                    else
+                    {
+                        hconlogo.Src = HSlogo;
+                    }
+
+                    if (Session["style"] != null)
+                    {
+                        if (Session["style"].ToString().Length > 3)
+                        {
+                            if (File.Exists(Server.MapPath("~/") + Session["style"].ToString()))
+                            {
+                                hConStyle.Href = "../" + Session["style"].ToString();
+                            }
+                            else
+                            {
+                                hConStyle.Href = HSstyle;
+                            }
+                        }
+                        else
+                        {
+                            hConStyle.Href = HSstyle;
+                        }
+                    }
+                    else
+                    {
+                        hConStyle.Href = HSstyle;
+                    }
+                    if (Session["innerban"] != null)
+                    {
+                        if (Session["innerban"].ToString().Length > 3)
+                        {
+                            if (File.Exists(Server.MapPath("~/images/") + Session["innerban"].ToString()))
+                            {
+                                hConInnerban.Src = "../images/" + Session["innerban"].ToString();
+
+                            }
+                            else
+                            {
+                                hConInnerban.Src = HSinnerban;
+                            }
+                        }
+                        else
+                        {
+                            hConInnerban.Src = HSinnerban;
+                        }
+                    }
+                    else
+                    {
+                        hConInnerban.Src = HSinnerban;
+                    }
+                }
+            }
+        }
+    }
+    private void GetUserDetails()
+    {
+        usernamelbl.Text = Session["userName"].ToString();
+        rolenamelbl.Text = Session["userRole"].ToString();
+        lastloggedinlbl.Text = Session["LastLoginTime"].ToString();
+        currenttimelbl.Text = Session["currentlogintime"].ToString();
+        hospitalnamelbl.Text = Session["entityName"].ToString();
+    }
+}

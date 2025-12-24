@@ -1,0 +1,228 @@
+﻿body 
+{
+	
+}
+    .clsPanel {
+        height: 550px;
+	    width: 750px;	    
+	    margin-left: 18px;	    	    	    		        
+	    background-color: #DCDCD9;
+	    float :left ;
+    }
+    
+    .submain{
+        height: 552px;
+	    width: 752px;	 	    
+	    background-color: #FFFFFF;
+	    border-left-width: 4px;
+	    border-left-style: solid;
+	    border-left-color: #25570D;
+    }
+    
+    .mainDiv{
+        border-width: 3px;
+	    border-color: #FFFFFF;
+	    border-style: solid;	   
+    }
+    
+    .SubSidmenu {
+	float: right;
+	height: 571px;
+	width: 103px;
+    }
+    
+    .SubSidmenu_MenuTottal {
+	height: 177px;
+	width: 91px;
+	float: left;
+	margin-top: 20px;
+    }
+    
+    .SubSidmenu_MenuTottal_PatientInfo {
+	background-color: #25570D;
+	height: 47px;
+	width: 87px;
+	color: #FFF;
+	text-align: center;
+	vertical-align: middle;
+	font-family: Arial, Helvetica, sans-serif;
+	border-right-width: 4px;
+	border-right-style: solid;
+	border-right-color: #25570D;
+	font-size: 11px;
+	padding-top: 12px;
+	font-weight: bold;
+	line-height: 14px;
+	cursor: pointer;
+}
+.SubSidmenu_MenuTottal_PatientInfo:hover {
+	background-color: #FFFFFF;
+	height: 47px;
+	width: 87px;
+	color: #25570D;
+	border-right-style: solid;
+	border-right-color: #25570D;
+	border-right-width: 4px;
+	
+	border-top-color: #25570D;
+	border-top-width: 1px;
+	
+	border-bottom-color: #25570D;
+	border-bottom-width: 1px;
+	
+	text-align: center;
+	vertical-align: middle;
+	padding-top: 12px;
+}
+.Subsidmenu_MenuTottal_MedicalInfo {
+	background-color: #359509;
+	height: 47px;
+	width: 87px;
+	color: #FFF;
+	text-align: center;
+	vertical-align: bottom;
+	font-family: Arial, Helvetica, sans-serif;
+	border-right-width: 4px;
+	border-right-style: solid;
+	border-right-color: #359509;
+	font-size: 12px;
+	padding-top: 12px;
+	font-weight: bold;
+	line-height: 13px;
+	cursor: pointer;	
+}
+.Subsidmenu_MenuTottal_MedicalInfo:hover {
+	background-color: #FFFFFF;
+	height: 47px;
+	width: 87px;
+	color: #359509;
+	border-right-style: solid;
+	border-right-color: #359509;
+	border-right-width: 4px;
+	text-align: center;
+	vertical-align: middle;
+	padding-top: 12px;	
+}
+.Subsidmenu_MenuTottal_TreatmentInfo {
+	background-color: #F32055;
+	height: 47px;
+	width: 87px;
+	color: #FFF;
+	text-align: center;
+	vertical-align: bottom;
+	font-family: Arial, Helvetica, sans-serif;
+	border-right-width: 4px;
+	border-right-style: solid;
+	border-right-color: #F32055;
+	font-size: 12px;
+	padding-top: 12px;
+	font-weight: bold;
+	line-height: 13px;
+	cursor: pointer;	
+}
+.Subsidmenu_MenuTottal_TreatmentInfo:hover {
+	background-color: #FFFFFF;
+	height: 47px;
+	width: 87px;
+	color: #F32055;
+	border-right-style: solid;
+	border-right-color: #F32055;
+	border-right-width: 4px;
+	text-align: center;
+	vertical-align: middle;
+	padding-top: 12px;	
+}
+.Subsidmenu_MenuTottal_BillingInfo {
+	background-color: #43839E;
+	height: 47px;
+	width: 87px;
+	color: #FFF;
+	text-align: center;
+	vertical-align: bottom;
+	font-family: Arial, Helvetica, sans-serif;
+	border-right-width: 4px;
+	border-right-style: solid;
+	border-right-color: #43839E;
+	font-size: 12px;
+	padding-top: 12px;
+	font-weight: bold;
+	line-height: 13px;
+	cursor: pointer;	
+}
+.Subsidmenu_MenuTottal_BillingInfo:hover {
+	background-color: #FFFFFF;
+	height: 47px;
+	width: 87px;
+	color: #43839E;
+	border-right-style: solid;
+	border-right-color: #43839E;
+	border-right-width: 4px;
+	text-align: center;
+	vertical-align: middle;
+	padding-top: 12px;	
+}
+.Subsidmenu_MenuTottal_CaseSheetInfo {
+	background-color: #CA6A2A;
+	height: 47px;
+	width: 87px;
+	color: #FFF;
+	text-align: center;
+	vertical-align: bottom;
+	font-family: Arial, Helvetica, sans-serif;
+	border-right-width: 4px;
+	border-right-style: solid;
+	border-right-color: #CA6A2A;
+	font-size: 12px;
+	padding-top: 12px;
+	font-weight: bold;
+	line-height: 13px;
+	cursor: pointer;	
+}
+.Subsidmenu_MenuTottal_CaseSheetInfo:hover {
+	background-color: #FFFFFF;
+	height: 47px;
+	width: 87px;
+	color: #CA6A2A;
+	border-right-style: solid;
+	border-right-color: #CA6A2A;
+	border-right-width: 4px;
+	text-align: center;
+	vertical-align: middle;
+	padding-top: 12px;	
+}
+
+.ContentCss
+{
+    font-family:Arial;
+    font-size:11px;
+    font-weight:bold;
+    color:#4E9258;
+}
+
+table td
+{
+	text-align :left ;
+	padding-left: 5px;
+}
+
+.watermarked {
+	height:20px;
+	width:150px;
+	padding:2px 0 0 2px;
+	border:1px solid #BEBEBE;
+	background-color:#F0F8FF;
+	color:gray;
+}
+
+.customTDCss
+{
+	border-right-width: 2px; 
+	border-right-style: solid;
+}
+
+.customTDCss1
+{
+	border-bottom-width: 2px; 
+	border-bottom-style: solid;
+}
+    

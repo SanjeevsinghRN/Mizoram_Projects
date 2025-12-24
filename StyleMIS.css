@@ -1,0 +1,106 @@
+#TATLinegraph
+	{	    
+		width: 320px;
+		height: 200px;
+	}
+	.chart_title
+	{
+		display: block;
+		font-size: 1.0em;
+		font-weight: bold;
+		margin-bottom: 0.4em;
+	}
+	#legendTATP
+	{
+	    list-style: none;
+		padding: 1px;
+		margin-left: 5px;
+		margin-bottom: 5px;
+        background-color: #ffffff;
+	}
+	#legendTATC
+	{	 
+	    list-style: none;
+		padding: 1px;
+		margin-left: 5px;
+		margin-bottom: 5px;
+        background-color: #ffffff;
+	}
+	#legendTATP li
+	{
+		height: 1em;
+		padding-left: 5px;
+		margin-bottom: 1px;
+		list-style: none;
+	}
+	#legendTATC li
+	{
+		height: 1em;
+		padding-left: 5px;
+		margin-bottom: 1px;
+		list-style: none;
+	}
+	
+	#TATVLinegraph
+	{	  
+		width: 320px;
+		height: 200px;
+	}
+	
+	#legendTATVP
+	{
+	    list-style: none;
+		padding: 1px;
+		margin-left: 5px;
+		margin-bottom: 5px;
+        background-color: #ffffff;
+	}
+	#legendTATVP li
+	{
+		height: 1em;
+		padding-left: 5px;
+		margin-bottom: 1px;
+		list-style: none;
+	}
+	#legendTATVC
+	{	 
+	    list-style: none;
+		padding: 1px;
+		margin-left: 5px;
+		margin-bottom: 5px;
+        background-color: #ffffff;
+	}
+	#legendTATVC li
+	{
+		height: 1em;
+		padding-left: 5px;
+		margin-bottom: 1px;
+		list-style: none;
+	}
+.categoryName
+	{
+		display: block;
+		padding-left: 1px;
+		background-color: #ffffff;
+	}
+	
+	.TAT1
+	{
+		background-color: #00b8bf;
+	}
+	.TAT2
+	{
+		background-color: #8dd5e7;
+	}
+	.TAT3
+	{
+		background-color: #ffa928;
+	}
+	.TAT4
+	{
+		background-color: #edff9f;
+	}
+	.TAT5
+	{
+		background-color: #c0fff6;
+	}

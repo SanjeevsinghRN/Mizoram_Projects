@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="MISDataSet" targetNamespace="http://tempuri.org/MISDataSet.xsd" elementFormDefault="qualified" xmlns="http://tempuri.org/MISDataSet.xsd" xmlns:mstns="http://tempuri.org/MISDataSet.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:element name="MISTable">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="APPID" type="xs:string" />
+        <xs:element name="CUSTOMERNAME" type="xs:string" />
+        <xs:element name="APP_TYPE" type="xs:string" />
+        <xs:element name="speciality" type="xs:string" />
+        <xs:element name="sub_speciality" type="xs:string" />
+        <xs:element name="healthchk_pkgname" type="xs:string" />
+        <xs:element name="CONSULTANTID" type="xs:string" />
+        <xs:element name="APPDATE" type="xs:string" />
+        <xs:element name="STATUS" type="xs:string" />
+        <xs:element name="DIAGNOSTICTEST" type="xs:string" />
+        <xs:element name="PATIENT_HOSP_REGID" type="xs:string">
+        </xs:element>
+        <xs:element name="CUST_MOBILE" type="xs:string" />
+        <xs:element name="REF_DOCTOR" type="xs:string" />
+        <xs:element name="hospname" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

@@ -1,0 +1,614 @@
+using System;
+using System.Data;
+using System.Configuration;
+using System.Collections;
+using System.Web;
+using System.Web.Security;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+using System.Web.UI.WebControls.WebParts;
+using System.Web.UI.HtmlControls;
+using System.Globalization;
+using System.Text;
+
+public partial class HospEmpanel_Stage2 : System.Web.UI.Page
+{
+    #region PRIVATE FIELDS
+    HelperBAL objHelperBAL = new HelperBAL();
+    HelperDateUI objHelperDateUI = null;
+    BanksBAL objBanksBAL = null;
+    PackageBAL objPackageBAL = null;
+    HospEmpanelOtherStaffDetailsBO objEmpStaffDetailBO = new HospEmpanelOtherStaffDetailsBO();
+    HospEmpanelSpecialistsDetailBO objEmpanelSpecialistsDetailBO = null;
+    HospitalEmpanelmentBAL objHospitalEmpanelmentBAL = null;
+    HospitalEmpanelPackageRateListBAL objHospitalEmpanelPackageRateListBAL = null;
+    int cachexp = 5;
+    #endregion
+
+
+    protected void Page_Load(object sender, EventArgs e)
+    {
+        if (!IsPostBack)
+        {
+            if (Request.QueryString["refno"] != null)
+            {
+                string strRefno = QueryStringModule.DecryptParam("refno", Request.QueryString["refno"].ToString());
+                string strHid = string.Empty;
+                if (objHelperBAL.CheckBlackList(strRefno) != true)
+                {
+                    ViewState["REFNO"] = strRefno;
+                    if (Request.QueryString["HID"] != null)
+                    {
+                        strHid = QueryStringModule.DecryptParam("HID", Request.QueryString["HID"].ToString()); //Request.QueryString["HID"].ToString();
+                    }
+                    else
+                    {
+                        objHospitalEmpanelmentBAL = new HospitalEmpanelmentBAL();
+                        strHid = objHospitalEmpanelmentBAL.GetHidwithdraft(strRefno);
+                    }
+                    ViewState["HID"] = Convert.ToString(strHid);
+
+                    //string cachkey = "EmpanelProviderStatus_" + strRefno + "_" + strHid;
+                    //GetCurrentStatus(strRefno, strHid);
+                    ////if (Cache[cachkey] == null)
+                    ////{
+                    ////    GetCurrentStatus(strRefno, strHid);
+                    ////}
+                    //string strCurrentStatus = (String)Cache[cachkey];
+                    //if (!strCurrentStatus.Equals("DRAFT"))
+                    //{
+                    //    BtnSaveTax.Visible = false;
+                    //}
+
+
+                    DdlPanType.Items.AddRange(objHelperBAL.PanCardType());
+                    DdlAccType1.Items.AddRange(objHelperBAL.GetAccType());
+                    DdlAccType1.Items.FindByText("Current").Selected = true;
+                    DdlAccType1.Items.RemoveAt(0);
+
+
+                    //ScriptManager.RegisterStartupScript(this, this.GetType(), "myscript", "alert('Kindly note down refno " + Convert.ToString(ViewState["REFNO"]) + " for your reference')", true); 
+
+                    FillPanTaxDetailInfo(strRefno, strHid);
+                }
+                else
+                {
+                    lblmsgbank.Text = "Invalid Ref Id.";
+                }
+            }
+            else
+            {
+                Response.Redirect(QueryStringModule.Encrypt("Stage1.aspx?payercode=T_18193&payerschemecode=116935"));
+            }
+        }
+    }
+
+    private void FillPanTaxDetailInfo(string strRefId, string Hid)
+    {
+        objHospitalEmpanelmentBAL = new HospitalEmpanelmentBAL();
+        DataTable dt = new DataTable();
+        try
+        {
+            dt = objHospitalEmpanelmentBAL.GetEmpanelmentData(strRefId, Hid);
+            if (dt.Rows.Count > 0)
+            {
+                DataRow dr = dt.Rows[0];
+
+                if (dr["PROVIDER_TYPE"].ToString().ToUpper() == "HOSPITAL")
+                {
+                    ViewState["PROVIDER_TYPE"] = "H";
+                }
+                else if (dr["PROVIDER_TYPE"].ToString().ToUpper() == "DIAGNOSTIC CENTER")
+                {
+                    ViewState["PROVIDER_TYPE"] = "D";
+                }
+                else if (dr["PROVIDER_TYPE"].ToString().ToUpper() == "AUTISM TREATING CENTER")
+                {
+                    ViewState["PROVIDER_TYPE"] = "A";
+                }
+
+                if (dr["PAN_TYPE"].ToString().Length > 2)
+                {
+                    ViewState["PanNo"] = hidPanInfo.Value = Convert.ToString(strRefId); //Changes done by Nithya on 8-11-2013
+                    DdlPanType.ClearSelection();
+                    DdlPanType.Items.FindByText(dr["PAN_TYPE"].ToString()).Selected = true;
+                }
+
+                ViewState["PROVIDER_OWNERSHIP"]=dr["PROVIDER_OWNERSHIP"].ToString();
+
+                TxtPan.Text = dr["PAN_NO"].ToString();
+                TxtTan.Text = dr["TAN_NO"].ToString();
+                TxtServiceNo.Text = dr["SERVICE_TAX_REG_NO"].ToString();
+
+                TxtNamePAN.Text = dr["NAME_ON_PAN_CARD"].ToString();
+               
+                LblFileScanned.Text = dr["SCANNED_FILE"].ToString();
+               
+                TxtBank.Text = dr["PROVIDER_BANK"].ToString();
+                TxtBankBranch.Text = dr["PROVIDER_BANK_BRANCH"].ToString();
+
+                TxtIFSC1.Text = dr["PROVIDER_IFSC_CODE"].ToString();
+                if (dr["PROVIDER_ACCOUNT_TYPE"].ToString().Length > 2)
+                {
+                    DdlAccType1.ClearSelection();
+                    DdlAccType1.Items.FindByText(dr["PROVIDER_ACCOUNT_TYPE"].ToString()).Selected = true;
+                }
+                TxtAccNo.Text = dr["PROVIDER_ACCOUNT_NO"].ToString();
+                TxtBeneHospital.Text = dr["PROVIDER_BEN_NAME"].ToString();
+            }
+        }
+        finally
+        {
+            if (dt != null)
+            {
+                dt.Dispose();
+            }
+            objHospitalEmpanelmentBAL = null;
+        }
+    }
+
+    private bool validatepantandetail()
+    {
+        objHelperBAL = new HelperBAL();
+        string specialCharError = objHelperBAL.SpecialCharacterErrorMsg();
+
+        CultureInfo culture = new CultureInfo("ru-RU");
+        if (ViewState["REFNO"] == null || ViewState["REFNO"].ToString().Length < 2)
+        {
+            LblSaveTax.Text = "Please Insert Hospital Empanelment Request First.";
+            return false;
+        }
+
+        //if (TxtEntityname.Text.Trim().Length < 2)
+        //{
+        //    LblSaveTax.Text = "Please Insert Hospital Empanelment Request First.";
+        //    return false;
+        //}
+
+        if (ViewState["PROVIDER_OWNERSHIP"].ToString().ToLower() != "government")
+        {
+            if (TxtPan.Text.Trim().Length < 9)
+            {
+                LblSaveTax.Text = "Please Enter Proper PAN No..";
+                return false;
+            }
+
+            if (TxtPan.Text.Trim().Length > 0)
+            {
+                if (!objHelperBAL.checkPanCard(TxtPan.Text.Trim()))
+                {
+                    LblSaveTax.Text = "Invalid PAN No.";
+                    return false;
+                }
+
+                if (!objHelperBAL.checkSpecialChar(TxtPan.Text.Trim()))
+                {
+                    LblSaveTax.Text = specialCharError + " in PAN No.";
+                    return false;
+                }
+            }
+
+            if (TxtTan.Text.Trim().Length > 0)
+            {
+                if (!objHelperBAL.checkSpecialChar(TxtTan.Text.Trim()))
+                {
+                    LblSaveTax.Text = specialCharError + " in TAN No.";
+                    return false;
+                }
+            }
+
+            if (TxtServiceNo.Text.Trim().Length > 0)
+            {
+                if (!objHelperBAL.checkSpecialChar(TxtServiceNo.Text.Trim()))
+                {
+                    LblSaveTax.Text = specialCharError + " in Service Tax Reg. No.";
+                    return false;
+                }
+            }
+
+            if (TxtNamePAN.Text.Trim().Length < 4)
+            {
+                LblSaveTax.Text = "Please Enter PAN No. Holder Name.";
+                return false;
+            }
+            if (TxtNamePAN.Text.Trim().Length > 0)
+            {
+                if (!objHelperBAL.checkSpecialChar(TxtNamePAN.Text.Trim()))
+                {
+                    LblSaveTax.Text = specialCharError + " in PAN No. Holder Name.";
+                    return false;
+                }
+            }
+
+            if ((FileScanned.PostedFile != null && FileScanned.PostedFile.FileName.Length == 0) && LblFileScanned.Text == "")
+            {
+                LblSaveTax.Text = "Please Upload PanCard & Insert TAX & PAN Card Details.";
+                FileScanned.Focus();
+                return false;
+            }
+        }
+
+        ///Bank Details
+        if (TxtBank.Text.Contains("Enter") || TxtBank.Text.Length < 3)
+        {
+            lblmsgbank.Text = "Please Enter Bank Name.";
+            TxtBank.Focus();
+            return false;
+        }
+        if (TxtBank.Text.Trim().Length > 0)
+        {
+            if (!objHelperBAL.checkSpecialChar(TxtBank.Text.Trim()))
+            {
+                LblSaveTax.Text = specialCharError + " in Bank Name.";
+                return false;
+            }
+        }
+
+        if (TxtBankBranch.Text.Trim().Length < 3)
+        {
+            lblmsgbank.Text = "Please Enter Branch Name.";
+            return false;
+        }
+        if (TxtBankBranch.Text.Trim().Length > 0)
+        {
+            if (!objHelperBAL.checkSpecialChar(TxtBankBranch.Text.Trim()))
+            {
+                LblSaveTax.Text = specialCharError + " in Bank Branch Name.";
+                return false;
+            }
+        }
+
+        if (TxtIFSC1.Text.Trim().Length < 3)
+        {
+            lblmsgbank.Text = "Please Enter IFSC Code.";
+            return false;
+        }
+        if (TxtIFSC1.Text.Trim().Length > 0)
+        {
+            if (!objHelperBAL.checkSpecialChar(TxtIFSC1.Text.Trim()))
+            {
+                LblSaveTax.Text = specialCharError + " in IFSC Code.";
+                return false;
+            }
+        }
+
+        if (DdlAccType1.SelectedItem.Text.Length < 3)
+        {
+            lblmsgbank.Text = "Please Select Account Type.";
+            return false;
+        }
+        if (TxtAccNo.Text.Trim().Length < 3)
+        {
+            lblmsgbank.Text = "Please Enter Account Code.";
+            return false;
+        }
+        if (TxtAccNo.Text.Trim().Length > 0)
+        {
+            if (!objHelperBAL.checkNumeric(TxtAccNo.Text.Trim()))
+            {
+                LblSaveTax.Text = "Account Code should be numeric.";
+                return false;
+            }
+        }
+
+        if (TxtBeneHospital.Text.Trim().Length < 3)
+        {
+            lblmsgbank.Text = "Please Enter Beneficiary Name.";
+            return false;
+        }
+        if (TxtBeneHospital.Text.Trim().Length > 0)
+        {
+            if (!objHelperBAL.checkSpecialChar(TxtBeneHospital.Text.Trim()))
+            {
+                LblSaveTax.Text = specialCharError + " in Beneficiary Name.";
+                return false;
+            }
+        }
+
+        //File Validation
+        MasterTypeBAL objMasterTypeBAL = new MasterTypeBAL();
+        UnZipFile objUnZipFile = new UnZipFile();
+        int upload_filelength = Convert.ToInt32(ConfigurationManager.AppSettings["upload_filelength"]);
+        int UploadFileMaxSize = Convert.ToInt32(ConfigurationManager.AppSettings["UploadFile_MaxSize"]);
+        int Uploadinmb = ((UploadFileMaxSize / 1024) / 1024);
+
+        string mastertypeEntitycode = "HSPRINT";
+        string mastertypecode = "EPANF";
+        DataTable dt = objMasterTypeBAL.GetMasterTypeData(mastertypecode, mastertypeEntitycode);
+        if (dt.Rows.Count > 0)
+        {
+            UploadFileMaxSize = Convert.ToInt32(dt.Rows[0]["MASTER_DATA"].ToString());
+            Uploadinmb = ((UploadFileMaxSize / 1024) / 1024);
+        }
+
+        FileUpload[] FileMedicalDoc = new FileUpload[1] { FileScanned };
+        foreach (FileUpload File in FileMedicalDoc)
+        {
+            if ((File.PostedFile != null) && (File.PostedFile.ContentLength > 0))
+            {
+                if (File.PostedFile.FileName.Length > upload_filelength)
+                {
+                    lblmsgbank.Text = "The fileName " + File.PostedFile.FileName + " length should be less than or equal to " + upload_filelength + ". Please rename and upload.";
+                    return false;
+                }
+                if ((File.PostedFile.ContentLength > 0) && (File.PostedFile.ContentLength < UploadFileMaxSize))
+                {
+                    //string fileExt = System.IO.Path.GetExtension(File.PostedFile.FileName);
+                    if (objUnZipFile.CheckFileExtension(File) == false)
+                    {
+                        lblmsgbank.Text = "Only pdf, jpeg, jpg and gif File Format is Allowed.";
+                        return false;
+                    }
+                }
+                else
+                {
+                    lblmsgbank.Text = "File cannot be uploaded...Size should be less than " + Uploadinmb + " MB.";
+                    return false;
+                }
+            }
+        }
+
+        return true;
+    }
+
+    protected void LbDocumentDownload_Click(object sender, EventArgs e)
+    {
+        try
+        {
+            LinkButton btn = (LinkButton)sender;
+            string filename = btn.Text.ToString();
+            LinkDownload_Click(filename);
+        }
+        catch (HttpException ex)
+        {
+            lblmsgbank.Text = "There seems to be problem in Network Connectivity. Please try again." + ex.ToString();
+        }
+        catch (Exception ex)
+        {
+            lblmsgbank.Text = "There seems to be an Exception." + ex.ToString();
+        }
+    }
+
+    protected void LinkDownload_Click(string Filename)
+    {
+        string fixedpath = ConfigurationManager.AppSettings["EmpanelmentDoc"] + "\\";
+        string buff = Filename.ToString();
+        //  int buff1 = GridViewShowUploadedFiles.SelectedIndex;
+        string path = fixedpath + buff;
+        System.IO.FileInfo file = new System.IO.FileInfo(path);
+
+        if (file.Exists)
+        {
+            Response.Clear();
+            Response.AddHeader("Content-Disposition", "attachment; filename=" + file.Name);
+            Response.AddHeader("Content-Length", file.Length.ToString());
+            Response.ContentType = "application/octet-stream";
+            Response.TransmitFile(file.FullName);
+            Response.End();
+        }
+        else
+        {
+            ScriptManager.RegisterStartupScript(this, this.GetType(), "myscript", "popup_window=window.alert('This file does not exist.');", true);
+        }
+    }
+
+    public void GetCurrentStatus(String strRefId, string strHid)
+    {
+        objHospitalEmpanelmentBAL = new HospitalEmpanelmentBAL();
+        try
+        {
+            objHospitalEmpanelmentBAL.GetCurrentStatus(strRefId, strHid);
+
+        }
+        catch (Exception Ex)
+        {
+            throw Ex;
+        }
+    }
+
+
+    private string[] ValidateMedicalCareEstablishmentRegistrationDocs(FileUpload[] FileMedicalDoc, string[] ArrLabelNames, string Refno, string Hid)
+    {
+        int TotlalFiles;
+        string[] ArrFileNames;
+        string strFilename = string.Empty;
+        string strFileId = "";
+        string SaveLocationDir = "";
+        int count = 0;
+        string FileExt = "";
+
+        TotlalFiles = FileMedicalDoc.Length;
+        ArrFileNames = new string[TotlalFiles];
+
+        foreach (FileUpload File in FileMedicalDoc)
+        {
+            strFileId = Refno + "_" + Hid + "_";
+            SaveLocationDir = ConfigurationManager.AppSettings["EmpanelmentDoc"] + "\\";
+            if ((File.PostedFile != null) && (File.PostedFile.ContentLength > 0))
+            {
+                //strFilename = File.FileName;
+                //if (strFilename.Contains("&"))
+                //{
+                //    strFilename = strFilename.Replace("&", "_");
+                //}
+                //if (strFilename.Contains(" "))
+                //{
+                //    strFilename = strFilename.Replace(" ", "_");
+                //}
+                //if (strFilename.Contains("'"))
+                //{
+                //    strFilename = strFilename.Replace("'", "_");
+                //}
+
+
+                string strDate = DateTime.Now.ToString("dd-MM-yyyy HH:mm:ss");
+                strDate = strDate.Replace(":", "_");
+                strDate = strDate.Replace(" ", "_");
+                strFileId = strFileId + strDate + "_" + ArrLabelNames[count];
+
+                strFilename = strFileId;
+                //strFilename = strFileId + strFilename;
+                if (strFilename.Length > 200)
+                {
+                    strFilename = strFilename.Substring(0, 196);
+                    strFilename = strFilename + "...";
+                }
+
+                FileExt = System.IO.Path.GetExtension(File.PostedFile.FileName);
+                SaveLocationDir = SaveLocationDir + strFilename + FileExt;
+                // SaveLocationDir = SaveLocationDir + strFilename;
+
+                File.SaveAs(SaveLocationDir);
+                ArrFileNames[count] = strFilename + FileExt;
+
+                strFilename = "";
+                strFileId = "";
+            }
+            else
+            {
+                ArrFileNames[count] = "";
+            }
+            count++;
+        }
+
+        return ArrFileNames;
+    }
+
+ 
+    protected void BtnPanTanDetail_Click(object sender, EventArgs e)
+    {
+
+        {
+            HospitalEmpanelmentDataBO objHospitalEmpanelmentDataBO = new HospitalEmpanelmentDataBO();
+            objHospitalEmpanelmentBAL = new HospitalEmpanelmentBAL();
+            try
+            {
+                string strCurrentStatus = string.Empty;
+                string strHid = Convert.ToString(ViewState["HID"]);
+                string ReffNo = Convert.ToString(ViewState["REFNO"]).Trim();
+                string RegistrationNo = Convert.ToString(ViewState["HospReg"]);
+
+                string[] ArrFileNames = new string[4];
+                string[] ArrLabelNames = new string[4];
+                objHelperDateUI = new HelperDateUI();
+
+                FileUpload[] FilePanTanDoc = new FileUpload[1] { FileScanned};
+
+                //if (validatepantandetail())
+                if (validatepantandetail())
+                {
+                    string cachkey = "EmpanelProviderStatus_" + ReffNo + "_" + strHid;
+                    if (Cache[cachkey] == null)
+                    {
+                        GetCurrentStatus(ReffNo, strHid);
+                    }
+
+                    strCurrentStatus = (String)Cache[cachkey];
+                    if (strCurrentStatus.Equals("NEED MORE INFO") || strCurrentStatus.Equals("DENIED") || strCurrentStatus.Equals("APPROVED"))
+                    {
+                        //CreateNewHistoryEmpanelment();
+                        LblSaveTax.Text = "Tax Information Have Saved For RefNo:" + ReffNo;
+                    }
+                    else
+                    {
+                        ArrLabelNames[0] = "PanScannedFile";
+                        //ArrLabelNames[1] = "TaxExemptCertificate";
+                        //ArrLabelNames[2] = "TANCertificate";
+                        //ArrLabelNames[3] = "ServiceTaxCertificate";
+
+                        ArrFileNames = ValidateMedicalCareEstablishmentRegistrationDocs(FilePanTanDoc, ArrLabelNames, ReffNo, strHid);
+                        objHospitalEmpanelmentDataBO.PAN_TYPE = DdlPanType.SelectedItem.Text;
+                        objHospitalEmpanelmentDataBO.PAN_NO = TxtPan.Text.Trim();
+                        objHospitalEmpanelmentDataBO.TAN_NO = TxtTan.Text.Trim();
+                        objHospitalEmpanelmentDataBO.SERVICE_TAX_REG_NO = TxtServiceNo.Text.Trim();
+                        objHospitalEmpanelmentDataBO.NAME_ON_PAN_CARD = TxtNamePAN.Text.Trim();
+                        objHospitalEmpanelmentDataBO.FATHER_PROMOTER_NAME = "";
+                                               
+                         objHospitalEmpanelmentDataBO.DATE_OF_INCORPORATION = "";
+
+                        if (FileScanned.PostedFile.FileName.Length > 1)
+                        {
+                            objHospitalEmpanelmentDataBO.SCANNED_FILE = ArrFileNames[0].ToString();
+                            LblFileScanned.Text = ArrFileNames[0].ToString();
+                        }
+                        else
+                        {
+                            objHospitalEmpanelmentDataBO.SCANNED_FILE = LblFileScanned.Text;
+                        }
+
+                        objHospitalEmpanelmentDataBO.TAX_EXEMPT = "";
+                        objHospitalEmpanelmentDataBO.TDS_PERCENT = 0;
+                        objHospitalEmpanelmentDataBO.EXEMPT_FROM_DATE = "";
+                        objHospitalEmpanelmentDataBO.EXEMPT_TO_DATE = "";
+                        objHospitalEmpanelmentDataBO.SERVICE_TAX_REG_FROM = "";                       
+                        objHospitalEmpanelmentDataBO.TAX_EXEMPT_REASON = "";
+                        objHospitalEmpanelmentDataBO.SERVICE_TAX_REG_TO = "";
+                        objHospitalEmpanelmentDataBO.TAX_EXEMPT_CERT="";
+                        objHospitalEmpanelmentDataBO.TAN_CERTIFICATE="";
+                        objHospitalEmpanelmentDataBO.TAN_CERTIFICATE="";
+                        objHospitalEmpanelmentDataBO.SERVICE_TAX_CERT="";
+                                               
+                        objHospitalEmpanelmentDataBO.REFNO = ReffNo.Trim();
+                        objHospitalEmpanelmentDataBO.HID = Convert.ToInt64(strHid.Trim());
+                        objHospitalEmpanelmentBAL = new HospitalEmpanelmentBAL();
+                        objHospitalEmpanelmentBAL.InsertUpdatePanTanDetail(objHospitalEmpanelmentDataBO);
+
+                        
+                        //Bank
+                        objHospitalEmpanelmentDataBO.PROVIDER_BANK = TxtBank.Text.Trim();
+                        objHospitalEmpanelmentDataBO.PROVIDER_BANK_BRANCH = TxtBankBranch.Text.Trim().ToString();
+                        objHospitalEmpanelmentDataBO.PROVIDER_IFSC_CODE = TxtIFSC1.Text.Trim().ToString();
+                        objHospitalEmpanelmentDataBO.PROVIDER_ACCOUNT_TYPE = DdlAccType1.SelectedItem.Text.ToString();
+                        objHospitalEmpanelmentDataBO.PROVIDER_ACCOUNT_NO = TxtAccNo.Text.Trim().ToString();
+                        objHospitalEmpanelmentDataBO.PROVIDER_BEN_NAME = TxtBeneHospital.Text.Trim().ToString();
+                        objHospitalEmpanelmentDataBO.REFNO = ReffNo.Trim();
+                        objHospitalEmpanelmentDataBO.HID = Convert.ToInt64(strHid.Trim());
+                        //if (objHospitalEmpanelmentBAL.validHospilatEmpData(ReffNo, strHid))
+                        //{
+                            objHospitalEmpanelmentBAL.InsertUpdateBankDetail(objHospitalEmpanelmentDataBO);
+                            ViewState["BankName"] = hidBankInfo.Value = ReffNo; //changes done by Nithya on 8-11-2013
+                            lblmsgbank.Text = "Provider Bank Information Have Saved For RefNo:" + ReffNo;
+                        //}
+                        ///////////////////////////
+
+                        ViewState["PanNo"] = hidPanInfo.Value = ReffNo;
+                        LblSaveTax.Text = "Tax Information Have Saved For RefNo:" + ReffNo;
+
+                        string pageUrl = string.Empty;
+                        if (ViewState["PROVIDER_TYPE"] != null && ViewState["PROVIDER_TYPE"].Equals("A"))
+                        {
+                            pageUrl = "Stage4.aspx";
+                        }
+                        else
+                        {
+                            pageUrl = "Stage3.aspx";
+                        }
+                        Response.Redirect( QueryStringModule.Encrypt(pageUrl + "?refno=" + ViewState["REFNO"].ToString()));
+                    }
+                }
+            }
+            catch (HttpException ex)
+            {
+                LblSaveTax.Text = ex.ToString() + "There seems to be an HttpException. Please inform the IT Team.";
+            }
+            catch (Exception ex)
+            {
+                LblSaveTax.Text = ex.ToString() + "There seems to be an Exception. Please inform the IT Team.";
+            }
+            finally
+            {
+                if (objHospitalEmpanelmentDataBO != null) objHospitalEmpanelmentDataBO = null;
+                if (objHospitalEmpanelmentBAL != null) objHospitalEmpanelmentBAL = null;
+            }
+        }
+
+      
+    }
+
+    protected void btnBack_Click(object sender, EventArgs e)
+    {
+        //Response.Redirect(QueryStringModule.Encrypt("Stage1.aspx?refno=" + ViewState["REFNO"].ToString())+"&page=1");
+        ClientScript.RegisterStartupScript(GetType(), "Load", "<script type='text/javascript'>window.parent.location.href ='" + (QueryStringModule.Encrypt("Stage1.aspx?refno=" + ViewState["REFNO"].ToString()) + "&page=1") + "'; </script>");
+    }
+
+}

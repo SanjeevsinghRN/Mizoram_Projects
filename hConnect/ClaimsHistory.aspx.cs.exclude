@@ -1,0 +1,821 @@
+using System;
+using System.Data;
+using System.Configuration;
+using System.Collections;
+using System.Web;
+using System.Web.Security;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+using System.Web.UI.WebControls.WebParts;
+using System.Web.UI.HtmlControls;
+using System.Threading;
+using System.Globalization;
+using System.IO;
+using PdfSharp;
+using PdfSharp.Pdf;
+using PdfSharp.Pdf.IO;
+using PdfSharp.Drawing;
+using ICSharpCode.SharpZipLib;
+using ICSharpCode.SharpZipLib.Zip;
+public partial class CGHS_CGHS_AuthorizationReq : System.Web.UI.Page
+{
+
+    #region PRIVATE FIELDS
+    HelperBAL objHelperBAL = null;
+    ReImbursementClaimsBAL objReImbursementClaimsBAL = null;
+    #endregion
+
+    #region EVENT METHODS
+    
+    protected void Page_Load(object sender, EventArgs e)
+    {
+        if (Session["userid"] == null)
+        {
+            Server.Transfer("SessionExpiredhCon.htm");
+        }
+
+        if (!IsPostBack)
+        {
+            objHelperBAL = new HelperBAL();
+
+            string claimtype = Convert.ToString(Request.QueryString["ctype"]);
+            CBLIllnessReasons.Items.AddRange(objHelperBAL.GetPresentIllnessCause());
+            CBLAnesthesiaType.Items.AddRange(objHelperBAL.GetTypeofAnesthesia());
+            if (claimtype.Equals("OP"))
+            {
+                TR_provdiag.Visible = false;
+                TR_provdiag1.Visible = false;
+                TR_provdiag2.Visible = false;
+                TR_provdiag3.Visible = false;
+                TR_TreatmentLine.Visible = false;
+                TR_TreatmentLine1.Visible = false;
+                TR_TreatmentLine2.Visible = false;
+                TR_TreatmentLine3.Visible = false;
+                TR_TreatmentLine4.Visible = false;
+                TR_TreatmentLine5.Visible = false;
+                TR_ClinicalFind.Visible = false;
+                TR_BP.Visible = false;
+                TR_Pre.Visible = false;
+                TR_Pre1.Visible = false;
+                TR_Pre2.Visible = false;
+                TR_Pre3.Visible = false;
+                TR_Pre4.Visible = false;
+                TR_Pre5.Visible = false;
+                TR_Pre6.Visible = false;
+                TR_Pre7.Visible = false;
+                TR_Roomtype.Visible = false;
+                TR_Implant.Visible = false;
+                TR_Roomrent.Visible = false;
+                TR_SurgeonFee.Visible = false;
+                TR_OTCharge.Visible = false;
+                TRVisitType.Visible = true;
+
+                Tr_typeAnesthesia.Visible = false;
+                TR_Pulse.Visible = false;
+                TR_Pre8.Visible = false;
+                TR_Pre9.Visible = false;
+                TR_Pre10.Visible = false;
+                TR_Pre11.Visible = false;
+                TR_SurgeonFee1.Visible = false;
+                TR_CAP1.Visible = false;
+                TR_Stay_OT.Visible = false;
+                TR_RoomCap.Visible = false;
+            }
+            string hid = Convert.ToString(Request.QueryString["hid"]);
+
+            string refno = Convert.ToString(Request.QueryString["refno"]);
+            MessageLBL.Text = claimtype + " Claim: " + refno + " and History Id: " + hid;
+            FillPatientDetails(refno, hid);
+
+        }
+
+    }
+
+    protected void LbDownloadAll_OnClick(object sender, EventArgs e)
+    {
+        int filecount = GVUploadedFiles.Rows.Count;
+        string[] fPath = new string[filecount];
+        FileInfo filetotal, tempfile;
+        string fext = "";
+        bool flagcreate = false;
+        bool isopen = true;
+        string fixedpath = ConfigurationManager.AppSettings["ClaimReImbFiles"] + "\\";
+        string refno = Convert.ToString(Request.QueryString["refno"]);
+        string payer = Convert.ToString(Session["entityname"]);
+        string pdfFilePath = fixedpath + refno + "_" + txtpname.Text.Trim() + "_" + payer + ".pdf";
+        string zipFilePath = fixedpath + refno + "_" + txtpname.Text.Trim() + "_" + payer + ".zip";
+
+
+        //GridViewRow row = null;
+        string filename = "";
+        for (int i = 0; i < filecount; i++)
+        {
+            filename = GVUploadedFiles.Rows[i].Cells[0].Text;
+            if (filename.Length > 3)
+            {
+                fPath[i] = fixedpath + filename;
+
+                if (!File.Exists(fPath[i]))
+                {
+                    if (fPath[i].Contains("&"))
+                    {
+                        fPath[i] = fPath[i].Replace("&", "_");
+                    }
+                }
+
+            }
+        }
+
+        filetotal = new FileInfo(zipFilePath);
+        if (filetotal.Exists)
+        {
+            for (int i = 0; i < filecount; i++)
+            {
+                if (fPath[i] != null)
+                {
+                    tempfile = new FileInfo(fPath[i]);
+                    if (tempfile.Exists)
+                    {
+                        if (tempfile.LastWriteTime > filetotal.LastWriteTime)
+                        {
+                            flagcreate = true;
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+        else
+        {
+            flagcreate = true;
+        }
+
+        if (flagcreate)
+        {
+            try
+            {
+                //Create consolidated pdf file
+                PdfDocument outputdoc = new PdfDocument();
+                XFont font = new XFont("Verdana", 24);
+                XRect rect = new XRect(100, 100, 400, 400);
+                PdfDocument inputdoc;
+                PdfOutline outline;
+                PdfPage docpage;
+                XGraphics gfx;
+                XImage image;
+
+                double ratio;
+                double w0;
+                double h0;
+                double w1;
+                double h1;
+
+                string fname;
+                bool flag = true;
+                bool fileexists = false;
+                int count = 0;
+
+                for (int i = 0; i < filecount; i++)
+                {
+                    if (fPath[i] != null)
+                    {
+                        if (File.Exists(fPath[i]))
+                        {
+                            fileexists = true;
+                            break;
+                        }
+                    }
+                }
+
+                if (fileexists)
+                {
+                    docpage = outputdoc.AddPage();
+                    gfx = XGraphics.FromPdfPage(docpage);
+                    gfx.DrawString("Uploaded Reports/Files", font, XBrushes.Blue, rect, XStringFormats.Center);
+                    outline = outputdoc.Outlines.Add("Uploaded Reports/Files", docpage, true, PdfOutlineStyle.Bold, XColors.Blue);
+
+                    w0 = docpage.Width - 10;
+                    h0 = docpage.Height - 10;
+
+                    for (int i = 0; i < filecount; i++)
+                    {
+                        if (fPath[i] != null)
+                        {
+                            if (File.Exists(fPath[i]))
+                            {
+                                filetotal = new FileInfo(fPath[i]);
+                                fname = (filetotal.FullName.Remove(0, fixedpath.Length + refno.Length));
+                                fext = filetotal.Extension.ToLower();
+                                if (fext == ".pdf")
+                                {
+                                    inputdoc = PdfReader.Open(fPath[i], PdfDocumentOpenMode.Import);
+
+                                    count = inputdoc.PageCount;
+                                    for (int idx = 0; idx < count; idx++)
+                                    {
+                                        docpage = inputdoc.Pages[idx];
+
+                                        if (flag)
+                                        {
+                                            docpage = outputdoc.AddPage(docpage);
+                                            outline.Outlines.Add(fname, docpage, true);
+
+                                            flag = false;
+                                        }
+                                        else
+                                        {
+                                            outputdoc.AddPage(docpage);
+                                        }
+                                    }
+                                    flag = true;
+                                    inputdoc.Close();
+                                }
+                                else if (fext == ".jpg" || fext == ".jpeg" || fext == ".gif" || fext == ".png" || fext == ".tif" || fext == ".tiff" || fext == ".bmp")
+                                {
+                                    docpage = outputdoc.AddPage();
+                                    outline.Outlines.Add(fname, docpage, true);
+
+                                    gfx = XGraphics.FromPdfPage(docpage);
+                                    image = XImage.FromFile(fPath[i]);
+
+                                    h1 = image.Height;
+                                    w1 = image.Width;
+                                    ratio = h1 / w1;
+
+                                    if (w1 > w0)
+                                    {
+                                        w1 = w0;
+                                        h1 = ratio * w0;
+                                    }
+                                    if (h1 > h0)
+                                    {
+                                        h1 = h0;
+                                        w1 = 1 / ratio * h0;
+                                    }
+
+                                    gfx.DrawImage(image, 5, 5, w1, h1);
+
+                                    image.Dispose();
+                                }
+                            }
+                        }
+                    }
+                }
+
+                if (outputdoc.PageCount > 0)
+                {
+                    outputdoc.Save(pdfFilePath);
+                }
+
+                outputdoc.Dispose();
+
+
+                if (File.Exists(pdfFilePath))
+                {
+                    //Zipping consolidated pdf file
+                    ZipOutputStream zipOut = new ZipOutputStream(File.Create(zipFilePath));
+                    ZipEntry entry;
+                    FileStream sReader;
+                    byte[] buff;
+
+                    filetotal = new FileInfo(pdfFilePath);
+
+                    entry = new ZipEntry(filetotal.Name);
+                    sReader = File.OpenRead(pdfFilePath);
+                    buff = new byte[Convert.ToInt32(sReader.Length)];
+                    sReader.Read(buff, 0, (int)sReader.Length);
+                    entry.DateTime = filetotal.LastWriteTime;
+                    entry.Size = sReader.Length;
+                    sReader.Close();
+                    zipOut.PutNextEntry(entry);
+                    zipOut.Write(buff, 0, buff.Length);
+
+                    zipOut.Finish();
+                    zipOut.Close();
+
+                    //Remove consolidated pdf file
+                    filetotal.Delete();
+                }
+            }
+            catch (Exception ex)
+            {
+                isopen = false;
+                //ScriptManager.RegisterStartupScript(this, this.GetType(), "myscript", "alert('" + ex.Message+ "');", true);
+
+                ScriptManager.RegisterStartupScript(this, this.GetType(), "myscript", "alert('Consolidated PDF file cannot be generated... Please download individual files !!');", true);
+            }
+        }
+
+        if (isopen)
+        {
+            //Transmit consolidated zip file
+            filetotal = new FileInfo(zipFilePath);
+            if (filetotal.Exists)
+            {
+                Response.Clear();
+                Response.AddHeader("Content-Disposition", "attachment; filename=" + filetotal.Name);
+                Response.AddHeader("Content-Length", filetotal.Length.ToString());
+                Response.ContentType = "application/octet-stream";
+                Response.TransmitFile(filetotal.FullName);
+                Response.End();
+            }
+            else
+            {
+                ScriptManager.RegisterStartupScript(this, this.GetType(), "myscript", "alert('Uploaded file(s) doesn\\'t exist !!');", true);
+            }
+        }
+    }
+
+    protected void GridViewFiles_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        string fixedpath = ConfigurationManager.AppSettings["ClaimReImbFiles"] + "\\";
+        string buff = GVUploadedFiles.SelectedRow.Cells[0].Text;
+        int buff1 = GVUploadedFiles.SelectedIndex;
+        string path = fixedpath + buff;
+        System.IO.FileInfo file = new System.IO.FileInfo(path);
+
+        if (file.Exists)
+        {
+            Response.Clear();
+            Response.AddHeader("Content-Disposition", "attachment; filename=" + file.Name);
+            Response.AddHeader("Content-Length", file.Length.ToString());
+            Response.ContentType = "application/octet-stream";
+            Response.TransmitFile(file.FullName);
+            Response.End();
+        }
+        else
+        {
+            MessageLBL.Text = "This file does not exist.";
+        }
+    }
+
+    protected void LBApprovalLetter_Click(object sender, EventArgs e)
+    {
+        objReImbursementClaimsBAL = new ReImbursementClaimsBAL();
+        string tpacode = Convert.ToString(Session["entitycode"]);
+        string historyId = ((LinkButton)sender).CommandArgument;
+        string refno = Convert.ToString(Request.QueryString["refno"]).Trim();
+
+        try
+        {
+            string tparesponse = objReImbursementClaimsBAL.GetClaimReimbursementTparesponse(refno, historyId);
+            if (tparesponse.Length < 3)
+            {
+                ScriptManager.RegisterStartupScript(this, this.GetType(), "myscript", "alert('TPA has not responded yet !!')", true);
+            }
+            else
+            {
+                string TPAResponseLetter = Helper.GetApprovalForm(tpacode, tparesponse);
+                ScriptManager.RegisterStartupScript(this, this.GetType(), "myscript", "window.open('../PPN/Hospital/UI/" + TPAResponseLetter + "?refno=" + refno + "&historyid=" + historyId + "&claimtype=R','Form','menubar=1,scrollbars=1,resizable=1,height=800,width=900');", true);
+            }
+
+        }
+        catch (Exception Ex)
+        {
+            throw Ex;
+        }
+    }
+
+    protected void HistoryGridView_RowDataBound(object sender, GridViewRowEventArgs e)
+    {
+        try
+        {
+            if (!IsCallback)
+            {
+                if (e.Row.RowType == DataControlRowType.DataRow)
+                {
+                    Object ob = DataBinder.Eval(e.Row.DataItem, "HID");
+                    string hid = Convert.ToString(ob);
+                    ((LinkButton)e.Row.FindControl("LBApprovalLetter")).CommandArgument = hid;
+                }
+            }
+        }
+        catch (Exception Ex)
+        {
+            throw Ex;
+        }
+    }
+
+    #endregion
+
+    #region PRIVATE METHODS
+    
+    private void FillPatientDetails(string refno, string hid)
+    {
+        objReImbursementClaimsBAL = new ReImbursementClaimsBAL();
+        string entitycode = Convert.ToString(Session["entitycode"]);
+        DataTable claimdt = new DataTable();
+        claimdt = objReImbursementClaimsBAL.FillReImbursementClaimHistory(refno, hid);
+        if (claimdt.Rows.Count > 0)
+        {
+            DataRow odr = claimdt.Rows[0];
+            if (odr["PR_SEX"].ToString().Equals("Male"))
+            {
+                TRMAT0.Visible = false;
+                TRMAT1.Visible = false;
+                TRMAT2.Visible = false;
+                TRMAT3.Visible = false;
+            }
+            string claimtype = Convert.ToString(Request.QueryString["ctype"]);
+            string entitytype = Convert.ToString(Session["entitytype"]);
+            if (entitytype == "HS")
+            {
+                HyperLinkRefId.NavigateUrl = "ClaimsReq.aspx?ctype=" + claimtype + "&refno=" + refno;
+            }
+            else
+            {
+                HyperLinkRefId.NavigateUrl = "ClaimsReqPayer.aspx?ctype=" + claimtype + "&refno=" + refno;
+            }
+
+            txtpname.Text = odr["PR_NAME"].ToString();
+            txtage.Text = odr["PR_AGE"].ToString();
+            txtcorporate.Text = odr["PR_CORP"].ToString();
+            txtEmpName.Text = odr["EMPLOYEENAME"].ToString();
+            ddlsex.Text = odr["pr_sex"].ToString();
+            DdlProvider.Text = odr["PR_TPA"].ToString();
+            txtEmpID.Text = odr["PR_CORPID"].ToString();
+            TxtPhone.Text = odr["PR_PHONE"].ToString();
+            DDLtpaZone.Text = odr["TPAZONE"].ToString();
+            TxtCGHSCardValidity.Text = odr["TOKEN_VAL"].ToString();
+            txttpaid.Text = odr["PR_TPAID"].ToString();
+            TXTIPNum.Text = odr["PR_IPOPNO"].ToString();
+            txtmobile.Text = odr["PR_MOBILE"].ToString();
+            txtaddr.Text = odr["PR_ADD"].ToString();
+            CityTB.Text = odr["PR_LOC"].ToString();
+            CountryTB.Text = odr["PR_COUNTRY"].ToString();
+            txtcorporate.Text = odr["PR_CORP"].ToString();
+            //modified RELATION field
+            string[] relation = odr["RELATION"].ToString().Split('|');
+            string reltion1 = "";
+            if (relation.Length > 1)
+            {
+                if (relation[1] != null)
+                {
+                    if (relation[1].Length > 0)
+                    {
+                        reltion1 = relation[1];
+                    }
+                }
+            }
+            else
+            {
+                txtrelation.Text = odr["RELATION"].ToString();
+            }
+            txtrelation.Text = reltion1;
+            //modified RELATION field ends
+
+            txtEmpID.Text = odr["PR_CORPID"].ToString();
+            DdlInsComp.Text = odr["PR_INSCOMP"].ToString();
+            txtpolno.Text = odr["PR_POLNO"].ToString();
+            txtmail.Text = odr["PR_EMAIL"].ToString();
+            PostalCodeTB.Text = odr["PR_PINCODE"].ToString();
+            txtcardtype.Text = odr["PR_POLTYPE"].ToString();
+            TxtHospName.Text = odr["HOSPNAME"].ToString();
+            txthospadd.Text = odr["HOSP_ADDRESS"].ToString();
+            txthospcity.Text = odr["HOSP_LOC"].ToString();
+            TxtProviderPhone.Text = odr["HOSP_PHONE"].ToString();
+
+
+
+            txtbankname.Text = odr["PR_BANK"].ToString();
+            txtbankmicr.Text = odr["PR_MICRCODE"].ToString();
+            txtbankac.Text = odr["PR_ACCNO"].ToString();
+            txtbankcity.Text = odr["BANK_LOC"].ToString();
+
+
+            txtailment.Text = odr["ADAILMENT"].ToString();
+            txtdofpail.Text = odr["DURADAILMENT"].ToString();
+            txtehistory.Text = odr["EARHISOFAILMENT"].ToString();
+            txtcfinding.Text = odr["RELAVANTCLINFIND"].ToString();
+
+            TxtComplication.Text = odr["ANYPREDIS"].ToString();
+
+            txtpdiagnosis1.Text = odr["PDIAGNOSIS1"].ToString();
+            txtpdiagnosis2.Text = odr["PDIAGNOSIS2"].ToString();
+            TxtICD1.Text = odr["ICD1"].ToString();
+            TxtICD2.Text = odr["ICD2"].ToString();
+
+            txtinvest.Text = odr["INVESTIGATION"].ToString();
+            txtintensive.Text = odr["INTENSIVECARE"].ToString();
+            txtmedical.Text = odr["MEDICALMANGEMENT"].ToString();
+            txtsmanage.Text = odr["SURGICALMANAGEMENT"].ToString();
+            txtprothers.Text = odr["OTHERTREATMENT"].ToString();
+            TxtCPT1.Text = odr["CPTCODE1"].ToString();
+            TxtCPT2.Text = odr["CPTCODE2"].ToString();
+            TxtCPT3.Text = odr["CPTCODE3"].ToString();
+            TxtCPT4.Text = odr["CPTCODE4"].ToString();
+            TxtCPT5.Text = odr["CPTCODE5"].ToString();
+
+
+            txtBP.Text = odr["BP"].ToString();
+            txtCVS.Text = odr["CSV"].ToString();
+            txtPA.Text = odr["PA"].ToString();
+            txtRS.Text = odr["RS"].ToString();
+
+            LblPulse.Text = odr["PULSE"].ToString();//newly added fields
+            LblCNS.Text = odr["CNS"].ToString();//newly added fields
+
+            txtHT.Text = odr["HYPERTENSION"].ToString();
+            txtDiabetic.Text = odr["DIABETICS"].ToString();
+            txtHeart.Text = odr["HEARTDISEASE"].ToString();
+            txtcopd.Text = odr["COPD"].ToString();
+            txtstd.Text = odr["STD"].ToString();
+            txtAsthama.Text = odr["ASTHMA"].ToString();
+
+            lblEpilepsy.Text = odr["EPILEPSY"].ToString();//newly added fields
+            LblCancer.Text = odr["CANCER"].ToString();//newly added fields
+            lblarthiritis.Text = odr["ARTHRITIS"].ToString();//newly added fields
+            LblCongDisease.Text = odr["CONGENT_DISEASE"].ToString();//newly added fields
+            LblConsagMarriage.Text = odr["CONSANG_MARRIAGE"].ToString(); //newly added fields
+
+            txtDiseases.Text = odr["OTHERDISEAS"].ToString();
+            txtAlcoholDrug.Text = odr["ALCOHOL_DRUGS"].ToString();
+
+            lblsmoking.Text = odr["SMOKING"].ToString();//newly added fields
+
+            txtg.Text = odr["G"].ToString();
+            txtp.Text = odr["P"].ToString();
+            txtl.Text = odr["L"].ToString();
+            txta.Text = odr["A"].ToString();
+            txtlmp.Text = odr["LMP"].ToString();
+            txtedd.Text = odr["EDD"].ToString();
+            ddlexpected.Text = odr["EXPECTED"].ToString();
+
+            txtinjuri.Text = odr["CAUSEOFINJURY"].ToString();
+            txtinjurydate.Text = odr["DATEOFINJURY"].ToString();
+            rbDocCer.Text = odr["FIR"].ToString();
+            txtFromDate.Text = odr["ADATE"].ToString();
+            txtToDate.Text = odr["DDATE"].ToString();
+            TxtDocName.Text = odr["TREATDOCTOR"].ToString();
+            txtregno.Text = odr["DOC_REGNO"].ToString();
+            txtdphone.Text = odr["DOCPHONE"].ToString();
+
+
+            string[] RoomType = odr["ROOMTYPE"].ToString().Split('|');
+            string roomno = "";
+            if (RoomType.Length == 3)
+            {
+                if (RoomType[0] != null)
+                {
+                    TxtRoomType.Text = RoomType[0];
+                }
+                if (RoomType[1] != null)
+                {
+                    if (RoomType[1].Length > 0)
+                    {
+                        roomno = RoomType[1];
+                    }
+                }
+                if (RoomType[2] != null)
+                {
+                    if (RoomType[2].Length > 0)
+                    {
+                        roomno = roomno + "/" + RoomType[2];
+                    }
+                }
+            }
+            else
+            {
+                TxtRoomType.Text = odr["ROOMTYPE"].ToString();
+            }
+            TxtRoomNo.Text = roomno;
+
+
+
+            txtdfee.Text = odr["docfees"].ToString();
+            TxtImplantName.Text = odr["IMPLANTNAME"].ToString();
+            txtdurstay.Text = odr["DURSTAY"].ToString();
+            txtrrent.Text = odr["ROOMRENT"].ToString();
+            txtmedicine.Text = odr["MEDICINE"].ToString();
+            txticharge.Text = odr["INVCHARGES"].ToString();
+            txtothers.Text = odr["OTHERCHARGES"].ToString();
+            txtexpen.Text = odr["SEREXPENCIES"].ToString();
+            txttcost.Text = odr["TREATMENTCOST"].ToString();
+            Txttcostwords.Text = odr["TCINWORDS"].ToString();
+            txtcasheet.Text = odr["CASESHEET"].ToString();
+
+            lblClaimroomrent.Text = odr["TPAROOMRENT"].ToString().Trim();
+            lbldoctorsfee.Text = odr["TPADOCTORFEE"].ToString().Trim();
+            lblclaimothers.Text = odr["TPAOTHERCAPS"].ToString().Trim();
+            lblClaimNum.Text = odr["CLAIMNO"].ToString().Trim();
+            string approverstatus = odr["APVR_STATUS"].ToString().Trim();
+            if (approverstatus.Length > 3)
+            {
+                lblClaimappamt.Text = odr["APVR_AMT"].ToString().Trim();
+                lblClaimamtinwords.Text = odr["APVR_AMTWORDS"].ToString().Trim();
+                lblClaimStatus.Text = odr["APVR_STATUS"].ToString().Trim();
+                lblClaimapprovedBy.Text = odr["APVR_BY"].ToString().Trim();
+                lblClaimremarks.Text = odr["APVR_REMARKS"].ToString().Trim();
+            }
+            else
+            {
+
+                lblClaimappamt.Text = odr["APPAMOUNT"].ToString().Trim();
+                lblClaimamtinwords.Text = odr["APPAMOUNTWORDS"].ToString().Trim();
+                lblClaimStatus.Text = odr["tparesponse"].ToString().Trim();
+                lblClaimapprovedBy.Text = odr["approvedby"].ToString().Trim();
+                lblClaimremarks.Text = odr["REMARKS"].ToString().Trim();
+            }
+
+            string edcstatus = odr["EDC_STATUS"].ToString().Trim();
+            if (edcstatus.Length > 3)
+            {
+                TR_EDC.Visible = true;
+                lblexedirappamt.Text = odr["EDC_AMT"].ToString().Trim();
+                lblexediramtinwords.Text = odr["EDC_AMTWORDS"].ToString().Trim();
+                lblexedirclaimstatus.Text = odr["EDC_STATUS"].ToString().Trim();
+                lblexedirappby.Text = odr["EDC_BY"].ToString().Trim();
+                lblexedirremarks.Text = odr["EDC_REMARKS"].ToString().Trim();
+            }
+            else
+            {
+                TR_EDC.Visible = false;
+            }
+
+
+            //newly added fields
+            LblICUCharge.Text = odr["ICU_CHARGES"].ToString();
+            LblICUCap.Text = odr["ICUCAP"].ToString().Trim();
+            LblmedicineCAP.Text = odr["MEDICINE_CAP"].ToString().Trim();
+            LblInvestigationCAP.Text = odr["INVESTIGATION_CAP"].ToString().Trim();
+            LblsurgeonCAP.Text = odr["SURGEON_CAP"].ToString().Trim();
+            LblAsstSurgeonCAP.Text = odr["ASSTSURGEON_CAP"].ToString().Trim();
+            LblAnesthesiaCAP.Text = odr["ANESTHESIA_CAP"].ToString().Trim();
+            LblOTCAP.Text = odr["OT_CAP"].ToString().Trim();
+            lblDurationCAP.Text = odr["DURSTAY_CAP"].ToString().Trim();
+            lblOTPackageCAP.Text = odr["OTPACKAGE_CAP"].ToString().Trim();
+            //newly added fields ends
+
+            TxtValidation.Text = odr["VREMARKS"].ToString().Trim();
+
+            //new fields
+            LblHospregno.Text = odr["HOSPREGNO"].ToString();
+            LblHospSize.Text = odr["HOSPSIZE"].ToString();
+            LblImplancharge.Text = odr["IMPLANTCHARGES"].ToString();
+            LblSurgeonfee.Text = odr["SURGEONFEES"].ToString();
+            LblNursefee.Text = odr["NURSECHARGES"].ToString();
+            LblOTcharge.Text = odr["OTCHARGE"].ToString();
+
+
+            if (odr["ENCLOSEDDOC"].ToString().Length > 3)
+            {
+                string[] chklist = odr["ENCLOSEDDOC"].ToString().Split('|');
+                string enclosdoc = "";
+                for (int i = 1; i < chklist.Length; i++)
+                {
+                    enclosdoc += i.ToString() + "." + chklist[i - 1] + " ";
+                }
+                LblEnloseddoc.Text = enclosdoc;
+            }
+            //newly added fields 
+            string[] tpoanesthesia = odr["TYPEOFANESTHESIA"].ToString().Split('|');
+            for (int i = 0; i < tpoanesthesia.Length; i++)
+            {
+                foreach (ListItem item in CBLAnesthesiaType.Items)
+                {
+                    if (item.Text.Equals(tpoanesthesia[i]))
+                    {
+                        item.Selected = true;
+                        break;
+                    }
+                }
+            }
+
+            string[] preillnessdueto = odr["PRESENTILLNESSDUETO"].ToString().Split('|');
+            for (int i = 0; i < preillnessdueto.Length; i++)
+            {
+                foreach (ListItem item in CBLIllnessReasons.Items)
+                {
+                    if (item.Text.Equals(preillnessdueto[i]))
+                    {
+                        item.Selected = true;
+                        break;
+                    }
+                }
+            }
+            //newly added fields ends
+            //newly added fields
+
+            string spclaimtypegvfill = odr["CLAIMTYPE"].ToString().Trim();
+            if (spclaimtypegvfill.Equals("SP"))
+            {
+                TR_Special_Process.Visible = true;
+                string spappclaimtype = odr["SP_APPCLAIMTYPE"].ToString().Trim();
+                string spclaimtypecab = odr["SP_CLAIMTYPECAP"].ToString().Trim();
+                if (spappclaimtype.Length > 3)
+                {
+                    string[] spclaimtype = spappclaimtype.Split('|');
+                    string[] spclaimcab = spclaimtypecab.Split('|');
+                    int count = 0;
+                    DataTable spclaimdt = new DataTable();
+                    spclaimdt.Columns.Add("SP_APPCLAIMTYPE");
+                    spclaimdt.Columns.Add("SP_CLAIMTYPECAP");
+                    for (int i = 0; i < spclaimtype.Length; i++)
+                    {
+                        if (spclaimtype[i].Length > 3)
+                        {
+                            DataRow newrow = spclaimdt.NewRow();
+                            newrow["SP_APPCLAIMTYPE"] = spclaimtype[i];
+                            newrow["SP_CLAIMTYPECAP"] = spclaimcab[i];
+                            spclaimdt.Rows.Add(newrow);
+                            count++;
+                        }
+                    }
+                    GVSpecialClaimType.DataSource = spclaimdt;
+                    GVSpecialClaimType.DataBind();
+                }
+            }
+            else
+            {
+                TR_Special_Process.Visible = false;
+            }
+            //newly added fields end
+
+            //newly added fields...package desc and rate
+            string packagedesc = "";
+            if (odr["PACKAGE_PRO"].ToString().Length > 0)
+            {
+                packagedesc = odr["PACKAGE_PRO"].ToString() + " : " + odr["PACKAGE_RATE"].ToString();
+            }
+            if (odr["PACKAGE_PROC2"].ToString().Length > 0)
+            {
+                packagedesc = packagedesc + "<br>" + odr["PACKAGE_PROC2"].ToString() + " : " + odr["PACKAGE_RATE2"].ToString();
+            }
+            if (odr["PACKAGE_PROC3"].ToString().Length > 0)
+            {
+                packagedesc = packagedesc + "<br>" + odr["PACKAGE_PROC3"].ToString() + " : " + odr["PACKAGE_RATE3"].ToString();
+            }
+            if (odr["PACKAGE_PROC4"].ToString().Length > 0)
+            {
+                packagedesc = packagedesc + "<br>" + odr["PACKAGE_PROC4"].ToString() + " : " + odr["PACKAGE_RATE4"].ToString();
+            }
+            if (odr["PACKAGE_PROC5"].ToString().Length > 0)
+            {
+                packagedesc = packagedesc + "<br>" + odr["PACKAGE_PROC5"].ToString() + " : " + odr["PACKAGE_RATE5"].ToString();
+            }
+            //lblpackage.Text = packagedesc;
+            if (packagedesc.Length > 2)
+            {
+                TR_Package.Visible = true;
+                lblpackage.Text = packagedesc;
+            }
+            else
+            {
+                TR_Package.Visible = false;
+            }
+
+            //newly added fields ends
+
+            if (odr["VISITTYPE"].ToString().Equals("1"))
+            {
+                LblVisitType.Text = "Post-Hospitalization";
+            }
+            else
+            {
+                LblVisitType.Text = "Pre-Hospitalization";
+            }
+
+            string uploadedfiles = odr["FILES"].ToString().Trim();
+            string fileremarks = odr["FILE_REMARKS"].ToString().Trim();
+            if (uploadedfiles.Length > 3)
+            {
+                string[] upfiles = uploadedfiles.Split('|');
+                string[] remarks = fileremarks.Split('|');
+                int count = 0;
+                DataTable Filedt = new DataTable();
+                Filedt.Columns.Add("FILENAME");
+                Filedt.Columns.Add("REMARKS");
+                for (int i = 0; i < upfiles.Length; i++)
+                {
+                    if (upfiles[i].Length > 3)
+                    {
+                        DataRow newrow = Filedt.NewRow();
+                        newrow["FILENAME"] = upfiles[i];
+                        newrow["REMARKS"] = remarks[i];
+                        Filedt.Rows.Add(newrow);
+                        count++;
+                    }
+                }
+                GVUploadedFiles.DataSource = Filedt;
+                GVUploadedFiles.DataBind();
+
+                if (count > 1)
+                {
+                    LbDownloadAll.Visible = true;
+                }
+
+            }
+
+            claimdt = new DataTable();
+            claimdt = objReImbursementClaimsBAL.FillReImbursementHistory(refno);
+            HistoryGridView.DataSource = claimdt;
+            HistoryGridView.DataBind();
+
+        }
+
+
+    }
+    
+    #endregion
+
+}

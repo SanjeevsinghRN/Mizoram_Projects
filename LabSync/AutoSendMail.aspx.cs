@@ -1,0 +1,230 @@
+﻿using System;
+using System.Data;
+using System.Configuration;
+using System.Collections;
+using System.Web;
+using System.Web.Security;
+using System.Web.UI;
+using System.IO;
+
+using System.Text;
+using ICSharpCode.SharpZipLib.Zip;
+using System.Threading;
+using System.Net.Mail;
+using System.Net.Mime;
+using System.Net;
+using System.Drawing;
+
+public partial class LabSync_AutoSendMail : System.Web.UI.Page
+{
+
+    #region PRIVATE FIELDS
+    AutoEmailMisAffBAL objAutoEmailMisAffBAL = null;
+    HelperBAL ObjHelperBAL = null;
+    Service ObjConsolidateMIS = new Service();
+    MisEmailAuditTrailBO objMisEmailAuditTrailBO = null;
+    #endregion
+
+    protected void Page_Load(object sender, EventArgs e)
+    {
+        string GovEmails = "";
+        String SchemeAdminEmails = "";
+        string EntityCode = "";
+        DataTable dt = new DataTable();
+        string tomail = "";
+        string frommail = "";
+        string Bcc = "";
+        objMisEmailAuditTrailBO = new MisEmailAuditTrailBO();
+        objAutoEmailMisAffBAL = new AutoEmailMisAffBAL();
+        ObjHelperBAL = new HelperBAL();
+        string Servername = "";
+        string SchemeCode = "";
+        string reportType = "";
+        try
+        {
+            //Call the web service
+
+            if (!IsPostBack)
+            {
+                string StrNewFolder = ConfigurationManager.AppSettings["MisUploadFiles"] + "\\";
+                string StrZipFiles = ConfigurationManager.AppSettings["MisZipFiles"] + "\\";
+
+                dt = GetAffEntityEmail();
+                if (dt.Rows.Count > 0)
+                {
+                    foreach (DataRow dr in dt.Rows)
+                    {
+                        reportType = dr["REPORTTYPE"].ToString();
+                        if (reportType.ToLower().Equals("daily") || reportType.ToLower().Equals("notifiable disease"))
+                        {
+                            GovEmails = dr["GOVEMAILS"].ToString();
+                            SchemeAdminEmails = dr["UIICEMAILS"].ToString();
+                            EntityCode = dr["payercode"].ToString();
+                            SchemeCode = dr["SHEMECODE"].ToString();
+                            tomail = dr["ToEmail"].ToString();
+                            frommail = dr["FromEmail"].ToString();
+                            Bcc = GovEmails + "," + SchemeAdminEmails;
+                            string XlsFilename = EntityCode + "_" + DateTime.Now.AddDays(-1).ToString("dd-MMM-yyyy") + ".xls";
+                            string XlsFilename1 = EntityCode + "__v1_" + DateTime.Now.AddDays(-1).ToString("dd-MMM-yyyy") + ".xls";
+
+                            //reportType = dr["REPORTTYPE"].ToString();
+                            if (reportType.ToLower().Equals("notifiable disease"))
+                            {
+                                XlsFilename = reportType + "_" + XlsFilename;
+                            }
+
+                            if (File.Exists(StrNewFolder + XlsFilename))
+                            {
+                                SendAutoMisEmail(tomail, frommail, StrNewFolder + XlsFilename, Bcc, EntityCode, StrNewFolder + XlsFilename1);
+                                objMisEmailAuditTrailBO.AuditMessage = "Auto MIS Mails sent successfully...";
+                            }
+                            else
+                            {
+                                objMisEmailAuditTrailBO.AuditMessage = "Auto MIS File is not avaiable. Please check and resend again...";
+                            }
+
+                            objMisEmailAuditTrailBO.EndTime = Convert.ToString(DateTime.Now);
+                            objAutoEmailMisAffBAL = new AutoEmailMisAffBAL();
+                            objAutoEmailMisAffBAL.InsertAuditTrailInfo(objMisEmailAuditTrailBO);
+                        }
+                    }
+                }
+            }
+        }
+        catch (HttpException ex)
+        {
+            Lblmsg.Text = "There seems to be network problem !!" + ex.ToString();
+            objMisEmailAuditTrailBO.AuditMessage = "There seems to be network problem !!";
+            if (ex.ToString().Length > 5)
+            {
+                objMisEmailAuditTrailBO.EndTime = Convert.ToString(DateTime.Now);
+                objAutoEmailMisAffBAL = new AutoEmailMisAffBAL();
+                objAutoEmailMisAffBAL.InsertAuditTrailInfo(objMisEmailAuditTrailBO);
+            }
+        }
+        catch (Exception ex)
+        {
+            Lblmsg.Text = ex.ToString();
+            if (ex.ToString().Length > 1000)
+            {
+                objMisEmailAuditTrailBO.AuditMessage = Lblmsg.Text.Remove(1000);
+            }
+            else
+            {
+                objMisEmailAuditTrailBO.AuditMessage = Lblmsg.Text.Trim();
+            }
+            if (ex.ToString().Length > 5)
+            {
+                ObjHelperBAL.EmailGenerator("umakant.sahoo@remedinet.com", "", "Error In Auto Mis Email Sending In Server: " + Servername, ex.ToString());//need to change id
+                objMisEmailAuditTrailBO.EndTime = Convert.ToString(DateTime.Now);
+                objAutoEmailMisAffBAL = new AutoEmailMisAffBAL();
+                objAutoEmailMisAffBAL.InsertAuditTrailInfo(objMisEmailAuditTrailBO);
+            }
+        }
+        finally
+        {
+            Response.Write("<script>window.open('','_self');window.close()</script>");
+        }
+    }
+
+    private DataTable GetAffEntityEmail()
+    {
+        objAutoEmailMisAffBAL = new AutoEmailMisAffBAL();
+        DataTable dt = new DataTable();
+        try
+        {
+            dt = objAutoEmailMisAffBAL.GetAffEntityEmail();
+        }
+        finally
+        {
+            objAutoEmailMisAffBAL = null;
+        }
+        return dt;
+    }
+
+    private void SendAutoMisEmail(string Tomail, string FromMail, string StrZipFiles, string Bcc, string entitycode,string StrZipFiles1)
+    {
+        objAutoEmailMisAffBAL = new AutoEmailMisAffBAL();
+        string entityname = Convert.ToString(objAutoEmailMisAffBAL.GetEntityName(entitycode));
+        string cc = "";
+        string sub = "";
+        string msg = "";
+        string lblemailmsg = "";
+        try
+        {
+            sub = entityname + " MIS For " + DateTime.Now.AddDays(-1).ToString("dd-MMM-yyyy");
+            msg = "<br/>Dear Sir/ Madam,<br/><br/> Please find attached MIS for your reference and perusal...<br/><br/><br/><b>Please note: This is a system-generated e-mail please do not reply.</b><br/><br/><br/>Sincerely,<br/>MIS Team<br/>" + entityname;
+            lblemailmsg = "Auto Generated Mis Email sent to " + entityname;
+            EmailAttachGenerator(Tomail, cc, Bcc, FromMail, sub, msg, StrZipFiles, StrZipFiles1);
+            Lblmsg.Text = lblemailmsg;
+        }
+        finally
+        {
+
+        }
+    }
+
+
+    public void EmailAttachGenerator(string to, string cc, string BCC, string frm, string subject, string message, string attachfile, string attachfile1)
+    {
+        string SMTPAdd = ConfigurationManager.AppSettings["mis_SMTP"];
+        int SMTPPort = Convert.ToInt16(ConfigurationManager.AppSettings["mis_SMTPPort"]);
+        string CredentialReq = ConfigurationManager.AppSettings["mis_Credential-req"];
+        string fromID = ConfigurationManager.AppSettings["mis_fromMailID"];
+        string loginID = ConfigurationManager.AppSettings["mis_Credential-ID"];
+        string loginPwd = ConfigurationManager.AppSettings["mis_Credential-PWD"];
+        string enableSSL = ConfigurationManager.AppSettings["mis_SSL"]; 
+
+        MailMessage mail = new MailMessage();
+        mail.From = new MailAddress(fromID);
+        mail.To.Add(to);
+        if (cc.Length > 3)
+        {
+            mail.CC.Add(cc);
+
+        }
+        if (BCC.Length > 3)
+        {
+            mail.Bcc.Add(BCC);
+        }
+        mail.IsBodyHtml = true;
+        mail.Subject = subject;
+        mail.Body = message;
+
+        Attachment data = null;
+        ContentDisposition disposition = null;
+
+        data = new Attachment(attachfile, MediaTypeNames.Application.Octet);
+        disposition = data.ContentDisposition;
+        disposition.CreationDate = System.IO.File.GetCreationTime(attachfile);
+        disposition.ModificationDate = System.IO.File.GetLastWriteTime(attachfile);
+        disposition.ReadDate = System.IO.File.GetLastAccessTime(attachfile);
+        mail.Attachments.Add(data);
+        data = null;
+        data = new Attachment(attachfile1, MediaTypeNames.Application.Octet);
+        disposition = data.ContentDisposition;
+        disposition.CreationDate = System.IO.File.GetCreationTime(attachfile1);
+        disposition.ModificationDate = System.IO.File.GetLastWriteTime(attachfile1);
+        disposition.ReadDate = System.IO.File.GetLastAccessTime(attachfile1);
+        mail.Attachments.Add(data);
+
+        SmtpClient smtp = new SmtpClient(SMTPAdd, SMTPPort);
+        if (CredentialReq.ToUpper() == "YES")
+        {
+            smtp.Credentials = new NetworkCredential(loginID, loginPwd);
+        }
+        if (enableSSL.ToUpper() == "YES")
+        {
+            smtp.EnableSsl = true;
+        }
+        try
+        {
+            smtp.Send(mail);
+            data.Dispose();
+        }
+        catch (Exception ex)
+        {
+            throw ex;
+        }
+    }
+}

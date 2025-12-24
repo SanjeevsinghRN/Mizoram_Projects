@@ -1,0 +1,95 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeFile="HS_Expenditure_User.master.cs"  Inherits="HS_Expenditure_User" %>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head id="Head1" runat="server">
+  <title>MSHCS.  remedinet.com</title>
+ <link rel="stylesheet" href="" type="text/css" runat="server" id="hConStyle" />
+ <link type="text/css" href="../Progress.css" rel="stylesheet" />
+ <link rel="stylesheet" href="../dhtmlwindow/dhtmlwindow.css" type="text/css" />
+
+</head>
+
+<body ondragstart="return false" draggable="false">
+  <form id="Form1" runat="server">
+  <table style="width: 100%; text-align:left" class="contents" cellpadding="0" cellspacing="0">
+ <tr>
+ <td>
+ <img alt="" src="" runat="server" id="hconlogo" /></td>
+ <td style="width:95%; background-color:#f6f6ff">
+  <table style="width: 100%;" class="contents" runat="server" id="tblLinks">
+ <tr >
+ <td align="right" >
+ Welcome <asp:Label ID="usernamelbl" runat="server"  CssClass="bluecontent"></asp:Label> &nbsp; 
+ of Role <asp:Label ID="rolenamelbl" runat="server"  CssClass="bluecontent"></asp:Label> &nbsp; 
+ at <asp:Label ID="hospitalnamelbl" runat="server"  CssClass="bluecontent"></asp:Label> 
+  <asp:Label ID="lastloggedinlbl" runat="server" Visible="false" ></asp:Label>  
+  <asp:Label ID="currenttimelbl" runat="server" Visible="false"></asp:Label>
+  
+  &nbsp;  <a href="../UserManagement/Logout.aspx"> Log-Out</a>
+  
+ 
+  </td>
+  </tr>
+  <tr style="font-size:10px" >
+<td class="glowingtabs" > 
+<ul id="ddtabs2" >
+<li><a href="~/PPN/Hospital/UI/HospitalPreauthInbox.aspx"   id="a_Home" runat="server"  ><span>Home</span></a></li>
+<li><a href="AddExpenses.aspx" id="a_expense_add" runat="server"  ><span>Add Expense</span></a></li>
+<li><a href="DeleteExpenses.aspx" id="a_expense_delete" runat="server"  visible="false"><span>Delete Expense</span></a></li>
+<li><a href="ExpensesInbox.aspx" id="a_expense_inbox" runat="server" ><span>Expenses Inbox</span></a></li>
+<li><a href="ExpenditureClosingBalance.aspx" id="a_expenditure_closingbalance" runat="server" ><span>Closing Balance</span></a></li>
+<li><a href="ExpenditureInbox.aspx" id="a_expense_report" runat="server"><span>Reports</span></a></li>
+<li><a href="../hConnect/ProfilehCon.aspx" id="a_Profile" target="_blank"  runat="server"><span>Profile</span></a></li>    
+</ul>
+
+
+ </td>
+ </tr>
+ </table>
+ </td>
+ 
+ </tr>
+ 
+ <tr>
+ <td colspan="2">
+ <img alt="" src="" style="width:99%" id="hConInnerban" runat="server" visible="false" />
+ <ajaxToolkit:ToolkitScriptManager ID="ScriptManager1" runat="server"></ajaxToolkit:ToolkitScriptManager> 
+ 
+ <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+ </asp:ContentPlaceHolder>
+ </td>
+ </tr>
+ 
+ <tr> <td colspan="2" class="footershade"> 
+ </td> 
+ </tr>
+ <tr>
+ <td colspan="2" >
+  <table id="tblScrolling" cellspacing="1"  style="width:100%;height:100%"  class="contentNews" cellpadding="0" border="0" runat="server"> 
+  <tr id="Tr_ImpNews" style="height:35%"  runat="server"  > 
+  <td style="width:6%;"  rowspan="3" id="td1" runat="server" align="left" >
+  <img src ="../images/news_logo4.png" width="80px"/>
+  </td>
+  <td style="width:8.5%;  font-weight: bold;color: #0000ff;" rowspan="3" id="td_News" runat="server" align="right" ></td>
+<td id="cellScrollImp" runat="server" style="width:73.5%"></td> 
+<td style="width:10%; font-weight: bold; color: purple;text-align:center;" rowspan="3" id="td_NewsPneding" runat="server" ></td>
+ </tr>
+  <tr id="Tr_RegNews" runat="server" style="background-color:#9879a0;height:35%"> 
+  <td id="cellScrollReg" runat="server" style="width:70%" ></td> 
+ </tr>
+ <tr id="rowScrolling"  style="background-color:#9879a0;height:30%" runat="server" > 
+     <td id="cellScrolling" runat="server" style="width: 70%" >
+     </td>
+
+ </tr>
+ </table>
+ </td>
+ 
+ </tr>
+ </table>
+  
+ </form> 
+  
+ 
+</body>
+</html>

@@ -1,0 +1,6 @@
+﻿.ajax__tab_tab {
+            color: #666;
+        }
+.ajax__tab_active .ajax__tab_tab {
+    color:white;
+        }

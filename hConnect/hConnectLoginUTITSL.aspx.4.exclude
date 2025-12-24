@@ -1,0 +1,94 @@
+<%@ Page Language="C#" AutoEventWireup="true" CodeFile="hConnectLogin.aspx.cs" Inherits="hConnect_hConnectLogin" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" >
+<head id="Head1" runat="server">
+ <title>hConnect: Online Pre-auth/Claims Processing For Health Insurance Patients</title>
+ <link rel="stylesheet" href="../stylehcon.css" type="text/css" />
+ <script type="text/javascript" language="javascript" src="../LoginValidate.js"></script> 
+</head>
+<body ondragstart="return false" draggable="false">
+ <form id="form1" runat="server">
+ <br />
+ 
+ <center>
+ <table style="width: 790px" cellpadding="1" cellspacing="1" id="Table1" >
+  <tr >
+  <td style="width:120px">
+     <img id="imgEntity" alt="Remedinet" src="../images_hcon/utitsl.jpg" />
+     </td>
+     <td class="headerContent2" style="width:700px">
+     Welcome to the Online Pre-auth/Claims Processing For Health Insurance Patients.
+      </td>
+     
+    </tr>
+  
+  <tr class="contentBack" >
+   <td colspan="2" valign="middle" align="center" style="width:100%;height:180px;" >
+   <br />
+   <table style="text-align:left; width:35%" >
+   <tr >
+   <td>
+   User Id:
+   </td>
+   <td >
+    <input id="txtusername" type="text" runat="server" maxlength="50" />
+   
+   </td>
+   </tr>
+   <tr>
+   <td>
+    Password:
+   </td>
+   <td>
+    <input id="txtpassword" type="password" runat="server" maxlength="50" /></td>
+   </tr>
+   <tr>
+   <td> </td>
+    <td> 
+    <input id="Submit1" type="submit" value="Log-In" class="formbutton" runat="server" onserverclick="Submit1_ServerClick" />&nbsp;
+    <input id="Reset1" type="reset" value="Reset" class="formbutton" onclick="Reset_TextBoxes(txtusername,txtpassword);"/></td>
+   </tr>
+   <tr >
+   <td colspan="2">
+   <a href="ForgotPassword.aspx" >Forgot Password?</a>
+   </td>
+   
+   </tr>
+   <tr>
+   <td colspan="2" class="headerContent2">
+    
+    <a href="hConnectUserReg.aspx" >Want to Join-In</a>
+   </td>
+   </tr>
+    <tr>
+    <td colspan="2">
+    <ajaxToolkit:ToolkitScriptManager ID="ScriptManager1" runat="server"></ajaxToolkit:ToolkitScriptManager>        
+<asp:UpdatePanel id="UpdatePanel1" runat="server" UpdateMode="Conditional">
+ <contenttemplate> 
+     <asp:Label ID="LBLMessage" runat="server" ForeColor="Red" ></asp:Label>
+     </contenttemplate>
+ <Triggers>
+  <asp:AsyncPostBackTrigger ControlID="Submit1" />      
+ </Triggers>
+ </asp:UpdatePanel> 
+     </td>
+    </tr>
+   </table>
+   
+   
+   </td>
+   
+  </tr>
+  <tr style="border-top-color:#7e9fff">
+  <td colspan="2" align="right" class="bluecontent" style="background-image:url('ajaxtabs/shade.gif')">
+   Powered By <a href="hConnectLogin.aspx">Remedinet Technologies<img alt="Remedinet" src="../images/logo.png" style="border:0;" /></a>
+  </td>
+  </tr>
+  </table>
+     
+ </center>
+ </form>
+</body>
+</html>

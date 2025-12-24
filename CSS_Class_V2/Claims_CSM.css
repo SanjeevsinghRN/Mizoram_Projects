@@ -1,0 +1,26 @@
+﻿	/* Provider side CSS For CRM */
+   .Contnt_Status_Form 
+   {
+    background-color: #EEEEEE;
+    border: 1px solid #D2CAA6;
+    float: left;
+    width: 795px;
+    /* width: 720px; */
+   }
+	/* Controls CSS */
+	.LabelStyle_withColor
+	{
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 11px;
+	color: #1B7E5A;
+	font-weight: bold;
+	line-height: 19px;
+	}
+	.DrpDn_CustomStyle
+	{
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 11px;
+	width: 68px;
+	height: 18px;	
+	border:Solid 1px Red;	
+	}

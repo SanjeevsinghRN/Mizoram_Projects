@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="TpaDataSet" targetNamespace="http://tempuri.org/TpaDataSet.xsd" elementFormDefault="qualified" xmlns="http://tempuri.org/TpaDataSet.xsd" xmlns:mstns="http://tempuri.org/TpaDataSet.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:element name="TableTpa">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="refno" type="xs:string" />
+        <xs:element name="hospname" type="xs:string" />
+        <xs:element name="pr_name" type="xs:string" />
+        <xs:element name="tpazone" type="xs:string" />
+        <xs:element name="DATETIME" type="xs:string" />
+        <xs:element name="AUTHORIZEDTIME" type="xs:string" />
+        <xs:element name="TIMEDIFF" type="xs:string" />
+        <xs:element name="status" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

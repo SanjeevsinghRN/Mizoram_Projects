@@ -1,0 +1,8 @@
+{
+  "betaManifestVersion": 1,
+  "version": "version 1.0",
+  "entries": [
+      { "url": "http://192.168.1.13/hsppn/"},
+      { "url": "http://192.168.1.13/hsppn/UserManagement/HShospitallogincontent.aspx"}
+          ]
+}

@@ -1,0 +1,185 @@
+using System;
+using System.Data;
+using System.Configuration;
+using System.Collections;
+using System.Web;
+using System.Web.Security;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+using System.Web.UI.WebControls.WebParts;
+using System.Web.UI.HtmlControls;
+using System.Data.OleDb;
+using Oracle.ManagedDataAccess.Client;
+
+
+public partial class Chatroom : System.Web.UI.Page
+{
+    public string refno;
+
+    public String posteduser = "";
+    public String postedon = "";
+    public String message = "";
+    public OracleDataReader odr;
+    public OracleConnection con;
+
+
+
+    protected void Page_Load(object sender, EventArgs e)
+    {
+        
+        refno = Request.QueryString["refno"];
+        OracleDataReader odr_head = null;
+        OracleDataReader odr_status = null;
+        try
+        {
+            if (!IsPostBack)
+            {
+                refno = Request.QueryString["refno"];
+                //reffid = Convert.ToInt32(reffno);
+                string ConnectionString = ConfigurationManager.ConnectionStrings["OracleConn"].ConnectionString;
+                con = new OracleConnection(ConnectionString);
+                con.Open();
+                string userid = Session["userid"].ToString();
+                //string getview = Helper.GetView(userid);
+
+                string statusquery = "select mailstatus,lastpostedby from " + Session["getview"].ToString() + "  where refno='" + refno + "'";
+                OracleCommand cmd_status = new OracleCommand(statusquery, con);
+                 odr_status = cmd_status.ExecuteReader();
+                odr_status.Read();
+                String status = odr_status["MAILSTATUS"].ToString();
+                String lastpost = odr_status["lastpostedby"].ToString();
+
+                if (status.Equals("new") && lastpost.CompareTo(Session["userid"].ToString())== 1||lastpost.CompareTo(Session["userid"].ToString())== -1)
+                {
+
+                    string updateurl = "Update patientinfodetails set mailstatus='old' where refno='" + refno + "'";
+                    OracleCommand cmd_url = new OracleCommand(updateurl, con);
+                    cmd_url.ExecuteNonQuery();
+                }
+
+
+                string query_head = "select refno,hospname,pr_tpa,pr_name ,pr_tpaid   from " + Session["getview"].ToString() + "  where refno='" + refno + "'";
+                OracleCommand cmd_head = new OracleCommand(query_head, con);
+                
+                odr_head = cmd_head.ExecuteReader();
+                odr_head.Read();
+
+
+                PatientNameLBL.Text = odr_head["pr_name"].ToString();
+                HospnameLBL.Text = odr_head["hospname"].ToString();
+
+                TPAnameLBL.Text = odr_head["pr_tpa"].ToString();
+                TPAidLBL.Text = odr_head["pr_tpaid"].ToString();
+
+                refnoLBL.Text = odr_head["refno"].ToString();
+
+
+                string query = "select * from messagebox where refno='" + refno + "' order by postedon asc";
+                
+                OracleDataAdapter adapter = new OracleDataAdapter(query, con);
+                DataTable table = new DataTable();
+                adapter.Fill(table);
+                GridView1.DataSource = table;
+                GridView1.DataBind();
+
+            }
+
+
+        }
+        catch (System.Exception ex)
+        {
+            Response.Write("ERROR" + ex.Message);
+        }
+        finally
+        {
+            if (con != null)
+            {
+                con.Close();
+            }
+            if(odr_head!=null)
+            odr_head.Dispose();
+            if(odr_status!=null)
+            odr_status.Dispose();
+            
+        }
+
+
+
+    }
+
+
+
+
+    protected void submitbutton_Click(object sender, ImageClickEventArgs e)
+    {
+
+        refno = refnoLBL.Text;
+        string message = Message_entry.Text.ToString();
+        string date = DateTime.Now.ToString();
+        string Username = Session["userid"].ToString();
+        OracleDataReader odr_msgid = null;
+        con = new OracleConnection();
+        con.ConnectionString = ConfigurationManager.ConnectionStrings["OracleConn"].ConnectionString;
+
+        try
+        {
+            con.Open();
+
+            string query_msgid = "select max(msgid) from messagebox";
+            OracleCommand cmd_msgid = new OracleCommand(query_msgid, con);
+            odr_msgid = cmd_msgid.ExecuteReader();
+            odr_msgid.Read();
+
+            int msgid;
+            if (!Convert.IsDBNull(odr_msgid[0]))
+            {
+                msgid = Convert.ToInt32(odr_msgid[0].ToString());
+                msgid += 1;
+            }
+            else
+            {
+                msgid = 1;
+            }
+
+
+            string query_save_msg = "Insert into messagebox values(" + msgid + ",'" + message + "','" + refno + "',sysdate,'" + Username + "')";
+            OracleCommand cmd_save_msg = new OracleCommand(query_save_msg, con);
+            cmd_save_msg.ExecuteNonQuery();
+            cmd_save_msg = null;
+
+            query_save_msg = "Update patientinfodetails set mailstatus='new',lastpostedby='" + Username + "' where refno='" + refno + "'";
+            cmd_save_msg = new OracleCommand(query_save_msg, con);
+            cmd_save_msg.ExecuteNonQuery();
+
+            string query = "select * from messagebox where refno='" + refno + "' order by postedon asc";
+            OracleDataAdapter adapter = new OracleDataAdapter(query, con);
+            DataTable table = new DataTable();
+            adapter.Fill(table);
+            GridView1.DataSource = table;
+            GridView1.DataBind();
+        }
+        catch (System.Exception ex)
+        {
+            Response.Write(ex.Message);
+        }
+        finally
+        {
+            if (con != null)
+            {
+                con.Close();
+            }
+            odr_msgid.Dispose();
+            Message_entry.Text = "";
+        }
+
+
+      
+    }
+
+
+
+    protected void cancelbutton_Click(object sender, ImageClickEventArgs e)
+    {
+        Server.Transfer("~/PPN/TPA/UI/HSInbox.aspx");
+    }
+}

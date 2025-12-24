@@ -1,0 +1,675 @@
+@charset "UTF-8";
+
+.Contnt_Status_Tab_Header_top1 
+{
+	float: left;
+	height: 70px;
+	width: 825px;
+	border: 1px solid #D2CAA6;
+	background-color: #EDEAE1;
+}
+
+.Contnt_Status_Tab_Header_top_tariff
+{
+	float: left;
+	height: 70px;
+	width: 825px;
+	border: 1px solid #D2CAA6;
+	background-color: #EDEAE1;
+	margin-right:40px;
+}
+
+.Contnt_Status_Tab_Header_top 
+{
+	float: left;
+	height: 150px;
+	width: 825px;
+	border: 1px solid #D2CAA6;
+	background-color: #EDEAE1;
+}
+.TextBox_CustomStyle
+{
+	height: 13px;
+	padding-bottom: 3px;
+	font-size: 12px;
+	border: 1px solid #BEBEBE;
+}
+
+.Mandatory_TextBox
+{
+	height: 13px;
+	padding-bottom: 3px;
+	font-size: 12px;
+	border:1px solid red;
+}
+.Mandatory_DropDownList
+{
+
+	height: 20px;
+	padding-bottom: 3px;
+	font-size: 12px;
+	border:1px solid red;
+
+}
+.NotMandatory_DropDownList
+{
+
+	height: 20px;
+	padding-bottom: 3px;
+	font-size: 12px;
+
+
+}
+.inputBox_CustomStyle
+{
+	width: 31px;
+	height:13px;
+	padding-bottom: 3px;
+}
+
+.TextBox_Search
+{
+	height: 15px;
+	padding-bottom: 3px;
+	font-size: 12px;
+}
+
+
+.lblval 
+{
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	line-height :23px;
+	height: 23px;
+	width: 162px;
+	color: #666551;
+	font-weight :normal ;
+    white-space:    pre-wrap ;
+    overflow:hidden; 
+}
+
+.lablresult
+{
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	line-height :15px;
+	height: 15px;
+	width: 162px;
+	color: #666551;
+	font-weight :normal ;
+    white-space:    pre-wrap ;
+    overflow:hidden; 
+}
+
+.audittrail
+{
+   height:25px;
+   border: 1px solid #D2CAA6;
+   float:left;
+   width:650px;
+   margin-left:20px;
+   background-color: #EDEAE1
+}
+.imagebutton
+{
+	 Width:80px;
+	 Height:18px;
+	 padding-right:5px;
+}
+
+.imagebuttonaudittrail
+{
+	 Width:80px;
+	 Height:18px;
+	 padding-right:5px;
+	 padding-top:8px;
+}
+
+.Disble_img
+{
+        cursor: text;
+        Width:80px;
+        Height:18px;
+        padding-right:5px;
+}
+.Enable_img
+{
+        cursor: hand;
+        Width:80px;
+        Height:18px;
+        padding-right:5px;
+}
+.lbltext
+{
+		font-family: Arial, Helvetica, sans-serif;
+		font-size: 13px;
+		font-weight: bold;
+		line-height: 19px; 
+		color: Maroon;
+		padding-left:15px;
+}
+
+.lablheadrtext
+{
+	font-family: Arial, Helvetica, sans-serif;
+    font-size: 18px; 
+    float: left; 
+    font-weight: normal;
+}
+
+
+/********* modal pop up ***********************/
+
+ .Contentstyle
+    {
+        font-family: Arial, Helvetica, sans-serif;
+	    font-size: 11px;
+	    font-weight: bold;
+	    line-height: 19px;
+    }
+    .Contentstyle_withColor
+    {
+        font-family: Arial, Helvetica, sans-serif;
+	    font-size: 11px;
+	    color: #1B7E5A;
+	    font-weight: bold;
+	    line-height: 19px;
+    }
+    .Contentstyle_Red{
+        font-family: Arial, Helvetica, sans-serif;
+	    font-size: 11px;
+	    font-weight: bold;
+	    line-height: 19px;
+    }
+    .Contentstyle_PopupHeading{
+        font-family: Arial, Helvetica, sans-serif;
+	    font-size: 13px;
+	    font-weight: bold;
+	    line-height: 19px;
+	    color: Maroon;
+    }
+    .Contnt_Status_Tab_Panel {
+	    background-color: #FFFFFF;
+	    height: 610px;
+	    width: 715px;
+	    border: 1px solid #D2CAA6;
+    }
+    .Contnt_Status_Tab_Panel2 {
+	    background-color: #FFFFFF;
+	    height: 670px;
+	    width: 800px;
+	    overflow: visible !important;
+	    clear:both !important;
+	    border: 1px solid #D2CAA6;
+    }
+    
+    .modalBackground 
+    {
+        opacity: .8;
+        filter:alpha(opacity=80);
+        background-color :Gray ;
+    }
+    .modalBackgrd
+    {
+        opacity: .8;
+        filter:alpha(opacity=80);
+    }
+  
+    .DrpDn_CustomStyle{
+        Width:68px;
+        Height:18px;
+    }
+   
+
+
+/********** Grid view for summary CSS ********/
+
+         .GridItemClasssummary{
+            border-bottom:1px solid #EBE9ED;
+            border-right:1px solid #EBE9ED;
+            border-left:1px solid #000000;
+            font-size: 12px;
+            height:5px;
+            text-decoration:none;
+            white-space: nowrap;
+            overflow: hidden; 
+            text-overflow: ellipsis;
+        }
+           .GridItemClasssummary0{
+            border-bottom:1px solid #EBE9ED;
+            border-right:1px solid #EBE9ED;
+            border-left:1px solid #000000;
+            font-size: 12px;
+            height:5px;
+            text-decoration:none;
+            white-space: nowrap;
+            overflow: hidden; 
+            text-overflow: ellipsis;
+            text-align: right;
+        }
+        .GridItemClasssummary1{
+            border-bottom:1px solid #EBE9ED;
+            border-right:1px solid #000000;
+            font-size: 12px;
+            height:5px;
+            text-decoration:none;
+            white-space: nowrap;
+            overflow: hidden; 
+            text-overflow: ellipsis;
+        }
+        .GridItemClasssummary2{
+            border-bottom:1px solid #EBE9ED;
+            border-right:1px solid #000000;
+            font-size: 12px;
+            height:5px;
+            text-decoration:none;
+            white-space: nowrap;
+            overflow: hidden; 
+            text-overflow: ellipsis;
+            text-align: right;
+        }
+        .Grid {
+            table-layout:fixed; 
+            width:100%;
+            border-bottom: 1px solid #000000;
+        }
+
+
+
+/********* Grid view for tariff CSS *********/
+
+
+
+
+      :focus 
+        {
+          outline: none;
+        }
+     .GridHeaderClass{
+            background-color: #ff9933;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 12px;
+            font-weight: bolder;
+            color : #FFFFFF; 
+            border:1px solid #ff9933;
+            text-decoration:none;
+            text-align: Left;
+            white-space: nowrap;
+        }
+       
+       .GridHeaderClass1{
+            background-color: #ff9933;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 12px;
+            font-weight: bolder;
+            color : #FFFFFF; 
+            border:1px solid #ff9933;
+            text-decoration:none;
+            text-align: right;
+            white-space: nowrap;
+        }
+        .GridHeaderClassright{
+            background-color: #ff9933;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 12px;
+            font-weight: bolder;
+            color : #FFFFFF; 
+            border:1px solid #ff9933;
+            text-decoration:none;
+            text-align: right;
+            white-space: nowrap;
+        }
+         .GridItemClass{
+            border-bottom:1px solid #FFFFFF;
+            border-right:1px solid #FFFFFF;
+            font-size: 12px;
+            height:5px;
+            text-decoration:none;
+            white-space: nowrap;
+            overflow: hidden; 
+            text-overflow: ellipsis;
+        }
+        .GridItemClass1{
+            border-bottom:1px solid #FFFFFF;
+            border-right:1px solid #000000;
+            font-size: 12px;
+            height:5px;
+            text-decoration:none;
+            white-space: nowrap;
+            overflow: hidden; 
+            text-overflow: ellipsis;
+        }
+        .GridItemClass12{
+            border-bottom:1px solid #FFFFFF;
+            border-left:1px solid #000000;
+            font-size: 12px;
+            height:5px;
+            text-decoration:none;
+            white-space: nowrap;
+            overflow: hidden; 
+            text-overflow: ellipsis;
+        }
+        .Grid {
+ 
+            table-layout:fixed; 
+            width:100%;
+            border-bottom: 1px solid #000000;
+        }
+        .ImageGridItemClass{
+            border-bottom:1px solid #EBE9ED;
+            border-right:1px solid #000000;
+            white-space: nowrap;
+        }
+        .GridContentClass{
+            color : #000000;
+        }
+        .rounded-corners 
+        {
+          border: 1px solid black;
+          -webkit-border-radius: 8px;
+          -moz-border-radius: 8px;
+          border-radius: 8px;
+         height: 130px;
+         overflow:auto;
+      }
+      .border
+      {
+       border: 1px solid #000000;
+      }
+
+/**** search summary div ***/
+.Contnt_Status_Tab_Header_top_1
+{
+    margin-left:0px;
+    float: left;
+	height: 40px;
+	width: 825px;
+	border: 1px solid #D2CAA6;
+	background-color: #EDEAE1;
+}
+
+/**** smitha ********/
+
+
+.AlertMessage{
+            color:#579AA9;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 12px;
+            font-weight: bolder;
+        }
+        
+        
+    .Contentstyle_withColor
+    {
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 11px;
+        color: #1B7E5A;
+        font-weight: bold;
+        line-height: 19px;
+    }
+    .Contnt_Status_Tab_Table {
+        background-color: #EDEAE1;
+        float: left;
+        height: 440px;
+        width: 790px;
+        border: 1px solid #D2CAA6;
+        padding-top:50px;
+        padding-left:50px;
+    }
+   
+    
+     .Contant_Tab 
+        {
+            height: 490px;
+            width: 851px;
+            margin-left: 18px;
+            float: left;
+        }
+         .Contnt_Status_Tab_Table_Search 
+         {
+            background-color: #EDEAE1;
+            float: center;
+            height: 45px;
+            width: 845px;
+            text-align: center;
+            border: 1px solid #D2CAA6;
+            margin-bottom: 5px;
+            padding-top: 5px;
+         }    
+         
+          .GridItemClassRight{
+            border-bottom:1px solid #EBE9ED;
+            border-right:1px solid #000000;
+            font-size: 12px;
+            height:5px;
+            text-decoration:none;
+            white-space: nowrap;
+            overflow: hidden; 
+            text-overflow: ellipsis;
+        }
+        .HeaderLabels_Div
+        {
+            float: left;
+            height: 140px;
+            width: 845px;
+            border: 1px solid #D2CAA6;
+            background-color: #EDEAE1;
+            margin-bottom: 5px;
+            padding-top: 5px;
+        }
+        .HeaderLabels_Div1
+        {
+            float: left;
+            height: 175px;
+            width: 985px;
+            border: 1px solid #D2CAA6;
+            background-color: #EDEAE1;
+            margin-bottom: 5px;
+            padding-top: 5px;
+        }
+         .HeaderLabelsBIM
+        {
+            float: left;
+            height: 110px;
+            width: 845px;
+            border: 1px solid #D2CAA6;
+            background-color: #EDEAE1;
+            margin-bottom: 5px;
+            padding-top: 5px;
+        }
+        .MappingDiv
+        {
+			float: left;
+            height: 40px;
+            width: 845px;
+            border: 1px solid #D2CAA6;
+            background-color: #EDEAE1;
+            margin-bottom: 5px;
+            padding-top: 5px;
+			
+        }
+        .MappingDivBIM
+        {
+			float: left;
+            height: 50px;
+            width: 845px;
+            border: 1px solid #D2CAA6;
+            background-color: #EDEAE1;
+            margin-bottom: 5px;
+            padding-top: 5px;
+        }
+    .mappingOuterBr 
+    {
+    height:430px;
+    float: left;
+    width: 835px;
+    border-top-width: 2px;
+    border-right-width: 2px;
+    border-bottom-width: 2px;
+    border-left-width: 5px;
+    border-top-style: solid;
+    border-right-style: solid;
+    border-bottom-style: solid;
+    border-left-style: solid;
+    border-top-color: #1B7E5A;
+    border-right-color: #1B7E5A;
+    border-bottom-color: #1B7E5A;
+    border-left-color: #1B7E5A;
+    padding-top: 6px;
+    padding-left: 5px;
+}
+
+.mappingInnerBr {
+    float: left;
+    height:420px;
+    width: 825px;
+    border: 1px solid #D2CAA6;
+    background-color: #EDEAE1;
+}
+
+      .Contnt_Status_Tab_TabContnt_InnerTotta 
+      {
+    height:330px;
+    float: left;
+    width: 835px;
+    border-top-width: 2px;
+    border-right-width: 2px;
+    border-bottom-width: 2px;
+    border-left-width: 5px;
+    border-top-style: solid;
+    border-right-style: solid;
+    border-bottom-style: solid;
+    border-left-style: solid;
+    border-top-color: #1B7E5A;
+    border-right-color: #1B7E5A;
+    border-bottom-color: #1B7E5A;
+    border-left-color: #1B7E5A;
+    padding-top: 6px;
+    padding-left: 5px;
+}
+
+ .mappingOuterBIM
+      {
+    height:360px;
+    float: left;
+    width: 835px;
+    border-top-width: 2px;
+    border-right-width: 2px;
+    border-bottom-width: 2px;
+    border-left-width: 5px;
+    border-top-style: solid;
+    border-right-style: solid;
+    border-bottom-style: solid;
+    border-left-style: solid;
+    border-top-color: #1B7E5A;
+    border-right-color: #1B7E5A;
+    border-bottom-color: #1B7E5A;
+    border-left-color: #1B7E5A;
+    padding-top: 6px;
+    padding-left: 5px;
+}
+
+.Contnt_Status_Tab_Form {
+    float: left;
+    height:320px;
+    width: 825px;
+    border: 1px solid #D2CAA6;
+    background-color: #EDEAE1;
+}
+
+
+.mappingInnerBIM {
+    float: left;
+    height:350px;
+    width: 825px;
+    border: 1px solid #D2CAA6;
+    background-color: #EDEAE1;
+}
+.Cont_popup_search
+{
+    background-color: #EDEAE1;
+            float: center;
+            height: 32px;
+            width:100%;
+            text-align: center;
+            border: 1px solid #D2CAA6;
+            margin-bottom: 5px;
+            padding-top: 5px;
+}
+ .lblAudit 
+    {
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 12px;
+        height: 23px;
+        width: 162px;
+        color: #666551;
+        font-weight :normal ;
+        white-space:pre-wrap ;
+        overflow:hidden; 
+    }
+    
+    /***** Numeric text box ***/
+    
+    .txt_numeric
+    {
+		direction:rtl;
+		height: 13px;
+	padding-bottom: 3px;
+	font-size: 12px;
+    }
+    
+    /***** div tab inner border *****/
+    .innerheader
+    {
+		font-family: Arial, Helvetica, sans-serif;
+	    font-size: 15px;
+	    padding-left: 10px;border: 1px solid #D2CAA6;
+	    height:20px;
+    }
+    .innergrid
+    {
+		  overflow: auto;
+		  border: 1px solid #D2CAA6;
+    }
+   .trRow
+   {
+	height: 22px; 
+	font-family: Arial, Helvetica, sans-serif; 
+	font-size: 15px;
+    padding-left: 10px;
+    border: 1px solid #1B7E5A;
+    padding-top:4px; 
+    margin-left:10px; 
+    margin-right:10px;
+   }
+   .watermarked_Mandatory {
+	height:13px;
+	width:150px;
+	font-size:12px;
+	font-family:Arial;
+	font-style:italic;
+	border:1px solid red;
+	background-color:#F0F8FF;
+	color:#C7C7C7;
+	vertical-align:middle;
+	padding-bottom:3px;
+}
+  .modalBackground 
+    {
+        opacity: .8;
+        filter:alpha(opacity=80);
+        background-color :Gray ;
+    }
+.hiddencol
+{
+display:none;
+}
+.viscol
+{
+display:block;
+}
+	.flSet {-webkit-border-radius: 8px;-moz-border-radius: 8px;border-radius: 8px;}
+
+
+
+   

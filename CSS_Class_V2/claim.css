@@ -1,0 +1,679 @@
+	.toolTip{overflow: hidden; text-overflow: ellipsis; white-space: nowrap;}
+	.ff_A{font-family:Arial,Helvetica,sans-serif;}    
+    .fl{float:left;}
+    .fr{float:right;}
+    .w100p{width:100%;}
+    .h100p{height:100%;}
+    .w50p{width:50%;}
+    .cwl{width:795px;} 
+    .cwr{width:85px;}    
+    .mh{min-height:420px;}
+    .mhProduct{min-height:505px;}
+    .txtbox{width:98%;border:1px solid #d2caa6;font-size:12px;color:#000000;resize:none;padding:0px;margin:0px;height:16px;}
+    .txtarea{width:98%;border:1px solid #d2caa6;font-size:12px;color:#000000;resize:none;padding:0px;margin:0px;}
+    .dropdown{width:98%;border:1px solid #d2caa6;font-size:12px;color:#000000;resize:none;padding:0px;margin:0px;height:18px;cursor:pointer;}
+    .chbox input{margin:0px;cursor:pointer;}
+    .Anchorlink{color:#2b91af;cursor:pointer;}    
+    .Anchorlink:link {text-decoration:underline;}
+    .Anchorlink:hover{text-decoration:none;}
+    .fc_gray{color:#686868;}
+    .fc_white{color:#ffffff;}
+    .fc_dg{color:#474747;}
+    .fc_maroon{color:#b50b0b;}
+    .fc_lblgreen{color:#197E59;}
+    .fc_green{color:#7fac4f;}
+    .fc_pink{color:#e76e66;}
+    .fc_blue{color:#579aa9;}
+    .fc_Black{color:Black;font-size:small;}
+    .fc_OrBlack{color:Black;}
+    .fs_9px{font-size:9px;}
+    .fs_10px{font-size:10px;}
+    .fs_11px{font-size:11px;}
+    .fs_12px{font-size:12px;}    
+    .fs_14px{font-size:14px;}
+    .fs_16px{font-size:16px;}
+    .fs_18px{font-size:18px;}
+    .bc_gray{background-color:#edeae1;}  
+    .bc_hgray{background-color:#eeeeee;}
+    .bc_claimsGray{background-color:#f4f4f4;}
+    .bc_black{background-color:#000000;}
+    .bc_r{background-color:#b50b0b;color:white;}    
+    .bc_g{background-color:#7fac4f;color:white;}
+    .bc_e{background-color:#ff9933;color:white;}
+    .bc_p{background-color:#e76e66;color:white;}
+    .bc_billtab_gray{background-color:#7f7f7f;color:white;}
+    .bc_b{background-color:#579aa9;color:white;} 
+    .bc_h{background-color:#ff9933;color:white;}
+    .bc_gr{background-color:#A35200;color:white;} 
+    .bc_o{background-color:#6A7179;color:white;} 
+    .bc_ie{background-color:#346d8e;color:white;}
+    .bc_ie_blue{background-color:#346d8e;} 
+    .cl{clear:both;}
+    .m5px{margin:5px;}
+    .m10px{margin:10px;}
+    .ml10px{margin-left:10px;}
+    .ml5px{margin-left:5px;}
+    .ml8px{margin-left:8px;}
+    .mr10px{margin-right:10px;}
+    .mb10px{margin-bottom:10px;}
+    .ml5px{margin-left:5px;}
+    .mr5px{margin-right:5px;}
+    .mr20px{margin-right:20px;}
+    .mb5px{margin-bottom:5px;}
+    .mb3px{margin-bottom:3px;}
+    .mt5px{margin-top:5px;}
+    .mt10px{margin-top:10px;}
+    .mt20px{margin-top:20px;}
+    .mt40px{margin-top:40px;}
+    .mt60px{margin-top:60px;}        
+    .brt_1pxr{border-bottom:1px solid red;}
+    .brt_1px_r{border:1px solid red;}
+    .brt_1px_m{border:1px solid #b50b0b;}
+    .brt_1px_g{border:1px solid #7fac4f;}
+    .brt_1px_b{border:1px solid #1f1f1f;}
+    .brt_t_1px_r{border-top:1px solid #b50b0b;}
+    .brt_b_1px_r{border-bottom:1px solid #b50b0b;}
+    .brt_r_1px_r{border-right:1px solid #b50b0b;}    
+    .brt_t_1px_g{border-top:1px solid #7fac4f;}
+    .brt_b_1px_g{border-bottom:1px solid #7fac4f;}
+    .brt_b_1px_e{border-bottom:1px solid #ff9933;}
+    .brt_r_1px_e{border-right:1px solid #ff9933;}    
+    .brt_r_1px_g{border-right:1px solid #7fac4f;}    
+    .brt_t_1px_p{border-top:1px solid #e76e66;}
+    .brt_b_1px_p{border-bottom:1px solid #e76e66;}
+    .brt_r_1px_p{border-right:1px solid #e76e66;}   
+    
+    .brt_t_1px_billtab_gray{border-top:1px solid #7f7f7f;}
+    .brt_b_1px_billtab_gray{border-bottom:1px solid #7f7f7f;}
+    .brt_r_1px_billtab_gray{border-right:1px solid #7f7f7f;} 
+    
+    .brt_t_1px_medicalbilltab_gray{border-top:1px solid #c3c3c3;}
+    .brt_b_1px_medicalbilltab_gray{border-bottom:1px solid #c3c3c3;}
+    .brt_r_1px_medicalbilltab_gray{border-right:1px solid #c3c3c3;} 
+    
+    .brt_t_1px_billitemtab_gray{border-top:1px solid #e1e1e1;}
+    .brt_b_1px_billitemtab_gray{border-bottom:1px solid #e1e1e1;}
+    .brt_r_1px_billitemtab_gray{border-right:1px solid #e1e1e1;} 
+     
+    .brt_t_1px_b{border-top:1px solid #579aa9;}
+    .brt_t_1px_e{border-top:1px solid #ff9933;}
+    .brt_b_1px_b{border-bottom:1px solid #579aa9;}
+    .brt_r_1px_b{border-right:1px solid #579aa9;}    
+    .brt_t_1px_h{border-top:1px solid #ff9933;}
+    .brt_b_1px_h{border-bottom:1px solid #ff9933;}
+    .brt_r_1px_h{border-right:1px solid #ff9933;}    
+    .brt_l_5px_m{border-left:5px solid #b50b0b;}
+    .brt_l_5px_g{border-left:5px solid #7fac4f;}
+    .brt_l_5px_e{border-left:5px solid #ff9933;}
+    .brt_l_5px_p{border-left:5px solid #e76e66;}
+    .brt_l_5px_billtab_gray{border-left:5px solid #7f7f7f;}
+    .brt_l_5px_medicalbilltab_gray{border-left:5px solid #c3c3c3;}
+    .brt_l_5px_billitemtab_gray{border-left:5px solid #e1e1e1;}
+    .brt_l_5px_b{border-left:5px solid #579aa9;}  
+    .brt_l_5px_h{border-left:5px solid #ff9933;}  
+    .brt_l_5px_gr{border-left:5px solid #A35200;} 
+    .brt_r_5px_gr{border-right:5px solid #A35200;} 
+    .brt_t_5px_gr{border-top:5px solid #A35200;} 
+    .brt_b_5px_gr{border-bottom:5px solid #A35200;} 
+    .brt_l_1px_gr{border-left:1px solid #A35200;}   
+    .brt_r_1px_gr{border-right:1px solid #A35200;}   
+    .brt_t_1px_gr{border-top:1px solid #A35200;}   
+    .brt_b_1px_gr{border-bottom:1px solid #A35200;}
+    .brt_l_5px_o{border-left:5px solid #6A7179;} 
+    .brt_r_5px_o{border-right:5px solid #6A7179;} 
+    .brt_t_5px_o{border-top:5px solid #6A7179;} 
+    .brt_b_5px_o{border-bottom:5px solid #6A7179;} 
+    .brt_l_1px_o{border-left:1px solid #6A7179;}   
+    .brt_r_1px_o{border-right:1px solid #6A7179;}   
+    .brt_t_1px_o{border-top:1px solid #6A7179;}   
+    .brt_b_1px_o{border-bottom:1px solid #6A7179;}
+    
+    .brt_l_5px_ie{border-left:5px solid #346d8e;} 
+    .brt_r_5px_ie{border-right:5px solid #346d8e;} 
+    .brt_t_5px_ie{border-top:5px solid #346d8e;} 
+    .brt_b_5px_ie{border-bottom:5px solid #346d8e;} 
+    .brt_l_1px_ie{border-left:1px solid #346d8e;}   
+    .brt_r_1px_ie{border-right:1px solid #346d8e;}   
+    .brt_t_1px_ie{border-top:1px solid #346d8e;}   
+    .brt_b_1px_ie{border-bottom:1px solid #346d8e;}  
+        
+    .brt_rd_12px_white{border:1px solid #ffffff;border-radius:25px; background-color:#ffffff;}   
+    .brt_rd_12px_m{border:1px solid #b50b0b;border-radius:25px; background-color:#ffffff;}   
+    .pl_10px{padding-left:10px;}
+    .pr_10px{padding-right:10px;}
+    .pt_10px{padding-top:10px;}
+    .pb_10px{padding-bottom:10px;}   
+    .pl_5px{padding-left:5px;}
+    .pr_5px{padding-right:5px;}
+    .pt_5px{padding-top:5px;}
+    .pb_5px{padding-bottom:5px;}  
+    .pr_20px{padding-right:20px;}
+    .p_10px{padding:10px;}
+    .p_5px{padding:5px;}
+    .p_3px{padding:3px;}
+    .tc{text-align:center;}    
+    .tl{text-align:left;}
+    .tr{text-align:right;}
+    .tabr{font-weight:bold;background-color:#b50b0b;color:white;cursor:pointer;padding:10px;width:55px;}    
+    .tabr_active{font-weight:bold;background-color:#f4f4f4;color:#b50b0b;position:relative;margin-left:-1px;cursor:pointer;padding:10px;width:55px; }    
+    .tabg{font-weight:bold;background-color:#7fac4f;color:white;cursor:pointer;padding:10px;width:55px;}
+    .tabg_active{font-weight:bold;background-color:#f4f4f4;color:#7fac4f;position:relative;margin-left:-1px;cursor:pointer;padding:10px;width:55px;}
+    .tabp{font-weight:bold;background-color:#e76e66;color:white;cursor:pointer;padding:10px;width:55px;}
+    .tabp_active{font-weight:bold;background-color:#f4f4f4;color:#e76e66;position:relative;margin-left:-1px;cursor:pointer;padding:10px;width:55px;}
+
+    .tabbenefit{font-weight:bold;background-color:#ff9933;color:white;cursor:pointer;padding:10px;width:55px;}
+    .tabbenefit_active{font-weight:bold;background-color:#f4f4f4;color:#ff9933;position:relative;margin-left:-1px;cursor:pointer;padding:10px;width:55px;}
+    
+    .tabbilltab_gray{font-weight:bold;background-color:#7f7f7f;color:white;cursor:pointer;padding:10px;width:55px;}
+    .tabbilltab_gray_active{font-weight:bold;background-color:#f4f4f4;color:#7f7f7f;position:relative;margin-left:-1px;cursor:pointer;padding:10px;width:55px;}
+    
+    .tabb{font-weight:bold;background-color:#579aa9;color:white;cursor:pointer;padding:10px;width:55px;}
+    .tabb_active{font-weight:bold;background-color:#f4f4f4;color:#579aa9;position:relative;margin-left:-1px;cursor:pointer;padding:10px;width:55px;}
+    
+    .tabbHistory{font-weight:bold;background-color:#ff9933;color:white;cursor:pointer;padding:10px;width:55px;}
+    .tabbHistory_active{font-weight:bold;background-color:#f4f4f4;color:#ff9933;position:relative;margin-left:-1px;cursor:pointer;padding:10px;width:55px;}
+    
+    .tabgr{font-weight:bold;background-color:#A35200;color:white;cursor:pointer;padding:10px;width:55px;}
+    .tabgr_active{font-weight:bold;background-color:#f4f4f4;color:#A35200;position:relative;margin-left:-1px;cursor:pointer;padding:10px;width:55px;}
+    .tabo{font-weight:bold;background-color:#6A7179;color:white;cursor:pointer;padding:10px;width:55px;}
+    .tabo_active{font-weight:bold;background-color:#f4f4f4;color:#6A7179;position:relative;margin-left:-1px;cursor:pointer;padding:10px;width:55px;}
+    .tabie{font-weight:bold;background-color:#346d8e;color:white;cursor:pointer;padding:10px;width:55px;}
+    .tabie_active{font-weight:bold;background-color:#f4f4f4;color:#346d8e;position:relative;margin-left:-1px;cursor:pointer;padding:10px;width:55px;}
+    .pointer{cursor:pointer;}
+    .strong{font-weight:bold;}
+    .normal{font-weight:normal;}
+    .hsplit{background: url("../images_v2/horizontalsplit.png") repeat-x scroll 0 0 transparent;height: 3px;}
+    .vsplit{background: url("../images_v2/verticalsplit.png") repeat-y scroll 0 0 transparent;width:2px;}
+    .watermarked{color: #C7C7C7; vertical-align: middle;width:98%;border:1px solid #d2caa6;font-size:12px;padding:0px;margin:0px;height:16px;}    
+    .up{text-transform:uppercase;}
+    .normal{font-weight:normal;}
+    .rdbtn{margin:0px;padding:0px;}    
+    .rdbtn input[type="radio"]{margin:0px;}
+    .rdbtn label{top:2px;position: relative;}
+    .rdbtn td{padding:0px;}
+    .tabcontainer_m .ajax__tab_active .ajax__tab_outer{margin-left:10px;border-left:1px solid #b50b0b;border-right:1px solid #b50b0b;border-top:5px solid #b50b0b;}      
+    .tabcontainer_m .ajax__tab_active .ajax__tab_tab{padding:5px;background-color:#f4f4f4;position:relative;color:#b50b0b;}
+    .tabcontainer_m .ajax__tab_tab{padding:5px;background-color:#b50b0b;position:relative;color:white;font-weight:bold;margin-bottom:5px;}
+    .tabcontainer_m .ajax__tab_outer{margin-left:10px;}
+    .tabcontainer_m .ajax__tab_inner{background-color:#f4f4f4;margin-bottom:-5px;}    
+    
+    .tabcontainer_billtab_gray .ajax__tab_active .ajax__tab_outer{margin-left:10px;border-left:1px solid #7f7f7f;border-right:1px solid #7f7f7f;border-top:5px solid #7f7f7f;}      
+    .tabcontainer_billtab_gray .ajax__tab_active .ajax__tab_tab{padding:5px;background-color:#f4f4f4;position:relative;color:#7f7f7f;}
+    .tabcontainer_billtab_gray .ajax__tab_tab{padding:5px;background-color:#7f7f7f;position:relative;color:white;font-weight:bold;margin-bottom:5px;}
+    .tabcontainer_billtab_gray .ajax__tab_outer{margin-left:10px;}
+    .tabcontainer_billtab_gray .ajax__tab_inner{background-color:#f4f4f4;margin-bottom:-5px;}  
+    
+    .tabcontainer_medicalbilltab_gray .ajax__tab_active .ajax__tab_outer{margin-left:10px;border-left:1px solid #c3c3c3;border-right:1px solid #c3c3c3;border-top:5px solid #c3c3c3;}      
+    .tabcontainer_medicalbilltab_gray .ajax__tab_active .ajax__tab_tab{padding:5px;background-color:#f4f4f4;position:relative;color:#7F7F7F;}
+    .tabcontainer_medicalbilltab_gray .ajax__tab_tab{padding:5px;background-color:#c3c3c3;position:relative;color:#7f7f7f;font-weight:bold;margin-bottom:5px;}
+    .tabcontainer_medicalbilltab_gray .ajax__tab_outer{margin-left:10px;}
+    .tabcontainer_medicalbilltab_gray .ajax__tab_inner{background-color:#f4f4f4;margin-bottom:-5px;}  
+    
+    .tabcontainer_billitemtab_gray .ajax__tab_active .ajax__tab_outer{margin-left:10px;border-left:1px solid #e1e1e1;border-right:1px solid #e1e1e1;border-top:5px solid #e1e1e1;}      
+    .tabcontainer_billitemtab_gray .ajax__tab_active .ajax__tab_tab{padding:5px;background-color:#f4f4f4;position:relative;color:#7F7F7F;}
+    .tabcontainer_billitemtab_gray .ajax__tab_tab{padding:5px;background-color:#e1e1e1;position:relative;color:#7f7f7f;font-weight:bold;margin-bottom:5px;}
+    .tabcontainer_billitemtab_gray .ajax__tab_outer{margin-left:10px;}
+    .tabcontainer_billitemtab_gray .ajax__tab_inner{background-color:#f4f4f4;margin-bottom:-5px;}  
+    
+    .tabcontainer_g .ajax__tab_active .ajax__tab_outer{margin-left:10px;border-left:1px solid #7fac4f;border-right:1px solid #7fac4f;border-top:5px solid #7fac4f;}      
+    .tabcontainer_g .ajax__tab_active .ajax__tab_tab{padding:5px;background-color:#f4f4f4;position:relative;color:#7fac4f;}
+    .tabcontainer_g .ajax__tab_tab{padding:5px;background-color:#7fac4f;position:relative;color:white;font-weight:bold;margin-bottom:5px;}
+    .tabcontainer_g .ajax__tab_outer{margin-left:10px;}
+    .tabcontainer_g .ajax__tab_inner{background-color:#f4f4f4;margin-bottom:-5px;}    
+    
+    .tabcontainer_p .ajax__tab_active .ajax__tab_outer{margin-left:10px;border-left:1px solid #e76e66;border-right:1px solid #e76e66;border-top:5px solid #e76e66;}      
+    .tabcontainer_p .ajax__tab_active .ajax__tab_tab{padding:5px;background-color:#f4f4f4;position:relative;color:#e76e66;}
+    .tabcontainer_p .ajax__tab_tab{padding:5px;background-color:#e76e66;position:relative;color:white;font-weight:bold;margin-bottom:5px;}
+    .tabcontainer_p .ajax__tab_outer{margin-left:10px;}
+    .tabcontainer_p .ajax__tab_inner{background-color:#f4f4f4;margin-bottom:-5px;}    
+    
+    .tabcontainer_b .ajax__tab_active .ajax__tab_outer{margin-left:10px;border-left:1px solid #579aa9;border-right:1px solid #579aa9;border-top:5px solid #579aa9;}      
+    .tabcontainer_b .ajax__tab_active .ajax__tab_tab{padding:5px;background-color:#f4f4f4;position:relative;color:#579aa9;}
+    .tabcontainer_b .ajax__tab_tab{padding:5px;background-color:#579aa9;position:relative;color:white;font-weight:bold;margin-bottom:5px;}
+    .tabcontainer_b .ajax__tab_outer{margin-left:10px;}
+    .tabcontainer_b .ajax__tab_inner{background-color:#f4f4f4;margin-bottom:-5px;}  
+    
+    .tabcontainer_h .ajax__tab_active .ajax__tab_outer{margin-left:10px;border-left:1px solid #ff9933;border-right:1px solid #ff9933;border-top:5px solid #ff9933;}      
+    .tabcontainer_h .ajax__tab_active .ajax__tab_tab{padding:5px;background-color:#f4f4f4;position:relative;color:#ff9933;}
+    .tabcontainer_h .ajax__tab_tab{padding:5px;background-color:#ff9933;position:relative;color:white;font-weight:bold;margin-bottom:5px;}
+    .tabcontainer_h .ajax__tab_outer{margin-left:10px;}
+    .tabcontainer_h .ajax__tab_inner{background-color:#f4f4f4;margin-bottom:-5px;}  
+    
+    .tabcontainer_gr .ajax__tab_active .ajax__tab_outer{margin-left:10px;border-left:1px solid #A35200;border-right:1px solid #A35200;border-top:5px solid #A35200;}      
+    .tabcontainer_gr .ajax__tab_active .ajax__tab_tab{padding:5px;background-color:#f4f4f4;position:relative;color:#A35200;}
+    .tabcontainer_gr .ajax__tab_tab{padding:5px;background-color:#A35200;position:relative;color:white;font-weight:bold;margin-bottom:5px;}
+    .tabcontainer_gr .ajax__tab_outer{margin-left:10px;}
+    .tabcontainer_gr .ajax__tab_inner{background-color:#f4f4f4;margin-bottom:-5px;}  
+    
+    .tabcontainer_o .ajax__tab_active .ajax__tab_outer{margin-left:10px;border-left:1px solid #6A7179;border-right:1px solid #6A7179;border-top:5px solid #6A7179;}      
+    .tabcontainer_o .ajax__tab_active .ajax__tab_tab{padding:5px;background-color:#f4f4f4;position:relative;color:#6A7179;}
+    .tabcontainer_o .ajax__tab_tab{padding:5px;background-color:#6A7179;position:relative;color:white;font-weight:bold;margin-bottom:5px;}
+    .tabcontainer_o .ajax__tab_outer{margin-left:10px;}
+    .tabcontainer_o .ajax__tab_inner{background-color:#f4f4f4;margin-bottom:-5px;} 
+    
+    .tabcontainer_offline_g  .ajax__tab_header{padding-left:30px;}
+    .tabcontainer_offline_g .ajax__tab_active .ajax__tab_outer{margin-left:10px;border-left:1px solid #197E59;border-right:1px solid #197E59;border-top:5px solid #197E59;}      
+    .tabcontainer_offline_g .ajax__tab_active .ajax__tab_tab{padding:5px;background-color:#EDEAE1;position:relative;color:#197E59;}
+    .tabcontainer_offline_g .ajax__tab_tab{padding:5px;background-color:#197E59;position:relative;color:white;font-weight:bold;margin-bottom:5px;}
+    .tabcontainer_offline_g .ajax__tab_outer{margin-left:10px;}
+    .tabcontainer_offline_g .ajax__tab_inner{background-color:#EDEAE1;margin-bottom:-5px;}  
+
+    .tabcontainer_ie .ajax__tab_active .ajax__tab_outer{margin-left:10px;border-left:1px solid #346d8e;border-right:1px solid #346d8e;border-top:5px solid #346d8e;}      
+    .tabcontainer_ie .ajax__tab_active .ajax__tab_tab{padding:5px;background-color:#f4f4f4;position:relative;color:#6A7179;}
+    .tabcontainer_ie .ajax__tab_tab{padding:5px;background-color:#346d8e;position:relative;color:white;font-weight:bold;margin-bottom:5px;}
+    .tabcontainer_ie .ajax__tab_outer{margin-left:10px;}
+    .tabcontainer_ie .ajax__tab_inner{background-color:#f4f4f4;margin-bottom:-5px;} 
+    
+   .DashTabStyle .ajax__tab_header{	font-size: 10px;font-weight: bold;cursor: pointer;text-align: left;}
+   .DashTabStyle .ajax__tab_header .ajax__tab_inner{background-color: #005e87;color: white;padding: 5px 5px 2px 5px;}
+
+.DashTabStyle .ajax__tab_active .ajax__tab_outer
+{
+	background-color: #EDEAE1;
+	border-left: 0px solid #005e87;
+	border-right: 0px solid #005e87;
+	border-top: 2px solid #005e87;
+}
+.DashTabStyle .ajax__tab_active .ajax__tab_tab
+{
+	
+	position: relative;
+	color: black;
+}
+.DashTabStyle .ajax__tab_tab
+{
+	position: relative;
+	color: white;
+	font-weight: bold;
+	margin-bottom: 5px;
+}
+.DashTabStyle .ajax__tab_active .ajax__tab_inner
+{
+	color: green;
+	background-color: #EDEAE1;
+	border-top: solid 4px #005e87;
+	border-left: solid 1px #005e87;
+	border-right: solid 1px #005e87;
+	border-bottom: 0px;
+}
+.DashTabStyle .ajax__tab_outer
+{
+	margin-left: 10px;
+}
+.DashTabStyle .ajax__tab_body
+{
+	background-color: #EDEAE1;
+	border: solid 1px #005e87;
+	
+	
+}
+
+    
+    .auto_completionList {z-index:1000001;visibility:hidden;border:solid 1px #444444;margin:0px;padding:2px;overflow:auto;background-color: #FFFFFF;}
+	.auto_completelistItem {color: #1C1C1C;}
+	.auto_completeitemHighlighted {background-color: #ffc0c0;}
+	
+	.Gridview_Custom td{border:solid 1px white;font-size:12px;}
+    .Gridview_Custom th{font-size:12px;padding-left:5px;border:solid 1px #ebe9ed;background-color:#ff9933;color:White;text-decoration:none;}
+    .Gridview_Custom th a{text-decoration:none;}
+    .Gridview_Custom tr{background-color:#edeae1;color:#000000;}
+    .Gridview_Custom tr td{padding-left:5px;}	
+		
+	.Gridview_Product td{border:solid 1px white;font-size:12px;}
+    .Gridview_Product th{font-size:12px;padding-left:5px;border:solid 1px #ebe9ed;background-color:#ff9933;color:White;text-decoration:none;}
+    .Gridview_Product th a{text-decoration:none;}
+    .Gridview_Product tr{background-color:#edeae1;color:#000000;}
+    .Gridview_Product tr td{padding-left:5px;color:#000000;font-weight:normal;}
+
+	.Gridview_search {font-family:Arial,Helvetica,sans-serif;color:black;}
+	.Gridview_search td{border:solid 1px white;font-size:11px;}
+	.Gridview_search td a {color: black;font-size:11px;}
+    .Gridview_search th{font-size:12px;padding-left:5px;border:solid 1px #ebe9ed;background-color:#ff9933;color:White;text-decoration:none;}
+    .Gridview_search th a{text-decoration:none;}
+    .Gridview_search tr{background-color:#edeae1;color:#000000;}
+    .Gridview_search tr td{padding-left:5px;color:#000000;font-weight:normal;}
+    
+    .Gridview_Errors td{border:solid 1px white;font-size:12px;}
+    .Gridview_Errors th{font-size:12px;padding-left:5px;border:solid 1px #ebe9ed;background-color:#ff9933;color:White;text-decoration:none;}
+    .Gridview_Errors th a{text-decoration:none;}
+    .Gridview_Errors tr{background-color:#edeae1;color:#000000;}
+    .Gridview_Errors tr td{padding-left:5px;color:#000000;font-weight:normal;color:Red;}
+		
+    .Gridview td{border:solid 1px #ebe9ed;font-size:12px;}
+    .Gridview th{font-size:12px;padding-left:5px;border:solid 1px #ebe9ed;background-color:#ff9933;color:White;text-decoration:none;}
+    .Gridview th a{text-decoration:none;}
+    .Gridview tr{background-color:#ffffff;color:#000000;}
+    .Gridview tr td{padding-left:5px;text-align:left;color:#000000;font-weight:normal;}
+    
+    .Gridview_g td{border:solid 1px #ebe9ed;font-size:11px;}
+    .Gridview_g th{font-size:11px;padding-left:5px;padding-right:5px;border:solid 1px #ebe9ed;background-color:#a0c27a;color:White;text-decoration:none;}
+    .Gridview_g th a{text-decoration:none;}
+    .Gridview_g tr{background-color:#ffffff;color:#000000;}
+    .Gridview_g tr td{padding-left:5px;padding-right:5px;text-align:left;color:#000000;font-weight:normal;}
+    
+    .Gridview_p td{border:solid 1px #ebe9ed;font-size:11px;}
+    .Gridview_p th{font-size:11px;padding-left:5px;padding-right:5px;border:solid 1px #ebe9ed;background-color:#f0a6a2;color:White;text-decoration:none;}
+    .Gridview_p th a{text-decoration:none;}
+    .Gridview_p tr{background-color:#ffffff;color:#000000;}
+    .Gridview_p tr td{padding-left:5px;padding-right:5px;color:#000000;font-weight:normal;}
+    
+    .Gridview_r td{border:solid 1px #ebe9ed;font-size:11px;}
+    .Gridview_r th{font-size:11px;padding-left:5px;padding-right:5px;border:solid 1px #ebe9ed;background-color:#f33f3f;color:White;text-decoration:none;}
+    .Gridview_r th a{text-decoration:none;}
+    .Gridview_r tr{background-color:#ffffff;color:#000000;}
+    .Gridview_r tr td{padding-left:5px;padding-right:5px;color:#000000;font-weight:normal;}
+    
+    
+    .Gridview_w td{border:solid 1px #ebe9ed;font-size:11px;}
+    .Gridview_w th{font-size:11px;padding-left:5px;padding-right:5px;border:solid 1px #ebe9ed;background-color:#ff9933;color:White;text-decoration:none;}
+    .Gridview_wth a{text-decoration:none;}
+    .Gridview_w tr{background-color:white;color:#000000;}
+    .Gridview_w tr td{padding-left:5px;padding-right:5px;color:#000000;font-weight:normal;}
+    
+    .Gridview_DashBoard td{border:solid 1px #ebe9ed;font-size:10px;}
+    .Gridview_DashBoard th{font-size:11px;padding-left:5px;padding-right:5px;border:solid 1px #ebe9ed;background-color:#B5B1B1;color:White;text-decoration:none;}
+    .Gridview_DashBoard th a{text-decoration:none;}
+    .Gridview_DashBoard tr{background-color:white;color:#000000;}
+    .Gridview_DashBoard tr td{padding-left:2px;padding-right:5px;color:#000000;font-weight:bold;}
+    .Gridview_DashBoard  a{cursor:pointer;color:Black;text-decoration:none;}
+    
+	.Gridview_DashBoard_PWD td{border:solid 1px #ebe9ed;font-size:10px;}
+    .Gridview_DashBoard_PWD th{font-size:11px;padding-left:5px;padding-right:5px;border:solid 1px #ebe9ed;background-color:#ff9933;color:White;text-decoration:none;}
+    .Gridview_DashBoard_PWD th a{text-decoration:none;}
+    .Gridview_DashBoard_PWD tr{background-color:white;color:#000000;}
+    .Gridview_DashBoard_PWD tr td{padding-left:2px;padding-right:5px;}
+    .Gridview_DashBoard_PWD  a{cursor:pointer;color:Black;text-decoration:none;}
+    
+    .Gridview_DashBoard_G td{border:solid 1px #ebe9ed;font-size:10px;}
+    .Gridview_DashBoard_G th{font-size:11px;padding-left:5px;padding-right:5px;border:solid 1px #ebe9ed;background-color:#ff9933;color:White;text-decoration:none;}
+    .Gridview_DashBoard_G th a{text-decoration:none;}
+    .Gridview_DashBoard_G tr{background-color:white;color:#000000;}
+    .Gridview_DashBoard_G tr td{padding-left:2px;padding-right:5px;color:green;font-family:Verdana;}
+    
+ 
+    .Gridview_b td{border:solid 1px #ebe9ed;font-size:11px;}
+    .Gridview_b th{font-size:11px;padding-left:5px;padding-right:5px;border:solid 1px #ebe9ed;background-color:#579aa9;color:White;text-decoration:none;}
+    .Gridview_b th a{text-decoration:none;}
+    .Gridview_b tr{background-color:#ffffff;color:#000000;}
+    .Gridview_b tr td{padding-left:5px;padding-right:5px;color:#000000;font-weight:normal;}
+    
+    
+    .Gridview_claimsGray td{border:solid 1px #ebe9ed;font-size:11px;}
+    .Gridview_claimsGray th{font-size:11px;padding-left:5px;padding-right:5px;border:solid 1px #ebe9ed;background-color:#768289;color:White;text-decoration:none;}
+    .Gridview_claimsGray th a{text-decoration:none;}
+    .Gridview_claimsGray tr{background-color:#e6e6e6;color:#000000;}
+    .Gridview_claimsGray tr td{padding-left:5px;padding-right:5px;color:#000000;font-weight:normal;}
+    
+    .Gridview_DashBoard_RCM_PM td{border:solid 1px #ebe9ed;font-size:9px;}
+    .Gridview_DashBoard_RCM_PM th{font-size:10px;padding-left:5px;padding-right:5px;border:solid 1px #ebe9ed;background-color:#B5B1B1;color:White;text-decoration:none;}
+    .Gridview_DashBoard_RCM_PM th a{text-decoration:none;}
+    .Gridview_DashBoard_RCM_PM tr{background-color:white;color:#000000;}
+    .Gridview_DashBoard_RCM_PM tr td{padding-left:2px;padding-right:3px;color:#000000;}
+    .Gridview_DashBoard_RCM_PM  a{cursor:pointer;color:Black;text-decoration:none;}
+    
+    .Gridview_DashBoard_RCM_PB td{border:solid 1px #ebe9ed;font-size:9px;}
+    .Gridview_DashBoard_RCM_PB th{font-size:10px;padding-left:5px;padding-right:5px;border:solid 1px #ebe9ed;background-color:#B5B1B1;color:White;text-decoration:none;}
+    .Gridview_DashBoard_RCM_PB th a{text-decoration:none;}
+    .Gridview_DashBoard_RCM_PB tr{background-color:white;color:#000000;}
+    .Gridview_DashBoard_RCM_PB tr td{padding-left:2px;padding-right:3px;color:#000000;}
+    .Gridview_DashBoard_RCM_PB  a{cursor:pointer;color:Black;text-decoration:none;}
+    
+    .divcenter{display:table;margin:0px auto;}
+    .timeEntry_control {vertical-align: middle;margin-left: 2px;}
+	* html .timeEntry_control { /* IE only */margin-top: -4px;}
+	.hasTimeEntry{width:350px;border:1px solid #e0e0e0;font-size:12px;color:#000000;resize:none;padding:0px;margin:0px;}
+	.hiddencol{display:none;}
+	
+	.disablecss{background-color:#f4f4f4;color:#666551;cursor:text;}
+	.enablecss{background-color:#ffffff;color:#000000;cursor:auto;}
+	
+	.grpProvider fieldset
+{
+	top: 0px;
+	border-top: solid 1px #A8A8A8;
+	border-left: none 0px #A8A8A8;
+	border-right: none 0px #A8A8A8;
+	border-bottom: none 0px #A8A8A8;
+	margin: -11px 0px -4px 0px;
+	position: relative;
+	display: inline; /* fieldset fits content */
+	padding: 0px 0px 0px 8px;
+	width: 400px; 
+}
+.Searchbox{background-color: #EDEAE1;height: 32px;width:865px;text-align: center;border: 1px solid #D2CAA6;margin-bottom: 5px;padding-top: 5px;}
+
+.ValidationGridview td{border:solid 1px #ebe9ed; color:#333333;font-size:x-small;}
+    .ValidationGridview th{padding-left:5px;border:solid 1px #ebe9ed;background-color:#A35200;color:White;text-decoration:none;font-weight:normal;font-size:x-small;}
+    .ValidationGridview th a{text-decoration:none;}
+    .ValidationGridview td a{text-decoration:none;}
+    .ValidationGridview tr{background-color:#ffffff;color:#000000;}
+    .ValidationGridview tr td{padding-left:5px;text-align:left;}
+    
+    .divGridBorderPPV{float:left;border:solid 1px #77838a;}    
+    .Gridview_PPV td{border:solid 1px #ffffff;font-size:x-small;}
+    .Gridview_PPV th{font-size:x-small;padding-left:5px;padding-right:5px;border:solid 1px #ffffff;background-color:#77838a;text-decoration:none;}
+    .Gridview_PPV th a{text-decoration:none;}
+    .Gridview_PPV tr{background-color:#c3c3c3;color:#000000;}
+    .Gridview_PPV tr td{padding:5px;color:#000000;font-weight:normal;}
+    .Gridview_PPV_sub tr{background-color:#e1e1e1;color:#000000;} 
+    .Gridview_PPV_sub tr td{color:#000000;font-weight:normal;} 
+    .Gridview_PPV_copay tr{background-color:#ffffff;color:#000000;} 
+    .Gridview_PPV_copay tr td{color:#000000;font-weight:normal;}        
+    .msg{width:25%;}
+    .msgLbl{width:25%;}
+    .payAmt{width:35%;text-align:right;}
+    .Rmarks{width:12%;}
+    .tariffAmt{width:25%;text-align:right;}
+    .ValAmt{width:25%;text-align:right;}
+    .DeductionAmt{width:25%;text-align:right;}
+    .PayableAmt{width:25%;text-align:right;}
+	.copayaCol{width:18%;text-align:left;}
+	.copayaCol_tenPerc{width:10%;text-align:left;}
+	.w28P5p{width:28.5%;}
+	.tl{text-align:left;}
+    .ZoomOutPP {  
+            position:absolute;
+            top:0;
+            left:0;
+            width:100%;
+            height:100%;
+            z-index:1000;
+          } 
+    .divgridPPValidation
+          {
+             width:100%;
+             height:100%;            
+          }
+.hide{display:none;}
+        .show{display:table-row;}
+        .Gridview tr td {padding-left: 0px;text-align:center;}
+        .cdVR{float: left; width: 152px; height: 32px;}
+        .ctvR{width: 150px; font-size: x-small;}
+        .ctPVR{width: 150px; height: 30px; font-size: x-small;}          
+        
+         .ZoomOut {  
+            position:absolute;
+            top:0;
+            left:0;
+            width:100%;
+            height:100%;
+            z-index:1000;
+          } 
+          .divgridValidation
+          {
+             width:100%;
+             height:100%;            
+          }
+                
+        .ClaimGreater
+        {
+            color:#FF0000;
+            text-align:right;
+        }
+        
+        .ClaimEqual
+        {
+            color:#7fac4f;
+            text-align:right;
+        }
+        .Ec{width:2%;}
+        /*Name width has been changed from 178px to 166px to adjust proper alignment*/
+        .Date{width:8%;}
+        .Name{width:16%;}
+        .Units{width:4%}
+        .Claimed{width:7%}
+        .Allowed{width:7%;}
+        .DisAllowed{width:7%;}
+        .Approved{width:7%;}
+        .Svr{width:6%;}
+        .Vr{width:17%;}
+        .Pr{width:17%;}
+        .link{text-decoration:none;}
+       /*.Gridview_gr td{border:solid 1px #ebe9ed;font-size:x-small;}
+        .Gridview_gr th{font-size:x-small;padding-left:5px;padding-right:5px;border:solid 1px #ebe9ed;background-color:#a35200;color:White;text-decoration:none;}
+        .Gridview_gr th a{text-decoration:none;}
+        .Gridview_gr tr{background-color:#ffb870;color:#000000;}
+        .Gridview_gr tr td{padding-left:5px;padding-right:5px;color:#000000;font-weight:normal;}
+        .divGridBorder{float:left;border:solid 1px #ebe9ed;}    
+        .Gridview_gr_sub tr{background-color:#e0dac1;color:#000000;} 
+        .Gridview_gr_sub tr td{padding-left:5px;padding-right:5px;color:#000000;font-weight:normal;}
+        .Gridview_gr_item tr{background-color:#ffffff;color:#000000;} 
+        .Gridview_gr_item tr td{padding-left:5px;padding-right:5px;color:#000000;font-weight:normal;}*/
+        .Gridview_gr td{border:solid 1px #ffffff;font-size:x-small;}
+        .Gridview_gr th{font-size:x-small;padding-left:2px;padding-right:2px;border:solid 1px #ffffff;background-color:#77838a;color:White;text-decoration:none;}
+        .Gridview_gr th a{text-decoration:none;}
+        .Gridview_gr tr{background-color:#c3c3c3;color:#000000;}
+        .Gridview_gr tr td{padding-left:2px;padding-right:2px;color:#000000;font-weight:normal;}
+        .divGridBorder{float:left;border:solid 1px #77838a;}    
+        .Gridview_gr_sub tr{background-color:#e1e1e1;color:#000000;} 
+        .Gridview_gr_sub tr td{padding-left:2px;padding-right:2px;color:#000000;font-weight:normal;}
+        .Gridview_gr_item tr{background-color:#ffffff;color:#000000;} 
+        .Gridview_gr_item tr td{padding-left:2px;padding-right:2px;color:#000000;font-weight:normal;}
+       button, input { display: inline-block; vertical-align: bottom;}
+    .toolTip
+    {
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    } .ZoomOut {  
+            position:absolute;
+            top:0;
+            left:0;
+            width:100%;
+            height:100%;
+            z-index:1000;
+          } 
+          .divgridValidation
+          {
+             width:100%;
+             height:100%;            
+          }
+                
+        .ClaimGreater
+        {
+            color:#FF0000;
+            text-align:right;
+        }
+        
+        .ClaimEqual
+        {
+            color:#7fac4f;
+            text-align:right;
+        }
+        .Ec{width:2%;}
+        /*Name width has been changed from 178px to 166px to adjust proper alignment*/
+        .Date{width:8%;}
+        .Name{width:16%;}
+        .Units{width:4%}
+        .Claimed{width:7%}
+        .Allowed{width:7%;}
+        .DisAllowed{width:7%;}
+        .Approved{width:7%;}
+        .Svr{width:6%;}
+        .Vr{width:17%;}
+        .Pr{width:17%;}
+        .link{text-decoration:none;}
+       /*.Gridview_gr td{border:solid 1px #ebe9ed;font-size:x-small;}
+        .Gridview_gr th{font-size:x-small;padding-left:5px;padding-right:5px;border:solid 1px #ebe9ed;background-color:#a35200;color:White;text-decoration:none;}
+        .Gridview_gr th a{text-decoration:none;}
+        .Gridview_gr tr{background-color:#ffb870;color:#000000;}
+        .Gridview_gr tr td{padding-left:5px;padding-right:5px;color:#000000;font-weight:normal;}
+        .divGridBorder{float:left;border:solid 1px #ebe9ed;}    
+        .Gridview_gr_sub tr{background-color:#e0dac1;color:#000000;} 
+        .Gridview_gr_sub tr td{padding-left:5px;padding-right:5px;color:#000000;font-weight:normal;}
+        .Gridview_gr_item tr{background-color:#ffffff;color:#000000;} 
+        .Gridview_gr_item tr td{padding-left:5px;padding-right:5px;color:#000000;font-weight:normal;}*/
+        .Gridview_gr td{border:solid 1px #ffffff;font-size:x-small;}
+        .Gridview_gr th{font-size:x-small;padding-left:2px;padding-right:2px;border:solid 1px #ffffff;background-color:#77838a;color:White;text-decoration:none;}
+        .Gridview_gr th a{text-decoration:none;}
+        .Gridview_gr tr{background-color:#c3c3c3;color:#000000;}
+        .Gridview_gr tr td{padding-left:2px;padding-right:2px;color:#000000;font-weight:normal;}
+        .divGridBorder{float:left;border:solid 1px #77838a;}    
+        .Gridview_gr_sub tr{background-color:#e1e1e1;color:#000000;} 
+        .Gridview_gr_sub tr td{padding-left:2px;padding-right:2px;color:#000000;font-weight:normal;}
+        .Gridview_gr_item tr{background-color:#ffffff;color:#000000;} 
+        .Gridview_gr_item tr td{padding-left:2px;padding-right:2px;color:#000000;font-weight:normal;}
+       button, input { display: inline-block; vertical-align: bottom;}
+    .toolTip
+    {
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .wrapped {
+	white-space: pre;           /* CSS 2.0 */
+	white-space: pre-wrap;      /* CSS 2.1 */
+	white-space: pre-line;      /* CSS 3.0 */
+	white-space: -pre-wrap;     /* Opera 4-6 */
+	white-space: -o-pre-wrap;   /* Opera 7 */
+	white-space: -moz-pre-wrap; /* Mozilla */
+	white-space: -hp-pre-wrap;  /* HP Printers */
+	word-wrap: break-word;      /* IE 5+ */
+	}
+	 .modalPopup {
+            background-color: #FFFFFF;
+            width: 300px;
+            border: 3px solid #0DA9D0;
+            border-radius: 12px;
+            padding: 0;
+        }
+
+            .modalPopup .header {
+                background-color: #2FBDF1;
+                height: 30px;
+                color: White;
+                line-height: 30px;
+                text-align: center;
+                font-weight: bold;
+                border-top-left-radius: 6px;
+                border-top-right-radius: 6px;
+            }
+
+            .modalPopup .body {
+                min-height: 50px;
+                line-height: 30px;
+                text-align: center;
+                font-weight: bold;
+            }
+
+            .modalPopup .footer {
+                padding: 6px;
+            }
+
+            .modalPopup .yes, .modalPopup .no {
+                height: 23px;
+                color: White;
+                line-height: 23px;
+                text-align: center;
+                font-weight: bold;
+                cursor: pointer;
+                border-radius: 4px;
+            }
+
+            .modalPopup .yes {
+                background-color: #2FBDF1;
+                border: 1px solid #0DA9D0;
+            }
+
+            .modalPopup .no {
+                background-color: #9F9F9F;
+                border: 1px solid #5C5C5C;
+            }
+
+			.header_border{background-color: #EDEAE1;float: center;height: 32px;width:100%;text-align: center;border: 1px solid #D2CAA6;margin-bottom: 5px;padding-top: 5px;}

@@ -1,0 +1,389 @@
+body
+{
+	background-color: #FFF;
+}
+
+.CaptionBlue
+{
+	font-family: Verdana, Arial, Helvetica, sans-serif; 
+	font-size: 12px; 
+	font-weight: bold;
+	background-color: #003399;
+	color: white;
+	text-align: left;
+}
+.CaptionYellow
+{
+	font-family: Verdana, Arial, Helvetica, sans-serif; 
+	font-size: 12px; 
+	font-weight: bold;
+	background-color: #CC9900;
+	color: white;
+	text-align: left;
+}
+
+.CaptionGreen
+{
+	font-family: Verdana, Arial, Helvetica, sans-serif; 
+	font-size: 12px; 
+	font-weight: bold;
+	background-color: #177483;
+	color: white;
+
+}
+
+.display
+{
+    font-size:12px;
+    font-family:Arial;
+	text-align:justify;
+    background-color: #fdfce8;
+}
+
+.message
+{
+    font-size:12px;
+    font-family:Arial;
+	text-align:justify;
+    color: #177483;
+}
+
+
+.SubCaption
+{
+	font-family:Arial; 
+	font-size:12px; 
+	font-weight: bold;	
+    color:#000000;
+}
+th{
+	font-family: Verdana, Arial, Helvetica, sans-serif; 
+	font-size: 10px; 
+	font-weight: bold;
+	background-color:  #FF0000;
+	color: white;
+	text-align: left;
+}
+.TabularTitle
+{
+	font-family: Verdana, Arial, Helvetica, sans-serif; 
+	font-size: 12px; 
+	font-weight: bold;
+	color: white;
+	text-align: left;
+}
+.tablecss {border: double thin;border-color:gray;}
+.tdpadding{
+				padding: .1cm 1.5cm ; 
+				background-color:white;		
+				font-family: "verdana";
+				}
+
+.RowTitle
+{
+	font-family: Verdana, Arial, Helvetica, sans-serif; 
+	font-size: 11px; 
+	font-weight: bold;
+	background-color: #EEEEEE;
+	color: #666666;
+	text-align: left;
+}
+
+.RowCTitle
+{
+	font-family: Verdana, Arial, Helvetica, sans-serif; 
+	font-size: 11px; 
+	font-weight: bold;
+	background-color: #EEEEEE;
+	color: #666666;
+	text-align: center;
+}
+
+.RowPlanTitle
+{
+	font-family: Verdana, Arial, Helvetica, sans-serif; 
+	font-size: 11px; 
+	font-weight: bold;
+	background-color: #EEEEEE;
+	color: #666666;
+	text-align: center;
+
+}
+
+.RowTitle1
+{
+	font-family: Verdana, Arial, Helvetica, sans-serif; 
+	font-size: 11px; 
+	font-weight: bold;
+	background-color: #EEEEEE;
+	color: #666666;
+	text-align: left;
+	width: 25%;
+}
+.RowTitleFixed
+{
+	font-family: Verdana, Arial, Helvetica, sans-serif; 
+	font-size: 11px; 
+	font-weight: bold;
+	background-color: #EEEEEE;
+	color: #666666;
+	text-align: left;
+	width: 350px;
+}
+.RowSubTitle
+{
+	font-family: Verdana, Arial, Helvetica, sans-serif; 
+	font-size: 11px; 
+	font-weight: bold;
+	background-color: #EEEEEE;
+	color: #000000;
+	text-align: center;
+}
+
+.TabularData
+{
+	font-family: Verdana, Arial, Helvetica, sans-serif; 
+	font-size: 12px; 
+	background-color: #FFF;
+	text-align: left;
+}
+
+.TextBox
+{
+	font-family: Verdana, Arial, Helvetica, sans-serif; 
+	font-size: 12px; 
+	text-align: left;
+	
+	border-top-width: 1;
+	border-left-width: 1;
+	border-right-width: 1;
+	border-bottom-width: 1;	
+	
+	border-top-color: #000;
+	border-left-color: #000;
+	border-right-color: #000;
+	border-bottom-color: #000;		
+}
+
+.NumericTextBox
+{
+	font-family: Verdana, Arial, Helvetica, sans-serif; 
+	font-size: 12px; 
+	text-align: right;
+	
+	border-top-width: 1;
+	border-left-width: 1;
+	border-right-width: 1;
+	border-bottom-width: 1;	
+	
+	border-top-color: #000;
+	border-left-color: #000;
+	border-right-color: #000;
+	border-bottom-color: #000;		
+}
+
+.CheckBox
+{
+	border-top-width: 1;
+	border-left-width: 1;
+	border-right-width: 1;
+	border-bottom-width: 1;	
+	
+	border-top-color: #000;
+	border-left-color: #000;
+	border-right-color: #000;
+	border-bottom-color: #000;		
+}
+
+.ColumnLabel
+{
+	font-family: Verdana, Arial, Helvetica, sans-serif; 
+	font-size: 12px; 
+	font-weight: bold;
+	text-align: right;
+}
+
+.DataLabel
+{
+	font-family: Verdana, Arial, Helvetica, sans-serif; 
+	font-size: 12px; 
+	text-align: left;
+}
+
+.LinkDataLabel
+{
+	font-family: Verdana, Arial, Helvetica, sans-serif; 
+	font-size: 12px; 
+	text-align: left;
+	cursor:pointer;
+	color:blue;
+}
+
+.ReportLabelLeft
+{
+	font-family: Verdana, Arial, Helvetica, sans-serif; 
+	font-size: 12px; 
+	font-weight: bold;
+	text-align: left;
+}
+
+.ReportLabelRight
+{
+	font-family: Verdana, Arial, Helvetica, sans-serif; 
+	font-size: 12px; 
+	font-weight: bold;
+	text-align: right;
+}
+
+.NumericData
+{
+	font-family: Verdana, Arial, Helvetica, sans-serif; 
+	font-size: 12px; 
+	text-align: right;
+}
+
+.AlphaData
+{
+	font-family: Verdana, Arial, Helvetica, sans-serif; 
+	font-size: 10px; 
+	text-align: left;
+}
+
+.AlphaData1
+{
+	font-family: Verdana, Arial, Helvetica, sans-serif; 
+	font-size: 10px; 
+	text-align: center;
+}
+
+
+.HorizLine
+{
+	color:#808080;
+}
+
+.Asterisk
+{
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-weight:bold;
+	font-size: 13px;
+	color: red;
+}
+
+.BlueAsterisk
+{
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-weight:bold;
+	font-size: 13px;
+	color: blue;
+}
+
+.DataFormat
+{
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 9px;
+	font-style:normal;
+}
+
+.CommentHash
+{
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	color: #000;
+	font-weight:bold;
+	font-size: 12px;
+}
+
+.Comment
+{
+	font-family: Verdana, Arial, Helvetica, sans-serif; 
+	font-size: 10px;
+	color: #000;
+	text-align: left;
+}
+
+.WarningMessage
+{
+	font-family: Verdana, Arial, Helvetica, sans-serif; 
+	font-size: 11px;
+	color: #000;
+	text-align: left;
+}
+
+.SubHeading
+{
+	font-family: Verdana, Arial, Helvetica, sans-serif; 
+	font-size: 11px;
+	text-decoration: underline;
+	font-weight: bold;
+	text-align: left;
+}
+
+.Button
+{
+	font-family: Verdana, Arial, Helvetica, sans-serif; 
+	font-size: 11px;
+	
+	border-top-width: 1;
+	border-left-width: 1;
+	border-right-width: 1;
+	border-bottom-width: 1;
+	
+	border-top-color: #000;
+	border-left-color: #000;
+	border-right-color: #000;
+	border-bottom-color: #000;
+	
+	color: #000;
+}
+
+.DataButton
+{
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 11px;
+
+	border-top-width: 1;
+	border-left-width: 1;
+	border-right-width: 1;
+	border-bottom-width: 1;
+	
+	border-top-color: #000;
+	border-left-color: #000;
+	border-right-color: #000;
+	border-bottom-color: #000;
+	
+	color: #000;
+	height: 18px;
+}
+
+.DropDown
+{
+	font-family: Verdana, Arial, Helvetica, sans-serif; 
+	font-size: 11px; 
+	text-align: left;
+}
+
+<!-- Menu bar item color has to be changed in menu.js also -->
+
+.MenuBar
+{
+	font-family: Arial, Verdana, Helvetica, sans-serif; 
+	font-size: 12px; 
+	background-color: #666666;
+	font-weight:bold;
+	color: #FFF;
+	text-align: left;
+	cursor:pointer;
+}
+
+<!-- Menu item color has to be changed in menu.js also -->
+
+.Menu
+{
+	font-family: Verdana, Arial, Helvetica, sans-serif; 
+	font-size: 10px; 
+	background-color: #505050;
+	color: #FFF;
+	text-align: left;
+	cursor:pointer;
+}
+

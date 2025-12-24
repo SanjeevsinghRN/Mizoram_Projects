@@ -1,0 +1,175 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeFile="HS_Hosp_User.master.cs" Inherits="HS_Hosp_User"  %>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head id="Head1" runat="server">
+  <title>MSHCS &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</title>
+  <link rel="stylesheet" href="../../../StyleHiway.css" type="text/css" />
+  <link href="/aspnet_client/System_Web/2_0_50727/CrystalReportWebFormViewer3/css/default.css"
+  rel="stylesheet" type="text/css" />
+  <link type="text/css" href="../../../Progress.css" rel="stylesheet" />
+
+</head>
+<body ondragstart="return false" draggable="false"  onload="hideAll();hidecell();hidepre();" ondragstart="return false" onselectstart="return false" oncontextmenu="return false">
+  <form id="Form1" runat="server">
+  <table cellpadding="0" cellspacing="0" align="center" style="width: 900px">
+  <tr>
+  <td valign="top" width="200" style=" height:82px ">
+  <img alt=""  align="left" src="../../../images/hiway_logo1H.gif"  id="IMG4"  /> 
+  </td>  
+  <td style="height: 82px;"  class="stripimage">
+  <table style="width: 820px;">
+  <tr style="height:30px">
+  <td style="width: 100px; text-align:right"  class="contentField">
+  Welcome&nbsp;</td>
+  <td style="width: 120px;">
+  <asp:Label ID="usernamelbl" runat="server" CssClass="content"  ></asp:Label></td>
+  <td style="width: 126px; text-align:right" class="contentField">
+  Last Login Time&nbsp;</td>
+  <td style="width: 150px;">
+  <asp:Label ID="lastloggedinlbl" runat="server" CssClass="content"  ></asp:Label></td>
+  <td style="width: 100px;text-align:right"  class="contentField">
+  Organization&nbsp;</td>
+  <td style="width: 180px;">
+  <asp:Label id="hospitalnamelbl" runat="server" CssClass="content"></asp:Label></td>
+  </tr>
+  <tr style="height:18px">
+  <td>
+  </td>
+  <td>
+  </td>
+  <td  >
+  </td>
+  <td  >
+  </td>
+  <td  >
+  </td>
+  <td  >
+  </td>
+  </tr>
+  <tr style="height:30px">
+  <td  style="width: 100px;text-align:right"  class="contentField">
+  Role&nbsp;</td>
+  <td>
+  <asp:Label ID="rolenamelbl" runat="server" CssClass="content"  ></asp:Label></td>
+  <td  style="width: 126px;text-align:right" class="contentField">Current Login Time&nbsp;</td>
+  <td>
+  <asp:Label ID="currenttimelbl" runat="server" CssClass="content"  ></asp:Label></td>
+  <td >
+  </td>
+  <td>
+  </td>
+  </tr>
+  </table>
+  </td>
+
+  </tr>
+  <tr>
+  <td colspan="4" >
+  <table cellpadding="0" cellspacing="0" class="inactive" width="100%" id="Table2">
+  <tr style="height:26px">
+  <td style=" width: 35px;" class="leftnav">
+
+  </td>
+  <td class="inactive" align="center" onmouseover="this.style.cursor='hand';this.classname='active'"
+  onmouseout="this.classname='inactive'" style=" width: 13%">
+  Home</td>
+  <td style=" width: 2px;" class="navline">
+  </td>
+  <td class="inactive" align="center" onmouseover="this.style.cursor='hand';this.className='active';dropdownmenu(this, event, menu16, '160px')"
+  onmouseout="this.className='inactive';delayhidemenu()" style=" width: 13%">
+  Alerts</td>
+  <td style=" width: 2px;" class="navline">
+  </td>
+ <td class="inactive" align="center" onmouseover="this.style.cursor='hand';this.className='active';dropdownmenu(this, event, menu17, '160px')"
+  onmouseout="this.className='inactive';delayhidemenu()" style=" width: 13%;">
+  Settings</td>
+  <td style=" width: 2px;" class="navline">
+  </td>
+  <td class="inactive" align="center" onmouseover="this.style.cursor='hand';this.className='active';dropdownmenu(this, event, menu13, '160px')"
+  onmouseout="this.className='inactive';delayhidemenu()" style=" width: 13%;">
+  Audit Trail</td>
+  <td style=" width: 2px;" class="navline">
+  </td>
+ <td class="inactive" align="center" onmouseover="this.style.cursor='hand';this.className='active';dropdownmenu(this, event, menu11, '160px')"
+  onmouseout="this.className='inactive';delayhidemenu()" style=" width: 13%;">
+  Communication</td>
+  <td style=" width: 2px;" class="navline">
+  </td>
+ <td class="menuLink" align="center" style=" width: 13%;">
+  <a href="AdvancedHospSearch.aspx"  >Search </a></td>
+  <td style=" width: 2px;" class="navline">
+  </td>
+  <td class="inactive" align="center" onmouseover="this.style.cursor='hand';this.classname='active'"
+  style=" width: 13%;">
+  <asp:HyperLink ID="HyperLink1" runat="server" CssClass="contentPurpleLink"  NavigateUrl="~/UserManagement/LogoutH.aspx">Logout</asp:HyperLink>
+  </td>
+  <td style="width: 34px" class="rightnav">
+  </td>
+  </tr>
+  </table>
+  </td>
+  </tr>
+  <tr>
+  <td colspan="4" class="content" valign="top">
+  <table cellpadding="0" cellspacing="1" width="100%" height="350">
+  <tr>
+  <td valign="top" class="content" style="height: 333px; width: 28px;">
+  &nbsp;</td>
+  <td valign="top" width="140" class="contentPurple">
+  <span class="contentbold"  >
+  &nbsp; 
+  </span>
+  <table cellpadding="0" cellspacing="0" width="150" id="Table3" >
+  <tr>
+ <td height="2px" class="navlineh">
+  </td>
+  </tr>
+  <tr>
+ <td class="menuLink">
+ <a href="HospitalPreauthInbox.aspx"  >PreAuth Requests</a> <br />
+ <a href="MultiViewCheck.aspx"> &nbsp;- Compose New Request</a><br />
+ <a href="HospitalClaimInbox.aspx"  >Claims</a> <br />
+ <a href="HospitalReports.aspx">iSprint Usage Report</a> <br />
+ <a href="HospTPAPackageInfo.aspx" >Package Rates Manager</a><br />
+  <a href="../../../PPN/Hospital/UI/HospTPAEFTStatusSearch.aspx" id="A_ePayment" runat="server">Payment Information</a>
+ 
+ </td>
+ </tr>
+  
+  <tr>
+  <td style="height: 2px;" class="navlineh">
+  </td>
+  </tr>
+  </table>
+  <br />
+  <table id="tblScrolling"  cellspacing="1"  width="150"  class="contentNews"  cellpadding="0" border="0" runat="server"> 
+  <tr id="rowScrolling"  width="150" runat="server">  
+  </tr>
+  </table>
+  </td>
+  <td valign="top" class="content" style="width: 800px;">
+  <img alt="" src="../../../images/hiwayheader2.gif" width="796" />
+  <ajaxToolkit:ToolkitScriptManager ID="ScriptManager1" runat="server"></ajaxToolkit:ToolkitScriptManager>  
+  <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+  </asp:ContentPlaceHolder>
+  </td>
+  </tr>
+  </table>
+  </td>
+  </tr>
+
+  <tr> <td colspan="4" class="footershade"> 
+  </td> 
+  </tr>
+  <tr class="bluecontent" align="right">
+  <td colspan="4" >
+  Powered By <a href="../../../home.aspx" class="default">Remedinet Technologies</a>
+  </td>
+  </tr>
+  </table>  
+
+  </form> 
+  
+  
+</body>
+</html>

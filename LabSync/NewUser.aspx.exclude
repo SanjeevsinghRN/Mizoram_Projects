@@ -1,0 +1,678 @@
+﻿<%--<%@ Page Language="C#" AutoEventWireup="true" CodeFile="NewUser.aspx.cs" Inherits="LabSync_NewUserCreation" ValidateRequest="false" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">--%>
+<%@ Page Language="C#" AutoEventWireup="true" CodeFile="NewUser.aspx.cs"
+    MasterPageFile="~/PPN/MasterPages/TPA/HS_TPA_User.master" Inherits="LabSync_NewUserCreation" Title="MSHCS" %>
+
+<asp:Content ID="Content1" ContentPlaceHolderID="head" runat="Server">
+
+    </asp:Content>
+<asp:Content ID="Content2" ContentPlaceHolderID="CPB" runat="Server">
+     <link href="../NewUI_V4/css/select2.css" rel="stylesheet" />
+ <script type="text/javascript" language="javascript" src="../LoginValidate.js"></script>
+
+ <script type="text/javascript" src="../NewUI_V4/js/Jquery.js"></script>
+ <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js"></script>
+ <script type="text/javascript" src="../Scripts/bootstrap.bundle.min.js"></script>
+  
+<%--<head runat="server">
+    <title>User Management </title>--%>
+     <%--<link rel="stylesheet" id="Link_css" runat="server" />
+ <link type="text/css" rel="stylesheet" runat="server" id="hConStyle" />
+    <link href="../Content/Sidebar_TMS.css" rel="stylesheet" />
+
+ <link type="text/css" rel="stylesheet" href="../Content/bootstrap.css" />
+ <link type="text/css" rel="stylesheet" href="../Content/bootstrap.min-custom.css" />
+ <link type="text/css" rel="stylesheet" href="../Content/Custom_TMS.css" />
+   
+    <script type="text/css" src="../jquery-1.8.2.js"></script>--%>
+
+
+    <%--<link rel="stylesheet" href="../stylesync.css" type="text/css" />--%>
+   <%-- <link type="text/css" href="../Progress.css" rel="stylesheet" />--%>
+   
+      <script type="text/javascript">
+
+          function validateMobile(event) {
+              var key = event.which || event.keyCode;
+              var mobile = event.target.value;
+              if (key < 48 || key > 57) {
+                  if (key !== 8) {
+                      return false;
+                  }
+              }
+              if (mobile.length === 0 && (key < 54 || key > 57)) {
+                  alert("Mobile number must start with 6-9.");
+                  return false;
+              }
+              if (mobile.length >= 10) {
+                  return false;
+              }
+
+              return true;
+          }
+      
+          $(document).ready(function () {
+              let allowSelect = false;
+
+              $(".multiSelectDropdown").select2({
+                  multiple: true,
+                  closeOnSelect: false,
+                  placeholder: "Select Role",
+                  templateResult: function (state) {
+                      if (!state.id) return state.text;
+
+                      var firstOption = $(".multiSelectDropdown option:first").val();
+                      if (state.id === firstOption) {
+                          return $('<span>' + state.text + '</span>');
+                      }
+
+                      var $checkbox = $('<input type="checkbox" class="checkbox" value="' + state.id + '" />');
+
+                      // Check the checkbox if it's already selected
+                      var selectedRoles = $("#hfSelectedRoles").val().split(",");
+                      if (selectedRoles.includes(state.id)) {
+                          $checkbox.prop("checked", true);
+                      }
+
+                      // Return checkbox with label text
+                      var $result = $('<span></span>')
+                          .append($checkbox)
+                          .append(' <span class="checkbox-label">' + state.text + '</span>');
+
+                      return $result;
+                  },
+                  templateSelection: function (state) {
+                      return state.text;
+                  }
+              });
+
+              // Select the roles in dropdown based on HiddenField value
+              var selectedRoles = $("#hfSelectedRoles").val().split(",");
+              $(".multiSelectDropdown").val(selectedRoles).trigger("change");
+
+              // Handle checkbox click
+              $(document).on("click", ".checkbox", function (e) {
+                  e.stopPropagation();
+                  var value = $(this).val();
+                  var selectedValues = $(".multiSelectDropdown").val() || [];
+
+                  if ($(this).is(":checked")) {
+                      if (!selectedValues.includes(value)) {
+                          selectedValues.push(value);
+                      }
+                  } else {
+                      selectedValues = selectedValues.filter(function (item) {
+                          return item !== value;
+                      });
+                  }
+
+                  $(".multiSelectDropdown").val(selectedValues).trigger("change");
+              });
+
+
+              $(document).on("mousedown", ".checkbox", function () {
+                  allowSelect = true;
+              });
+
+              $(".multiSelectDropdown").on("select2:selecting", function (e) {
+                  if (!allowSelect) {
+                      e.preventDefault();
+                  }
+                  allowSelect = false;
+              });
+
+
+              $(".multiSelectDropdown").on("change", function () {
+                  var selectedValues = $(this).val();
+                  $("#hfSelectedRoles").val(selectedValues ? selectedValues.join(",") : "");
+              });
+          });
+       
+
+          function showMessage(message) {
+              //alert(message);
+              document.getElementById('<%= Lblmsg.ClientID %>').innerText = message;
+              setTimeout(function () {
+                  $('.modal-backdrop').remove();
+                  var modal = new bootstrap.Modal(document.getElementById('alertModal'));
+                  modal.show();
+              }, 200);
+
+              return false;
+          }
+          function HideMessage() {
+              // Hide the modal
+              $('#alertModal').modal('hide');
+          }
+
+          function onUpdating() {
+              var pnlPopup = $get('<%= this.pnlPopup.ClientID %>');
+
+            pnlPopup.style.display = '';
+
+            var x = 450;
+            var y = 100;
+            Sys.UI.DomElement.setLocation(pnlPopup, x, y);
+        }
+
+        function onUpdated() {
+
+            var pnlPopup = $get('<%= this.pnlPopup.ClientID %>');
+
+              pnlPopup.style.display = 'none';
+          }
+      </script>
+    <script type="text/javascript" language="javascript">
+        function validatefeilds() {
+            var IsValid = true;
+            if (document.getElementById('<%=DDLEntitytype.ClientID%>')) {
+                if (document.getElementById('<%=DDLEntitytype.ClientID%>').value == "0") {
+                    alert("Please Select Entity Type");
+                    document.getElementById("<%=DDLEntitytype.ClientID%>").focus();
+                    return false;
+                }
+                if (document.getElementById('<%=DDLEntityname.ClientID%>').value == "0") {
+                    alert("Please Select Entityname");
+                    document.getElementById("<%=DDLEntityname.ClientID%>").focus();
+                    return false;
+                }
+            }
+            if (document.getElementById('<%=TxtUserName.ClientID%>').value.length < 3) {
+                alert("Please Enter User name");
+                document.getElementById("<%=TxtUserName.ClientID%>").focus();
+                return false;
+            }
+            if (isSpclChar(document.getElementById("<%=TxtUserName.ClientID%>")) == false) {
+                alert("Please Enter a Valid User Name");
+                document.getElementById("<%=TxtUserName.ClientID%>").focus();
+                return false;
+            }
+            if (IsValid && document.getElementById('<%=TxtUserName.ClientID%>').value.length > 0) {
+                IsValid = chkSpecialCharsByCntrl(document.getElementById("<%=TxtUserName.ClientID%>").value, "User name");
+            }
+            if (document.getElementById('<%=TxtUserID.ClientID%>').value.length < 3) {
+                alert("Please Enter  User Id");
+                document.getElementById("<%=TxtUserID.ClientID%>").focus();
+                return false;
+            }
+            if (IsValid && document.getElementById('<%=TxtUserID.ClientID%>').value.length > 0) {
+                IsValid = chkSpecialCharsByCntrl(document.getElementById("<%=TxtUserID.ClientID%>").value, "User Id");
+            }
+            if (document.getElementById('<%=Securityquestion.ClientID%>').value == "0") {
+                alert("Please Select Securityquestion");
+                document.getElementById("<%=Securityquestion.ClientID%>").focus();
+                return false;
+            }
+            if (document.getElementById('<%=Securityanswer.ClientID%>').value.length < 3) {
+                alert("Please Enter Security Answer");
+                document.getElementById("<%=Securityanswer.ClientID%>").focus();
+                return false;
+            }
+            if (IsValid && document.getElementById('<%=Securityanswer.ClientID%>').value.length > 0) {
+                IsValid = chkSpecialCharsByCntrl(document.getElementById("<%=Securityanswer.ClientID%>").value, "Security Answer");
+            }
+           <%-- if (document.getElementById('<%=DdlUserrole.ClientID%>').value == "0") {
+                alert("Please Select User Role");
+                document.getElementById("<%=DdlUserrole.ClientID%>").focus();
+                return false;
+            }
+            if (document.getElementById('<%=DeDdlUserrole.ClientID%>').value == "0") {
+                alert("Please Select User Role");
+                document.getElementById("<%=DeDdlUserrole.ClientID%>").focus();
+                return false;
+            }--%>
+            if (IsValid && (document.getElementById('<%=TxtPhone.ClientID%>').value.length > 0) && document.getElementById('<%=TxtPhone.ClientID%>').value.length < 10) {
+                alert("Please Enter Phone No.(min 10 digit)");
+                document.getElementById("<%=TxtPhone.ClientID%>").focus();
+                return false;
+            }
+            if (IsValid && document.getElementById('<%=TxtPhone.ClientID%>').value.length > 0) {
+                IsValid = chkSpecialCharsByCntrl(document.getElementById("<%=TxtPhone.ClientID%>").value, "Phone No");
+            }
+            if (document.getElementById('<%=TxtMobile.ClientID%>').value.length < 3) {
+                alert("Please enter Mobile number");
+                document.getElementById("<%=TxtMobile.ClientID%>").focus();
+                return false;
+            }
+            if (IsValid && (document.getElementById('<%=TxtMobile.ClientID%>').value.length > 0) && document.getElementById('<%=TxtMobile.ClientID%>').value.length < 10) {
+                alert("Please enter a minimum 10-digit phone number.");
+                document.getElementById("<%=TxtMobile.ClientID%>").focus();
+                return false;
+            }
+            if (IsValid && document.getElementById('<%=TxtMobile.ClientID%>').value.length > 0) {
+                IsValid = isNumeric(document.getElementById("<%=TxtMobile.ClientID%>").value, "Mobile No");
+            }
+            if (document.getElementById('<%=TxtEmail.ClientID%>').value.length < 3) {
+                alert("Please enter valid email address");
+                document.getElementById("<%=TxtEmail.ClientID%>").focus();
+                return false;
+            }
+            if (EmailIdValidCheck(document.getElementById('<%=TxtEmail.ClientID%>').value) == false) {
+                alert("Please Enter a Valid TxtEmail Id");
+                document.getElementById("<%=TxtEmail.ClientID%>").focus();
+                return false;
+            }
+            if (IsValid && document.getElementById('<%=TxtEmail.ClientID%>').value.length > 0) {
+                IsValid = echeck(document.getElementById('<%=TxtEmail.ClientID%>').value);
+            }
+           
+            if (!IsValid) {
+                return false;
+            }
+
+        }
+
+        function EmailIdValidCheck(emailid) {
+            var emailfilter = /^\w+[\+\.\w-]*@([\w-]+\.)*\w+[\w-]*\.([a-z]{2,4}|\d+)$/i;
+            if (emailid.length > 0) {
+                if (!emailfilter.test(emailid)) { return false; }
+                else { return true; }
+            }
+            else {
+                return true;
+            }
+        }
+
+        function CheckUserIdNull() {
+            if (document.getElementById('<%=TxtUserID.ClientID%>').value.length < 3) {
+                alert("Please Enter User Id");
+                document.getElementById("<%=TxtUserID.ClientID%>").focus();
+                return false;
+            }
+            if (isSpclChar(document.getElementById("<%=TxtUserID.ClientID%>")) == false) {
+                alert("Please Enter a Valid User ID");
+                document.getElementById("<%=TxtUserID.ClientID%>").focus();
+                return false;
+            }
+        }
+
+        function isSpclChar(input) {
+            var iChars = "!@#$%^&*()+=[]\\\';,/{}|\":<>?";
+            for (var i = 0; i < input.value.length; i++) {
+                if (iChars.indexOf(input.value.charAt(i)) != -1) {
+                    return false;
+                }
+            }
+        }
+
+        function showhidebtn() {
+            document.getElementById('<%=BtnSaveEdit.ClientID%>').style.display = 'none';
+            setTimeout("document.getElementById('<%=BtnSaveEdit.ClientID%>').style.display=''", 10000);
+            return true;
+        }
+
+    </script>
+    <script type="text/javascript">
+        if (document.layers) {
+            //Capture the MouseDown event.
+            document.captureEvents(Event.MOUSEDOWN);
+
+            //Disable the OnMouseDown event handler.
+            document.onmousedown = function () {
+                return false;
+            };
+        }
+        else {
+            //Disable the OnMouseUp event handler.
+            document.onmouseup = function (e) {
+                if (e != null && e.type == "mouseup") {
+                    //Check the Mouse Button which is clicked.
+                    if (e.which == 2 || e.which == 3) {
+                        //If the Button is middle or right then disable.
+                        return false;
+                    }
+                }
+            };
+        }
+
+        //Disable the Context Menu event.
+        document.oncontextmenu = function () {
+            return false;
+        };
+    </script>
+   <!-- This MUST be below the dropdown and ToolkitScriptManager -->
+<script type="text/javascript">
+    function initializeMultiSelect() {
+        console.log("MultiSelect initialized");
+
+        $(".multiSelectDropdown").select2({
+            multiple: true,
+            closeOnSelect: false,
+            placeholder: "Select Role",
+            templateResult: function (state) {
+                if (!state.id) return state.text;
+
+                var $checkbox = $('<input type="checkbox" class="checkbox" value="' + state.id + '" />');
+                var selectedRoles = $("#hfSelectedRoles").val().split(",");
+                if (selectedRoles.includes(state.id)) {
+                    $checkbox.prop("checked", true);
+                }
+                return $('<span></span>').append($checkbox).append(' ' + state.text);
+            },
+            templateSelection: function (state) {
+                return state.text;
+            }
+        });
+
+        var selectedRoles = $("#hfSelectedRoles").val().split(",");
+        $(".multiSelectDropdown").val(selectedRoles).trigger("change");
+
+        // Handle checkbox logic
+        $(document).off("click", ".checkbox").on("click", ".checkbox", function (e) {
+            e.stopPropagation();
+            var value = $(this).val();
+            var selectedValues = $(".multiSelectDropdown").val() || [];
+            if ($(this).is(":checked")) {
+                selectedValues.push(value);
+            } else {
+                selectedValues = selectedValues.filter(function (item) {
+                    return item !== value;
+                });
+            }
+            $(".multiSelectDropdown").val(selectedValues).trigger("change");
+        });
+
+        $(".multiSelectDropdown").on("change", function () {
+            var selectedValues = $(this).val();
+            $("#hfSelectedRoles").val(selectedValues.join(","));
+        });
+    }
+
+    // Initial call and UpdatePanel postback handling
+    $(document).ready(function () {
+        initializeMultiSelect();
+
+        if (typeof (Sys) !== "undefined" && Sys.WebForms) {
+            Sys.WebForms.PageRequestManager.getInstance().add_endRequest(function () {
+                console.log("UpdatePanel partial postback -> reinitialize select2");
+                initializeMultiSelect();
+            });
+        }
+    });
+</script>
+        <style type="text/css">
+        .select2-results__option .checkbox-label {
+    pointer-events: none;
+}
+    </style>
+
+
+<%--   
+</head>--%>
+<%--<body ondragstart="return false" draggable="false" onload="parent.resizeCaller();">
+    <form id="form1" runat="server" autocomplete="off" oncontextmenu="return false">--%>
+        <%--<ajaxToolkit:ToolkitScriptManager ID="ScriptManager1" runat="server"></ajaxToolkit:ToolkitScriptManager>--%>
+         <div class="container-fluid1">
+                <br />
+               <header class="navbar navbar-default navbar-fixed-top" style="top: 70px; padding-bottom: 0px;">
+<div class="container-fluid justify-content-center" style="width: 100%;">
+    <div class="formheader-mizoram"><h3>Create/Update User Information</h3></div>
+</div>
+   
+</header> <br /> <br /> <br /> 
+      <div id="accordion1">
+         <div class="card">
+           
+               
+             <div id="collapse1" class="collapse show" data-bs-parent="#accordion1">
+    <div class="card-body">
+<asp:Panel ID="TR_Entity" runat="server" CssClass="row mb-3 contentBack">
+    <!-- Label and Dropdown for Entity Type -->
+    <div class="row mb-3 contentBack">
+    <div class="col-sm-2">
+        <label class="form-label contentbold">Entity Type<sup>*</sup></label>
+    </div>
+    <div class="col-sm-4">
+        <asp:DropDownList ID="DDLEntitytype" runat="server" AutoPostBack="True" CssClass="form-select small" OnSelectedIndexChanged="DDLEntitytype_SelectedIndexChanged">
+        </asp:DropDownList>
+    </div>
+   
+
+    <!-- Label and Dropdown for Entity Name -->
+    <div class="col-sm-2">
+        <label class="form-label contentbold">Entity Name<sup>*</sup></label>
+    </div>
+    <div class="col-sm-4">
+        <asp:UpdatePanel ID="UpdatePanel2" UpdateMode="Conditional" runat="server">
+            <ContentTemplate>
+                <asp:DropDownList ID="DDLEntityname" runat="server" CssClass="form-select small">
+                </asp:DropDownList>
+            </ContentTemplate>
+            <Triggers>
+                <asp:PostBackTrigger ControlID="DDLEntitytype" />
+                  <%--<asp:AsyncPostBackTrigger ControlID="DeDdlUserrole" />--%>
+            </Triggers>
+        </asp:UpdatePanel>
+        <ajaxToolkit:UpdatePanelAnimationExtender ID="UpdatePanelAnimationExtender2" runat="server" TargetControlID="UpdatePanel2">
+            <Animations>
+                <OnUpdating>
+                    <Parallel duration="0">
+                        <ScriptAction Script="onUpdating();" />
+                    </Parallel>
+                </OnUpdating>
+                <OnUpdated>
+                    <Parallel duration="0">
+                        <ScriptAction Script="onUpdated();" />
+                    </Parallel>
+                </OnUpdated>
+            </Animations>
+        </ajaxToolkit:UpdatePanelAnimationExtender>
+    </div>
+         </div>
+</asp:Panel>
+
+
+<div class="row mb-3">
+    <div class="col-sm-2">
+        <label class="form-label contentbold">User Name<sup>*</sup></label>
+    </div>
+    <div class="col-sm-4">
+        <asp:TextBox ID="TxtUserName" runat="server" MaxLength="30" CssClass="form-control small" ></asp:TextBox>
+    </div>
+    <div class="col-sm-2">
+        <label class="form-label contentbold">User ID<sup>*</sup></label>
+    </div>
+    <div class="col-sm-4">
+        <div class="row g-1">
+            <div class="col-8">
+                <asp:TextBox ID="TxtUserID" runat="server" MaxLength="30" CssClass="form-control small"></asp:TextBox>
+            </div>
+            <div class="col-4">
+                <asp:Button ID="checkbtn" runat="server" Text="Check ID" OnClientClick="return CheckUserIdNull();" OnClick="checkbtn_Click" CssClass="btn btn-primary w-100 btn-sm" />
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Security Question + Answer -->
+<div class="row mb-3 contentBack">
+    <div class="col-sm-2">
+        <label class="form-label contentbold">Security Question<sup>*</sup></label>
+    </div>
+    <div class="col-sm-4">
+        <asp:DropDownList ID="Securityquestion" runat="server" CssClass="form-select small"></asp:DropDownList>
+    </div>
+     <div class="col-sm-2">
+                <label class="form-label contentbold">Security Answer<sup>*</sup></label>
+            </div>
+           <div class="col-sm-4">
+                <asp:TextBox ID="Securityanswer" runat="server" MaxLength="50" CssClass="form-control small"></asp:TextBox>
+            </div>
+        </div>
+    
+
+<!-- Check Availability Label -->
+<div class="row mb-3">
+    <div class="col-sm-12 text-end">
+        <asp:UpdatePanel ID="UpdatePanel1" UpdateMode="Conditional" runat="server">
+            <ContentTemplate>
+                <asp:Label ID="checkavl" runat="server" ForeColor="Red"></asp:Label>
+            </ContentTemplate>
+            <Triggers>
+                <asp:AsyncPostBackTrigger ControlID="checkbtn" />
+                <asp:AsyncPostBackTrigger ControlID="BtnSaveEdit" />
+            </Triggers>
+        </asp:UpdatePanel>
+    </div>
+</div>
+
+<!-- Role + Phone -->
+<div class="row mb-3">
+    <div class="col-sm-2">
+        <label class="form-label contentbold">
+           Default Role<sup>*</sup>
+            <a href="LabSyncRole.htm" target="_blank" style="display:none;">
+                <img alt="Remedinet" src="../images/help1.gif" style="border:0; height:20px" />
+            </a>
+        </label>
+    </div>
+    <div class="col-sm-4">
+        <asp:UpdatePanel ID="UpdatePanel3" UpdateMode="Conditional" runat="server">
+            <ContentTemplate>
+                <asp:DropDownList ID="DeDdlUserrole" runat="server"  AutoPostBack="true"  CssClass="form-select small" OnSelectedIndexChanged="DeDdlUserrole_SelectedIndexChanged"></asp:DropDownList>
+            </ContentTemplate>
+            <Triggers>
+                <asp:PostBackTrigger ControlID="DDLEntitytype" />
+                <asp:PostBackTrigger ControlID="DeDdlUserrole" />
+            </Triggers>
+        </asp:UpdatePanel>
+    </div>
+    <div class="col-sm-2">
+        <label class="form-label contentbold">Additional Role</label>
+    </div>
+    <div class="col-sm-4">
+       <asp:UpdatePanel ID="UpdatePanel4" UpdateMode="Conditional" runat="server">
+                        <ContentTemplate>
+                            <asp:ListBox ID="DdlUserrole" runat="server" CssClass="form-select small multiSelectDropdown" multiple="multiple" SelectionMode="Multiple"></asp:ListBox>
+                        </ContentTemplate>
+                        <Triggers>
+                            <asp:PostBackTrigger ControlID="DDLEntitytype" />
+                             
+                        </Triggers>
+                    </asp:UpdatePanel>
+                    <asp:HiddenField ID="hfSelectedRoles" runat="server" ClientIDMode="Static"/>
+    </div>
+</div>
+
+<!-- Mobile + Email -->
+<div class="row mb-3 contentBack">
+    <div class="col-sm-2">
+    <label class="form-label contentbold">Phone</label>
+</div>
+<div class="col-sm-4">
+    <asp:TextBox ID="TxtPhone" runat="server" MaxLength="10" CssClass="form-control small"></asp:TextBox>
+</div>
+    <div class="col-sm-2">
+        <label class="form-label contentbold">Mobile</label><sup>*</sup>
+    </div>
+    <div class="col-sm-4">
+        <asp:TextBox ID="TxtMobile" runat="server" MaxLength="10" CssClass="form-control small"></asp:TextBox>
+    </div>
+   
+</div>
+        <div class="row mb-3 contentBack">
+         <div class="col-sm-2">
+     <label class="form-label contentbold">E-mail<sup>*</sup></label>
+ </div>
+ <div class="col-sm-4">
+     <asp:TextBox ID="TxtEmail" runat="server" MaxLength="50" CssClass="form-control small"></asp:TextBox>
+ </div>
+                    <div class="col-sm-2">
+    <label class="form-label contentbold">District</label>
+</div>
+            <div class="col-sm-4">
+                 <asp:DropDownList ID="ddlDistrict" runat="server"  CssClass="form-select small"></asp:DropDownList>
+         </div>
+         </div>
+         </div>
+    </div>
+
+              <div class="row" runat="server" >
+     <div class="col-sm-12" align="center">
+        <asp:Button ID="BtnSaveEdit" runat="server" Text="Save" CssClass="btn btn-primary btn-sm"  OnClick="BtnSaveEdit_Click" OnClientClick="showhidebtn();"/> &nbsp;
+<asp:Button ID="BtnActivate" runat="server" Text="Enable" CssClass="btn btn-primary btn-sm"  Visible="false" OnClick="BtnActivate_Click" OnClientClick="return ConfirmChange();"/>
+   &nbsp;
+<asp:Button ID="BtnResetPass" runat="server" Text="Reset Password" CssClass="btn btn-primary btn-sm"  Visible="false" OnClick="BtnResetPass_Click" />
+
+
+         </div>
+ </div>
+
+ 
+  <ajaxToolkit:UpdatePanelAnimationExtender ID="UpdatePanelAnimationExtender1" runat="server" TargetControlID="UpdatePanel1">
+ <Animations>
+ <OnUpdating>
+ <Parallel duration="0">
+ 
+ <ScriptAction Script="onUpdating();" /> 
+ </Parallel>
+ </OnUpdating>
+ <OnUpdated>
+ <Parallel duration="0">
+ 
+ <ScriptAction Script="onUpdated();" /> 
+ </Parallel> 
+ </OnUpdated>
+ </Animations>
+ </ajaxToolkit:UpdatePanelAnimationExtender> 
+   <div class="bodydiv" data-spy="scroll" data-target=".navbar" data-offset="100">
+      <asp:Panel ID="pnlPopup" runat="server" Style="display: none;">
+          <div class="modal-fullscreen">
+              <div class="d-flex justify-content-center align-items-center vh-100">
+                  <div class="container-wrapper ">
+                      <div class="body">
+                          <span style="color: white;">Loading...</span>
+                          <br />
+                          <img src="../imagesNew/ajax2.gif" height="25" width="25" alt="" />
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </asp:Panel>
+                          </div>
+</div>
+</div>
+
+
+             <asp:UpdatePanel ID="Upl_Message" runat="server" UpdateMode="Conditional">
+    <ContentTemplate>
+        <div class="modal fade" id="alertModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered" role="document">
+                <!-- Notice modal-dialog-centered -->
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title label_head textAlignCenter fontWeightBold" style="float: left; color: #BA4A00">
+                            <b>Message</b>
+                        </h5>
+                        <button type="button" class="align-content-end" data-dismiss="modal" onclick="HideMessage();" style="background: none; border: none; font-weight: bold; color: red; float: right;">❌</button>
+                    </div>
+                    <div class="modal-body">
+                        <div id="Div_AlertSuccess" runat="server" class="alert alert-success"></div>
+                        <div id="Div_AlertInfo" runat="server" class="alert alert-info">
+                            <strong>Info!</strong> Indicates a neutral informative change or action.
+                        </div>
+                        <div id="Div_AlertWarning" runat="server" class="alert alert-warning"></div>
+                        <div id="Div_AlertDanger" runat="server" class="alert alert-danger"></div>
+                        <div id="divmessage" runat="server" style="display: none;">
+                            <i class="fa fa-info-circle" style="padding-top: -1%;"></i>
+                            <asp:Label ID="Lblmsg" CssClass="form-label small" runat="server"></asp:Label>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <input type="hidden" id="hidPayer" runat="server" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </ContentTemplate>
+    <Triggers>
+    </Triggers>
+</asp:UpdatePanel>
+             </div>
+   <%-- </form>
+</body>--%>
+      </asp:Content>
+<%--</html>--%>

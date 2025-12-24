@@ -1,0 +1,83 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeFile="hsnetworker.master.cs" Inherits="hConnect_hsnetworker" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" >
+<head runat="server">
+    <title>hConnect: Healthcare Networking Platform </title>
+    <link rel="stylesheet" href="../stylehcon.css" type="text/css" />
+    <script type="text/javascript" src="../ddtabmenufiles/ddtabmenu.js"> </script>
+    <link rel="stylesheet" type="text/css" href="../ddtabmenufiles/glowtabs.css" />
+ <script type="text/javascript">
+ddtabmenu.definemenu("ddtabs2", 0) //initialize Tab Menu #2 with 1st tab selected
+</script>
+    <script type="text/javascript" src="ajaxtabs/ajaxtabs.js"> </script>
+    <link rel="stylesheet" type="text/css" href="ajaxtabs/ajaxtabs.css" />
+</head>
+<body ondragstart="return false" draggable="false">
+    <form id="form1" runat="server">
+    <div>
+    <table style="width: 800px" class="contents" cellpadding="0" cellspacing="0">
+   <tr >
+    <td> 
+     <img alt="" src=" ../images/logo.png" />
+    </td>
+    <td style="width:800px" >
+    <table style="width: 100%;"  cellpadding="2" cellspacing="2" >
+    <tr>
+    <td>
+    Welcome &nbsp;<asp:Label ID="LblUserID" runat="server"  CssClass="bluecontent" ></asp:Label>
+        &nbsp; <a href=""> Log-Out</a></td>
+    </tr>
+    <tr>
+    <td >
+    <div id="ddtabs2" class="glowingtabs"  >
+<ul >
+<li><a href="" rel="gc1"><span>Home</span></a></li>
+<li><a href="" rel="gc2"><span>Profile</span></a></li>
+<li><a href="" rel="gc3"><span>My Network</span></a></li>
+<li><a href=""><span>Q&A</span></a></li>
+<li><a href=""><span> Search</span></a></li>
+<li><a href=""><span>Invitations</span></a></li>
+<li><a href=""><span>Customer Care</span></a></li>
+<li><a href=""><span>News</span></a></li>
+</ul>
+</div>
+
+    </td>
+    </tr>
+    <tr>
+    <td>
+     <div id="ddtabs3" class="glowingtabs">
+<ul>
+
+<li><a href="" rel="gc1"><span>Appointments</span></a></li>
+<li><a href=""><span>Find Doctor</span></a></li>
+<li><a href=""><span>Find Hospital</span></a></li>
+<li><a href=""><span>Find Pharmacy</span></a></li>
+<li><a href="" rel="gc2"><span>My Groups</span></a></li>
+<li><a href="" rel="gc3"><span>Jobs & Hiring</span></a></li>
+
+</ul>
+</div>
+    </td>
+    </tr>
+    </table>
+    </td>
+   </tr>
+   <tr>
+      <td colspan="2">
+        <asp:contentplaceholder id="ContentPlaceHolder1" runat="server">
+        </asp:contentplaceholder>
+        </td>
+         </tr>
+         <tr>
+      <td colspan="2">
+          <img alt=""  src="../images/footershade.png" height="12px" style="width: 100%" />
+          </td>
+         </tr>
+         </table>
+    </div>
+    </form>
+</body>
+</html>

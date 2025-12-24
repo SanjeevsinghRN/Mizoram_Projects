@@ -1,0 +1,157 @@
+using System;
+using System.Data;
+using System.Configuration;
+using System.Collections;
+using System.Web;
+using System.Web.Security;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+using System.Web.UI.WebControls.WebParts;
+using System.Web.UI.HtmlControls;
+using RN.Client;
+using RN.Common;
+using RN.Model;
+using System.IO;
+public partial class Claims_download : System.Web.UI.Page
+{
+    protected void Page_Load(object sender, EventArgs e)
+    {
+        Common1 com = new Common1();
+        int Is_NewFileDownload = 0;
+        string filename = Convert.ToString(Request.QueryString["name"]);
+        //string type = Convert.ToString(Request.QueryString["type"]);
+        try
+        {
+            string filePath = Request.QueryString["path"] == null ? "" : Convert.ToString(Request.QueryString["path"]);
+            string type = Convert.ToString(Request.QueryString["type"]);
+
+            if (Session["PreauthFilePath"] != null && Convert.ToString(Session["PreauthFilePath"]).Length > 3)
+            {
+                filePath = Convert.ToString(Session["PreauthFilePath"]);
+                Session["PreauthFilePath"] = null;
+            }
+
+            if (Session["AnalysisReport"] != null && Convert.ToString(Session["AnalysisReport"]).Length > 3)
+            {
+                filePath = Convert.ToString(Session["AnalysisReport"]);
+                Session["AnalysisReport"] = null;
+            }
+            if (type == "PD")
+            {
+                string payercode = Session[SessionConstants.ClaimPayerCode] as string;
+                string claimno = Request.QueryString["claimNo"] as string;
+                //filepath = ClaimsDocPath + payercode + "\\" + claimno + "\\" + filename;
+                Is_NewFileDownload = 1;
+
+                byte[] returnFile = com.downloadFilestempfiles("CLAIMS_DOC", filename, payercode + "\\" + claimno);
+                if (returnFile != null)
+                {
+                    string result = System.Text.Encoding.ASCII.GetString(returnFile);
+                    if (result.Equals("FileServerDown"))
+                    {
+                        ShowAlertMessage("The server is busy. Please download the file after sometime.");
+                        return;
+                    }
+                    else
+                    {
+                        Response.AddHeader("content-disposition", ";filename=\"" + filename + "\"");
+                        Response.ContentType = ".pdf";
+                        Response.BinaryWrite(returnFile);
+                        Response.End();
+                    }
+                }
+                else
+                {
+                    string sessionID = Session.SessionID;
+                    returnFile = com.downloadFilestempfiles("QUICLAIMS_TEMP", filename, sessionID);
+                    if (returnFile != null)
+                    {
+                        string result = System.Text.Encoding.ASCII.GetString(returnFile);
+                        if (result.Equals("FileServerDown"))
+                        {
+                            ShowAlertMessage("The server is busy. Please download the file after sometime.");
+                        }
+                        else
+                        {
+                            Response.AddHeader("content-disposition", ";filename=\"" + filename + "\"");
+                            Response.ContentType = ".pdf";
+                            Response.BinaryWrite(returnFile);
+                            Response.End();
+                        }
+                    }
+                    else
+                    {
+                        ShowAlertMessage("Letter is yet to be received from Payer.");
+                    }
+                }
+            }
+            else if (!string.IsNullOrEmpty(filePath) && File.Exists(filePath))
+            {
+                //Response.ContentType = "application/octet-stream";
+                //Response.AddHeader("Content-Disposition", "attachment;filename=\"" + new FileInfo(filePath).Name + "\"");
+                //if (!String.IsNullOrEmpty(filePath))
+                //{
+                //    Response.TransmitFile(filePath);
+                //}
+                string extension = Path.GetExtension(filePath);
+                Response.AddHeader("content-disposition", ";filename=\"" + new FileInfo(filePath).Name + "\"");
+                Response.ContentType = ReturnExtension(extension);
+                Response.TransmitFile(filePath);
+
+                Response.Flush();
+            }
+
+            if (!string.IsNullOrEmpty(filePath) && type == "D")
+            {
+                string path = string.Empty;
+                string fixedpath = ConfigurationManager.AppSettings["PreAuthFilesLocation"];
+                filename = Convert.ToString(Request.QueryString["filename"]);
+                path = Path.Combine(fixedpath, filename.Split('|')[0]);
+                System.IO.FileInfo file = new System.IO.FileInfo(path);
+                if (file.Exists)
+                {
+                    Response.Clear();
+                    //Response.AddHeader("Content-Disposition", "attachment; filename=" + file.Name);
+                    Response.AddHeader("content-disposition", ";filename=\"" + file.Name + "\"");
+                    Response.AddHeader("Content-Length", file.Length.ToString());
+                    Response.ContentType = "application/octet-stream";
+                    Response.TransmitFile(file.FullName);
+                    Response.End();
+                }
+
+            }
+
+            //}
+        }
+        catch (Exception ex)
+        {
+            ErrorLogger.LogMessage(ex, Application["errorLogPath"].ToString());
+        }
+
+
+    }
+    private void ShowAlertMessage(string message)
+    {
+        ScriptManager.RegisterStartupScript(this, this.GetType(), "Alert", "javascript:alert('" + message + "');", true);
+    }
+    private string ReturnExtension(string fileExtension)
+    {
+        switch (fileExtension)
+        {
+            case ".JPEG":
+            case ".JPG":
+            case ".jpg":
+            case ".jpeg":
+                return "image/jpeg";
+            case ".pdf":
+            case ".PDF":
+                return "application/pdf";
+            case ".html":
+            case ".htm":
+                return "text/HTML";
+            default:
+                return "application/octet-stream";
+        }
+    }
+
+}

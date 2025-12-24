@@ -1,0 +1,70 @@
+<%@OutputCache VaryByParam="*" Duration="40000" %>
+<%@ Page Language="C#" MasterPageFile="~/UserManagement/HS_Insurance_Login.master" AutoEventWireup="true"
+ CodeFile="HShospitallogincontent.aspx.cs" Inherits="Page1" %>
+<asp:Content ID="content1" runat="server" ContentPlaceHolderID="ContentPlaceHolder1">
+ <form id="form1" runat="server" style="background-color: #f8f8ff">
+ 
+<script type="text/javascript" language="javascript" src="../LoginValidate.js"></script> 
+ <ajaxToolkit:ToolkitScriptManager ID="ScriptManager1" runat="server"></ajaxToolkit:ToolkitScriptManager> 
+<asp:UpdatePanel id="UpdatePanel1" runat="server" UpdateMode="Conditional">
+ <contenttemplate> 
+
+ <table align="center" border="0" cellpadding="3" cellspacing="3" style="left: 32px;
+ position: relative; top: 10px; width: 379px;">
+ <tr>
+ <td class="content" style="height: 1px; width: 151px;">
+ iSprint Login<sup>*</sup><br />
+ </td>
+ <td style="width: 123px; height: 1px">
+ <input class="content" id="txtusername" runat="server" type="text" name="username"
+ title="Enter UserName" style="width: 140px" /></td>
+ <td style="width: 260px; height: 1px">
+ <asp:RequiredFieldValidator ID="RequiredFieldValidator1" runat="server" ControlToValidate="txtusername"
+ ErrorMessage="Enter iSprintid" Width="112px" Font-Size="XX-Small" SetFocusOnError="True"></asp:RequiredFieldValidator></td>
+ </tr>
+ <tr>
+ <td align="left" class="content" style="height: 13px; width: 151px;">
+ Password<sup>*</sup></td>
+ <td align="left" style="width: 123px; height: 13px">
+ <input class="content" id="txtpassword" title="Enter Password" runat="server" type="password"
+ style="width: 141px" name="password" />
+ </td>
+ <td align="left" style="width: 260px; height: 13px">
+ <asp:RequiredFieldValidator ID="RequiredFieldValidator2" runat="server" ControlToValidate="txtpassword"
+ ErrorMessage="Enter Password" Font-Size="XX-Small" Height="10px" SetFocusOnError="True"
+ Width="110px"></asp:RequiredFieldValidator></td>
+ </tr>
+ </table>
+ &nbsp; &nbsp;
+ <table style="left: 97px; position: relative; top: -7px">
+ <tr>
+ <td style="width: 2px; height: 6px" align="right">
+ <asp:ImageButton runat="server" ImageUrl="../images/login.gif" ID="IMG1" OnClick="IMG1_Click" /></td>
+ <td style="height: 6px; width: 2px;">
+ <img alt="" src="../images/reset.gif" onmouseover="this.style.cursor='hand'" onclick="reset();" /></td>
+ </tr>
+ <tr>
+ <td colspan="2" style="height: 15px" class="content">
+ <a href="Register.aspx" class="normal">New User? Register </a>&nbsp;<a href="ForgotPassword.aspx" class="normal">Forgot
+ Password ?</a></td>
+ </tr>
+ <tr>
+ <td colspan="2" align="left" class="content">
+ <a href="Reactivate.aspx" class="normal">Re-activate Login </a>
+ <br />
+ </td>
+ </tr>
+ <tr>
+ <td align="center" class="content" colspan="2" >
+ <asp:Label CssClass="contents" ID="Label1" runat="server" Height="40px"
+ ForeColor="Red"></asp:Label></td>
+ </tr>
+ </table>
+ &nbsp; &nbsp;
+ </contenttemplate>
+ <Triggers>
+ <asp:AsyncPostBackTrigger ControlID="IMG1" /> 
+ </Triggers>
+ </asp:UpdatePanel>
+ </form>
+</asp:Content>

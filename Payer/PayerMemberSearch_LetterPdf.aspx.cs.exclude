@@ -1,0 +1,634 @@
+﻿using System;
+using System.Data;
+using System.Configuration;
+using System.Collections;
+using System.Web;
+using System.Web.Security;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+using System.Web.UI.WebControls.WebParts;
+using System.Web.UI.HtmlControls;
+using System.IO;
+using System.Text;
+using iTextSharp.text;
+using iTextSharp.text.pdf;
+
+public partial class Payer_PayerMemberSearch_LetterPdf : System.Web.UI.Page
+{
+    string logoutUrlSession = ConfigurationManager.AppSettings["logoutURLSession"].ToString();
+    string logoutUrl = ConfigurationManager.AppSettings["logoutURL"].ToString();
+    UserBAL objUserBAL = new UserBAL();
+
+    protected void Page_Load(object sender, EventArgs e)
+    {
+        try
+        {
+            if (Session["userid"] == null || Session["AuthToken"] == null || Request.Cookies["AuthToken"] == null)
+            {
+                Response.Redirect(logoutUrlSession);
+            }
+            else if (Session["AuthToken"] != null && Request.Cookies["AuthToken"] != null && !Session["AuthToken"].ToString().Equals(Request.Cookies["AuthToken"].Value))
+            {
+                Response.Redirect(logoutUrlSession);
+            }
+            else if (!objUserBAL.isPageExits(Session["entitytype"].ToString(), Session["userrole"].ToString(), System.IO.Path.GetFileName(Request.Path)))
+            {
+                Response.Redirect(logoutUrl);
+            }
+            else
+            {
+                Lblmsg.Text = "";
+
+                if (!IsPostBack)
+                {
+                    FillData();
+                }
+            }
+        }
+        catch (HttpException ex)
+        {
+            Lblmsg.Text = "There seems to be problem in Network Connectivity. Please try again.";
+        }
+        catch (Exception ex)
+        {
+            Lblmsg.Text = "There seems to be an Exception. Please inform the IT Team." + ex.Message;
+        }
+    }
+
+
+    private void FillData()
+    {
+        ClaimsBAL objClaimsBAL = new ClaimsBAL();
+        try
+        {
+            DataTable dt = new DataTable();
+
+            string tpacode = Request.QueryString["payerCode"] == null ? "T_18193" : QueryStringModule.DecryptParam("payerCode", Request.QueryString["payerCode"].ToString());
+            string policyno = Request.QueryString["policyno"] == null ? string.Empty : QueryStringModule.DecryptParam("policyno", Request.QueryString["policyno"].ToString());
+            string rationcardno = string.Empty;
+
+            string memberName = string.Empty;
+            string gender = string.Empty;
+            string mobileNo = string.Empty;
+            string district = Request.QueryString["district"] == null ? string.Empty : QueryStringModule.DecryptParam("district", Request.QueryString["district"].ToString());
+            string village = Request.QueryString["village"] == null ? string.Empty : QueryStringModule.DecryptParam("village", Request.QueryString["village"].ToString());
+            string taluk = Request.QueryString["taluk"] == null ? string.Empty : QueryStringModule.DecryptParam("taluk", Request.QueryString["taluk"].ToString());
+            string pincode = string.Empty;
+            string isPrimary = "Y";
+            
+            // dt = objMemberBAL.GetMemberPrintCardData(urnno, entitycode);
+
+            dt = objClaimsBAL.getSearchMemberDetails("MAIN_MEMBER_WITH_FAMILYMEMBER", policyno, rationcardno, tpacode, memberName, gender, mobileNo, district, village, taluk, pincode, isPrimary);
+            Lblmsg.Text = dt.Rows.Count == 0 ? "There is no Item to Show." : string.Empty;
+
+            using (System.IO.MemoryStream memoryStream = new System.IO.MemoryStream())
+            {
+                Document document = new Document(PageSize.A4, 10, 10, 10, 10);
+
+                PdfWriter writer = PdfWriter.GetInstance(document, memoryStream);
+                document.Open();
+                for (int i = 0; i < dt.Rows.Count; i++)
+                {
+                    DataRow dr = dt.Rows[i];
+
+                    document.NewPage();
+
+                    string memb_policyNo = dr["policyno"].ToString();
+                    string memb_Name = dr["APPLICANTNAME_V"].ToString();
+                    string memb_address = dr["ADDRESS"].ToString();
+                    string memb_district = dr["MEMB_DISTRICT"].ToString();
+
+                    string fontpath = Environment.GetEnvironmentVariable("SystemRoot") + "\\fonts\\vanavil Avvaiyar.ttf";
+                    BaseFont basefont = BaseFont.CreateFont(fontpath, BaseFont.IDENTITY_H, true);
+                    iTextSharp.text.Font AvvaiyarFont_8_Normal = new iTextSharp.text.Font(basefont, 8, iTextSharp.text.Font.NORMAL, iTextSharp.text.Color.BLACK);
+                    
+                    PdfPTable table = new PdfPTable(4);
+                    table.DefaultCell.Border = Rectangle.NO_BORDER;
+
+                    //Row 1
+                    table.AddCell("");
+
+                    PdfPCell r1_c2 = new PdfPCell();
+                    r1_c2.Border = Rectangle.NO_BORDER;
+                    Paragraph row1_c2_p = new Paragraph("vl¥gho. K..gHårhä", AvvaiyarFont_8_Normal);
+                    r1_c2.AddElement(row1_c2_p);
+
+                    row1_c2_p = new Paragraph("Kjyik¢r®", AvvaiyarFont_8_Normal);
+                    r1_c2.AddElement(row1_c2_p);
+                    table.AddCell(r1_c2);
+
+                    PdfPCell r1_c3 = new PdfPCell();
+                    r1_c3.Border = Rectangle.NO_BORDER;
+                    string imageURL = Server.MapPath("~/images_hcon") + "//TN Logo eCard.png";
+                    iTextSharp.text.Image jpg = iTextSharp.text.Image.GetInstance(imageURL);
+                    jpg.ScaleToFit(80f, 80f);
+                    jpg.SpacingBefore = 10f;
+                    jpg.SpacingAfter = 1f;
+                    jpg.Alignment = Element.ALIGN_LEFT;
+                    r1_c3.AddElement(jpg);
+                    table.AddCell(r1_c3);
+
+                    PdfPCell r1_c4 = new PdfPCell();
+                    r1_c4.Border = Rectangle.NO_BORDER;
+                    Paragraph row1_c4_p = new Paragraph("jiyik¢  brayf«", AvvaiyarFont_8_Normal);
+                    r1_c4.AddElement(row1_c4_p);
+
+                    row1_c4_p = new Paragraph("òåj #h®{ nfh£il", AvvaiyarFont_8_Normal);
+                    r1_c4.AddElement(row1_c4_p);
+
+                    row1_c4_p = new Paragraph("br‹id – 600 009.", AvvaiyarFont_8_Normal);
+                    r1_c4.AddElement(row1_c4_p);
+
+                    table.AddCell(r1_c4);
+
+                    //-----------------
+                    //Row 2
+                    PdfPCell r2_c1 = new PdfPCell();
+                    r2_c1.Border = Rectangle.NO_BORDER; 
+                    imageURL = Server.MapPath("~/images") + "//beneficary_letter_cm.jpg";
+                    jpg = iTextSharp.text.Image.GetInstance(imageURL);
+                    jpg.ScaleToFit(80f, 80f);
+                    jpg.SpacingBefore = 10f;
+                    jpg.SpacingAfter = 1f;
+                    jpg.Alignment = Element.ALIGN_LEFT;
+                    r2_c1.AddElement(jpg);
+
+                    Paragraph row2_c1_p = new Paragraph("“ Ï¤Â£l¤Âš  1027 nehŒfS¡F Á»¢ir më¡f¥gL»wJ.   ÏÂš 154 Áw¥ò Á»¢ir KiwfS«  (2 Ïy£r« fh¥Õ£L bjhif) 8 Áw¥ò ca® Á»¢ir KiwfS«,  38 KGikahd gçnrhjid KiwfS«  154 bjhl® Á»¢ir KiwfS«  ml§F«.“", AvvaiyarFont_8_Normal);
+                    r2_c1.AddElement(row2_c1_p);
+                    table.AddCell(r2_c1);
+
+                    PdfPCell r2_c2 = new PdfPCell();
+                    r2_c2.Border = Rectangle.NO_BORDER;
+                    r2_c2.Colspan = 3;
+
+                    Paragraph row2_c2_p = new Paragraph();                    
+                    row2_c2_p.Add(new Chunk("m‹gh®ªj ", AvvaiyarFont_8_Normal));
+                    row2_c2_p.Add(memb_Name);
+                    row2_c2_p.Add(new Chunk(" mt®fS¡F,", AvvaiyarFont_8_Normal));
+                    r2_c2.AddElement(row2_c2_p);
+
+                    row2_c2_p = new Paragraph("kh©òäF  ÏjabjŒt« òu£Á¤jiyé m«kh mt®fshš jäœeh£oš cŸs ViH vëa k¡fS¡F eÅd kU¤Jt trÂfis muR k‰W« jåah® ãWtd§fŸ _ykhf tH§f¥gl nt©L« v‹gj‰fhfÎ« midtU¡F« Rfhjhu trÂ »il¡f nt©L« v‹gj‰fhfÎ«  bjhl§f¥g£l K¡»akhd Â£l§fëš Kjyik¢rç‹ éçthd kU¤Jt¡ fh¥Õ£L Â£l« x‹whF«.", AvvaiyarFont_8_Normal);
+                    row2_c2_p.Alignment = Element.ALIGN_JUSTIFIED;
+                    r2_c2.AddElement(row2_c2_p);
+
+                    row2_c2_p = new Paragraph("Ï¤Â£l« kh©òäF jäHf Kjyik¢ruhš 11.01.2012 m‹W  Jt§f bg‰W jäHf muÁ‹  KG ãÂ  cjéÍl‹  jäœ ehL Rfhjhu¤ Â£l¤jhš brašgL¤j¥g£L tU»wJ. Ï¤Â£l¤Â‹ Ñœ milahs m£il bgw   FL«g m£il k‰W«   cça »uhk ã®thf mYtyçläUªJ  bgw¥g£l tUkhd rh‹¿jœ.  ( FL«g  M©L tUkhd«      %.72,000/- ¡F   Fiwthf) nghJkhdJ.   nk‰F¿¥Ã£l Mtz§fSl‹  kht£l M£Áa® mYtyf¤Âš cŸs cW¥Ãd® nr®¡if ika¤Âš   ( District Kiosk )  rk®¥Ã¤J bg‰W¡bfhŸsyh«.", AvvaiyarFont_8_Normal);
+                    row2_c2_p.Alignment = Element.ALIGN_JUSTIFIED;
+                    r2_c2.AddElement(row2_c2_p);
+
+                    row2_c2_p = new Paragraph("Ï¤Â£l¤Â‹ Ñœ    m§Ñfç¡f¥g£l 1027    nehŒfS¡fhd   Á»¢ir   bgw   m§Ñfç¡f¥g£l muR k‰W« jåah® kU¤Jtkidfëš  Ïj‰fhd milahs m£ilia ga‹gL¤Â f£lzä‹¿  Á»¢ir bg‰W¡bfhŸsyh«. ", AvvaiyarFont_8_Normal);
+                    row2_c2_p.Alignment = Element.ALIGN_JUSTIFIED;
+                    r2_c2.AddElement(row2_c2_p);
+
+                    row2_c2_p = new Paragraph("Ï¤Â£l¤Âš ga‹bgw milahs m£ilÍl‹  kU¤JtiiæYŸs fh¥Õ£L ãWtd xU§»iz¥ghsiu mDf nt©L«. fh¥Õ£L ãWtd xU§»iz¥ghs®   gadhë ÏyFthf Á»¢ir bgWtj‰F njitahd têKiwfis nk‰bfhŸth®.", AvvaiyarFont_8_Normal);
+                    row2_c2_p.Alignment = Element.ALIGN_JUSTIFIED;
+                    r2_c2.AddElement(row2_c2_p);
+
+                    row2_c2_p = new Paragraph("mtru fhy¤Âš gadhëæl«  Ï¤Â£l milahs m£il Ïšiy  v‹w nghJ«  ä‹dQ Kiwæš milahs m£ilæid Kjyik¢rç‹ éçthd kU¤Jt¡ fh¥Õ£L Â£l www.cmchistn.com  v‹w  Ïizajs« _ykhf gÂéw¡f« brŒJ m¢ro¤J¡ bfhŸtj‰fhd têKiwfŸ brŒa¥g£LŸsd. ", AvvaiyarFont_8_Normal);
+                    row2_c2_p.Alignment = Element.ALIGN_JUSTIFIED;
+                    r2_c2.AddElement(row2_c2_p);
+
+                    row2_c2_p = new Paragraph("m§Ñfç¡f¥g£l  Á»¢ir KiwfŸ k‰W«  m§Ñfç¡f¥g£l  kU¤Jtkidfë‹ étu§fis  www.cmchistn.com  v‹w Ïiza js¤Âš  bjçªJ bfhŸsyh«.   nkY« étu§fŸ /   cjé / òfh® -¡F 24 kâ neuK« brašgL«  f£lzäšyh bjhiyngÁ v©.1800 425 3993 – I bjhl®ò bfhŸsÎ«.", AvvaiyarFont_8_Normal);
+                    row2_c2_p.Alignment = Element.ALIGN_JUSTIFIED;
+                    r2_c2.AddElement(row2_c2_p);
+
+                    row2_c2_p = new Paragraph("Ïªj kf¤jhd Â£l¤Âš Ú§fŸ  k‰W« c§fŸ FL«g  cW¥Ãd®fŸ midtU« gadhëfshf cŸÇ®fŸ v‹gij  bgUk»œ¢ÁÍl‹ bjçé¤J¡ bfhŸ»nw‹. ", AvvaiyarFont_8_Normal);
+                    row2_c2_p.Alignment = Element.ALIGN_JUSTIFIED;
+                    r2_c2.AddElement(row2_c2_p);
+
+                    row2_c2_p = new Paragraph("Ú§fS« k‰W« c§fŸ FL«g  cW¥Ãd®fŸ midtU«  Ï¤Â£l¤Â‹ _y« njit¥gL« nghJ ga‹bg‰W eyKl‹ thH thœ¤J»nw‹.", AvvaiyarFont_8_Normal);
+                    row2_c2_p.Alignment = Element.ALIGN_JUSTIFIED;
+                    r2_c2.AddElement(row2_c2_p);
+
+                    table.AddCell(r2_c2);
+
+                    document.Add(table);
+
+
+                    //card 
+                    PdfPTable tblphoto = new PdfPTable(1);
+                    tblphoto.DefaultCell.Border = Rectangle.NO_BORDER;
+                    tblphoto.WidthPercentage = 100;
+
+                    PdfPCell tblphoto_c1 = new PdfPCell();
+                    tblphoto_c1.Border = Rectangle.NO_BORDER;
+                    tblphoto_c1.HorizontalAlignment = Element.ALIGN_CENTER;
+                    
+                    PdfPTable tablephoto = new PdfPTable(2);
+                    tablephoto.DefaultCell.Border = Rectangle.NO_BORDER;
+                    tablephoto.WidthPercentage = 100;
+
+                    //Row 1
+                    PdfPCell c1 = new PdfPCell();
+                    c1.Border = Rectangle.NO_BORDER;                    
+                    c1.HorizontalAlignment = Element.ALIGN_CENTER;
+                    
+                    //card page 1
+                    PdfPTable tblcard1 = new PdfPTable(1);                    
+                    PdfPCell card1_c1 = new PdfPCell();
+                    card1_c1.Border = Rectangle.BOTTOM_BORDER;
+                    card1_c1.BorderColor = Color.WHITE;
+                    card1_c1.BackgroundColor = new Color(215, 98, 67);
+
+                    card1_c1.HorizontalAlignment = Element.ALIGN_CENTER;
+                    imageURL = Server.MapPath("~/images_hcon") + "//TN Logo eCard.png";
+                    jpg = iTextSharp.text.Image.GetInstance(imageURL);
+                    jpg.ScaleToFit(30f, 30f);
+                    jpg.SpacingBefore = 10f;
+                    jpg.SpacingAfter = 1f;
+                    jpg.Alignment = Element.ALIGN_CENTER;
+                    card1_c1.AddElement(jpg);
+
+                    iTextSharp.text.Font AvvaiyarFont_8_White = new iTextSharp.text.Font(basefont, 8, iTextSharp.text.Font.NORMAL, iTextSharp.text.Color.WHITE);
+                    Paragraph p = new Paragraph("jäœehL", AvvaiyarFont_8_White);
+                    p.Alignment = Element.ALIGN_CENTER;
+                    
+                    card1_c1.AddElement(p);
+                    tblcard1.AddCell(card1_c1);
+
+                    card1_c1 = new PdfPCell();
+                    card1_c1.Border = Rectangle.BOTTOM_BORDER;
+                    card1_c1.BorderColor = Color.WHITE;
+                    card1_c1.BackgroundColor = new Color(215, 98, 67);
+
+                    p = new Paragraph("Kjyik¢rç‹ éçthd ", AvvaiyarFont_8_Normal);
+                    p.Alignment = Element.ALIGN_CENTER;
+                    card1_c1.AddElement(p);
+                    p = new Paragraph("kU¤Jt¡ fh¥Õ£L Â£l«", AvvaiyarFont_8_Normal);
+                    p.Alignment = Element.ALIGN_CENTER;
+                    card1_c1.AddElement(p);
+                    tblcard1.AddCell(card1_c1);
+
+                    card1_c1 = new PdfPCell();
+                    card1_c1.Border = Rectangle.NO_BORDER;
+                    card1_c1.BackgroundColor = new Color(215, 98, 67);
+
+                    Font fontColour_Black = FontFactory.GetFont(FontFactory.TIMES, 7f, Font.BOLD, Color.BLACK);
+                    p = new Paragraph(memb_policyNo, fontColour_Black);
+                    
+                    card1_c1.AddElement(p);
+                    p = new Paragraph(memb_Name, fontColour_Black);
+                    card1_c1.AddElement(p);
+                    p = new Paragraph(memb_address, fontColour_Black);
+                    card1_c1.AddElement(p);
+                    p = new Paragraph(memb_district, fontColour_Black);
+                    card1_c1.AddElement(p);
+                    tblcard1.AddCell(card1_c1);
+
+                    //////////
+                    c1.AddElement(tblcard1);
+                    tablephoto.AddCell(c1);
+
+                    PdfPCell c2 = new PdfPCell();
+                    c2.Border = Rectangle.NO_BORDER;
+                    c2.HorizontalAlignment = Element.ALIGN_CENTER;
+
+                    //card page 2
+                    PdfPTable tblcard2 = new PdfPTable(1);                    
+                    card1_c1 = new PdfPCell();
+                    card1_c1.Border = Rectangle.BOTTOM_BORDER;
+                    card1_c1.BorderColor = Color.WHITE;
+                    card1_c1.BackgroundColor = new Color(215, 98, 67);
+                    p = new Paragraph("milahs m£il", AvvaiyarFont_8_White);
+                    p.Alignment = Element.ALIGN_CENTER;
+                    card1_c1.AddElement(p);                    
+                    tblcard2.AddCell(card1_c1);
+
+                    card1_c1 = new PdfPCell();
+                    card1_c1.Border = Rectangle.BOTTOM_BORDER;
+                    card1_c1.BorderColor = Color.WHITE;
+                    card1_c1.BackgroundColor = new Color(215, 98, 67);
+
+                    p = new Paragraph("Kjyik¢rç‹ éçthd ", AvvaiyarFont_8_White);
+                    p.Alignment = Element.ALIGN_LEFT;
+                    card1_c1.AddElement(p);
+                    p = new Paragraph("kU¤Jt¡ fh¥Õ£L Â£l«", AvvaiyarFont_8_White);
+                    p.Alignment = Element.ALIGN_LEFT;
+                    card1_c1.AddElement(p);
+                    p = new Paragraph("kU¤Jt¡ fh¥Õ£L Â£l«", AvvaiyarFont_8_White);
+                    p.Alignment = Element.ALIGN_LEFT;
+                    card1_c1.AddElement(p);
+                    p = new Paragraph("kU¤Jt¡ fh¥Õ£L Â£l«", AvvaiyarFont_8_White);
+                    p.Alignment = Element.ALIGN_CENTER;
+                    card1_c1.AddElement(p);
+                    tblcard2.AddCell(card1_c1);
+
+                    card1_c1 = new PdfPCell();
+                    card1_c1.Border = Rectangle.BOTTOM_BORDER;
+                    card1_c1.BackgroundColor = new Color(215, 98, 67);
+                    p = new Paragraph("1800 425 3993", AvvaiyarFont_8_White);
+                    p.Alignment = Element.ALIGN_CENTER;
+                    card1_c1.AddElement(p);
+
+
+                    card1_c1 = new PdfPCell();
+                    card1_c1.Border = Rectangle.BOTTOM_BORDER;
+                    card1_c1.BackgroundColor = new Color(215, 98, 67);
+                    p = new Paragraph("– I bjhl®ò bfhŸsÎ«.", AvvaiyarFont_8_White);
+                    p.Alignment = Element.ALIGN_RIGHT;
+                    card1_c1.AddElement(p);
+
+                    p = new Paragraph("– I bjhl®ò bfhŸsÎ«.", AvvaiyarFont_8_White);
+                    p.Alignment = Element.ALIGN_CENTER;
+                    card1_c1.AddElement(p);
+
+                    p = new Paragraph("– I bjhl®ò bfhŸsÎ«.", AvvaiyarFont_8_White);
+                    p.Alignment = Element.ALIGN_CENTER;
+                    card1_c1.AddElement(p);
+
+                    p = new Paragraph("– I bjhl®ò bfhŸsÎ«.", AvvaiyarFont_8_White);
+                    p.Alignment = Element.ALIGN_CENTER;
+                    card1_c1.AddElement(p);
+
+                    p = new Paragraph("– I bjhl®ò bfhŸsÎ«.", AvvaiyarFont_8_White);
+                    p.Alignment = Element.ALIGN_CENTER;
+                    card1_c1.AddElement(p);
+
+                    tblcard2.AddCell(card1_c1);
+                    //////////
+
+                    c2.AddElement(tblcard2);
+                    tablephoto.AddCell(c2);
+
+                    tblphoto_c1.AddElement(tablephoto);
+
+                    tblphoto.AddCell(tblphoto_c1);
+                    document.Add(tblphoto);
+                    ////////////////
+
+                    //Second Page
+                    document.NewPage();
+                    PdfPTable p2_table1= new PdfPTable(1);
+                    p2_table1.DefaultCell.Border = Rectangle.NO_BORDER;
+                    p2_table1.WidthPercentage = 100;
+
+                    //Row 1
+                    c1 = new PdfPCell();
+                    c1.Border = Rectangle.NO_BORDER;
+                    //p2_r1_c1.Colspan = 2;
+                    c1.HorizontalAlignment = Element.ALIGN_CENTER;
+
+                    imageURL = Server.MapPath("~/images_hcon") + "//TN Logo eCard.png";
+                    jpg = iTextSharp.text.Image.GetInstance(imageURL);
+                    jpg.ScaleToFit(80f, 80f);
+                    jpg.SpacingBefore = 10f;
+                    jpg.SpacingAfter = 1f;
+                    jpg.Alignment = Element.ALIGN_CENTER;
+                    c1.AddElement(jpg);
+
+                    p = new Paragraph("Kjyik¢rç‹ éçthd kU¤Jt¡ fh¥Õ£L Â£l«", AvvaiyarFont_8_Normal);
+                    p.Alignment = Element.ALIGN_CENTER;
+                    c1.AddElement(p);
+
+                    p = new Paragraph("k¡fŸ ešthœÎ k‰W« FL«g ey¤Jiw.  jäœehL", AvvaiyarFont_8_Normal);
+                    p.Alignment = Element.ALIGN_CENTER;
+                    c1.AddElement(p);
+
+                    p = new Paragraph("fh¥Õ£L Â£l milahs m£il", AvvaiyarFont_8_Normal);
+                    p.Alignment = Element.ALIGN_CENTER;
+                    c1.AddElement(p);
+
+                    p2_table1.AddCell(c1);
+                    document.Add(p2_table1);
+
+                    PdfPTable table2 = new PdfPTable(2);
+                    table2.DefaultCell.Border = Rectangle.NO_BORDER;
+                    table2.WidthPercentage = 100;
+                    //Row 2 - column 1
+                    c1 = new PdfPCell();
+                    c1.Border = Rectangle.NO_BORDER;
+
+                    p = new Paragraph(memb_Name);
+                    c1.AddElement(p);
+
+                    p = new Paragraph(memb_address);
+                    c1.AddElement(p);
+
+                    p = new Paragraph(memb_district);
+                    c1.AddElement(p);
+
+                    p = new Paragraph("c§fŸ Kjyik¢rç‹ éçthd kU¤Jt¡ fh¥Õ£L Â£l milahs m£il v©.", AvvaiyarFont_8_Normal);
+                    c1.AddElement(p);
+
+                    p = new Paragraph(memb_policyNo);
+                    c1.AddElement(p);
+
+                    p = new Paragraph("kU¤Jt   Á»¢ir¡F ga‹gL¤j¥gL« fh¥Õ£L milahs m£il", AvvaiyarFont_8_Normal);
+                    c1.AddElement(p);
+
+                    p = new Paragraph("Kjyik¢rç‹ éçthd kU¤Jt¡ fh¥Õ£L Â£l« Ñœ milahs m£il bgw   FL«g m£il k‰W«   cça »uhk ã®thf mYtyçläUªJ  bgw¥g£l tUkhd rh‹¿jœ.  ( FL«g  M©L tUkhd«      %.72,000/- ¡F   Fiwthf) nghJkhdJ.  nk‰F¿¥Ã£l Mtz§fis  kht£l M£Áa® mYtyf¤Âš cŸs cW¥Ãd® nr®¡if ika¤Âš   (District Kiosk)  rk®¥Ã¤J bg‰W¡bfhŸsyh«.", AvvaiyarFont_8_Normal);
+                    c1.AddElement(p);
+
+                    table2.AddCell(c1);
+
+
+                    //Row 2 - column 2
+                    c2 = new PdfPCell();
+                    c2.Border = Rectangle.NO_BORDER;
+
+                    p = new Paragraph("jftš", AvvaiyarFont_8_Normal);
+                    c2.AddElement(p);
+
+                    p = new Paragraph("	1027 m§Ñfç¡f¥g£l Á»¢ir KiwfŸ", AvvaiyarFont_8_Normal);
+                    c2.AddElement(p);
+
+                    p = new Paragraph("	241  m§Ñfç¡f¥g£l muR kU¤Jtkid", AvvaiyarFont_8_Normal);
+                    c2.AddElement(p);
+
+                    p = new Paragraph("	715 m§Ñfç¡f¥g£l jåah® kU¤Jtkid", AvvaiyarFont_8_Normal);
+                    c2.AddElement(p);
+
+                    p = new Paragraph("	8 ca® Áw¥ò Á»¢ir KiwfŸ.", AvvaiyarFont_8_Normal);
+                    c2.AddElement(p);
+
+                    p = new Paragraph("	ä‹dQ Kiwæš milahs m£ilæid www.cmchistn.com  v‹w  Ïizajs« _ykhf gÂéw¡f« brŒJ bfhŸS« trÂ. ", AvvaiyarFont_8_Normal);
+                    c2.AddElement(p);
+
+                    p = new Paragraph("K¡»a Fiwthd kU¤Jt jftš Mtz§fis  (Minimal Electrocnic  Health   Record) tiyjs¤Âš gadhëfŸ gh®itæl têtiffŸ brŒa¥g£LŸsJ.", AvvaiyarFont_8_Normal);
+                    c2.AddElement(p);
+
+                    p = new Paragraph("	24 kâ neuK« brašgL«  f£lzäšyh bjhiyngÁ v©.1800 425 3993.", AvvaiyarFont_8_Normal);
+                    c2.AddElement(p);
+
+                    p = new Paragraph("	Ïizajs«  Kftç    :   www.cmchistn.com", AvvaiyarFont_8_Normal);
+                    c2.AddElement(p);
+
+                    table2.AddCell(c2);
+
+                    document.Add(table2);
+
+
+                    //Third Page
+                    document.NewPage();
+                    PdfPTable table3 = new PdfPTable(2);
+                    table3.DefaultCell.Border = Rectangle.NO_BORDER;
+                    table3.WidthPercentage = 100;
+
+                    //Row 1 - column 1
+                    c1 = new PdfPCell();
+                    c1.Border = Rectangle.NO_BORDER;
+
+                    p = new Paragraph(memb_Name);
+                    c1.AddElement(p);
+
+                    p = new Paragraph(memb_address);
+                    c1.AddElement(p);
+
+                    p = new Paragraph(memb_district);
+                    c1.AddElement(p);
+
+                    p = new Paragraph("QR code");
+                    c1.AddElement(p);
+
+                    table3.AddCell(c1);
+
+                    //Row 1 - column 2
+                    c2 = new PdfPCell();
+                    c2.Border = Rectangle.NO_BORDER;
+
+                    p = new Paragraph("Kjyik¢rç‹ éçthd kU¤Jt¡ fh¥Õ£L Â£l¤Â‹ Ñœ  gÂÎ brŒa¥g£l FL«g¤Â‹ étu§fŸ.", AvvaiyarFont_8_Normal);
+                    c2.AddElement(p);
+
+                    p = new Paragraph("Member List");
+                    c2.AddElement(p);
+                    
+                    table3.AddCell(c2);
+                    document.Add(table3);
+                    /////////////////////////
+                    
+                    PdfPTable p3_table1 = new PdfPTable(3);
+                    p3_table1.DefaultCell.Border = Rectangle.NO_BORDER;
+                    p3_table1.WidthPercentage = 100;
+
+                    //Row 1 - column 1
+                    c1 = new PdfPCell();
+                    c1.Border = Rectangle.NO_BORDER;
+                    c1.HorizontalAlignment = Element.ALIGN_CENTER;
+                    imageURL = Server.MapPath("~/images") + "//beneficary_letter_JJ.jpg";
+                    jpg = iTextSharp.text.Image.GetInstance(imageURL);
+                    jpg.ScaleToFit(80f, 80f);
+                    jpg.SpacingBefore = 10f;
+                    jpg.SpacingAfter = 1f;
+                    jpg.Alignment = Element.ALIGN_RIGHT;
+                    c1.AddElement(jpg);
+                    p3_table1.AddCell(c1);
+
+                    //Row 1 - column 2
+                    c2 = new PdfPCell();
+                    c2.Border = Rectangle.NO_BORDER;
+                    c2.HorizontalAlignment = Element.ALIGN_CENTER;
+                    p = new Paragraph("Kjyik¢rç‹ éçthd kU¤Jt¡ fh¥Õ£L Â£l«", AvvaiyarFont_8_Normal);
+                    p.Alignment = Element.ALIGN_CENTER;
+                    c2.AddElement(p);
+                    p = new Paragraph("k¡fŸ ešthœÎ k‰W« FL«g ey¤Jiw.  jäœehL ", AvvaiyarFont_8_Normal);
+                    p.Alignment = Element.ALIGN_CENTER;
+                    c2.AddElement(p);
+                    p3_table1.AddCell(c2);
+
+                    //Row 1 - column 3
+                    PdfPCell c3 = new PdfPCell();
+                    c3.Border = Rectangle.NO_BORDER;
+                    c3.HorizontalAlignment = Element.ALIGN_CENTER;
+                    imageURL = Server.MapPath("~/images") + "//beneficary_letter_cm.jpg";
+                    jpg = iTextSharp.text.Image.GetInstance(imageURL);
+                    jpg.ScaleToFit(80f, 80f);
+                    jpg.SpacingBefore = 10f;
+                    jpg.SpacingAfter = 1f;
+                    jpg.Alignment = Element.ALIGN_LEFT;
+                    c3.AddElement(jpg);
+                    p3_table1.AddCell(c3);
+
+                    document.Add(p3_table1);
+
+                    ////////////////////
+
+                    PdfPTable table4 = new PdfPTable(2);
+                    table4.DefaultCell.Border = Rectangle.NO_BORDER;
+                    table4.WidthPercentage = 100;
+                    //Row 3 - column 1
+                    c1 = new PdfPCell();
+                    c1.Border = Rectangle.NO_BORDER;
+                    imageURL = Server.MapPath("~/images") + "//beneficary_letter_img1.jpg";
+                    jpg = iTextSharp.text.Image.GetInstance(imageURL);
+                    jpg.ScaleToFit(200f, 200f);
+                    jpg.SpacingBefore = 10f;
+                    jpg.SpacingAfter = 1f;
+                    jpg.Alignment = Element.ALIGN_LEFT;
+                    c1.AddElement(jpg);
+                    table4.AddCell(c1);
+
+                    //Row 3 - column 2
+                    c2 = new PdfPCell();
+                    c2.Border = Rectangle.NO_BORDER;
+
+                    imageURL = Server.MapPath("~/images") + "//beneficary_letter_img2.jpg";
+                    jpg = iTextSharp.text.Image.GetInstance(imageURL);
+                    jpg.ScaleToFit(200f, 200f);
+                    jpg.SpacingBefore = 10f;
+                    jpg.SpacingAfter = 1f;
+                    jpg.Alignment = Element.ALIGN_LEFT;
+                    c2.AddElement(jpg);
+                    table4.AddCell(c2);
+
+                    document.Add(table4);
+
+                    ////////
+
+                    PdfPTable table5 = new PdfPTable(1);
+                    table5.DefaultCell.Border = Rectangle.NO_BORDER;
+                    table5.WidthPercentage = 100;
+                    c1 = new PdfPCell();
+                    c1.Border = Rectangle.NO_BORDER;
+                    c1.HorizontalAlignment = Element.ALIGN_CENTER;
+                    
+                    p = new Paragraph("Ï¤Â£l« g‰¿a étu§fis  www.cmchistn,com", AvvaiyarFont_8_Normal);
+                    p.Alignment = Element.ALIGN_CENTER;
+                    c1.AddElement(p);
+
+                    p = new Paragraph("v‹w Ïiza js¤Âš  bjçªJ bfhŸsyh«.", AvvaiyarFont_8_Normal);
+                    p.Alignment = Element.ALIGN_CENTER;
+                    c1.AddElement(p);
+
+                    p = new Paragraph("nkY« étu§fŸ /   cjé / òfh® -¡F f£lzäšyh bjhiyngÁ ", AvvaiyarFont_8_Normal);
+                    p.Alignment = Element.ALIGN_CENTER;
+                    c1.AddElement(p);
+                    p = new Paragraph("v©.1800 425 3993 – I bjhl®ò bfhŸsÎ«.", AvvaiyarFont_8_Normal);
+                    p.Alignment = Element.ALIGN_CENTER;
+                    c1.AddElement(p);
+
+                    table5.AddCell(c1);
+
+                    document.Add(table5);
+                }
+                document.Close();
+                byte[] bytes = memoryStream.ToArray();
+                memoryStream.Close();
+                Response.Clear();
+                Response.ContentType = "application/pdf";
+
+                string pdfName = "UserData";
+                Response.AddHeader("Content-Disposition", "attachment; filename=" + pdfName + ".pdf");
+                Response.ContentType = "application/pdf";
+                Response.Buffer = true;
+                Response.Cache.SetCacheability(System.Web.HttpCacheability.NoCache);
+                Response.BinaryWrite(bytes);
+                Response.End();
+                Response.Close();
+            }
+
+            ViewState["TotalRecords"] = dt.Rows.Count;
+            
+        }
+        catch (HttpException ex)
+        {
+            Lblmsg.Text = "There seems to be problem in Network Connectivity. Please try again.";
+        }
+        catch (Exception ex)
+        {
+            Lblmsg.Text = "There seems to be an Exception. Please inform the IT Team." + ex.Message;
+        }
+        finally
+        {
+            objClaimsBAL = null;
+        }
+    }
+}

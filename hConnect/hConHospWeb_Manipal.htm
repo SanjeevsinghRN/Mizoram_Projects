@@ -1,0 +1,144 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" >
+<head>
+    <title>hConnect: Online Appointment Scheduling</title>
+     <link rel="stylesheet" href="../StylehconHospWeb.css" type="text/css" />
+   <script type="text/javascript">
+
+/***********************************************
+* IFrame SSI script II- © Dynamic Drive DHTML code library (http://www.dynamicdrive.com)
+* Visit DynamicDrive.com for hundreds of original DHTML scripts
+* This notice must stay intact for legal use
+***********************************************/
+
+var iframeids=["hConSchedule"]
+
+
+//Should script hide iframe from browsers that don't support this script (non IE5+/NS6+ browsers. Recommended):
+//var iframehide="yes"
+var iframehide="no"
+
+//var getFFVersion=navigator.userAgent.substring(navigator.userAgent.indexOf("Firefox")).split("/")[1]
+//var FFextraHeight=parseFloat(getFFVersion)>=0.1? 16 : 0 //extra height in px to add to iframe in FireFox 1.0+ browsers
+
+function resizeCaller() 
+{
+
+    var dyniframe=new Array()
+    for (i=0; i<iframeids.length; i++)
+    {
+        if (document.getElementById)
+        resizeIframe(iframeids[i])
+        //reveal iframe for lower end browsers? (see var above):
+        if ((document.all || document.getElementById) && iframehide=="no")
+        {
+        var tempobj=document.all? document.all[iframeids[i]] : document.getElementById(iframeids[i])
+        tempobj.style.display="block"
+        }
+    }
+}
+
+function resizeIframe(frameid)
+{
+   
+var currentfr=document.getElementById(frameid)
+
+    if (currentfr && !window.opera)
+    {    
+        currentfr.style.display="block"   
+        
+        if (currentfr.contentDocument && currentfr.contentDocument.body.offsetHeight) //ns6 syntax
+        {
+            currentfr.height = currentfr.contentDocument.body.offsetHeight+FFextraHeight;            
+        }        
+        else if (currentfr.Document && currentfr.Document.body.scrollHeight)
+        {
+          currentfr.height = currentfr.Document.body.scrollHeight;  
+        }
+
+    }
+    else
+    {
+   document.getElementById(frameid)
+
+    }
+  
+}
+
+function readjustIframe(loadevt) 
+{
+    var crossevt=(window.event)? event : loadevt
+    var iframeroot=(crossevt.currentTarget)? crossevt.currentTarget : crossevt.srcElement
+    if (iframeroot)
+    resizeIframe(iframeroot.id);
+}
+
+function loadintoIframe(iframeid, url)
+{
+    if (document.getElementById)
+    document.getElementById(iframeid).src=url
+    
+}
+
+if (window.addEventListener)
+{
+    window.addEventListener("load", resizeCaller, false)    
+}
+     
+    
+else if (window.attachEvent)
+{
+    window.attachEvent("onload", resizeCaller) 
+   
+    }
+    
+else
+{
+    window.onload=resizeCaller   
+    }
+
+
+
+
+
+</script>  
+</head>
+
+<body>
+<center>
+<table style="width:850px; text-align:left" cellpadding="0"  cellspacing="0">
+<tr>
+<td style="border-bottom:1.5px  solid #7e9fff;">
+<img alt="Remedinet" src=" ../images_hcon/manipal_hos_logo.gif"/>
+</td>
+<td style="border-bottom:1.5px  solid #7e9fff;width:810px" valign="bottom">
+<table style="width:100%">
+<tr>
+
+<td class="headerContent" >
+
+Welcome to the Online Appointment Scheduling for Consultation, Health Check and Diagnostics.
+
+</td>
+
+</tr>
+<tr align="right" class="contentBack">
+<td >
+<a href="hConnectLoginHosp.aspx" target="_top">Login</a>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+
+<tr>
+<td colspan="2" style="width:100%" >
+<iframe id="hConSchedule"  name="myframe"  src="hconAppointmentScheduleGroup.aspx?groupname=Manipal Hospitals"  frameborder="0"  marginheight="0px"   marginwidth="0px"  height="1000px"   style="overflow:visible;width:100%; margin-top:5px"  >
+It seems that Your browser does not support Frames. Please <a href="hConnectLogin.aspx" target="_top"> Click here... </a>
+</iframe>
+</td>
+</tr>
+</table>
+</center>
+</body>
+</html>

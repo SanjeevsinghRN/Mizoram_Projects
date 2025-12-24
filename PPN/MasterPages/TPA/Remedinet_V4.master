@@ -1,0 +1,1024 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeFile="Remedinet_V4.master.cs" Inherits="PPN_MasterPages_TPA_Remedinet_V4" %>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!DOCTYPE html>
+
+<html>
+<head runat="server">
+    <title>Remedinet : Online Payer-Provider Healthcare Data Exchange Platform</title>
+    <link rel="stylesheet" id="Link_css" runat="server" />
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+    <%--<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">--%>
+
+    <%--<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootswatch/4.5.2/materia/bootstrap.min.css">--%>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/MaterialDesign-Webfont/5.8.55/css/materialdesignicons.min.css">
+    <link rel="stylesheet" href="../../../NewUI_V4/css/sidebar.css">
+    <script src="../NewUI_V4/js/jquery-3.5.1.slim.min.js"></script>
+    <script src="../NewUI_V4/js/popper.min.js"></script>
+    <script src="../NewUI_V4/js/sidebar.js"></script>
+      <link rel="icon" href="../../../NewUI_V4/img/favicon_io/favicon.ico" type="image/x-icon" />
+    <link rel="shortcut icon" href="../../../NewUI_V4/img/favicon_io/favicon.ico" type="image/x-icon" />
+    <link rel="apple-touch-icon" href="../../../NewUI_V4/img/favicon_io/apple-touch-icon.png" sizes="180x180" />
+    <link rel="icon" href="../../../NewUI_V4/img/favicon_io/favicon-32x32.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="../../../NewUI_V4/img/favicon_io/favicon-16x16.png" sizes="16x16" type="image/png" />
+    <script type="text/javascript" src="https://remediware.com/APP/BoatScript.js?v=1Get=script"></script>
+    <link href="../../../CSS_Class_V2/NewUI/quick.css?v1.0.2" rel="stylesheet" />
+    
+  <%--  <link href="../../../NewUI_V4/css/Login.css" rel="stylesheet" />--%>
+
+
+    <style type="text/stylesheet">
+     
+
+        table {
+            font-size: 11px;
+        }
+
+        .notif-container {
+            background-color: rgba(204, 204, 204,0.6);
+            /* box-shadow: 0px 0px 5px 2px grey; */
+            width: 350px;
+            border: 1px solid green;
+            background-color: white;
+            z-index: 10000;
+            padding: 5px;
+            border-radius: 12px;
+            margin-bottom: 5px;
+        }
+
+        .notification-wrapper {
+            overflow: auto;
+            bottom: 10px;
+            right: 10px;
+            max-height: 200px;
+            width: 100%;
+            padding: 5px;
+            background-color: #eceff1;
+        }
+
+        .close {
+            cursor: pointer;
+            color: white;
+            font-size: 15px;
+            /* background-color: #ED1C24; */
+            height: 21px;
+            padding-right: 5px;
+            font-weight: bold;
+            font-family: fantasy;
+            font-size: 13px;
+            text-align: center;
+            display: block;
+        }
+
+        .FT14 {
+            font-size: 14px;
+        }
+
+        /* .header {
+            float: left;
+            text-indent: 10px;
+            line-height: 21px;
+            height: 28px;
+            background-color: #404040;
+            color: white;
+            width: 99%;
+            border-radius: 5px 5px 0 0;
+            padding: 5px 0;
+            border-bottom: 1px solid #339d1a;
+        }*/
+    </style>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow-x: hidden;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0px;
+            width: 100%;
+            /*background-color: lightgray;*/
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 10000;
+        }
+
+            .header .entity-name {
+                text-align: left;
+                padding-top: 5px;
+                padding-left: 5px;
+                flex: 1;
+            }
+
+            .header .logo-container {
+                flex: 1;
+                text-align: center;
+            }
+
+            .header .user-details {
+                text-align: right;
+                flex: 1;
+            }
+
+        #userdetails {
+            width: 100%;
+            text-align: right;
+            padding-top: 2px;
+            padding-right: 12px;
+            height: 9px;
+        }
+
+        .img-fluid {
+            max-width: 100%;
+            height: auto;
+        }
+    </style>
+    <script type="text/javascript">
+        function f(v) {
+            $("[id$='hdnRUrl'").val(v);
+            $("[id$='btnredirect'").click();
+        }
+      
+
+    </script>
+
+    <script type="text/javascript">
+        if (document.layers) {
+            //Capture the MouseDown event.
+            document.captureEvents(Event.MOUSEDOWN);
+
+            //Disable the OnMouseDown event handler.
+            document.onmousedown = function () {
+                return false;
+            };
+        }
+        else {
+            //Disable the OnMouseUp event handler.
+            document.onmouseup = function (e) {
+                if (e != null && e.type == "mouseup") {
+                    //Check the Mouse Button which is clicked.
+                    if (e.which == 2 || e.which == 3) {
+                        //If the Button is middle or right then disable.
+                        return false;
+                    }
+                }
+            };
+        }
+
+        //Disable the Context Menu event.
+        document.oncontextmenu = function () {
+            return false;
+        };
+
+        function initbot() {
+            //Attach send to input box Enter key.
+            const inputBox = document.querySelector("#bot-input-box");
+            inputBox.addEventListener("keyup", (event) => {
+                if (event.key === "Enter") {
+                    botScript.sendMessage();
+                }
+            });
+
+            //const parentFrame = window.frameElement;
+            //parentFrame.classList.add("bot-ready");
+
+            const closeButton = document.querySelector(".bot-title-close-button");
+            closeButton.addEventListener("click", botScript.closeBot);
+        }
+
+        function getOpenCaseCount() {
+            //alert('dd');//E:\RN_12C_APP\HealthSprint_V4.5\PPN\TPA\UI\pdv_validator_inboxV3.aspx
+            var pathname = window.location.pathname;
+
+            //alert(pathname);
+            var myString = pathname;
+            var mySplitResult;
+            var bindurl = "";
+            var result = 0;
+            if (pathname.includes("pdv_validator_inboxV3") || pathname.includes("OfflineClaimsV3") || pathname.includes("OfflinePPNDataMISV3")) {
+                mySplitResult = myString.split("/");
+                for (i = 0; i < mySplitResult.length; i++) {
+                    //document.write("<br /> Element " + i + " of the array is: " +  | mySplitResult[i]);
+                    result = result + 1;
+                    //alert(mySplitResult[i]);
+                }
+                //alert(result);
+                if (result > 3) {
+                    result = result - 3;
+                    for (i = 0; i < result; i++) {
+                        bindurl = bindurl + "../";
+                        //alert(bindurl);
+                    }
+                }
+                bindurl = bindurl + "PPN/TPA/UI/pdv_validator_inboxV3.aspx/GetOpenCaseCount"
+                //alert(bindurl);
+                $.ajax({
+                    type: "POST",
+                    url: bindurl,
+                    data: '{}',
+                    contentType: "application/json",
+                    dataType: "json",
+                    success: function (result) {
+                        if (result.d.length > 0) {
+                            $("#ctl00_spnOpenCaseCount").text(result.d);
+                            //alert(result.d);
+                        }
+                        else {
+                            //$("#ctl00_spnOpenCaseCount").text("0");
+                        }
+                    },
+                });
+            }
+        }
+
+        window.onload = function () {
+            document.onclick = function () {
+                //document.getElementById('user').style.display = 'none';
+                $("#user").css('display', 'none');
+            }
+            initbot();
+
+            var hospcode = document.getElementById('chatbothospcode').value
+            sessionStorage.setItem("chatbothospcode", hospcode);
+        };
+
+
+    </script>
+
+    <script type="text/javascript">
+        function SessionTimeout() {
+            var res = window.location.href.split("/");
+            window.location.pathname = "/" + res[3] + "/hconnect/logout.aspx";
+        }
+    </script>
+</head>
+<body>
+    <form id="FM" runat="server">
+        <div id="divBrokerStyle" runat="server" visible="false">
+            <style>
+                body {
+                    background-color: #fbfbf1;
+                }
+            </style>
+        </div>
+        <asp:HiddenField ID="hdnNotifiUrl" runat="server" ClientIDMode="Static" />
+        <asp:HiddenField ID="chatbothospcode" runat="server" ClientIDMode="Static" />
+        <asp:HiddenField ID="hdnRUrl" runat="server" />
+        <asp:Button ID="btnredirect" runat="server" OnClick="btnredirect_Click" Style="display: none;" />
+        <ajaxToolkit:ToolkitScriptManager ID="ATKSM" runat="server" ScriptMode="release" EnablePageMethods="true" CombineScripts="true">
+            <CompositeScript>
+                <Scripts>
+                    <asp:ScriptReference Path="~/js files/jquery-2.1.1.min.js" />
+                    <asp:ScriptReference Path="~/js files/NewUI/jquery-migrate-1.0.0.js" />
+                    <asp:ScriptReference Path="~/js files/jquery.numeric.js" />
+                    <asp:ScriptReference Path="~/js files/jquery.timeentry.min.js" />
+                    <asp:ScriptReference Path="~/js files/NewUI/main.js" />
+                    <asp:ScriptReference Path="~/js files/Common.js" />
+                    <asp:ScriptReference Path="~/js files/claimsv3.js" />
+                </Scripts>
+            </CompositeScript>
+        </ajaxToolkit:ToolkitScriptManager>
+        <asp:UpdatePanel ID="up_divprogress" runat="server">
+            <ContentTemplate>
+                <%--background-color: #cdccc9;--%>
+                <div id="divprogress" class="fl w100p bc_gray" style="position: absolute; z-index: 2; opacity: 0.4; filter: alpha(opacity=60); width: 100%; display: none;" runat="server">
+                    <div id="divprg_img" style="z-index: 100002; height: 100%; display: table;" class="fl w100p">
+                        <div style="display: table-cell; text-align: center; vertical-align: middle;">
+                            <img src="../Images_V2/NewUI/ajax-loader.gif" style="background-color: black;" alt="loading..." />
+                            <div>
+                                <p style="color: red; font-size: 15px; font-weight: bold;">Loading...</p>
+                            </div>
+
+
+
+                        </div>
+                    </div>
+                </div>
+            </ContentTemplate>
+        </asp:UpdatePanel>
+        <div class="container-fluid">
+
+            <header>
+                <div class="header">
+                    <div class="entity-name">
+                        <div style="text-align:center;width:250px;">
+                         <asp:Image ID="imghosplogo"  ImageUrl="../../../NewUI_V4/img/TamilNadu_Logo.svg" Height="48px" Width="70px"  runat="server" /><br />
+                        <asp:Label ID="lblEntityName" Text="ABC Test Entity Name" runat="server" Visible="false"></asp:Label>
+                        </div>
+                    </div>
+                    <div class="logo-container">
+                        <asp:Image ID="imgCompLogo" CssClass="img-fluid" ImageUrl="../../../NewUI_V4/img/logo.jpg" Height="60px" runat="server" />
+                        
+                    </div>
+
+                    <div class="user-details" id="userdetails" clientidmode="Static" runat="server">
+                        <div>
+                            <img id="userdetails1" src="../NewUI_V4/img/user.png" height="25" style="padding-right: 30px;margin-top: -20px;" />
+                            <div style="padding-right: 15px;"">
+                                <asp:Label ID="lblusername" Text="Username" runat="server"></asp:Label>
+                            </div>
+                        </div>
+                        <ul id="user" style="width: 140px; list-style: none; padding: 0;margin-top: -20px;">
+                            <li><b style="color: gray">
+                                <asp:Literal ID="ltrUName" runat="server"></asp:Literal>
+                            </b></li>
+                            <li>
+                                <hr>
+                            </li>
+                            <li>
+                                <asp:LinkButton ID="lnkSwitchUI" runat="server" Text="Old UI" OnClick="lnkSwitchUI_Click" class="singout"></asp:LinkButton>
+                            </li>
+                            <li>
+                                <hr>
+                            </li>
+                            <li id="liMode">
+                                <span>Mode</span>
+                            </li>
+                            <li>
+                                <hr>
+                            </li>
+                            <li>
+                                <a href="#" style="text-decoration: none">
+                                    <span runat="server" id="btnChngPwd" value="Change Password" onclick="ShowChangePassword();" class="singout btnChngPwd">Change Password</span>
+                                </a>
+                            </li>
+                            <li>
+                                <hr>
+                            </li>
+                            <li>
+                                <asp:LinkButton ID="lnkLogout" runat="server" Text="Sign Out" OnClick="lnkLogout_Click" class="singout"></asp:LinkButton>
+                            </li>
+                        </ul>
+                    </div>
+                     <div >
+                                    <asp:ImageButton ID="ButtonHome" runat="server" Visible="true" style="height: 45px; border-width: 0px;padding-bottom: 15px;" ImageUrl="../../../NewUI_V4/img/building.png" OnClick="ButtonHome_Click" ToolTip="Redirect To Dashboard Page" />
+                                </div>
+                </div>
+            </header>
+
+            <article>
+                <div class="clearfix"></div>
+                <div style="margin: 60px 0 0 0px;">
+                    <div style="display: none;">
+                        <asp:HiddenField ID="hdnRedirectUrl" runat="server" />
+                        <asp:HiddenField ID="hdnActiveMenunid" runat="server" />
+                        <asp:HiddenField ID="hdnMenuDisplayName" runat="server" />
+                        <asp:Button ID="btnRedirectPage" runat="server" OnClick="btnRedirectPage_Click" Style="display: none;" />
+                        <asp:HiddenField ID="hdnPollingDuration" ClientIDMode="Static" runat="server" />
+                        <asp:HiddenField ID="userID" runat="server" />
+                    </div>
+                    <asp:Label ID="lblDashboard" runat="server" Style="display: none" />
+
+                    <div id="sidebar" style="position: fixed; top: 0; left: 0; z-index: 10001;" runat="server">
+
+                        <nav class="sidebar hidden" style="width: 0;">
+                            <div class="sidebarInnerDiv">
+                                <div class="sidebar-header">
+                                    <a href="#" class="ml-4">
+                                        <asp:Image ID="imgSideBarLogo"  ImageUrl="../../../NewUI_V4/img/TamilNadu_Logo.svg" Height="48px" Width="70px"  runat="server" />
+                                       </a>
+                                    <i class="btn-sidebar-close mdi mdi-close mdi-24px"></i>
+                                </div>
+                            <div class="sidebar-content">
+                                    <ul>
+                                        <asp:Literal ID="ltrMainMenu_Sidebar" runat="server" ></asp:Literal>
+                                        
+                                    </ul>
+                                </div>
+
+                            </div>
+                        </nav>
+                        <a class="btn-sidebar-show btn btn-sm  btn-light-blur" href="#">
+                            <i class="mdi mdi-menu"></i>
+                        </a>
+                    </div>
+                    <div id="overlayBody" style="display: none;"></div>
+                    <asp:ContentPlaceHolder ID="cphFilterSideBar" runat="server">
+                    </asp:ContentPlaceHolder>
+                    <asp:ContentPlaceHolder ID="CPB" runat="server">
+                    </asp:ContentPlaceHolder>
+                </div>
+                <div class="clearfix"></div>
+            </article>
+            <footer>
+                <div>
+                    <script type="text/javascript">
+                        $(document).ready(function () {
+                            //alert("rrt");
+                            getOpenCaseCount();
+                            setInterval(getOpenCaseCount, 60000);
+                        });
+
+                        window.history.forward();
+                        $(document).ready(function () {
+
+                            $("a").each(function () {
+                                if (typeof ($(this).attr("href")) != "undefined" && $(this).attr("href").indexOf("javascript:") >= 0) {
+                                    $(this).attr("onclick", $(this).attr("href"));
+                                    $(this).attr("href", "#");
+                                }
+                            });
+
+                            //getOpenCaseCount();
+                            //setInterval(getOpenCaseCount, 60000);
+                        });
+                        Sys.Application.add_load(function () {
+                            $("#divprogress").css("height", $(window).height());
+                            $("#divprg_img").css("height", $(window).height());
+                        });
+                        function OpenUrl(url, displayName, menu_id) {
+                           
+                            if (document.getElementById('ctl00_hdnRedirectUrl') != null) {
+                                document.getElementById('ctl00_hdnRedirectUrl').value = url;
+                            }
+                            else if (document.getElementById('hdnRedirectUrl') != null) {
+                                document.getElementById('hdnRedirectUrl').value = url;
+                            }
+                            if (document.getElementById('ctl00_hdnActiveMenunid') != null) {
+                                document.getElementById('ctl00_hdnActiveMenunid').value = menu_id;
+                            }
+                            else if (document.getElementById('hdnActiveMenunid') != null) {
+                                document.getElementById('hdnActiveMenunid').value = menu_id;
+                            }
+                            if (document.getElementById('ctl00_hdnMenuDisplayName') != null) {
+                                document.getElementById('ctl00_hdnMenuDisplayName').value = displayName;
+                            }
+                            else if (document.getElementById('hdnMenuDisplayName') != null) {
+                                document.getElementById('hdnMenuDisplayName').value = displayName;
+                            }
+                            if (document.getElementById('ctl00_btnRedirectPage') != null) {
+                                document.getElementById('ctl00_btnRedirectPage').click();
+                            }
+                            else if (document.getElementById('btnRedirectPage') != null) {
+                                document.getElementById('btnRedirectPage').click();
+                            }
+                        }
+                        function openValidation() {
+                            try {
+                                $('#IF_validationMsg').attr("src", "../Common/ValidationMessages.aspx");
+                                $(".middleLayer").toggle();
+                                $(".PopUpSample").toggle();
+                                $("#poperror").show();
+                            }
+                            catch (err) {
+                                alert("Line No:\n" + err.lineNumber + "\n\n" + "Error Msg:\n" + err.message + "\n\n" + "Error Stack:\n" + err.stack);
+                            }
+                        }
+                        function OpenGrid() {
+                            $('#iValidateGrid').attr("src", "../Common/UploadValidation.aspx");
+                            $(".middleLayer").toggle();
+                            $(".PopUp_Validation").toggle();
+                        }
+                    </script>
+                    <asp:ContentPlaceHolder ID="CPF" runat="server">
+                    </asp:ContentPlaceHolder>
+                </div>
+
+                <asp:HiddenField ID="hdntargetcontrol" runat="server" />
+                <ajaxToolkit:ModalPopupExtender ID="MPE_tariffmain" runat="server"
+                    PopupControlID="Div_ErrorPopUp" TargetControlID="hdntargetcontrol"
+                    BackgroundCssClass="modalBackground" BehaviorID="poperror" PopupDragHandleControlID="MPE_MSG">
+                </ajaxToolkit:ModalPopupExtender>
+                <div id="Div_ErrorPopUp" style="display: none;" class="PopUpSample" runat="server" clientidmode="Static">
+                    <div style="float: right; cursor: pointer; position: relative; top: 0px; right: 0px; display: block;"
+                        onclick="$('#Div_ErrorPopUp').hide();">
+                        <img src="../Images_V2/Cancel.jpg" alt="close" />
+                    </div>
+                    <iframe id="IF_validationMsg" width="400"
+                        height="240" frameborder="0" style="margin: 0px; margin-top: 5px;"></iframe>
+                </div>
+                <div id="Div_ErrorPopUp_val" style="display: none;" class="PopUp_Validation">
+                    <div style="float: right; cursor: pointer; position: relative; top: 0px; right: 0px; display: block;"
+                        onclick="$('#Div_ErrorPopUp_val').hide();">
+                        <img src="../Images_V2/Cancel.jpg" alt="close" />
+                    </div>
+                    <iframe id="iValidateGrid" width="500" height="500"
+                        frameborder="0" style="margin: 0px; margin-top: 5px;"></iframe>
+                    <div style="width: 620; background-color: White">
+                    </div>
+                </div>
+            </footer>
+        </div>
+        <%--<asp:Button ID="btnclearsession" runat="server" ClientIDMode="Static" Style="display:none;" Text="Ok" OnClick="btnclearsession_Click"/>--%>
+        <div id="divNotification" style="position: fixed; bottom: 1px; right: 10px; max-height: 228px; width: 260px; display: none" runat="server">
+            <%--<button id="button" type="button" value="send" class="btn btn-primary">Submit</button>--%>
+            <div>
+                <div id="Heading" class="FT14 header" style="width: 100%;">
+                    <div style="float: left;">Status Update Information</div>
+                    <div id='NotiClose' class='close' title='close' style="float: right; margin-right: 5px;">
+                        -
+                    </div>
+                </div>
+            </div>
+            <div id="details" v="" class="FR notification-wrapper" runat="server"></div>
+        </div>
+        <ajaxToolkit:ModalPopupExtender ID="MPOPTreatProc1" runat="server" BehaviorID="MPE20"
+            BackgroundCssClass="modalBackground" RepositionMode="None" TargetControlID="btnChngPwd"
+            PopupControlID="Panel_Message20" CancelControlID="btnTreatPCancel1" X="480" Y="250" />
+        <asp:Panel ID="Panel_Message20" runat="server" Style="display: none; background-color: White; border-color: Black; width: 500px;"
+            HorizontalAlign="center">
+            <table width="100%">
+                <tr>
+                    <td align="center" style="padding-left: 40px">
+                        <asp:Label ID="lbltitle" Text="Change Password" runat="server" CssClass="Popup_Heading" />
+                    </td>
+                    <td align="right">
+                        <asp:ImageButton ID="btnTreatPCancel1" ImageUrl="~/Images_V2/HSTPAResp/CloseIcon.jpg"
+                            Width="20" Height="20" runat="server" OnClientClick="return clearfields();" />
+                    </td>
+                </tr>
+                <tr>
+                    <td class="content" align="center" colspan="2">
+                        <table class="tbl-chngPwd-content">
+                            <tr>
+                                <td class="Contentstyle_withColor" style="width: 35%">User Id</td>
+                                <td style="width: 75%">
+                                    <asp:Label ID="Lbluseridhosp" runat="server" Font-Size="12px" ForeColor="Black" Style="font-family: Arial, Helvetica, sans-serif;"
+                                        CssClass="content"></asp:Label></td>
+                            </tr>
+                            <tr>
+                                <td class="Contentstyle_withColor">Old Password <sup>*</sup></td>
+                                <td align="left">
+                                    <asp:TextBox ID="TxtOldPassword" runat="server" TextMode="Password" MaxLength="20"
+                                        Width="90%"></asp:TextBox>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="Contentstyle_withColor">New Password<sup>*</sup></td>
+                                <td align="left">
+                                    <asp:TextBox ID="TxtPassword" runat="server" TextMode="Password" MaxLength="20" Width="90%"></asp:TextBox></td>
+                            </tr>
+                            <tr>
+                                <td class="Contentstyle_withColor">Confirm New Password<sup>*</sup></td>
+                                <td align="left">
+                                    <asp:TextBox ID="TxtRePassword" runat="server" TextMode="Password" MaxLength="20"
+                                        Width="90%"></asp:TextBox>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="Contentstyle_withColor">Security Question<sup>*</sup></td>
+                                <td align="left">
+                                    <asp:DropDownList ID="DDLSecQuestion" runat="server" Width="90%" CssClass="content"
+                                        AutoPostBack="false">
+                                    </asp:DropDownList></td>
+                            </tr>
+                            <tr>
+                                <td class="Contentstyle_withColor">Security Answer<sup>*</sup></td>
+                                <td align="left">
+                                    <asp:TextBox ID="TxtSecAnswer" runat="server" Width="90%" MaxLength="60"></asp:TextBox>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="4" align="center">
+                                    <asp:Button ID="BtnUpdateAccount" runat="server" Style="background-image: url('../Images_V2/save_changes.jpg')"
+                                        Width="149px" Height="29px" ToolTip="Click to Save" OnClick="BtnUpdateAccount_Click"
+                                        OnClientClick="return ValidateOtherReport();" /></td>
+                            </tr>
+                        </table>
+                        <asp:Label ID="LBLMessage" runat="server" CssClass="bluecontentbold"></asp:Label>
+                    </td>
+                </tr>
+            </table>
+        </asp:Panel>
+        <asp:UpdatePanel ID="up_Referal" runat="server">
+            <ContentTemplate>
+                <asp:Button ID="btnReferal" runat="server" Text="Refereal" Style="display: none;" />
+                <ajaxToolkit:ModalPopupExtender ID="MP_Referal" runat="server"
+                    PopupControlID="pnlReferal" TargetControlID="btnReferal"
+                    BackgroundCssClass="modalBackground" BehaviorID="BH_Referal">
+                </ajaxToolkit:ModalPopupExtender>
+                <asp:Panel ID="pnlReferal" runat="server" Style="display: none; background-color: White; background-position: center; border-color: Black; width: 50%; height: 270px;"
+                    HorizontalAlign="Justify" CssClass="ModelPopUP">
+                    <div id="divRefAjaxProgress" class="fl w100p bc_gray" style="position: absolute; z-index: 100002; opacity: 0.6; filter: alpha(opacity=60); width: 100%; height: 100%; display: none; top: 0px; bottom: 0px; left: 0px; right: 0px; border-radius: 5px;">
+                        <div id="divprg_imgRef" style="position: absolute; z-index: 100002; top: 40%; left: 45%;">
+                            <img src="../Images_V2/ajax-loader.gif" alt="loading..." />
+                        </div>
+                    </div>
+                    <div class="fl w100p">
+                        <div class="fr" style="position: absolute; top: 5px; right: 10px;" id="divClose" runat="server">
+                            <asp:Button ID="btnRefClose" runat="server" OnClick="btnReferal_Click" Text="X" CssClass="buttonstyle" />
+                        </div>
+                    </div>
+                    <div class="fl w100p" id="div_Ref_Search" runat="server">
+                        <div class="fl w100p">
+
+                            <div class="fl">
+                                <asp:Label ID="lblRefId" CssClass="lbl" runat="server"> Enter referal Id:</asp:Label>
+                                <asp:TextBox ID="txtReferalId" runat="server"></asp:TextBox>
+                            </div>
+                            <div class="fl">
+                                <asp:ImageButton Style="width: 16px; cursor: pointer; height: 18px;" ID="btnRefIdSearch"
+                                    OnClick="btnRefIdSearch_Click" runat="server" ImageUrl="~/Images_V2/New search.jpg" OnClientClick="javascript:$.clientID('divRefAjaxProgress').show();"></asp:ImageButton>
+                            </div>
+                        </div>
+                        <div class="fl w100p" style="margin-top: 10px;">
+                            <div class="fl w50p">
+                                <div class="fl w30p">
+                                    Patient
+                                </div>
+                                <div class="fl w70p">
+                                    <asp:TextBox ID="txtPatName" runat="server" Enabled="false"></asp:TextBox>
+                                </div>
+                            </div>
+                            <div class="fl w50p">
+                                <div class="fl w30p">
+                                    Policy No
+                                </div>
+                                <div class="fl w70p">
+                                    <asp:TextBox ID="txtPolicyNo" runat="server" Enabled="false"></asp:TextBox>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="fl w100p" style="margin-top: 5px;">
+                            <div class="fl w50p">
+                                <div class="fl w30p">
+                                    Member ID
+                                </div>
+                                <div class="fl w70p">
+                                    <asp:TextBox ID="txtMemberId" runat="server" Enabled="false"></asp:TextBox>
+                                </div>
+                            </div>
+                            <div class="fl w50p">
+                                <div class="fl w30p">
+                                    Employee ID
+                                </div>
+                                <div class="fl w70p">
+                                    <asp:TextBox ID="txtEmpId" runat="server" Enabled="false"></asp:TextBox>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="fl w100p" style="margin-top: 5px;">
+                            <div class="fl w50p">
+                                <div class="fl w30p">
+                                    Gender
+                                </div>
+                                <div class="fl w70p">
+                                    <asp:TextBox ID="txtGender" runat="server" Enabled="false"></asp:TextBox>
+                                </div>
+                            </div>
+                            <div class="fl w50p">
+                                <div class="fl w30p">
+                                    Age
+                                </div>
+                                <div class="fl w70p">
+                                    <asp:TextBox ID="TxtAGE" runat="server" Enabled="false"></asp:TextBox>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="fl w100p" style="margin-top: 5px;">
+                            <div class="fl w50p">
+                                <div class="fl w30p">
+                                    Relation
+                                </div>
+                                <div class="fl w70p">
+                                    <asp:TextBox ID="TxtRel" runat="server" Enabled="false"></asp:TextBox>
+                                    <asp:HiddenField ID="hdnRel" runat="server" />
+                                </div>
+                            </div>
+                            <div class="fl w50p">
+                                <div class="fl w30p">
+                                    Address
+                                </div>
+                                <div class="fl w70p">
+                                    <asp:TextBox ID="TxtAdd" runat="server" Enabled="false"></asp:TextBox>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="fl w100p" style="margin-top: 5px;">
+                            <div class="fl w50p">
+                                <div class="fl w30p">
+                                    Email
+                                </div>
+                                <div class="fl w70p">
+                                    <asp:TextBox ID="txtmail" runat="server" Enabled="false"></asp:TextBox>
+                                </div>
+                            </div>
+                            <div class="fl w50p">
+                                <div class="fl w30p">
+                                    Mobile No.
+                                </div>
+                                <div class="fl w70p">
+                                    <asp:TextBox ID="txtMobileNo" runat="server" Enabled="false"></asp:TextBox>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="fl w100p" style="margin-top: 5px;">
+                            <div class="fl w50p">
+                                <div class="fl w30p">
+                                    City
+                                </div>
+                                <div class="fl w70p">
+                                    <asp:TextBox ID="txtcity" runat="server" Enabled="false"></asp:TextBox>
+                                </div>
+                            </div>
+                            <div class="fl w50p">
+                                <div class="fl w30p">
+                                    PinCode
+                                </div>
+                                <div class="fl w70p">
+                                    <asp:TextBox ID="txtPinCode" runat="server" Enabled="false"></asp:TextBox>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="fl w100p" style="margin-top: 5px;">
+                            <div class="fl w50p">
+                                <div class="fl w30p">
+                                    Ailment
+                                </div>
+                                <div class="fl w70p">
+                                    <asp:TextBox ID="txtAilment" runat="server" Enabled="false"></asp:TextBox>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="fl w100p" style="margin-top: 10px;">
+                            <div class="fl w50p">&nbsp;</div>
+                            <div class="fl w50p">
+                                <asp:Button ID="btnSaveDraft" runat="server" OnClick="btnSaveDraft_Click" Text="Draft" class="buttonstyle" OnClientClick="javascript:$.clientID('divRefAjaxProgress').show();" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="fl w100p" id="div_Ref_Result" runat="server" visible="false">
+                        <div style="margin-left: 30%; margin-right: 50%; position: relative; margin-top: 16%; float: left; width: 240px;">
+                            <asp:Label ID="lbl_Ref_Result" runat="server" Style="vertical-align: central; text-align: center;"></asp:Label>
+                        </div>
+                    </div>
+                </asp:Panel>
+            </ContentTemplate>
+        </asp:UpdatePanel>
+
+        <%--change By Rahul for Provision of Copy Previous case--%>
+        <asp:UpdatePanel ID="up_search_case" runat="server" UpdateMode="Conditional">
+            <ContentTemplate>
+                <asp:Button ID="btn_search_case" runat="server" Text="Refereal" Style="display: none;" />
+                <ajaxToolkit:ModalPopupExtender ID="MP_search_case" runat="server"
+                    PopupControlID="pnl_search_case" TargetControlID="btn_search_case"
+                    BackgroundCssClass="modalBackground" BehaviorID="BH_Referal">
+                </ajaxToolkit:ModalPopupExtender>
+                <asp:Panel ID="pnl_search_case" runat="server" Style="display: none; background-color: White; background-position: center; border-color: Black; width: 80%; height: 600px;"
+                    HorizontalAlign="Justify" CssClass="ModelPopUP">
+                    <%-- <div id="div_search_caseAjaxProgress" class="fl w100p bc_gray" style="position: absolute; z-index: 100002; opacity: 0.6; filter: alpha(opacity=60); width: 100%; height: 100%; display: none; top: 0px; bottom: 0px; left: 0px; right: 0px; border-radius: 5px;">
+                <div id="div_search_case" style="position: absolute; z-index: 100002; top: 40%; left: 45%;">
+                    <img src="../Images_V2/ajax-loader.gif" alt="loading..." />
+                </div>
+            </div>--%>
+
+                    <div class="fl w100p">
+                        <div class="fr" style="position: absolute; top: 5px; right: 10px;" id="div_search_case_close" runat="server">
+                            <asp:Button ID="btn_search_case_close" runat="server" OnClick="btn_search_case_close_Click" Text="X" CssClass="buttonstyle" />
+                        </div>
+                    </div>
+                    <div class="fl w100p" id="div_search_case1" runat="server">
+                        <div class="fl w100p">
+
+                            <div class="fl">
+                                <asp:Label ID="lbl_patient" CssClass="lbl" runat="server"> Enter Patient Name:</asp:Label>
+                                <asp:TextBox ID="txt_patient" runat="server"></asp:TextBox>
+                            </div>
+                            <%-- OnTextChanged="txt_patient_TextChanged"  --%>
+                            <div class="fl">
+                                <asp:ImageButton Style="width: 16px; cursor: pointer; height: 18px;" ID="btn_patient_search"
+                                    OnClick="btn_patient_search_Click" runat="server" ImageUrl="~/Images_V2/New search.jpg" OnClientClick="return Val_patient_search_case();"></asp:ImageButton>
+                            </div>
+                            <%--<div class="fl" style="width:5%;  text-align: left">
+                        <asp:Button ID="ClearBtn" runat="server" CssClass="buttonstyle pr30px" Text="Clear" OnClick="ClearBtn_Click" />
+                    </div>--%>
+                        </div>
+                        <div class="fl" style="width: 34%;">
+                            <asp:Label ID="lblmsg" CssClass="lbl" runat="server" ForeColor="Red"></asp:Label>
+                            <asp:RegularExpressionValidator ID="rev_patient" runat="server" ControlToValidate="txt_patient"
+                                ErrorMessage="Enter Valid Patient Name" Font-Size="XX-Small" ValidationExpression="^[a-zA-Z ]*$">
+                            </asp:RegularExpressionValidator>
+                        </div>
+                    </div>
+                    <asp:GridView ID="gv_search_case" ClientIDMode="Static" runat="server" AutoGenerateColumns="false" AllowPaging="true"
+                        OnRowDataBound="gv_search_case_RowDataBound" OnSorting="gv_search_case_Sorting" PageSize="18" OnRowCommand="gv_search_case_RowCommand" OnPageIndexChanging="gv_search_case_PageIndexChanging"
+                        DataKeyNames="PR_NAME,ADATE,MEMB_DOB,PR_SEX,pr_add,PR_POLNO,PR_TPAID,REFNO,tpacode" CssClass="dashtable w100p">
+                        <Columns>
+                            <asp:BoundField HeaderStyle-Width="15%" HeaderStyle-BackColor="Red" Visible="false" ItemStyle-Width="20%" HeaderText="REFNO" DataField="REFNO" ItemStyle-HorizontalAlign="Left"
+                                ControlStyle-Font-Underline="false"
+                                SortExpression="REFNO" HeaderStyle-CssClass="Name" HeaderStyle-ForeColor="#ffffff" HeaderStyle-HorizontalAlign="Left" ItemStyle-CssClass="Name"></asp:BoundField>
+                            <asp:BoundField HeaderStyle-Width="15%" HeaderStyle-BackColor="Red" ItemStyle-Width="20%" HeaderText="Patient Name" DataField="PR_NAME" ItemStyle-HorizontalAlign="Left"
+                                ControlStyle-Font-Underline="false"
+                                SortExpression="PR_NAME" HeaderStyle-CssClass="Name" HeaderStyle-ForeColor="#ffffff" HeaderStyle-HorizontalAlign="Left" ItemStyle-CssClass="Name"></asp:BoundField>
+                            <asp:BoundField HeaderStyle-Width="12%" HeaderStyle-BackColor="Red" ItemStyle-Width="12%" HeaderText="D.O.A" DataField="ADATE" ItemStyle-HorizontalAlign="Left"
+                                ControlStyle-Font-Underline="false"
+                                SortExpression="ADATE" HeaderStyle-CssClass="Name" HeaderStyle-ForeColor="#ffffff" HeaderStyle-HorizontalAlign="Left" ItemStyle-CssClass="Name"></asp:BoundField>
+                            <asp:BoundField HeaderStyle-Width="12%" HeaderStyle-BackColor="Red" ItemStyle-Width="12%" HeaderText="D.O.B" DataField="MEMB_DOB" ItemStyle-HorizontalAlign="Left"
+                                ControlStyle-Font-Underline="false"
+                                SortExpression="MEMB_DOB" HeaderStyle-CssClass="Name" DataFormatString="{0:dd/MM/yyyy}" HeaderStyle-ForeColor="#ffffff" HeaderStyle-HorizontalAlign="Left" ItemStyle-CssClass="Name"></asp:BoundField>
+                            <asp:BoundField HeaderStyle-Width="10%" HeaderStyle-BackColor="Red" ItemStyle-Width="10%" HeaderText="Gender" DataField="PR_SEX" ItemStyle-HorizontalAlign="Left"
+                                ControlStyle-Font-Underline="false"
+                                SortExpression="PR_SEX" HeaderStyle-CssClass="Name" HeaderStyle-ForeColor="#ffffff" HeaderStyle-HorizontalAlign="Left" ItemStyle-CssClass="Name"></asp:BoundField>
+                            <asp:BoundField HeaderStyle-Width="15%" HeaderStyle-BackColor="Red" ItemStyle-Width="15%" HeaderText="Address" DataField="pr_add" ItemStyle-HorizontalAlign="Left"
+                                ControlStyle-Font-Underline="false"
+                                SortExpression="pr_add" HeaderStyle-CssClass="Name" HeaderStyle-ForeColor="#ffffff" HeaderStyle-HorizontalAlign="Left" ItemStyle-CssClass="Name"></asp:BoundField>
+                            <asp:BoundField HeaderStyle-Width="10%" HeaderStyle-BackColor="Red" ItemStyle-Width="10%" HeaderText="Policy No." DataField="PR_POLNO" ItemStyle-HorizontalAlign="Left"
+                                ControlStyle-Font-Underline="false"
+                                SortExpression="PR_POLNO" HeaderStyle-CssClass="Name" HeaderStyle-ForeColor="#ffffff" HeaderStyle-HorizontalAlign="Left" ItemStyle-CssClass="Name"></asp:BoundField>
+                            <asp:BoundField HeaderStyle-Width="10%" HeaderStyle-BackColor="Red" ItemStyle-Width="10%" HeaderText="Member ID" DataField="PR_TPAID" ItemStyle-HorizontalAlign="Left"
+                                ControlStyle-Font-Underline="false"
+                                SortExpression="PR_TPAID" HeaderStyle-CssClass="Name" HeaderStyle-ForeColor="#ffffff" HeaderStyle-HorizontalAlign="Left" ItemStyle-CssClass="Name"></asp:BoundField>
+
+                            <asp:CommandField ShowSelectButton="True" HeaderStyle-BackColor="Red" HeaderStyle-ForeColor="#ffffff" HeaderText="Action" ButtonType="Button" Visible="true" ControlStyle-CssClass="buttonstyle" SelectText="Select" />
+
+
+                        </Columns>
+
+                    </asp:GridView>
+
+                </asp:Panel>
+
+                <footer id="footerid" runat="server" style="height: 100px; width: 100%; position: absolute; left: 0; bottom: 0; padding-top: 0px">
+                    <div id="footer" class="fl w100p" runat="server" style="position: absolute; top: 150%; right: 5%; height: auto; display: none">
+                        <div style="font-size: 10pt; margin-left: 20px; color: #000099; font-weight: bold;">
+
+                            <div class="fl w100p">
+                                Powered by &nbsp;&nbsp;
+                                   <asp:Image ID="Image3" ImageUrl="../../../MedicalClaim/NewUI_V4/img/ICICI_Bank.png" runat="server" />
+                                <asp:Image ID="imgCompLogo0" ImageUrl="../../../MedicalClaim/NewUI_V4/img/MasterCard_Logo.png" runat="server" />
+                            </div>
+                        </div>
+                    </div>
+                    <div id="footer_bank" class="fl w100p" runat="server" style="position: absolute; top: 150%; right: 5%; height: auto; display: none">
+                        <div style="font-size: 10pt; margin-left: 20px; color: #000099; font-weight: bold;">
+
+                            <div class="fl w100p">
+                                Powered by &nbsp;&nbsp;
+                                   <asp:Image ID="Image4" ImageUrl="../../../MedicalClaim/NewUI_V4/img/MasterCard_Logo.png" runat="server" />
+                            </div>
+                        </div>
+                    </div>
+                </footer>
+            </ContentTemplate>
+        </asp:UpdatePanel>
+    </form>
+    <script type="text/javascript">
+        function ValidateOtherReport() {
+
+            if (document.getElementById('<%=TxtOldPassword.ClientID%>').value.length < 3) {
+                alert("Please enter old password.");
+                document.getElementById('<%=TxtOldPassword.ClientID%>').focus();
+                return false;
+            }
+            else {
+                var Ifscode = document.getElementById('<%=TxtOldPassword.ClientID %>').value;
+                var str = "<";
+                var str1 = "/>";
+                var str2 = "--";
+                var str3 = ";";
+                if ((Ifscode.indexOf(str) >= 0) || (Ifscode.indexOf(str1) >= 0) || (Ifscode.indexOf(str2) >= 0) || (Ifscode.indexOf(str3) >= 0)) {
+                    alert("old password Contains Invalid Character  !!");
+                    document.getElementById("<%=TxtOldPassword.ClientID%>").value = "";
+                    document.getElementById("<%=TxtOldPassword.ClientID%>").focus();
+
+                    return false;
+                }
+
+            }
+
+            if (document.getElementById('<%=TxtPassword.ClientID%>').value.length < 5) {
+                alert("Please enter new password.");
+                document.getElementById('<%=TxtPassword.ClientID%>').focus();
+                return false;
+            }
+            else {
+                var Ifscode = document.getElementById('<%=TxtPassword.ClientID %>').value;
+                var str = "<";
+                var str1 = "/>";
+                var str2 = "--";
+                var str3 = ";";
+                if ((Ifscode.indexOf(str) >= 0) || (Ifscode.indexOf(str1) >= 0) || (Ifscode.indexOf(str2) >= 0) || (Ifscode.indexOf(str3) >= 0)) {
+                    alert("New password Contains Invalid Character  !!");
+                    document.getElementById("<%=TxtPassword.ClientID%>").value = "";
+                    document.getElementById("<%=TxtPassword.ClientID%>").focus();
+                    return false;
+                }
+
+            }
+
+            if (document.getElementById('<%=TxtRePassword.ClientID%>').value.length < 5) {
+                alert("Please enter confirm password.");
+                document.getElementById('<%=TxtRePassword.ClientID%>').focus();
+                return false;
+            }
+            else {
+                var Ifscode = document.getElementById('<%=TxtRePassword.ClientID %>').value;
+                var str = "<";
+                var str1 = "/>";
+                var str2 = "--";
+                var str3 = ";";
+                if ((Ifscode.indexOf(str) >= 0) || (Ifscode.indexOf(str1) >= 0) || (Ifscode.indexOf(str2) >= 0) || (Ifscode.indexOf(str3) >= 0)) {
+                    alert("Confirm password Contains Invalid Character  !!");
+                    document.getElementById("<%=TxtRePassword.ClientID%>").value = "";
+                    document.getElementById("<%=TxtRePassword.ClientID%>").focus();
+                    return false;
+                }
+
+            }
+
+            if (document.getElementById('<%=TxtSecAnswer.ClientID%>').value.trim().length == 0) {
+                alert("Please Enter valid Security Answer !!");
+                document.getElementById('<%=TxtSecAnswer.ClientID%>').value = '';
+                document.getElementById('<%=TxtSecAnswer.ClientID%>').focus();
+                return false;
+            }
+            else {
+                var Ifscode = document.getElementById('<%=TxtSecAnswer.ClientID %>').value;
+                var str = "<";
+                var str1 = "/>";
+                var str2 = "--";
+                var str3 = ";";
+                if ((Ifscode.indexOf(str) >= 0) || (Ifscode.indexOf(str1) >= 0) || (Ifscode.indexOf(str2) >= 0) || (Ifscode.indexOf(str3) >= 0)) {
+                    alert("Security Answer Contains Invalid Character  !!");
+                    document.getElementById("<%=TxtSecAnswer.ClientID%>").value = "";
+                    document.getElementById("<%=TxtSecAnswer.ClientID%>").focus();
+                    return false;
+                }
+
+            }
+
+            return true;
+        }
+
+        function Val_patient_search_case() {
+            if (document.getElementById('<%=txt_patient.ClientID%>').value.trim().length == 0) {
+                alert("Please Enter Patient Name !!");
+                document.getElementById('<%=txt_patient.ClientID%>').value = '';
+                document.getElementById('<%=txt_patient.ClientID%>').focus();
+                return false;
+            }
+        }
+
+
+
+        function clearfields() {
+            document.getElementById("<%=TxtOldPassword.ClientID%>").value = "";
+            document.getElementById("<%=TxtPassword.ClientID%>").value = "";
+            document.getElementById("<%=TxtRePassword.ClientID%>").value = "";
+            document.getElementById("<%=TxtSecAnswer.ClientID%>").value = "";
+            document.getElementById("<%=LBLMessage.ClientID%>").innerHTML = "";
+
+        }
+        function ShowChangePassword() {
+            $find('MPE20').show();
+            var pnlPopup = $get('<%= this.Panel_Message20.ClientID %>');
+            var x = 200;
+            var y = document.body.scrollHeight;
+            Sys.UI.DomElement.setLocation(pnlPopup, x, 500);
+            return false;
+        }
+
+
+    </script>
+    <script src="../NewUI_V4/js/DesktopNotification.js?1.1.4"></script>
+
+    <script type="text/javascript">
+
+
+        function CharValidate(eventRef) {
+            var keyCode = (eventRef.which) ? eventRef.which : (window.event) ? window.event.keyCode : -1;
+            var returnValue = false;
+
+            // Allow alphabetic characters (65-90 for uppercase, 97-122 for lowercase) and Backspace (8)
+            if ((keyCode >= 65 && keyCode <= 90) || (keyCode >= 97 && keyCode <= 122) || (keyCode == 8))
+                returnValue = true;
+
+            // For Internet Explorer
+            if (navigator.appName.indexOf('Microsoft') != -1)
+                window.event.returnValue = returnValue;
+
+            return returnValue;
+        }
+
+        function NumValidate_Mob(eventRef) {
+            var keyCode = (eventRef.which) ? eventRef.which : (window.event) ? window.event.keyCode : -1;
+            var returnValue = false;
+            if ((keyCode >= 48 && keyCode <= 57) || (keyCode == 8))
+                returnValue = true;
+            if (navigator.appName.indexOf('Microsoft') != -1)
+                window.event.returnValue = returnValue;
+            return returnValue;
+        }
+        function toggleSidebar() {
+            // var sidebar = document.getElementById("sidebar");
+
+            // Toggle visibility by setting width to 0 or the initial width
+            var icon = document.getElementById("ctl00_CloseSidebar");
+            if (icon) {
+                icon.click();
+            }
+        }
+
+    </script>
+</body>
+
+</html>
+

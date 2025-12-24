@@ -1,0 +1,639 @@
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeFile="hConMISGraph.aspx.cs" Inherits="CGHS_PPNMISGraph" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" >
+<head id="Head1" runat="server">
+ <title>hComm: Hospital Management Platform MIS Reports </title>
+ <meta http-equiv="content-type" content="text/html; charset=utf-8"/>
+ <link rel="stylesheet" href="../Stylehcon.css" type="text/css" />
+ <style type="text/css">
+	#SpecialityPie
+	{	
+		float: center;
+		width: 350px;
+		height: 220px;
+	}
+	#ConsultantPie
+	{	
+		float: center;
+		width: 350px;
+		height: 220px;
+	}	
+	#HealthChkupPie
+	{	
+		float: center;
+		width: 350px;
+		height: 220px;
+	}
+	#DcTestPie
+	{	
+		float: center;
+		width: 350px;
+		height: 220px;
+	}	
+	
+	#MonthwiseBar
+	{	
+		float: center;
+		width: 500px;
+		height: 220px;
+	}
+	#ApptLineAndBar
+	{
+		width: 500px;
+		height: 350px;
+		margin-bottom: 3px;
+	}
+		
+</style> 
+ <script type="text/javascript" language="JavaScript" src="../yuichart1.js"></script>
+ <script type="text/javascript" language="JavaScript" src="../CalendarPopup.js"></script>
+<script type="text/javascript" language="javascript" src="../DateValidation1.js"></script>
+ <script type="text/javascript" language="javascript">
+ function ValidateDate()
+ {
+	var dt=document.getElementById('<%=txtFromDate.ClientID %>');
+    var	dt1=document.getElementById('<%=txtToDate.ClientID %>');
+    if(dt.value.length>0)
+    {
+    if (isDate1(dt.value)==false)
+    {
+	    dt.focus();
+	    return false;
+    }
+    if (isDate1(dt1.value)==false)
+    
+    {
+       dt1.focus();
+       return false;
+    }
+    return date1();
+    }
+    return true
+ }
+ 
+ function date1()
+{
+if(document.getElementById('<%=txtToDate.ClientID%>').value)
+ { 
+ var date1=document.getElementById('<%=txtFromDate.ClientID%>').value;
+ var date2=document.getElementById('<%=txtToDate.ClientID%>').value;
+ 
+ if(compareDate(date1,date2)==false)
+{
+    document.getElementById('<%=txtToDate.ClientID%>').value="";
+    return false;
+}
+else
+{
+    return maxdate(181);   
+}
+}
+}
+
+function maxdate(maxval)
+{
+if(document.getElementById('<%=txtToDate.ClientID%>').value)
+ { 
+ var date1=document.getElementById('<%=txtFromDate.ClientID%>').value;
+ var date2=document.getElementById('<%=txtToDate.ClientID%>').value;
+ var array1=date1.split("/");
+ var array2=date2.split("/");
+ var month1=array1[1];
+ var day1=array1[0];
+ var year1=array1[2];
+ var month2=array2[1];
+ var day2=array2[0];
+ var year2=array2[2];
+ var from =new Date(parseInt(year1,10),parseInt(month1,10),parseInt(day1,10));
+ var to =new Date(parseInt(year2,10),parseInt(month2,10),parseInt(day2,10));
+ var difference = to.getTime() - from.getTime();
+ var daysDifference = Math.floor(difference/1000/60/60/24);
+ difference -= daysDifference*1000*60*60*24;
+ if(daysDifference >= parseInt(maxval,10))
+ {
+ alert("Difference between From Date and To Date should be  less than "+maxval+" Days ");
+ document.getElementById('<%=txtToDate.ClientID%>').value="";
+ return false;
+ }
+ else
+ {
+ return true;
+ }
+}
+}  
+
+function EnableDisableControls()
+ { 
+ var apptype=document.getElementById("<%=DDLAppType.ClientID%>").value;   
+ switch(apptype)
+ {
+ case "Consultation":
+ document.getElementById("<%=DDLConsultant.ClientID%>").disabled=false;
+ document.getElementById("<%=DDLSpeciality.ClientID%>").disabled=false;
+ document.getElementById("<%=DDLsubSpeciality.ClientID%>").disabled=false; 
+ document.getElementById("<%=DDLHealthcheck.ClientID%>").disabled=true;
+ document.getElementById("<%=DDLdiag.ClientID%>").disabled=true;
+ break; 
+ case "Health Check-Up":
+ document.getElementById("<%=DDLHealthcheck.ClientID%>").disabled=false;
+ document.getElementById("<%=DDLConsultant.ClientID%>").disabled=true;
+ document.getElementById("<%=DDLSpeciality.ClientID%>").disabled=true;
+ document.getElementById("<%=DDLsubSpeciality.ClientID%>").disabled=true;
+ document.getElementById("<%=DDLdiag.ClientID%>").disabled=true; 
+ break; 
+ case "Diagnostic":
+ document.getElementById("<%=DDLdiag.ClientID%>").disabled=false; 
+ document.getElementById("<%=DDLHealthcheck.ClientID%>").disabled=true;
+ document.getElementById("<%=DDLConsultant.ClientID%>").disabled=true;
+ document.getElementById("<%=DDLSpeciality.ClientID%>").disabled=true;
+ document.getElementById("<%=DDLsubSpeciality.ClientID%>").disabled=true;  
+ break; 
+ default:
+ document.getElementById("<%=DDLdiag.ClientID%>").disabled=true; 
+ document.getElementById("<%=DDLHealthcheck.ClientID%>").disabled=true;
+ document.getElementById("<%=DDLConsultant.ClientID%>").disabled=true;
+ document.getElementById("<%=DDLSpeciality.ClientID%>").disabled=true;
+ document.getElementById("<%=DDLsubSpeciality.ClientID%>").disabled=true;  
+ break;
+ } 
+ } 
+
+ </script>
+ <script type="text/javascript" language="javascript">
+ document.write(getCalendarStyles());
+ </script>
+ <script type="text/javascript" language="javascript" id="jscal1x">
+ var cal1x = new CalendarPopup("testdiv1"); 
+ </script> 
+ </head> 
+<body ondragstart="return false" draggable="false" onload="EnableDisableControls();parent.resizeCaller();" id="yahoo-com" class=" yui-skin-sam" >
+ <form id="form1" runat="server">  
+  <ajaxToolkit:ToolkitScriptManager ID="ScriptManager1" runat="server"></ajaxToolkit:ToolkitScriptManager>
+ <table class="content" width="100%" onmouseover="parent.resizeCaller();">
+ <tr id="TrZone" runat="server">
+ <td class="contentbold" style="width:20%">
+ Zone/City<sup>*</sup>
+ </td>
+ <td>
+ <asp:DropDownList ID="DdlZone" runat="server" Width="200px" CssClass="content" AutoPostBack="true" OnSelectedIndexChanged="DdlZone_IndexChanged" >
+ </asp:DropDownList>
+ </td>
+ <td colspan="2" >  
+ </td>
+ </tr>
+ <tr class="contentBack" id="TRPharmacy" runat="server">
+ <td class="contentbold">
+ Pincode </td> 
+ <td>
+ <asp:UpdatePanel id="UpdatePanel3" runat="server" UpdateMode="Conditional" >
+ <ContentTemplate>
+ <asp:DropDownList ID="DdlPincode" runat="server" Width="200px" CssClass="content" AutoPostBack="true" OnSelectedIndexChanged="DdlPincode_IndexChanged">
+ </asp:DropDownList>
+ </ContentTemplate>
+ <Triggers>
+ <asp:AsyncPostBackTrigger ControlID="DdlZone" /> 
+ </Triggers>
+ </asp:UpdatePanel>
+ </td><td class="contentbold" style="width:20%">
+ Provider
+ </td>
+ <td>
+ <asp:UpdatePanel id="UpdatePanel4" runat="server" UpdateMode="Conditional" >
+ <ContentTemplate>
+ <asp:DropDownList ID="DdlPharmacy" runat="server" Width="200px" CssClass="content">
+ </asp:DropDownList>
+ </ContentTemplate>
+ <Triggers>
+ <asp:AsyncPostBackTrigger ControlID="DdlPincode" /> 
+ <asp:AsyncPostBackTrigger ControlID="DdlZone" /> 
+ </Triggers>
+ </asp:UpdatePanel>
+ </td>
+ </tr>
+ <tr id="TrAppType" runat="server">
+ <td class="contentbold" style="width:20%">
+ Appointment Type
+ </td>
+ <td>
+ <asp:DropDownList ID="DDLAppType" runat="server" Width="200px" CssClass="content" >
+ </asp:DropDownList>
+ </td>
+ <td class="contentbold" style="width:20%"> 
+ Consultant
+ </td>
+ <td>
+ <asp:DropDownList ID="DDLConsultant" runat="server" Width="200px" CssClass="content" >
+ </asp:DropDownList>
+ </td>
+ </tr> 
+ <tr style="background-color:#f4f4ff" id="TRSpeciality" runat="server">
+ <td class="contentbold">
+ Speciality
+ </td>
+ 
+ <td>
+ <asp:DropDownList ID="DDLSpeciality" runat="server" Width="200px" CssClass="content">
+ </asp:DropDownList>
+ </td>
+ <td class="contentbold">
+ Sub-Speciality
+ </td>
+ <td >
+ <asp:DropDownList ID="DDLsubSpeciality" runat="server" Width="200px" CssClass="content">
+ </asp:DropDownList>
+ </td>
+ </tr> 
+ 
+ <tr id="TrHealthDiag" runat="server">
+ <td class="contentbold" >
+ Health Check-Up 
+ </td>
+ <td>
+ <asp:DropDownList ID="DDLHealthcheck" runat="server" Width="200px" CssClass="content">
+ </asp:DropDownList>
+ </td>
+ <td class="contentbold">
+ Diagnostic Test
+ </td>
+ <td>
+ <asp:DropDownList ID="DDLdiag" runat="server" Width="200px" CssClass="content" >
+ </asp:DropDownList>
+ </td>
+ </tr> 
+ <tr>
+ <td class="contentbold">
+ Status
+ </td>
+ <td>
+ <asp:DropDownList ID="DdlStatus" runat="server" CssClass="content">
+ </asp:DropDownList>
+ </td>
+ <td>
+ </td>
+ <td>
+ </td>
+ </tr>
+ <tr style="background-color:#f4f4ff">
+ <td class="contentbold" > Duration: From
+ </td>
+ <td>
+ <input id="txtFromDate" runat="server" style="width: 121px" type="text" enableviewstate="true" maxlength="10" />
+ <a id="anchor1x" onclick="cal1x.select(document.getElementById('<%=txtFromDate.ClientID%>'),'anchor1x','dd/MM/yyyy'); return false;"><img alt="" src="../images/calendar5.jpg"/></a>
+ <div id="testdiv1" style="VISIBILITY: hidden; POSITION: absolute; background-color:#f8f8ff" ondeactivate='date1()'></div>  
+ 
+ </td>
+ <td class="contentbold" >To
+ </td>
+ <td >
+ <input id="txtToDate" runat="server" style="width: 121px" type="text" enableviewstate="true" maxlength="10"/>
+ <a id="anchor2x" onclick="cal1x.select(document.getElementById('<%=txtToDate.ClientID%>'),'anchor2x','dd/MM/yyyy'); return false;"><img alt="" src="../images/calendar5.jpg"/></a> 
+ 
+ </td>
+ 
+ </tr>
+ <tr><td colspan="4">
+ <asp:Button ID="BTNGenerateMIS" runat="server" Text="Generate MIS Graphs" CssClass="formbutton" OnClientClick="return ValidateDate();" OnClick="BTNGenerateMIS_Click" /> 
+  <br />      
+ <asp:Label ID="Lblmsg" runat="server" CssClass="bluecontentbold" ></asp:Label>  
+ <table class="content" width="100%" style="text-align:center">
+ <tr class="headerContent"  >
+ <td style="width:50%;">
+ Speciality wise Appt. Case Volume Pie Chart
+ </td>
+ <td style="width: 50%;">
+ Month wise Appt. Case Volume Bar Graph
+ </td>
+ </tr>
+ <tr>
+ <td>
+<div id="SpecialityPie" runat="server"></div>
+ <script type="text/javascript">      
+   var names='<%=ViewState["sp_name_count"]%>';      
+   var ArrayList =names.split("|");       
+if(names.length>2)
+{            
+YAHOO.widget.Chart.SWFURL = "../yui/build/charts/assets/charts.swf";
+var abc=new Array();
+var spname_count;
+for(i=0;i<ArrayList.length;i++)
+{
+    spname_count=ArrayList[i].split(",");
+    abc.push({ Speciality: spname_count[0], Count:spname_count[1]});    
+}
+var opinionData = new YAHOO.util.DataSource(abc);
+opinionData.responseType = YAHOO.util.DataSource.TYPE_JSARRAY;
+opinionData.responseSchema = { fields: [ "Speciality", "Count" ] };
+var mychart = new YAHOO.widget.PieChart( "SpecialityPie", opinionData,
+{
+	dataField: "Count",
+	categoryField: "Speciality",
+	series: [{}],
+	expressInstall: "/yui/examples/charts/assets/expressinstall.swf"
+});
+
+function handleClickEvent(event)
+{
+var Special=event.item.Speciality;
+var pincode="";
+var provider="";
+var zone="";
+var providername="";
+var consultantname="";
+var todate= document.getElementById('<%=txtFromDate.ClientID%>').value;
+var fromdate= document.getElementById('<%=txtToDate.ClientID%>').value;
+var apptype=document.getElementById('<%=DDLAppType.ClientID%>').value;
+var subspeciality=document.getElementById('<%=DDLsubSpeciality.ClientID%>').value;
+var consultant=document.getElementById('<%=DDLConsultant.ClientID%>').value;
+var consultantname= '<%=ViewState["consultantname"]%>';
+var status='<%=ViewState["status"]%>'; 
+if(document.getElementById('<%=DdlZone.ClientID%>'))
+{
+zone=document.getElementById('<%=DdlZone.ClientID%>').value;
+}
+if(document.getElementById('<%=DdlPharmacy.ClientID%>'))
+{
+ provider='<%=ViewState["provider"]%>';
+ providername='<%=ViewState["providername"]%>';
+}
+if(document.getElementById('<%=DdlPincode.ClientID%>'))
+{
+pincode=document.getElementById('<%=DdlPincode.ClientID%>').value;
+}
+window.open("SpecialityMISHistogram.aspx?Special=" + Special + "&todate=" + todate +"&fromdate=" + fromdate +"&apptype="+apptype+"&status="+status+"&subspeciality="+subspeciality+"&consultant="+consultant+"&zone="+zone+"&provider="+provider+"&pincode="+pincode+"&providername="+providername+"&consultantname="+consultantname+"","mywindow","menubar=1,resizable=1,width=900,height=700");
+}
+mychart.on("itemClickEvent", handleClickEvent);
+
+}
+
+</script> 
+ </td>
+ <td>
+ <div id="MonthwiseBar" runat="server"></div> 
+ <script type="text/javascript">
+  var Month_name_cnt='<%=ViewState["month_name_count"]%>';       
+  var ArrayList =Month_name_cnt.split("|");
+  
+if(Month_name_cnt.length>2)
+{
+YAHOO.widget.Chart.SWFURL = "../yui/build/charts/assets/charts.swf";
+var abc=new Array();
+var Month_cnt;
+for(i=0;i<ArrayList.length;i++)
+{
+    Month_cnt =ArrayList[i].split(",");
+    abc.push({ MONTH: Month_cnt[0], COUNT:Month_cnt[1]});
+}
+var salesData = new YAHOO.util.DataSource(abc);
+salesData.responseType = YAHOO.util.DataSource.TYPE_JSARRAY;
+salesData.responseSchema = { fields: ["MONTH", "COUNT"] };
+var seriesDef =
+[
+	{
+		yField: "COUNT",
+		displayName: "",
+		style:{image: "/yui/examples/charts/assets/tube.png",mode: "no-repeat",color: 0x43BFC7,size:17}
+	},
+	
+];
+
+	var mychart = new YAHOO.widget.ColumnChart( "MonthwiseBar", salesData,
+	{
+		series: seriesDef,
+		xField: "MONTH",
+		style:
+		{
+	     	border: {color: 0x96acb4, size: 1},
+			font: {name: "Arial ", size: 11, color: 0x586b81},
+			dataTip:{border: {color: 0x2e434d, size:1},
+			font: {name: "Black", size: 12, color: 0x586b71}
+			}
+		},
+		expressInstall: "/yui/examples/charts/assets/expressinstall.swf"
+	});
+	
+function handleClickEvent(event)
+ { 
+     var monyear=event.item.MONTH;
+     var zone="";var provider="";var pincode="";var providername="";
+     var todate= document.getElementById('<%=txtFromDate.ClientID%>').value;
+  var fromdate= document.getElementById('<%=txtToDate.ClientID%>').value;
+  var apptype=document.getElementById('<%=DDLAppType.ClientID%>').value;
+  var healthckp='<%=ViewState["healthckp"]%>';
+  var status='<%=ViewState["status"]%>';
+  var dctest='<%=ViewState["dctest"]%>';
+  var Speciality='<%=ViewState["speciality"]%>';
+ var subspeciality=document.getElementById('<%=DDLsubSpeciality.ClientID%>').value;
+   var consultant=document.getElementById('<%=DDLConsultant.ClientID%>').value;
+   var consultantname= '<%=ViewState["consultantname"]%>';
+if(document.getElementById('<%=DdlZone.ClientID%>')) 
+{
+zone=document.getElementById('<%=DdlZone.ClientID%>').value; 
+}
+if(document.getElementById('<%=DdlPharmacy.ClientID%>')) 
+{
+provider='<%=ViewState["provider"]%>'; 
+providername='<%=ViewState["providername"]%>'; 
+}
+if(document.getElementById('<%=DdlPincode.ClientID%>')) 
+{
+pincode=document.getElementById('<%=DdlPincode.ClientID%>').value; 
+}
+ window.open("hConMISBarHistogram.aspx?monyear=" + monyear + "&todate=" + todate +"&fromdate=" + fromdate +"&apptype="+apptype+"&status="+status+"&Speciality="+Speciality+"&subspeciality="+subspeciality+"&consultant="+consultant+"&healthckp="+healthckp+"&dctest="+dctest+"&pincode="+pincode+"&zone="+zone+"&provider="+provider+"&providername="+providername+"&consultantname="+consultantname+"","mywindow","menubar=1,resizable=1,width=900,height=700");
+ }
+   mychart.on("itemClickEvent", handleClickEvent);
+	
+ }
+
+</script>
+ </td>
+ </tr>
+ <tr class="headerContent" > 
+ <td >
+ Consultant wise Appt. Case Volume Pie Chart
+ </td>
+  <td>
+  Appointment Type&nbsp; Case Volume Line & Bar Graph
+ </td>
+ </tr>
+ <tr>
+ <td>
+ <div id="ConsultantPie" runat="server"></div>
+ <script type="text/javascript">            
+var con_names='<%=ViewState["con_name_count"]%>';       
+var ArrayList =con_names.split("|");  
+var con_count;
+if(con_names.length>2)
+{            
+YAHOO.widget.Chart.SWFURL = "../yui/build/charts/assets/charts.swf";
+var abc=new Array();
+for(i=0;i<ArrayList.length;i++)
+{
+    con_count =ArrayList[i].split(",");
+    abc.push({ Consultant: con_count[0], Count:con_count[2],ConID:con_count[1]});    
+}
+var opinionData = new YAHOO.util.DataSource(abc);
+opinionData.responseType = YAHOO.util.DataSource.TYPE_JSARRAY;
+opinionData.responseSchema = { fields: [ "Consultant", "Count","ConID" ] };
+var mychart = new YAHOO.widget.PieChart( "ConsultantPie", opinionData,
+{
+	dataField: "Count",
+	categoryField: "Consultant",
+	series: [{}],
+	expressInstall: "/yui/examples/charts/assets/expressinstall.swf"
+});
+
+function handleClickEvent(event)
+{
+var clickcode=event.item.ConID;
+var todate= document.getElementById('<%=txtToDate.ClientID%>').value;
+var fromdate= document.getElementById('<%=txtFromDate.ClientID%>').value;
+var status="";
+if(document.form1.DdlStatus.selectedIndex>0)
+{
+status = document.form1.DdlStatus.options[document.form1.DdlStatus.selectedIndex].text;
+}
+window.open("hConMISConsultantHistogram.aspx?clickcode=" + clickcode + "&todate=" + todate +"&fromdate=" + fromdate +"&status="+status+"","mywindow","menubar=1,resizable=1,width=1000,height=700");
+}
+mychart.on("itemClickEvent", handleClickEvent);
+
+}
+
+</script> 
+ </td>
+ <td>
+ <div id="ApptLineAndBar" runat="server"></div>
+ <script type="text/javascript">
+
+var names='<%=ViewState["appt_name_count"]%>';       
+var ArrayList =names.split("|");
+if(names.length>2)
+{ 
+YAHOO.widget.Chart.SWFURL = "../yui/build/charts/assets/charts.swf";
+YAHOO.example.numberToCurrency = function( value )
+{
+	return YAHOO.util.Number.format(value);
+}	
+var abc=new Array();
+var Appt_name_count;
+for(i=0;i<ArrayList.length;i++)
+{
+ Appt_name_count=ArrayList[i].split(","); 
+ abc.push({ monthyear: Appt_name_count[0], Consultation:Appt_name_count[1],HealthChkup:Appt_name_count[2],Diagnostic:Appt_name_count[3],Total:Appt_name_count[4]});    
+}
+	YAHOO.util.Event.addListener(window, "load", function()
+	{  		
+		var incomeData = new YAHOO.util.DataSource(abc);
+		incomeData.responseType = YAHOO.util.DataSource.TYPE_JSARRAY;
+		incomeData.responseSchema = { fields: [ "monthyear", "Consultation", "HealthChkup","Diagnostic","Total"] };     
+		var seriesDef =
+		[
+			{
+				xField: "Consultation",
+				displayName: "Consultation"
+			},
+			{
+				xField: "HealthChkup",
+				displayName: "Health Check-Up"
+			},
+			{
+				xField: "Diagnostic",
+				displayName: "Diagnostic"
+			},
+			{
+				type: "line",
+				xField: "Total",
+				displayName: "Total"
+			}
+			
+		];   
+		var currencyAxis = new YAHOO.widget.NumericAxis();
+		currencyAxis.labelFunction = "YAHOO.example.numberToCurrency";   
+		var mychart = new YAHOO.widget.BarChart( "ApptLineAndBar", incomeData,
+		{
+			series: seriesDef,
+			yField: "monthyear",
+			xAxis: currencyAxis,			
+			expressInstall: "../yui/build/charts/assets/expressinstall.swf"
+		});	
+	});
+}
+</script>
+ </td>
+ </tr>
+  <tr class="headerContent" >
+ <td >
+  Diagnostic Tests wise Case Volume Pie Chart
+ </td>
+ <td>
+ Health Check-Up wise Case Volume Pie Chart
+ </td>
+ </tr>
+ <tr>
+ <td> 
+   <div id="DcTestPie" runat="server"></div>      
+ <script type="text/javascript">            
+var dctest='<%=ViewState["dctest_name_count"]%>';       
+var ArrayList =dctest.split("|"); 
+var Month_count;
+if(dctest.length>2)
+{            
+YAHOO.widget.Chart.SWFURL = "../yui/build/charts/assets/charts.swf";
+var DcTestArr=new Array();
+for(i=0;i<ArrayList.length;i++)
+{
+    Month_count=ArrayList[i].split(","); 
+    DcTestArr.push({ MonthYear: Month_count[0], Count:Month_count[1]});    
+}
+var opinionData = new YAHOO.util.DataSource(DcTestArr);
+opinionData.responseType = YAHOO.util.DataSource.TYPE_JSARRAY;
+opinionData.responseSchema = { fields: [ "MonthYear", "Count" ] };
+var mychart = new YAHOO.widget.PieChart( "DcTestPie", opinionData,
+{
+	dataField: "Count",
+	categoryField: "MonthYear",
+	series: [{}],
+	expressInstall: "/yui/examples/charts/assets/expressinstall.swf"
+});
+}
+
+</script>
+ </td> 
+ <td>
+ <div id="HealthChkupPie" runat="server"></div>
+ <script type="text/javascript">            
+var chkup='<%=ViewState["chkup_name_count"]%>';       
+var chkupArr =chkup.split("|"); 
+var Month_count;
+if(chkup.length>2)
+{            
+YAHOO.widget.Chart.SWFURL = "../yui/build/charts/assets/charts.swf";
+var HealthChkup=new Array();
+for(i=0;i<chkupArr.length;i++)
+{
+    Month_count=chkupArr[i].split(","); 
+    HealthChkup.push({ Month_Year: Month_count[0], Count:Month_count[1]});    
+}
+var opinionData = new YAHOO.util.DataSource(HealthChkup);
+opinionData.responseType = YAHOO.util.DataSource.TYPE_JSARRAY;
+opinionData.responseSchema = { fields: [ "Month_Year", "Count" ] };
+var mychart = new YAHOO.widget.PieChart( "HealthChkupPie", opinionData,
+{
+	dataField: "Count",
+	categoryField: "Month_Year",
+	series: [{}],
+	expressInstall: "/yui/examples/charts/assets/expressinstall.swf"
+});
+}
+
+</script>
+ </td>
+ </tr> 
+ 
+ </table>
+ </td></tr>
+ </table> 
+ </form>
+</body>
+</html>

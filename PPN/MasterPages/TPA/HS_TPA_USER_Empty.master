@@ -1,0 +1,113 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeFile="HS_TPA_USER_Empty.master.cs" Inherits="PPN_MasterPages_TPA_HS_TPA_USER_Empty" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head id="Head1" runat="server">
+ <title>remedinet.com: Online Health Insurance Network </title>
+ <link rel="stylesheet" href="" type="text/css" runat="server" id="hConStyle" />
+ <link type="text/css" href="../../../Progress.css" rel="stylesheet" />
+ <script type="text/javascript" language="javascript" src="../../../LoginValidate.js"></script>
+ <link rel="stylesheet" href="../../../dhtmlwindow/dhtmlwindow.css" type="text/css" />
+</head>
+<body ondragstart="return false" draggable="false">
+ <form id="Form1" runat="server">
+ <table style="width: 100%; text-align:left" class="contents" cellpadding="0" cellspacing="0">
+ <tr>
+ <td>
+ <img alt="" src="" runat="server" id="hconlogo" /></td>
+ <td style="width:95%; background-color:#f6f6ff">
+  <table style="width: 100%;"> 
+ <tr >
+ <td align="right" style="display:none;">
+ <%--Welcome <asp:Label ID="usernamelbl" runat="server" ></asp:Label>  
+  &nbsp; &nbsp; <a href="../../../UserManagement/Logout.aspx"> Log-Out</a>
+  <asp:Label ID="lastloggedinlbl" runat="server" Visible="false" ></asp:Label>
+  <asp:Label ID="tpanamelbl" runat="server" Visible="false"></asp:Label>
+  <asp:Label ID="rolenamelbl" runat="server" Visible="false"></asp:Label>
+  <asp:Label ID="currenttimelbl" runat="server" Visible="false"></asp:Label>--%>
+  </td>
+  </tr>
+ <%-- <tr style="font-size:10px" >
+<td class="glowingtabs" > 
+<ul id="ddtabs2" >
+<li  runat="server" id="a_PreAuth" ><a href="TPAInbox.aspx" ><span>PreAuth</span></a></li>
+<li runat="server" id="a_Claims"><a href="TPAClaimInbox.aspx" ><span>Claims</span></a></li>
+
+<li><a href="../../../Payer/PreAuthPayer.aspx" id="a_cashlessRequest" runat="server" visible="false"><span> Cashless Request</span> </a></li>
+<li><a href="../../../CGHS/CGHS_AuthorizationReq.aspx" runat="server" id="A_CGHS_AuthReq" target="_blank" ><span>New Referral</span></a></li>
+<li runat="server" id="a_Search"><a href="AdvancedSearchTPA.aspx" ><span>Search</span></a></li>
+<li runat="server" id="a_TransactionTrail"><a href="TransactionTrail.aspx" ><span>Transaction Trail</span></a></li>
+<li runat="server" id="a_mis"><a href="../../../CGHS/PPNMIS.aspx"  ><span>iSprint MIS</span></a></li>
+
+<span id="TR_PackageRate" runat="server" visible="false">
+<li> <a href="TPAPackageInfo.aspx" ><span>Package Rates Manager</span></a> </li>
+ <li><a href="TPANewPackage.aspx" ><span>Enter New Package</span></a>  </li>
+ <li><a href="../../../LabSync/BulkImportPackagePPN.aspx" target="a_bulkimport"> <span>Bulk Package Import</span></a> </li> 
+ <li id="packageTemplate" runat="server"><a href="TPAPackageTemplate.aspx" ><span> Package Excel Template</span></a> </li> 
+ <li><a href="../../../LabSync/MoUEntity.aspx"  runat="server" id="a_mou" target="a_mou" ><span>Entity MoUs</span></a></li>
+ </span>
+<span  id="TR_ePayment" runat="server" visible="false"><li><a href="TPAEFTMakePaymentInfo.aspx" id="A_ePayment" ><span>e-Payment</span> </a> </li>
+ <li><a href="TPAEFTPaymentInfoConfirm.aspx"><span>Confirmed Payment</span></a></li>  
+ <li><a href="TPAEFTReport.aspx" ><span>Payment MIS</span></a> </li>
+ <li><a href="TPAEFTStatusSearch.aspx" ><span>Payment Status Search </span></a></li></span>
+<li><a href="../../../Payer/PayerFieldDocInbox.aspx" id="a_affFieldDoc" runat="server" visible="false"><span>Manage Field Doctor</span></a></li>
+<li><a href="../../../LabSync/ClaimsDataUpdate.aspx" runat="server" id="a_ClaimData" visible="false" target="_blank"><span>Reset Claims Data</span></a></li>
+<li><a href="http://yeshasvini.kar.nic.in/" target="_blank" runat="server" id="a_nic_yesh" ><span>Yeshasvini NIC</span></a></li>
+<li><a href="http://www.aiims.edu/aiims/hosp-serv/hosp-rates/revised-rates-main.htm" target="_blank" runat="server" id="a_aiimsrate" visible="false"><span> AIIMS Package Rates</span> </a> </li>
+<li><a href="../../../LabSync/HospitalEmpanelmentInbox.aspx" target="_blank" runat="server" id="a_empanrlment" visible="false"><span>Empanelment</span></a></li>
+<li><a href="http://210.210.8.50:8089/ehmis/" target="StateScheme" visible="false" runat="server" id="a_statescheme"><span>TN Scheme Members - Old</span></a></li>
+<li><a href="http://ahara.kar.nic.in" target="TNStateScheme" visible="true" runat="server" id="a_TnEagle"><span>SAST Scheme Members</span></a></li>
+<li><a href="../../TPA/UI/CaseWithHeld.aspx" id="aCaseWithHeld" runat="server" visible="false"><span>Case WithHold/Release </span></a></li>
+<li><a href="../../../LabSync/NewsRoom.aspx" runat="server" id="a_news" target="newsroom" ><span>News Room</span></a></li>
+<li><a href="../../../hConnect/ProfilehCon.aspx" target="_blank" runat="server" id="a_profile" ><span>Profile</span></a></li>
+</ul>
+
+
+ </td>
+ </tr>--%>
+ </table>
+ </td>
+ 
+ </tr>
+ 
+ <tr>
+ <td colspan="2">
+ <img alt="" src="" style="width:99%" id="hConInnerban" runat="server" visible="false" />
+ <ajaxToolkit:ToolkitScriptManager ID="ScriptManager1" runat="server"></ajaxToolkit:ToolkitScriptManager> 
+ 
+ <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+ </asp:ContentPlaceHolder>
+ </td>
+ </tr>
+ 
+ <tr> <td colspan="2" class="footershade"> 
+ </td> 
+ </tr>
+ <tr>
+ <td colspan="2"  >
+ <table id="tblScrolling" cellspacing="1"  style="width:100%" class="contentNews" cellpadding="0" border="0" runat="server"> 
+  <tr id="Tr_ImpNews"   runat="server"  > 
+  <td style="width:6%;"  rowspan="3" id="td1" runat="server" align="left" >
+  <img src ="../../../images/news_logo4.png" width="80px"/>
+  </td>
+  <td style="width:8.5%;  font-weight: bold;color: #0000ff;" rowspan="3" id="td_News" runat="server" align="right" ></td>
+<td id="cellScrollImp" runat="server" style="width:73.5%"></td> 
+<td style="width:10%; font-weight: bold; color: purple;" rowspan="3" id="td_NewsPneding" runat="server" ></td>
+ </tr>
+  <tr id="Tr_RegNews"   runat="server" style="background-color:#9879a0"> 
+  <td id="cellScrollReg" runat="server" style="width:70%" ></td> 
+ </tr>
+ <tr id="rowScrolling"  style="background-color:#9879a0" runat="server" > 
+     <td id="cellScrolling" runat="server" style="width: 70%" > 
+     </td>
+
+ </tr>
+ </table>
+ </td>
+ 
+ </tr>
+ </table>
+ </form>
+
+</body>
+</html>

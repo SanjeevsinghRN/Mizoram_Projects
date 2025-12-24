@@ -1,0 +1,34 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 9.00
+# Visual Studio 2005
+Project("{E24C65DC-7377-472B-9ABA-BC803B73C61A}") = "E:\Work1\", ".", "{346B0AB1-25E2-4F43-BE16-29D22F8DC614}"
+	ProjectSection(WebsiteProperties) = preProject
+		Debug.AspNetCompiler.VirtualPath = "/Work1"
+		Debug.AspNetCompiler.PhysicalPath = "..\Work1\"
+		Debug.AspNetCompiler.TargetPath = "PrecompiledWeb\Work1\"
+		Debug.AspNetCompiler.Updateable = "true"
+		Debug.AspNetCompiler.ForceOverwrite = "true"
+		Debug.AspNetCompiler.FixedNames = "false"
+		Debug.AspNetCompiler.Debug = "True"
+		Release.AspNetCompiler.VirtualPath = "/Work1"
+		Release.AspNetCompiler.PhysicalPath = "..\Work1\"
+		Release.AspNetCompiler.TargetPath = "PrecompiledWeb\Work1\"
+		Release.AspNetCompiler.Updateable = "true"
+		Release.AspNetCompiler.ForceOverwrite = "true"
+		Release.AspNetCompiler.FixedNames = "false"
+		Release.AspNetCompiler.Debug = "False"
+		VWDPort = "3941"
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|.NET = Debug|.NET
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{346B0AB1-25E2-4F43-BE16-29D22F8DC614}.Debug|.NET.ActiveCfg = Debug|.NET
+		{346B0AB1-25E2-4F43-BE16-29D22F8DC614}.Debug|.NET.Build.0 = Debug|.NET
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

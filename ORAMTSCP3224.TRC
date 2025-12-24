@@ -1,0 +1,6 @@
+
+OCI Connection Pool Trace: Date - 5/30/2007 Time - 18:28:49:796
+[05/30/2007-18:28:49:796][00000dd4] kpntdisp::init() - entering.
+[05/30/2007-18:28:49:796][00000dd4] kpntdisp::init() - exiting.
+[05/30/2007-18:34:54:984][0000043c] kpntsvcdeinit() - entering
+[05/30/2007-18:34:55:000][0000043c] kpntsvcdeinit() - exiting

@@ -1,0 +1,281 @@
+using System;
+using System.Data;
+using System.Data.OleDb;
+using System.Configuration;
+using System.Data.SqlClient;
+
+/// <summary>
+/// Summary description for HealthCampScheduleHistoryDAL
+/// </summary>
+public class HealthCampScheduleHistoryDAL
+{
+    #region PRIVATE FIELDS
+    OleDbConnection conn = new OleDbConnection(ConfigurationManager.ConnectionStrings["SQLConn"].ConnectionString);
+    SqlConnection conn1 = new SqlConnection(ConfigurationManager.ConnectionStrings["SQLconn2"].ConnectionString);
+	public HealthCampScheduleHistoryDAL()
+	{
+		//
+		// TODO: Add constructor logic here
+		//
+    }
+    #endregion
+
+    #region PUBLIC METHODS
+    public DataTable GetScheduleHistory(string refno,int HID)
+    {
+        OleDbCommand cmd = null;
+        OleDbDataAdapter Adt = null;
+        DataTable dt = null;
+        try
+        {
+            string sql = "SELECT HS.REFNO,HS.HID,HS.PAYER_SCHEME_CODE,PP.POLICYNAME,HS.HOSPITAL_ZONE,HS.HOSPITAL_CODE,MH.HOSPNAME,HS.PAYER_CODE,MT.TPANAME,HS.HC_DISTRICT ,HS.HC_TALUK ,HS.HC_VILLAGE,HS.HC_ADDRESS,convert(varchar(10), HS.APPROVE_TIME,103)+' '+RIGHT(convert(varchar,HS.APPROVE_TIME,100),7) APPROVE_TIME,HS.APPROVE_STATUS,convert(varchar(10), HS.HC_DATE_FROM,103)+' '+RIGHT(convert(varchar,HS.HC_DATE_FROM,100),7) HC_DATE_FROM,convert(varchar(10), HS.HC_DATE_TO,103)+' '+RIGHT(convert(varchar,HS.HC_DATE_TO,100),7) HC_DATE_TO,CONVERT(VARCHAR,HS.HC_TIME,108) AS HC_TIME,HS.HEALTH_CAMP_TYPE ,HS.CAMP_DR_ID,FD.DOCNAME,HS.CONTACT_NO,HS.CURRENT_STATUS,HS.SUBMIT_BY,HS.SUBMIT_STATUS,datediff(DD,HC_DATE_FROM,HC_DATE_TO)+1 as DURATION,HS.PAYER_REMARKS,HS.PROVIDER_REMARKS,HS.APPROVE_STATUS,UPLOAD_PLAN_DOC1,UPLOAD_PLAN_DOC2,UPLOAD_PLAN_DOC1_REMARKS ,UPLOAD_PLAN_DOC2_REMARKS FROM HC_SCHEDULE HS LEFT OUTER JOIN MASTERHOSPITAL MH ON  MH.HOSPCODE=HS.HOSPITAL_CODE LEFT OUTER JOIN MASTERTPA MT ON MT.TPACODE=HS.PAYER_CODE  LEFT OUTER JOIN PAYER_POLICY PP ON HS.PAYER_SCHEME_CODE=PP.POLICYID LEFT OUTER JOIN MASTER_FIELDDOCTOR FD ON HS.CAMP_DR_ID=FD.FIELDDOCID WHERE HS.REFNO =? AND HS.HID=?";
+            cmd = new OleDbCommand(sql, conn);
+            cmd.Parameters.AddWithValue("@refno",refno);
+            cmd.Parameters.AddWithValue("@HID", HID);
+            Adt = new OleDbDataAdapter(cmd);
+            dt = new DataTable();
+            Adt.Fill(dt);
+        }
+        catch (Exception ex)
+        {
+            throw ex;
+        }
+        finally
+        {
+            if (cmd != null) { cmd.Dispose(); }
+            if (Adt != null) Adt.Dispose();
+        }
+        return dt;
+    }
+
+    public DataTable LoadHistoryGv(string refno)
+    {
+        OleDbCommand cmd = null;
+        OleDbDataAdapter Adt = null;
+        DataTable dt = null;
+        try
+        {
+            string sql = "SELECT HS.REFNO,HS.HID, MT.TPANAME,HS.SUBMIT_STATUS,convert(varchar(10),HS.SUBMIT_TIME,103)+' '+RIGHT(convert(varchar,HS.SUBMIT_TIME,100),7) SUBMIT_TIME,HS.SUBMIT_BY,HS.APPROVE_STATUS,convert(varchar(10),HS.APPROVE_TIME,103)+' '+RIGHT(convert(varchar,HS.APPROVE_TIME,100),7) APPROVE_TIME,HS.CURRENT_STATUS  FROM HC_SCHEDULE HS INNER JOIN MASTERTPA MT ON MT.TPACODE=HS.PAYER_CODE WHERE REFNO=?";
+            cmd = new OleDbCommand(sql, conn);
+            cmd.Parameters.AddWithValue("@refno", refno);            
+            Adt = new OleDbDataAdapter(cmd);
+            dt = new DataTable();
+            Adt.Fill(dt);
+        }
+        catch (Exception ex)
+        {
+            throw ex;
+        }
+        finally
+        {
+            if (cmd != null) { cmd.Dispose(); }
+            if (Adt != null) Adt.Dispose();
+        }
+        return dt;
+    }
+
+    public DataTable LoadSpecialiyGv(string refno ,int HID)
+    {
+        OleDbCommand cmd = null;
+        OleDbDataAdapter Adt = null;
+        DataTable dt = null;
+        try
+        {
+           // string sql = "SELECT HS.REFNO,HS.HID,SP.SPECIALITY_NAME FROM HC_SCHEDULE HS INNER JOIN HC_SCHEDULE_SPECIALITY_AFF SP ON HS.REFNO=SP.REFNO WHERE HS.REFNO=? AND HS.HID=?";
+            string sql = "SELECT PM.SPECIALITYNAME,SPECIALITY_ID FROM  HC_SCHEDULE_SPECIALITY_AFF SA inner join MEDICALSPECIALITY PM  ON SA.SPECIALITY_ID=PM.SPECIALITYID WHERE REFNO=? AND HID=?";
+            cmd = new OleDbCommand(sql, conn);
+            cmd.Parameters.AddWithValue("@refno", refno);
+            cmd.Parameters.AddWithValue("@HID", HID);
+            Adt = new OleDbDataAdapter(cmd);
+            dt = new DataTable();
+            Adt.Fill(dt);
+        }
+        catch (Exception ex)
+        {
+            throw ex;
+        }
+        finally
+        {
+            if (cmd != null) { cmd.Dispose(); }
+            if (Adt != null) Adt.Dispose();
+        }
+        return dt;
+    }
+
+    public DataTable LoadUploadFilesGv(string refno,int HID)
+    {
+        OleDbCommand cmd = null;
+        OleDbDataAdapter Adt = null;
+        DataTable dt = null;
+        try
+        {
+            string sql = "SELECT HS.REFNO,HS.HID,HS.UPLOAD_PLAN_DOC1,HS.UPLOAD_PLAN_DOC2,HS.UPLOAD_PLAN_DOC1_REMARKS,HS.UPLOAD_PLAN_DOC2_REMARKS FROM HC_SCHEDULE HS WHERE HS.REFNO=? AND HS.HID=?";
+            cmd = new OleDbCommand(sql, conn);
+            cmd.Parameters.AddWithValue("@refno", refno);
+            cmd.Parameters.AddWithValue("@HID",HID);
+            Adt = new OleDbDataAdapter(cmd);
+            dt = new DataTable();
+            Adt.Fill(dt);
+        }
+        catch (Exception ex)
+        {
+            throw ex;
+        }
+        finally
+        {
+            if (cmd != null) { cmd.Dispose(); }
+            if (Adt != null) Adt.Dispose();
+        }
+        return dt;
+    }
+
+    public DataTable LoadPackagesGv(string refno,int HID,string  pkgid)
+    {
+        OleDbCommand cmd = null;
+        OleDbDataAdapter Adt = null;
+        DataTable dt = null;
+        try
+        {
+            string sql = "SELECT PK.PACKAGE_AFFILIATE_ID,HP.PACKAGE_NAME,HP.PACKAGE_ID,PA.PACKAGE_ITEM,PA.PACKAGE_ITEM_ID,FLOOR(PK.AMOUNT) AS AMOUNT,FLOOR(pk.QUANTITY) AS QUANTITY,FLOOR(pk.BILL_AMOUNT) AS BILL_AMOUNT,pk.REMARKS FROM HC_PACKAGE_AFFILIATE  PK INNER JOIN HC_PACKAGE_MASTER HP ON PK.PACKAGE_ID=HP.PACKAGE_ID INNER JOIN HC_PACKAGE_ITEM_MASTER  PA ON PK.PACKAGE_ITEM_ID=PA.PACKAGE_ITEM_ID WHERE PK.REFNO=? AND PK.HID=? AND PK.PACKAGE_ID=?";
+            cmd = new OleDbCommand(sql, conn);
+            cmd.Parameters.AddWithValue("@refno", refno);
+            cmd.Parameters.AddWithValue("@HID", HID);
+            cmd.Parameters.AddWithValue("@pkgid", pkgid);
+            Adt = new OleDbDataAdapter(cmd);
+            dt = new DataTable();
+            Adt.Fill(dt);
+        }
+        catch (Exception ex)
+        {
+            throw ex;
+        }
+        finally
+        {
+            if (cmd != null) { cmd.Dispose(); }
+            if (Adt != null) Adt.Dispose();
+        }
+        return dt;
+    }
+
+    public DataTable LoadPackageName(string refno ,int HID)
+    {
+        OleDbCommand cmd = null;
+        OleDbDataAdapter Adt = null;
+        DataTable dt = null;
+        try
+        {
+            string sql = "SELECT HS.REFNO,HP.PACKAGE_NAME,HP.PACKAGE_ID FROM HC_SCHEDULE HS INNER JOIN HC_PACKAGE_AFFILIATE  PK ON HS.REFNO=PK.REFNO INNER JOIN HC_PACKAGE_MASTER HP ON PK.PACKAGE_ID=HP.PACKAGE_ID WHERE HS.REFNO=? AND HS.HID=? GROUP BY HS.REFNO,HP.PACKAGE_NAME,HP.PACKAGE_ID ";
+            cmd = new OleDbCommand(sql, conn);
+            cmd.Parameters.AddWithValue("@refno", refno);
+            cmd.Parameters.AddWithValue("@HID", HID);
+            Adt = new OleDbDataAdapter(cmd);
+            dt = new DataTable();
+            Adt.Fill(dt);
+        }
+        catch (Exception ex)
+        {
+            throw ex;
+        }
+        finally
+        {
+            if (cmd != null) { cmd.Dispose(); }
+            if (Adt != null) Adt.Dispose();
+        }
+        return dt;
+    }
+
+    public DataTable InsertPackageItems(string refno)
+    {
+        OleDbCommand cmd = null;
+        OleDbDataAdapter Adt = null;
+        DataTable dt = null;
+        try
+        {
+            string sql = "SELECT HS.REFNO,HP.PACKAGE_NAME,HP.PACKAGE_ID FROM HC_SCHEDULE HS INNER JOIN HC_PACKAGE_AFFILIATE  PK ON HS.REFNO=PK.REFNO INNER JOIN HC_PACKAGE_MASTER HP ON PK.PACKAGE_ID=HP.PACKAGE_ID WHERE HS.REFNO=? GROUP BY HS.REFNO,HP.PACKAGE_NAME,HP.PACKAGE_ID ";
+            cmd = new OleDbCommand(sql, conn);
+            cmd.Parameters.AddWithValue("@refno", refno);
+            Adt = new OleDbDataAdapter(cmd);
+            dt = new DataTable();
+            Adt.Fill(dt);
+        }
+        catch (Exception ex)
+        {
+            throw ex;
+        }
+        finally
+        {
+            if (cmd != null) { cmd.Dispose(); }
+            if (Adt != null) Adt.Dispose();
+        }
+        return dt;
+    }
+
+    public void InsertScheduleResponseDetails(HCScheduleBO objHCScheduleBO, DataTable pkgDt, string userid)
+    {
+        SqlCommand cmd = null;     
+        try
+        {
+            cmd = new SqlCommand("HC_SCHEDULERESPONSE", conn1);
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.AddWithValue("@REFNO", objHCScheduleBO.REFNO);
+            cmd.Parameters.AddWithValue("@HID", objHCScheduleBO.HID);           
+            cmd.Parameters.AddWithValue("@CURRENT_STATUS", objHCScheduleBO.APPROVE_STATUS);        
+            cmd.Parameters.AddWithValue("@PROVIDER_REMARKS", objHCScheduleBO.PROVIDER_REMARKS);
+            cmd.Parameters.AddWithValue("@APPROVE_STATUS", objHCScheduleBO.APPROVE_STATUS);
+            cmd.Parameters.AddWithValue("@APPROVE_BY", userid);
+            cmd.Parameters.AddWithValue("@CREATED_BY", userid);          
+            SqlParameter param1 = cmd.Parameters.AddWithValue("@PACKAGE", SqlDbType.Structured);
+            param1.Value = pkgDt;
+           
+            conn1.Open();
+            cmd.ExecuteNonQuery();        
+        }
+        catch (Exception Ex)
+        {
+            Ex.ToString();
+        }
+        finally
+        {
+            if (conn.State != ConnectionState.Closed)
+            {
+                conn.Close();
+            }
+            if (cmd != null)
+            {
+                cmd.Dispose();
+            }
+        }       
+    }
+
+    public void InsertResponseDetails(HCScheduleBO objHCScheduleBO, string userid)
+    {
+        OleDbCommand cmd = null;
+        try
+        {
+            String sql = "UPDATE HC_SCHEDULE SET CURRENT_STATUS =?  ,PROVIDER_REMARKS=?,APPROVE_STATUS=?,APPROVE_BY=?,APPROVE_TIME=SYSDATETIME() WHERE REFNO=? AND HID=?";
+            cmd = new OleDbCommand(sql, conn);           
+            cmd.Parameters.AddWithValue("@CURRENT_STATUS", objHCScheduleBO.APPROVE_STATUS);
+            cmd.Parameters.AddWithValue("@PROVIDER_REMARKS", objHCScheduleBO.PROVIDER_REMARKS);
+            cmd.Parameters.AddWithValue("@APPROVE_STATUS", objHCScheduleBO.APPROVE_STATUS);
+            cmd.Parameters.AddWithValue("@APPROVE_BY", userid);
+            cmd.Parameters.AddWithValue("@REFNO", objHCScheduleBO.REFNO);
+            cmd.Parameters.AddWithValue("@HID", objHCScheduleBO.HID);
+            conn.Open();
+            cmd.ExecuteNonQuery();
+        }
+        catch (Exception Ex)
+        {
+            throw Ex;
+        }
+         finally
+        {
+            if (conn.State != ConnectionState.Closed)
+            {
+                conn.Close();
+            }
+            if (cmd != null) { cmd.Dispose(); }    
+        }
+    }
+  
+    #endregion
+}

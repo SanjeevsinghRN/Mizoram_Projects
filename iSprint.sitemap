@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<siteMap xmlns="http://schemas.microsoft.com/AspNet/SiteMap-File-1.0" >
+    <!--<siteMapNode url="home.aspx" title="Remedinet Home"  description="Home Page"></siteMapNode>-->
+
+    <siteMapNode url="home.aspx" title="About Us" description="">
+      <siteMapNode url="General/CompanyBackground.aspx" title="Company Background" description=""></siteMapNode>
+      <siteMapNode url="General/Vision.aspx" title="Vision and Mission" description=""/>
+      <siteMapNode url="General/Management.aspx" title="Management Profile" description="" />
+      <siteMapNode url="General/FinancialInformation.aspx" title="Financial Information" description="" />
+      <siteMapNode url="General/Investors.aspx" title="Investors" description="" />
+      <siteMapNode url="General/ValueProposition.aspx" title="Value Proposition" description="" />
+    </siteMapNode>
+
+  </siteMap>

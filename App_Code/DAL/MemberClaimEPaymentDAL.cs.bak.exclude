@@ -1,0 +1,260 @@
+using System;
+using System.Data;
+using System.Configuration;
+using System.Data.OleDb;
+
+/// <summary>
+/// Summary description for MemberClaimEPaymentDAL
+/// </summary>
+public class MemberClaimEPaymentDAL
+{
+    #region PRIVATE FIELDS
+    OleDbConnection conn = new OleDbConnection(ConfigurationManager.ConnectionStrings["SQLConn"].ConnectionString);
+    #endregion
+
+    #region CONSTRUCTOR
+    public MemberClaimEPaymentDAL()
+	{
+		//
+		// TODO: Add constructor logic here
+		//
+    }
+    #endregion
+
+    #region PUBLIC METHODS
+ #region CASHLESS
+    public DataTable CashLessFillPaymentData(string searchquery, string condquery1, string entitycode, string entitytype, string Provider, string searchstr)
+    {
+        OleDbCommand cmd = null;
+        DataTable Gdt = null;
+        OleDbDataAdapter adpt = null;
+        string condquery = "";
+        string datequery = "";
+        int inboxsize = 100;
+        string query_main = "";
+        try
+        {
+            if (Provider.Length > 1)
+            {
+                if (entitytype == "H")
+                {
+                    condquery = " AND TPACODE=? ";
+                }
+                else
+                {
+                    condquery = " AND HOSPCODE=? ";
+                }
+            }
+
+            if (searchquery.Length < 5)
+            {
+                datequery = " AND CLAIMPROTIME>GETDATE()-" + inboxsize;
+            }
+
+            condquery += condquery1;
+
+            if (entitytype == "H")
+            {
+                query_main = "select aa.* from(SELECT a.*,(CONVERT(VARCHAR,CLAIMPROTIME,103)+' '+(CONVERT(VARCHAR,CLAIMPROTIME,108))) CLAIMPROTIME1,b.EFTREFID,b.CANCELTIME,b.CREATIONTIME,(CONVERT(VARCHAR,b.CREATIONTIME,103)+' ' +(CONVERT(VARCHAR,b.CREATIONTIME,108)))CREATIONTIME1,b.CREATEDBY,b.CONFIRMBY,b.CONFIRMTIME,(CONVERT(VARCHAR,b.CONFIRMTIME,103)+' '+(CONVERT(VARCHAR,b.CONFIRMTIME,108)))CONFIRMTIME1,'N' CHKBOX FROM(SELECT a.*,b.EFTFILEID,ROUND(ST,0) ST,ROUND(TDS,0) TDS,ROUND(NETPAYBLE,0) NETPAYBLE,(CASE WHEN b.PAYMENTSTATUS IS NULL THEN 'UNPAID' ELSE b.PAYMENTSTATUS END) STATUS,ROUND(ADVANCEAMT,0) ADVANCEAMT  FROM( SELECT a.REFNO,PR_NAME,HOSPNAME ENTITYNAME,PR_TPAID,CLAIMSTATUS,CLAIMPROTIME,ROUND(CLAIMAPPAMOUNT,0) CLAIMAPPAMOUNT,ROUND(b.BILLTOT,0) BILLTOT,HOSPCODE,TPACODE FROM patientinfodetails a,tpadetails c,hospdetails d,EXTENDED_CLAIMS b WHERE a.refno=b.refno and a.refno=c.refno and a.refno=d.refno AND CLAIM_HIST_TABLE_SZ=b.HID AND CLAIMAPPAMOUNT>0  AND HOSPCODE=? " + datequery + " ) a  LEFT OUTER JOIN PAYER_EFTDATA b ON(a.refno=b.refno) where ADVPAYMENTSTATUS <>'UNPAID' OR ADVPAYMENTSTATUS is null) a  LEFT OUTER JOIN PAYER_EFTFILE b ON(a.EFTFILEID=b.EFTFILEID))aa where refno is not null " + condquery + searchquery;
+            }
+            else
+            {
+                query_main = "select aa.* from(SELECT a.*,(CONVERT(VARCHAR,CLAIMPROTIME,103)+' '+(CONVERT(VARCHAR,CLAIMPROTIME,108))) CLAIMPROTIME1,b.EFTREFID,b.CANCELTIME,b.CREATIONTIME,(CONVERT(VARCHAR,b.CREATIONTIME,103)+' ' +(CONVERT(VARCHAR,b.CREATIONTIME,108))) CREATIONTIME1,b.CREATEDBY,b.CONFIRMBY,b.CONFIRMTIME,(CONVERT(VARCHAR,b.CONFIRMTIME,103)+' '+(CONVERT(VARCHAR,b.CONFIRMTIME,108)))CONFIRMTIME1,'N' CHKBOX FROM(SELECT a.*,b.EFTFILEID,ROUND(ST,0) ST,ROUND(TDS,0) TDS,ROUND(NETPAYBLE,0) NETPAYBLE,(CASE WHEN b.PAYMENTSTATUS IS NULL THEN 'UNPAID' ELSE b.PAYMENTSTATUS END) STATUS,ROUND(ADVANCEAMT,0) ADVANCEAMT FROM( SELECT a.REFNO,PR_NAME,HOSPNAME ENTITYNAME,PR_TPAID,CLAIMSTATUS,CLAIMPROTIME,ROUND(CLAIMAPPAMOUNT,0) CLAIMAPPAMOUNT,ROUND(b.BILLTOT,0) BILLTOT,HOSPCODE,TPACODE FROM patientinfodetails a,tpadetails c,hospdetails d,EXTENDED_CLAIMS b WHERE a.refno=b.refno and a.refno=c.refno and a.refno=d.refno AND CLAIM_HIST_TABLE_SZ=b.HID AND CLAIMAPPAMOUNT>0  AND TPACODE=? " + datequery + " ) a  LEFT OUTER JOIN PAYER_EFTDATA b ON(a.refno=b.refno) where ADVPAYMENTSTATUS <>'UNPAID' OR ADVPAYMENTSTATUS is null) a  LEFT OUTER JOIN PAYER_EFTFILE b ON(a.EFTFILEID=b.EFTFILEID))aa where refno is not null " + condquery + searchquery;
+            }
+
+            cmd = new OleDbCommand(query_main, conn);
+            cmd.Parameters.AddWithValue("ventitycode", entitycode);
+
+            if (Provider.Length > 1)
+            {
+                cmd.Parameters.AddWithValue("HOSPCODE", Provider);
+            }
+            if (searchquery.Length > 5)
+            {
+                if ((searchstr.Length == 10) && searchstr.Contains("/"))
+                {
+                    cmd.Parameters.AddWithValue("vsearchstr1", searchstr);
+                    cmd.Parameters.AddWithValue("vsearchstr2", searchstr);
+                    cmd.Parameters.AddWithValue("vsearchstr3", searchstr);
+                }
+                else
+                {
+                    cmd.Parameters.AddWithValue("vsearchstr1", searchstr);
+                    cmd.Parameters.AddWithValue("vsearchstr2", searchstr);
+                    cmd.Parameters.AddWithValue("vsearchstr3", searchstr);
+                    cmd.Parameters.AddWithValue("vsearchstr4", searchstr);
+                    cmd.Parameters.AddWithValue("vsearchstr5", searchstr);
+                    cmd.Parameters.AddWithValue("vsearchstr6", searchstr);
+                    cmd.Parameters.AddWithValue("vsearchstr7", searchstr);
+                    cmd.Parameters.AddWithValue("vsearchstr8", searchstr);
+                    cmd.Parameters.AddWithValue("vsearchstr9", searchstr);
+                }
+            }
+
+            adpt = new OleDbDataAdapter(cmd);
+            cmd.CommandTimeout = 300;
+            Gdt = new DataTable();
+            adpt.Fill(Gdt);
+        }
+        catch (Exception ex)
+        {
+            throw ex;
+        }
+        finally
+        {
+            if (cmd != null)
+            {
+                cmd.Dispose();
+            }
+            if (adpt != null)
+            {
+                adpt.Dispose();
+            }
+        }
+        return Gdt;
+    }
+
+    public DataTable FillMemberBankAccountInfo(string entitycode, string refnos)
+    {
+        OleDbCommand cmd = null;
+        OleDbDataAdapter adpt = null;
+        DataTable EftdDt = null;
+        try
+        {
+            string query_main = "SELECT ROW_NUMBER() OVER (ORDER BY REFNO) AS 'SLNO',IFSCCODE,ACCTYPEID,ACCNO,BENEFICIARY,HNO,STREET,LOC,AREACODE,NETPAYBLE,REFNO +': '+ PR_NAME,STATUS,REFNO,HOSPCODE,HOSPNAME FROM (SELECT ROW_NUMBER() OVER (ORDER BY REFNO) AS 'SLNO',IFSCCODE,ACCTYPEID,ACCNO,BENEFICIARY,HNO,STREET,LOC,AREACODE,NETPAYBLE,PR_NAME,'VALID' STATUS,(CASE WHEN ACCNO IS NULL THEN 1 ELSE 0 END) ORDERDATA,REFNO,HOSPCODE,ENTITYNAME HOSPNAME  FROM (SELECT a.REFNO,PR_NAME,PROVIDERCODE,HOSPCODE,ROUND(NETPAYBLE,0) NETPAYBLE FROM patientinfodetails a,tpadetails b,payer_eftdata c WHERE a.REFNO=b.refno and  a.REFNO=c.refno AND CLAIMAPPAMOUNT>0 AND TPACODE=? AND EFTFILEID IS NULL and a.refno IN(" + refnos + ")) a LEFT OUTER JOIN (SELECT IFSCCODE,ACCTYPEID,ACCNO,BENEFICIARY,PROVIDERCODE,HNO,STREET,LOC,AREACODE,ENTITYNAME  FROM PROVIDER_BANK a,HSENTITY_VIEW b WHERE a.PROVIDERCODE=b.ENTITYCODE AND a.PAYERCODE=?) b ON b.PROVIDERCODE=a.HOSPCODE)AK ORDER BY ORDERDATA ASC ";
+            cmd = new OleDbCommand(query_main, conn);
+            cmd.Parameters.AddWithValue("vTPACODE", entitycode);
+            cmd.Parameters.AddWithValue("vPAYERCODE", entitycode);
+            adpt = new OleDbDataAdapter(cmd);
+            EftdDt = new DataTable();
+            adpt.Fill(EftdDt);
+        }
+        catch (Exception ex)
+        {
+            throw ex;
+        }
+        finally
+        {
+            if (cmd != null)
+            {
+                cmd.Dispose();
+            }
+            if (adpt != null)
+            {
+                adpt.Dispose();
+            }
+        }
+        return EftdDt;
+    }
+
+    public DataTable FillAdvanceBankAccountInfo(string entitycode, string refnos)
+    {
+        OleDbCommand cmd = null;
+        OleDbDataAdapter adpt = null;
+        DataTable EftdDt = null;
+        try
+        {
+            string query_main = " select ROW_NUMBER() OVER (ORDER BY REFNO) AS 'SLNO',IFSCCODE,ACCTYPEID,ACCNO,BENEFICIARY,HNO,STREET,LOC,AREACODE,'' NETPAYBLE,REFNO+': '+PR_NAME,'VALID' STATUS,REFNO,HOSPCODE,HOSPNAME,ST,TDS,'' HISTORYID,'' BILLAMT,'' PAYAMT,'' TOTALST,'' TOTALTDS,'' TOTALNETPAYABLE from(select a.REFNO,PR_NAME,HOSPCODE,ST+(ST*EDUCESS/100)+(ST*OTHERCESS/100) ST,(case when TAXEXEMPT='Y' then 0 else (case when PANNO is null then TDSWITHOUTPAN else TDSWITHPAN end) END) TDS from ( select a.*,PANNO,FROMDATE,TODATE,(case when b.TAXEXEMPT='Y' then  (case when CLAIMSUBTIME>=FROMDATE AND CLAIMSUBTIME<=TODATE THEN 'Y' else 'N' end)  else 'N' end) TAXEXEMPT from (select a.REFNO,a.PR_NAME,HOSPCODE,dateadd(dd,0, datediff(dd,0, h.CLAIMSUBTIME)) CLAIMSUBTIME from claimshistorytable h, patientinfodetails a, tpadetails b where b.refno=h.refno and a.refno=h.refno and HISTORYID=1 and TPACODE=? AND a.refno in(" + refnos + ")) a left outer join  (select a.ENTITYCODE,PANNO,FROMDATE,TODATE,TAXEXEMPT from LABSYNC_ENTITIES a left outer join PAYER_TAXEXEMPT b on(a.ENTITYCODE=b.PROVIDERCODE and b.PAYERCODE=?)) b on (a.HOSPCODE=b.ENTITYCODE)) a left outer join payer_tdsmaster b on (a.CLAIMSUBTIME>=FIN_YEAR_FROM and a.CLAIMSUBTIME<=FIN_YEAR_TO) where b.country='India') ab LEFT OUTER JOIN (SELECT IFSCCODE,ACCTYPEID,ACCNO,BENEFICIARY,PROVIDERCODE,HNO,STREET,LOC,AREACODE,ENTITYNAME HOSPNAME  FROM PROVIDER_BANK a,HSENTITY_VIEW b WHERE a.PROVIDERCODE=b.ENTITYCODE AND a.PAYERCODE=?) bc ON ab.HOSPCODE=bc.PROVIDERCODE ";
+            cmd = new OleDbCommand(query_main, conn);
+            cmd.Parameters.AddWithValue("ventitycode1", entitycode);
+            cmd.Parameters.AddWithValue("ventitycode2", entitycode);
+            cmd.Parameters.AddWithValue("ventitycode3", entitycode);
+            adpt = new OleDbDataAdapter(cmd);
+            EftdDt = new DataTable();
+            adpt.Fill(EftdDt);
+        }
+        catch (Exception ex)
+        {
+            throw ex;
+        }
+        finally
+        {
+            if (cmd != null)
+            {
+                cmd.Dispose();
+            }
+            if (adpt != null)
+            {
+                adpt.Dispose();
+            }
+        }
+        return EftdDt;
+    }
+
+    public DataTable AdvanceFillPaymentData(string searchquery, string condquery1, string entitycode, string entitytype, string Provider, string searchstr)
+    {
+        OleDbCommand cmd = null;
+        DataTable Gdt = null;
+        OleDbDataAdapter adpt = null;
+        string condquery = "";
+        string datequery = "";
+        int inboxsize = 100;
+        string query_main = "";
+        try
+        {
+            if (Provider.Length > 1)
+            {
+                condquery = " AND HOSPCODE=? ";
+            }
+
+            if (searchquery.Length < 5)
+            {
+                datequery = " AND CLAIMPROTIME>GETDATE()-" + inboxsize;
+            }
+
+            condquery += condquery1;
+
+            query_main = "select AK.* from (SELECT a.*,(CONVERT(VARCHAR,CLAIMSUBTIME,103)+' '+CONVERT(VARCHAR,CLAIMSUBTIME,108)) CLAIMSUBTIME1,b.EFTREFID,b.CANCELTIME,b.CREATIONTIME,(CONVERT(VARCHAR,b.CREATIONTIME,103)+' '+CONVERT(VARCHAR,b.CREATIONTIME,108)) CREATIONTIME1,b.CREATEDBY,b.CONFIRMBY,b.CONFIRMTIME,(CONVERT(VARCHAR,b.CONFIRMTIME,103)+''+CONVERT(VARCHAR,b.CONFIRMTIME,103)) CONFIRMTIME1,'N' CHKBOX FROM (SELECT a.REFNO,PR_NAME,HOSPNAME ENTITYNAME,PR_TPAID,CLAIMSTATUS,CLAIMSUBTIME,ROUND(CLAIMAPPAMOUNT,0) CLAIMAPPAMOUNT,ROUND(b.BILLTOT,0) BILLTOT,HOSPCODE,TPACODE,ROUND(TOTALST,0) ST,ROUND(TOTALTDS,0) TDS,ROUND(TOTALNETPAYABLE,0) NETPAYBLE,LASTPAYMENTSTATUS STATUS,LASTEFTFILEID EFTFILEID,f.HISTORYID,ISNULL(f.HISTORYID,0) HID,ROUND(TOTALPAID,0) TOTALPAID FROM patientinfodetails a,tpadetails c,hospdetails d,EXTENDED_CLAIMS b left outer join PAYER_EFTADVANCE f on(b.refno=f.refno)  WHERE a.refno=b.refno and a.refno=d.refno and a.refno=c.refno AND CLAIM_HIST_TABLE_SZ=b.HID and claimstatus<>'UNSUBMITTED' AND TPACODE=? AND a.refno NOT in(select refno from PAYER_EFTDATA where eftfileid is not null))  a  LEFT OUTER JOIN PAYER_EFTFILE b ON(a.EFTFILEID=b.EFTFILEID))Ak where refno is not null" + condquery + searchquery;
+            cmd = new OleDbCommand(query_main, conn);
+            cmd.Parameters.AddWithValue("ventitycode", entitycode);
+
+            if (Provider.Length > 1)
+            {
+                cmd.Parameters.AddWithValue("HOSPCODE", Provider);
+            }
+            if (searchquery.Length > 5)
+            {
+                if ((searchstr.Length == 10) && searchstr.Contains("/"))
+                {
+                    cmd.Parameters.AddWithValue("vsearchstr1", searchstr);
+                    cmd.Parameters.AddWithValue("vsearchstr2", searchstr);
+                    cmd.Parameters.AddWithValue("vsearchstr3", searchstr);
+                }
+                else
+                {
+                    cmd.Parameters.AddWithValue("vsearchstr1", searchstr);
+                    cmd.Parameters.AddWithValue("vsearchstr2", searchstr);
+                    cmd.Parameters.AddWithValue("vsearchstr3", searchstr);
+                    cmd.Parameters.AddWithValue("vsearchstr4", searchstr);
+                    cmd.Parameters.AddWithValue("vsearchstr5", searchstr);
+                    cmd.Parameters.AddWithValue("vsearchstr6", searchstr);
+                    cmd.Parameters.AddWithValue("vsearchstr7", searchstr);
+                    cmd.Parameters.AddWithValue("vsearchstr8", searchstr);
+                    cmd.Parameters.AddWithValue("vsearchstr9", searchstr);
+                }
+            }
+
+            adpt = new OleDbDataAdapter(cmd);
+            cmd.CommandTimeout = 300;
+            Gdt = new DataTable();
+            adpt.Fill(Gdt);
+        }
+        catch (Exception ex)
+        {
+            throw ex;
+        }
+        finally
+        {
+            if (cmd != null)
+            {
+                cmd.Dispose();
+            }
+            if (adpt != null)
+            {
+                adpt.Dispose();
+            }
+        }
+        return Gdt;
+    }
+#endregion
+}

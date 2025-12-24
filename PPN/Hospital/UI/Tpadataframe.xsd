@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="Tpadataframe" targetNamespace="http://tempuri.org/Tpadataframe.xsd" elementFormDefault="qualified" xmlns="http://tempuri.org/Tpadataframe.xsd" xmlns:mstns="http://tempuri.org/Tpadataframe.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:element name="datatable">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="TPA" type="xs:string" />
+        <xs:element name="IP_OPNO" type="xs:string" />
+        <xs:element name="pr_name" type="xs:string" />
+        <xs:element name="datetime" type="xs:string" />
+        <xs:element name="authorizedtime" type="xs:string" />
+        <xs:element name="timediff" type="xs:string" />
+        <xs:element name="status" type="xs:string" />
+        <xs:element name="refno" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

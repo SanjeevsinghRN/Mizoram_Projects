@@ -1,0 +1,30 @@
+
+CREATE PROCEDURE [dbo].[BIS_FETCH_MEMBER_ATTACHMENT_DETAILS](@MemberRegistrationNo VARCHAR(30))
+AS
+BEGIN
+    DECLARE @ERROR_NUMBER INT, @ERROR_MESSAGE VARCHAR(50);
+
+    BEGIN TRY
+        SELECT 
+            CATEGORY_TYPE AS CategoryType,
+			            MEMBER_FILENAME AS [FileName],
+            MEMBER_FILETYPE AS [FileType],
+            MEMBER_FILEPATH AS [Filepath],
+			'' AS [FileSize],
+			MEMBER_COMMENTS AS [FileComments]
+        FROM BIS_MEMBER_ATTACHMENT_DETAILS
+        WHERE MEMBER_REGISTRATION_NO = @MemberRegistrationNo 
+            AND MEMBER_FILE_STATUS = 'A';
+    END TRY
+
+    BEGIN CATCH
+        SET @ERROR_NUMBER = ERROR_NUMBER();
+        SET @ERROR_MESSAGE = ERROR_MESSAGE();
+        
+        INSERT INTO ErrorLog(LogDate, ErrorType, FunctionName, ErrorCode, ErrorDesc)
+        VALUES (GETDATE(), 'SP', 'BIS_FETCH_MEMBER_ATTACHMENT_DETAILS', @ERROR_NUMBER, @ERROR_MESSAGE);
+    END CATCH
+END
+GO
+
+

@@ -1,0 +1,411 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
+      <s:element name="GetRCDetailsXMLNKD">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="userName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="prcNo" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetRCDetailsXMLNKDResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetRCDetailsXMLNKDResult">
+              <s:complexType mixed="true">
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetRCDetailsCommon">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="userName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="districtCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="talukCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="rcNo" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetRCDetailsCommonResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetRCDetailsCommonResult">
+              <s:complexType mixed="true">
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetRCDetailsCommonDist">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="userName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="districtCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="rcNo" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetRCDetailsCommonDistResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetRCDetailsCommonDistResult">
+              <s:complexType mixed="true">
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetRCPhotoDetailsCommon">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="userName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="districtCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="talukCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="rcNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="mbrId" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetRCPhotoDetailsCommonResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetRCPhotoDetailsCommonResult">
+              <s:complexType mixed="true">
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="aadharRcMatch">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="username" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="rc_no" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="aadhaar_no" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="dist_code" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="aadharRcMatchResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="aadharRcMatchResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="getRcDetailsonAadhar">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="username" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="aadhaar" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="getRcDetailsonAadharResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="getRcDetailsonAadharResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="InsertLabourData">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="username" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="data" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="InsertLabourDataResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="InsertLabourDataResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="eFindFDStatus">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="dept_user_name" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="dept_pwd" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="s1_int_code" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ack_type" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="dept_code" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="service_code" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ack_no" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="eFindFDStatusResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="eFindFDStatusResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="GetRCDetailsXMLNKDSoapIn">
+    <wsdl:part name="parameters" element="tns:GetRCDetailsXMLNKD" />
+  </wsdl:message>
+  <wsdl:message name="GetRCDetailsXMLNKDSoapOut">
+    <wsdl:part name="parameters" element="tns:GetRCDetailsXMLNKDResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetRCDetailsCommonSoapIn">
+    <wsdl:part name="parameters" element="tns:GetRCDetailsCommon" />
+  </wsdl:message>
+  <wsdl:message name="GetRCDetailsCommonSoapOut">
+    <wsdl:part name="parameters" element="tns:GetRCDetailsCommonResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetRCDetailsCommonDistSoapIn">
+    <wsdl:part name="parameters" element="tns:GetRCDetailsCommonDist" />
+  </wsdl:message>
+  <wsdl:message name="GetRCDetailsCommonDistSoapOut">
+    <wsdl:part name="parameters" element="tns:GetRCDetailsCommonDistResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetRCPhotoDetailsCommonSoapIn">
+    <wsdl:part name="parameters" element="tns:GetRCPhotoDetailsCommon" />
+  </wsdl:message>
+  <wsdl:message name="GetRCPhotoDetailsCommonSoapOut">
+    <wsdl:part name="parameters" element="tns:GetRCPhotoDetailsCommonResponse" />
+  </wsdl:message>
+  <wsdl:message name="aadharRcMatchSoapIn">
+    <wsdl:part name="parameters" element="tns:aadharRcMatch" />
+  </wsdl:message>
+  <wsdl:message name="aadharRcMatchSoapOut">
+    <wsdl:part name="parameters" element="tns:aadharRcMatchResponse" />
+  </wsdl:message>
+  <wsdl:message name="getRcDetailsonAadharSoapIn">
+    <wsdl:part name="parameters" element="tns:getRcDetailsonAadhar" />
+  </wsdl:message>
+  <wsdl:message name="getRcDetailsonAadharSoapOut">
+    <wsdl:part name="parameters" element="tns:getRcDetailsonAadharResponse" />
+  </wsdl:message>
+  <wsdl:message name="InsertLabourDataSoapIn">
+    <wsdl:part name="parameters" element="tns:InsertLabourData" />
+  </wsdl:message>
+  <wsdl:message name="InsertLabourDataSoapOut">
+    <wsdl:part name="parameters" element="tns:InsertLabourDataResponse" />
+  </wsdl:message>
+  <wsdl:message name="eFindFDStatusSoapIn">
+    <wsdl:part name="parameters" element="tns:eFindFDStatus" />
+  </wsdl:message>
+  <wsdl:message name="eFindFDStatusSoapOut">
+    <wsdl:part name="parameters" element="tns:eFindFDStatusResponse" />
+  </wsdl:message>
+  <wsdl:portType name="ServiceSoap">
+    <wsdl:operation name="GetRCDetailsXMLNKD">
+      <wsdl:input message="tns:GetRCDetailsXMLNKDSoapIn" />
+      <wsdl:output message="tns:GetRCDetailsXMLNKDSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetRCDetailsCommon">
+      <wsdl:input message="tns:GetRCDetailsCommonSoapIn" />
+      <wsdl:output message="tns:GetRCDetailsCommonSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetRCDetailsCommonDist">
+      <wsdl:input message="tns:GetRCDetailsCommonDistSoapIn" />
+      <wsdl:output message="tns:GetRCDetailsCommonDistSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetRCPhotoDetailsCommon">
+      <wsdl:input message="tns:GetRCPhotoDetailsCommonSoapIn" />
+      <wsdl:output message="tns:GetRCPhotoDetailsCommonSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="aadharRcMatch">
+      <wsdl:input message="tns:aadharRcMatchSoapIn" />
+      <wsdl:output message="tns:aadharRcMatchSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="getRcDetailsonAadhar">
+      <wsdl:input message="tns:getRcDetailsonAadharSoapIn" />
+      <wsdl:output message="tns:getRcDetailsonAadharSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertLabourData">
+      <wsdl:input message="tns:InsertLabourDataSoapIn" />
+      <wsdl:output message="tns:InsertLabourDataSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="eFindFDStatus">
+      <wsdl:input message="tns:eFindFDStatusSoapIn" />
+      <wsdl:output message="tns:eFindFDStatusSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="ServiceSoap" type="tns:ServiceSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetRCDetailsXMLNKD">
+      <soap:operation soapAction="http://tempuri.org/GetRCDetailsXMLNKD" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRCDetailsCommon">
+      <soap:operation soapAction="http://tempuri.org/GetRCDetailsCommon" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRCDetailsCommonDist">
+      <soap:operation soapAction="http://tempuri.org/GetRCDetailsCommonDist" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRCPhotoDetailsCommon">
+      <soap:operation soapAction="http://tempuri.org/GetRCPhotoDetailsCommon" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="aadharRcMatch">
+      <soap:operation soapAction="http://tempuri.org/aadharRcMatch" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getRcDetailsonAadhar">
+      <soap:operation soapAction="http://tempuri.org/getRcDetailsonAadhar" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertLabourData">
+      <soap:operation soapAction="http://tempuri.org/InsertLabourData" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="eFindFDStatus">
+      <soap:operation soapAction="http://tempuri.org/eFindFDStatus" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="ServiceSoap12" type="tns:ServiceSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetRCDetailsXMLNKD">
+      <soap12:operation soapAction="http://tempuri.org/GetRCDetailsXMLNKD" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRCDetailsCommon">
+      <soap12:operation soapAction="http://tempuri.org/GetRCDetailsCommon" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRCDetailsCommonDist">
+      <soap12:operation soapAction="http://tempuri.org/GetRCDetailsCommonDist" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRCPhotoDetailsCommon">
+      <soap12:operation soapAction="http://tempuri.org/GetRCPhotoDetailsCommon" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="aadharRcMatch">
+      <soap12:operation soapAction="http://tempuri.org/aadharRcMatch" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getRcDetailsonAadhar">
+      <soap12:operation soapAction="http://tempuri.org/getRcDetailsonAadhar" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertLabourData">
+      <soap12:operation soapAction="http://tempuri.org/InsertLabourData" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="eFindFDStatus">
+      <soap12:operation soapAction="http://tempuri.org/eFindFDStatus" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="Service">
+    <wsdl:port name="ServiceSoap" binding="tns:ServiceSoap">
+      <soap:address location="https://aharat.kar.nic.in/fcsprocess/FCSprocess.asmx" />
+    </wsdl:port>
+    <wsdl:port name="ServiceSoap12" binding="tns:ServiceSoap12">
+      <soap12:address location="https://aharat.kar.nic.in/fcsprocess/FCSprocess.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

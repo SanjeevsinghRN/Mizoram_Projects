@@ -1,0 +1,47 @@
+# ----------------------------
+# Visual Studio & IDE files
+# ----------------------------
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# ----------------------------
+# Build output folders
+# ----------------------------
+bin/
+obj/
+*.dll
+*.exe
+*.pdb
+*.cache
+*.zip
+
+# ----------------------------
+# Azure DevOps self-hosted agent
+# ----------------------------
+agent/
+
+# ----------------------------
+# Logs
+# ----------------------------
+*.log
+*.txt
+**/Error_log/
+TNAPI/WEBAPI_Core/Error_log/
+
+# ----------------------------
+# Temp / PowerShell / miscellaneous
+# ----------------------------
+Add-Type
+cd
+mkdir
+main
+
+# ----------------------------
+# Packages
+# ----------------------------
+*.nupkg
+*.snupkg
+packages/

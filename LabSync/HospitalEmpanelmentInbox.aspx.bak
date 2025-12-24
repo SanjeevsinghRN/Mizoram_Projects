@@ -1,0 +1,177 @@
+<%@ Page Language="C#" AutoEventWireup="true" CodeFile="HospitalEmpanelmentInbox.aspx.cs" Inherits="LabSync_HospitalEmpanelmentInbox" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" >
+<head id="Head1" runat="server">
+<title> Entity Empanellment Management </title>
+<link rel="stylesheet" href="../stylesync.css" type="text/css" />
+<link type="text/css" href="../Progress.css" rel="stylesheet" />
+<script type="text/javascript" language="javascript" src="../LoginValidate.js"></script>
+<script type="text/javascript" language="javascript">
+ function onUpdating(){ 
+ var pnlPopup = $get('<%= this.pnlPopup.ClientID %>'); 
+ 
+ pnlPopup.style.display = '';	 
+ 
+ var x=400;
+ var y=150; 
+ Sys.UI.DomElement.setLocation(pnlPopup, x, y); 
+ }
+
+ function onUpdated() {
+ 
+ var pnlPopup = $get('<%= this.pnlPopup.ClientID %>'); 
+ 
+ pnlPopup.style.display = 'none';
+ } 
+function Validatesearch()
+{
+return validateSearchinput(document.getElementById("<%=Textsearch.ClientID%>"));
+}
+ 
+ function Decrement()
+ { 
+    CounterStart--; 
+	if(CounterStart <= 0) 
+	{	onUpdated(); }
+	else 
+	{ 	setTimeout('Decrement()',100);}
+ }
+ function HIDENBTN(type)
+{ 
+if(type=='btnexcel')
+{
+ document.getElementById("<%=BtnExcel.ClientID%>").style.visibility='hidden';    
+ setTimeout("document.getElementById('<%=BtnExcel.ClientID%>').style.visibility='visible'",10000) 
+}  
+}
+ </script>
+
+</head>
+<body  onload="if(top.location!=document.location){parent.resizeCaller();}">
+ <form id="form1" runat="server" defaultbutton="Btnsearch" defaultfocus="Textsearch">
+ <ajaxToolkit:ToolkitScriptManager ID="ScriptManager1" runat="server"></ajaxToolkit:ToolkitScriptManager> 
+  <table style="width:100%">
+ <tr>
+ <td style="height:500px; vertical-align:top; text-align:center"> 
+ <div style="width:100%;" class="headerContent">
+     Provider Empanellment Management 
+ </div>
+ <br />
+    
+     <asp:DropDownList ID="DdlCity" runat="server" CssClass="content" >
+     </asp:DropDownList>
+     <asp:DropDownList ID="DdlDistrict" runat="server" CssClass="content" >
+     </asp:DropDownList> 
+     <asp:DropDownList ID="DdlSpeciality" runat="server" CssClass="content" >
+     </asp:DropDownList> 
+     <asp:DropDownList ID="DdlHospType" runat="server" CssClass="content" >
+     </asp:DropDownList> <br />
+     <br />
+     <asp:TextBox ID="Textsearch" runat="server" Width="300px" MaxLength="50"></asp:TextBox> 
+ <asp:Button ID="Btnsearch" runat="server" Text="Search" CssClass="formbutton" OnClick="Btnsearch_Click" OnClientClick="return Validatesearch();" />
+ <br />
+     <br />
+  <asp:Button ID="BtnUnProcessed" runat="server" Text="UnProcessed" CssClass="formbutton" OnClick="BtnUnProcessed_Click" />
+   <asp:Button ID="BtnProcessed" runat="server" Text=" Processed " CssClass="formbutton" OnClick="BtnProcessed_Click" />
+   <asp:Button ID="BtnAll" runat="server" Text="All Transactions" CssClass="formbutton" OnClick="BtnAll_Click" />
+    <asp:Button ID="BtnDraft" runat="server" Text=" Drafts " CssClass="formbutton" OnClick="BtnDraft_Click"/>
+    <asp:Button id="BtnExcel" runat="server" CssClass="formbutton" Text=" EXCEL MIS " OnClientClick="HIDENBTN('btnexcel');" OnClick="BtnExcel_Click" ></asp:Button> 
+
+ <br />
+ <br />
+ 
+ <asp:UpdatePanel id="UpdatePanel3" runat="server" UpdateMode="Conditional" ChildrenAsTriggers="true">
+ <contenttemplate> 
+<asp:ObjectDataSource ID="ObjectDataSource1" runat="server" />
+ <asp:Label ID="Lblmsg" runat="server" CssClass="bluecontentbold" ></asp:Label>
+ <asp:GridView CssClass="content" ID="GridEntity" runat="server" Width="100%" 
+ AutoGenerateColumns="False" AllowSorting="True" HorizontalAlign="Left" AlternatingRowStyle-BackColor="GhostWhite" 
+ CaptionAlign="Left" AllowPaging="true" PageSize="10" RowStyle-HorizontalAlign="Left" OnPageIndexChanging="GridEntity_PageIndexChanging" OnRowDataBound="GridEntity_RowDataBound" OnRowCommand="GridEntity_OnRowCommand" OnSorting="GridEntity_Sorting" DataKeyNames="refno,PROVIDER_STATUS,HID">
+ <Columns>
+ <asp:TemplateField HeaderText="Lock" >
+ <ItemTemplate>
+ <asp:ImageButton runat="server" ID="ImgLock"/>
+ <asp:HyperLink NavigateUrl="" ID="HlinkBlock" runat="server" ForeColor="red"  Visible="false" Target="_blank" ></asp:HyperLink>
+ <asp:Button id="lnkUnLock" text="UnLock" runat="server" Visible="false" CommandName="UnLock"  CssClass="formbutton" Width="55px"></asp:Button> 
+ </ItemTemplate>
+ <HeaderStyle HorizontalAlign="Center" />
+ </asp:TemplateField>
+ <asp:HyperLinkField  DataTextField="refno" HeaderText="Ref ID" DataNavigateUrlFields="refno" DataNavigateUrlFormatString="HospitalEmpanelmentHistory.aspx?refno={0}" SortExpression="refno" />
+ <asp:BoundField DataField="PROVIDER_ENTITY_NAME" HeaderText="Entity Name" SortExpression="PROVIDER_ENTITY_NAME"/>
+ <asp:BoundField DataField="PAYER_CODE" HeaderText="Entity Code" SortExpression="PAYER_CODE" Visible="false"/>
+ <asp:BoundField DataField="PROVIDER_TYPE" HeaderText="Entity Type" SortExpression="PROVIDER_TYPE"/>
+ <asp:BoundField DataField="PROVIDER_OWNERSHIP" HeaderText="Provider Type" SortExpression="PROVIDER_OWNERSHIP"/>
+ <%--<asp:BoundField HeaderText="Speciality" DataField="" SortExpression=""/>--%>
+ <asp:TemplateField HeaderText="Speciality" ><ItemTemplate >
+ <asp:ImageButton ID="ImgSpl" runat="server"  ImageAlign="Middle" CommandName="ShowSpl" ImageUrl="~/images/plus.gif"  />
+ <asp:GridView ID="GvSpeciality" runat="server"  AutoGenerateColumns="False" HorizontalAlign="Left" AlternatingRowStyle-BackColor="GhostWhite" ShowHeader="false" BorderStyle="None"
+ CaptionAlign="Left" RowStyle-HorizontalAlign="Left" ><Columns>
+ <asp:BoundField DataField="SPECIALITY" /></Columns></asp:GridView>
+</ItemTemplate>
+</asp:TemplateField>
+ <asp:BoundField HeaderText="Location/City" DataField="CITY" SortExpression="CITY"/>
+ <asp:BoundField HeaderText="District" DataField="District" SortExpression="District"/>
+ <asp:BoundField HeaderText="Applicant" DataField="APPLICANT_NAME" SortExpression="APPLICANT_NAME"/>
+ <asp:BoundField HeaderText="Applicant Mobile" DataField="APPLICANT_MOBILE_NO" SortExpression="APPLICANT_MOBILE_NO"/>
+ <asp:BoundField HeaderText="Applicant Email"  DataField="APPLICANT_EMAIL_ID" SortExpression="APPLICANT_EMAIL_ID"/> 
+ <asp:BoundField HeaderText="CEO/MD Name" DataField="MD_NAME" SortExpression="MD_NAME"/>
+ <asp:BoundField HeaderText="CEO/MD Mobile" DataField="MD_MOBILE" SortExpression="MD_MOBILE"/>
+ <asp:BoundField HeaderText="Validation Status" DataField="VALIDATOR_STATUS" SortExpression="VALIDATOR_STATUS"/>
+ <asp:BoundField HeaderText="Authorization Status" DataField="APPROVE_STATUS" SortExpression="APPROVE_STATUS"/>
+  <asp:BoundField HeaderText="Current Status" DataField="CURRENT_STATUS" SortExpression="CURRENT_STATUS"/>
+  <asp:ButtonField CommandName="CreateEntity" Text="Create" HeaderText="Create Entity" ButtonType="Link" Visible="false" />
+  <asp:ButtonField CommandName="AffiliationEntity" Text="Affiliate" HeaderText="Entity Affiliation" ButtonType="Link" Visible="false" />
+ <asp:TemplateField Visible="false">
+ <ItemTemplate>
+ <asp:Label ID="lblentity" runat="server" Text='<%# Eval("PROVIDER_TYPE") %>' ></asp:Label>
+ </ItemTemplate>
+ </asp:TemplateField>
+ </Columns>
+ <HeaderStyle CssClass="headerContent" HorizontalAlign="Left"/>
+ </asp:GridView>
+
+ </contenttemplate>
+ <Triggers>
+<asp:asyncPostBackTrigger ControlID="Btnsearch" /> 
+<asp:asyncPostBackTrigger ControlID="BtnUnProcessed" /> 
+<asp:asyncPostBackTrigger ControlID="BtnProcessed" /> 
+<asp:asyncPostBackTrigger ControlID="BtnAll" /> 
+<asp:asyncPostBackTrigger ControlID="BtnDraft" /> 
+ 
+ </Triggers>
+ </asp:UpdatePanel> 
+ 
+ <ajaxToolkit:UpdatePanelAnimationExtender ID="UpdatePanelAnimationExtender1" runat="server" TargetControlID="UpdatePanel3">
+ <Animations>
+ <OnUpdating>
+ <Parallel duration="0">
+ 
+ <ScriptAction Script="onUpdating();" /> 
+ </Parallel>
+ </OnUpdating>
+ <OnUpdated>
+ <Parallel duration="0">
+ 
+ <ScriptAction Script="onUpdated();" /> 
+ </Parallel> 
+ </OnUpdated>
+ </Animations>
+ </ajaxToolkit:UpdatePanelAnimationExtender> 
+ <asp:Panel ID="pnlPopup" runat="server" CssClass="progress" style="display:none;">
+ <div class="container">
+ <div class="header">Searching...</div>
+ <div class="body">
+ <img src="../imagesNew/activity.gif" alt="" />
+ </div>
+ </div>
+ </asp:Panel>
+ </td>
+ </tr>
+ </table>
+ 
+
+ </form>
+</body>
+</html>

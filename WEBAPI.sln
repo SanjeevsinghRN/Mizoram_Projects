@@ -1,0 +1,58 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.32602.291
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WEBAPI", "WEBAPI.csproj", "{74A94C7C-815C-4AEB-A019-9B5E83DA9B50}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RN.CLAIM_BOL", "..\RN.CLAIM_BOL\RN.CLAIM_BOL.csproj", "{6CD36C78-866F-4ECC-B2AD-32C53A11EE22}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RN.CLAIM_COMMON", "..\RN.CLAIM_COMMON\RN.CLAIM_COMMON.csproj", "{2F01C561-150C-4094-8675-440D24E592B3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RN.CLAIM_MODEL", "..\RN.CLAIM_MODEL\RN.CLAIM_MODEL.csproj", "{73029E93-CB54-4AC7-9DAF-CCC9B7EE07EB}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{74A94C7C-815C-4AEB-A019-9B5E83DA9B50}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{74A94C7C-815C-4AEB-A019-9B5E83DA9B50}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{74A94C7C-815C-4AEB-A019-9B5E83DA9B50}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{74A94C7C-815C-4AEB-A019-9B5E83DA9B50}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6CD36C78-866F-4ECC-B2AD-32C53A11EE22}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6CD36C78-866F-4ECC-B2AD-32C53A11EE22}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6CD36C78-866F-4ECC-B2AD-32C53A11EE22}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6CD36C78-866F-4ECC-B2AD-32C53A11EE22}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2F01C561-150C-4094-8675-440D24E592B3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2F01C561-150C-4094-8675-440D24E592B3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2F01C561-150C-4094-8675-440D24E592B3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2F01C561-150C-4094-8675-440D24E592B3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{73029E93-CB54-4AC7-9DAF-CCC9B7EE07EB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{73029E93-CB54-4AC7-9DAF-CCC9B7EE07EB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{73029E93-CB54-4AC7-9DAF-CCC9B7EE07EB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{73029E93-CB54-4AC7-9DAF-CCC9B7EE07EB}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {86FE9BA0-AE21-41B2-9DBD-F65B95C1B744}
+	EndGlobalSection
+	GlobalSection(SourceCodeControl) = preSolution
+		SccNumberOfProjects = 5
+		SccLocalPath0 = .
+		SccProjectUniqueName1 = ..\\RN.CLAIM_BOL\\RN.CLAIM_BOL.csproj
+		SccProjectName1 = \u0022$/aquapay/RN.CLIAM_PAYMENT.root/RN.CLIAM_PAYMENT/RN.CLAIM_BOL\u0022,\u0020BHMDAAAA
+		SccLocalPath1 = ..\\RN.CLAIM_BOL
+		SccProjectUniqueName2 = ..\\RN.CLAIM_COMMON\\RN.CLAIM_COMMON.csproj
+		SccProjectName2 = \u0022$/aquapay/RN.CLIAM_PAYMENT.root/RN.CLIAM_PAYMENT/RN.CLAIM_COMMON\u0022,\u0020HHMDAAAA
+		SccLocalPath2 = ..\\RN.CLAIM_COMMON
+		SccProjectUniqueName3 = WEBAPI.csproj
+		SccLocalPath3 = .
+		SccProjectUniqueName4 = ..\\RN.CLAIM_MODEL\\RN.CLAIM_MODEL.csproj
+		SccProjectName4 = \u0022$/MIZORAM/RNMODEL\u0022,\u0020NEDEAAAA
+		SccLocalPath4 = ..\\RN.CLAIM_MODEL
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,42 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+
+
+<head>
+<link rel="stylesheet" href="./dhtmlwindow.css" type="text/css" />
+<script type="text/javascript" src="./dhtmlwindow.js">
+
+</script>
+
+<script type="text/javascript">
+
+    var googlewin = dhtmlwindow.open("googlebox", "iframe", "http://remedinet.com", "Preauth/Claims Assesmenmt ScoreCard", "width=1000px,height=350px,resize=1,scrolling=1,center=1", "recal")
+googlewin.onclose=function()
+{ 
+return true;
+}
+
+</script>
+</head>
+
+<body>
+
+<div id="somediv" style="display:none">
+<p style="height: 400px">This is some content within a DIV, shown inside this window instead</p>
+</div>
+
+
+<p>Play around with Window 1 (iframe content)</p>
+<ul>
+<li><a href="#" onClick="googlewin.show(); return false">Show Window 1</a></li>
+<li><a href="#" onClick="googlewin.hide(); return false">Hide Window 1</a></li>
+<li><a href="#" onClick="googlewin.load('iframe', 'http://www.cssdrive.com', 'CSS Drive'); return false">Change Window's URL to CSS Drive</a></li>
+<li><a href="#" onClick="googlewin.setSize(800, 500); return false">Resize Window to 800px by 600px</a></li>
+</ul>
+
+</body>
+</html>
+
+
+

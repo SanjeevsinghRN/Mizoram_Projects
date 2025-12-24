@@ -1,0 +1,215 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeFile="~/PPN/MasterPages/HS/HS_Master_Gen_Login.master.cs"
+    Inherits="HS_Master_Gen_Login" %>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<html xmlns="http://www.w3.org/1999/xhtml"  runat="server">
+<head runat="server">
+    <title>MSHCS &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</title>
+   <link rel="stylesheet" href="../../../Style.css" type="text/css"  />
+    <!--#include file="../../../script.js"-->
+</head>
+<body ondragstart="return false" draggable="false" >
+    <table cellpadding="0" cellspacing="0" width="830" align="center" >
+        <tr>
+            <td valign="top">
+                <table  cellpadding="0" cellspacing="0" width="100%" id="Table1">
+                    <tr >
+                        <td >
+                            <img   alt=""  src="/hsppn/images/logo.png"  /></td>
+                        <td>
+                            <img alt="" src="/hsppn/images/strip1.gif" style="width: 760px;"  height="92" /></td>
+                    </tr>
+                    <tr>
+                        <td colspan="4">
+                            <table cellpadding="0" cellspacing="0" class="inactive" width="100%" id="Table2">
+                                <tr style="height:26px">
+                                    <td  >
+                                        <img  alt="" src="/hsppn/images/mainnavleft.png" /></td>
+                                    <td class="inactive" align="center" width="13%" onmouseover="this.style.cursor='hand';this.className='active'"
+                                        onmouseout="this.className='inactive'" onclick="ReDirectToHome();"  >
+                                        Home
+                                    </td>
+                                    <td  >
+                                        <img  alt="" src="/hsppn/images/mainnavline.gif" /></td>
+                                    <td class="inactive" align="center" width="13%" onmouseover="this.style.cursor='hand';this.className='active';dropdownmenu(this, event, menu2, '214px');"
+                                        onmouseout="this.className='inactive';delayhidemenu()"  >
+                                        About Us</td>
+                                    <td width="2"  >
+                                        <img  alt="" src="/hsppn/images/mainnavline.gif" /></td>
+                                    <td class="inactive" align="center" width="13%" onmouseover="this.style.cursor='hand';this.className='active';dropdownmenu(this, event, menu3, '214px')"
+                                        onmouseout="this.className='inactive';delayhidemenu()"  >
+                                        Solution/Services</td>
+                                    <td width="2"  >
+                                        <img   alt="" src="/hsppn/images/mainnavline.gif" /></td>
+                                    <td class="inactive" align="center" width="13%" onmouseover="this.style.cursor='hand';this.className='active';dropdownmenu(this, event, menu4, '214px')"
+                                        onmouseout="this.className='inactive';delayhidemenu()"  >
+                                        Customer/Market</td>
+                                    <td width="2"  >
+                                        <img   alt="" src="/hsppn/images/mainnavline.gif" /></td>
+                                    <td class="inactive" align="center" width="13%" onmouseover="this.style.cursor='hand';this.className='active';dropdownmenu(this, event, menu7, '202px')"
+                                        onmouseout="this.className='inactive';delayhidemenu()"  >
+                                        Partners</td>
+                                    <td width="2"  >
+                                        <img   alt="" src="/hsppn/images/mainnavline.gif" /></td>
+                                    <td class="inactive" align="center" width="13%" onmouseover="this.style.cursor='hand';this.className='active';dropdownmenu(this, event, menu5, '214px')"
+                                        onmouseout="this.className='inactive';delayhidemenu()"  >
+                                        Careers</td>
+                                    <td width="2"  >
+                                        <img  alt="" src="/hsppn/images/mainnavline.gif" /></td>
+                                    <td class="inactive" align="center" width="13%" onmouseover="this.style.cursor='hand';this.className='active';dropdownmenu(this, event, menu6, '209px')"
+                                        onmouseout="this.className='inactive';delayhidemenu()"  >
+                                        Contact Us</td>
+                                    <td width="2"  >
+                                        <img   alt="" src="/hsppn/images/mainnavline.gif" /></td>
+                                    <td class="inactive" align="center" width="13%" onmouseover="this.style.cursor='hand';this.className='active'"
+                                        onmouseout="this.className='inactive'" onclick="ReDirectToSearch();"  >
+                                        Search</td>
+                                    <td  >
+                                       
+                                            <img   alt="" src="/hsppn/images/mainnavright.png" /></td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="4" class="content" valign="top" >
+                            <table cellpadding="1px" cellspacing="0" width="100%">
+                                <tr>
+                                    <td align="center" valign="top" class="content" colspan="2" >
+                                        <img   alt="" src="/hsppn/images/innerban.jpg" style="width: 835px;
+                                            height: 67px" />
+                                       
+                                        <center style="vertical-align: top;">
+                                            <table id="Table4" style="background-color: White; width: 837px">
+                                                <tr>
+                                                    <td valign="top" width="1" class="content">
+                                                        &nbsp;</td>
+                                                    <td valign="top" class="content" style="background-color: #e3dbea; width: 150px;"
+                                                        align="left">
+                                                        <table cellpadding="0" cellspacing="0" width="150" id="Table3" background="/hsppn/images/navbg.gif">
+                                                            <tr>
+                                                                <td>
+                                                                    <asp:Image runat="server" ID="image1" ImageUrl="~/images/loginnew.gif" />
+                                                                </td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td height="2">
+                                                                    <img id="Img3" alt=""   src="/hsppn/images/navhr.gif" height="2" width="150" /></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>
+                                                                    &nbsp;&nbsp;&nbsp;&nbsp;<a href="../UserManagement/HShospitallogincontent.aspx" class="normal">Hospital</a></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td height="2">
+                                                                    <img id="Img4" alt=""   src="/hsppn/images/navhr.gif" height="2" width="150" /></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>
+                                                                    &nbsp;&nbsp;&nbsp;&nbsp;<a href="../UserManagement/HSTPAlogincontent.aspx" class="normal">TPA</a></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td height="2">
+                                                                    <img id="Img5"   src="/hsppn/images/navhr.gif" height="2" width="150"></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>
+                                                                    &nbsp;&nbsp;&nbsp;&nbsp;<a href="../UserManagement/HS_Insurance_Login.aspx" class="normal">Insurance Company</a></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td height="2">
+                                                                    <img id="Img6" alt=""   src="/hsppn/images/navhr.gif" height="2" width="150"/></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>
+                                                                    &nbsp;&nbsp;&nbsp;&nbsp;<a href="../UserManagement/HS_Gen_Login.aspx" class="normal">Corporate</a></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td height="2">
+                                                                    <img id="Img7"   src="/hsppn/images/navhr.gif" height="2" width="150"></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>
+                                                                    &nbsp;&nbsp;&nbsp;&nbsp;<a href="../UserManagement/HS_Gen_Login.aspx" class="normal">Diagnostic Center</a></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td height="2">
+                                                                    <img id="Img8"   src="/hsppn/images/navhr.gif" height="2" width="150"></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>
+                                                                    &nbsp;&nbsp;&nbsp;&nbsp;<a href="../UserManagement/HS_Gen_Login.aspx" class="normal">Clinics</a></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td height="2">
+                                                                    <img id="Img9"   src="/hsppn/images/navhr.gif" height="2" width="150"></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>
+                                                                    &nbsp;&nbsp;&nbsp;&nbsp;<a href="../UserManagement/HS_Gen_Login.aspx" class="normal">Pharmacy</a></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td height="2">
+                                                                    <img id="Img10"   src="/hsppn/images/navhr.gif" height="2" width="150"></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>
+                                                                    &nbsp;&nbsp;&nbsp;&nbsp;<a href="../UserManagement/HS_Gen_Login.aspx" class="normal">Pharma Company</a></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td height="2">
+                                                                    <img id="Img11"   src="/hsppn/images/navhr.gif" height="2" width="150"></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>
+                                                                    &nbsp;&nbsp;&nbsp;&nbsp;<a href="../UserManagement/HS_Gen_Login.aspx" class="normal">Radiologist</a></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td height="2">
+                                                                    <img id="Img12"   src="/hsppn/images/navhr.gif" height="2" width="150"></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>
+                                                                    &nbsp;&nbsp;&nbsp;&nbsp;<a id="A6" runat="server" href="../UserManagement/HS_Gen_Login.aspx" class="normal">People</a></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td height="2">
+                                                                    <img id="Img13" alt=""   src="/hsppn/images/navhr.gif" height="2"
+                                                                        width="150" /></td>
+                                                            </tr>
+                                                        </table>
+                                                    </td>
+                                                    <td align="center" valign="top" bgcolor="ghostwhite" class="content" style="width: 489px;
+                                                        height: 251px; border-top-style: none; border-right-style: none; border-left-style: none;
+                                                        border-bottom-style: none;">
+                                                        
+                                                        <center>
+                                                            <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+                                                            </asp:ContentPlaceHolder>
+                                                            </center>
+                                                        </td>
+                                                </tr>
+                                            </table>
+                                        </center>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                </table>
+                <img   alt="" src="/hsppn/images/footershade.png" height="12" style="width: 845px" />
+                <center>
+                    <a  href="../../../home.aspx" class="default" id="A1" runat="server">Home</a> | <a
+                        href="../../../iSprint_sitemap.aspx" class="default"   id="A2" runat="server">Sitemap</a>
+                    | <a href="../../../General/contactus.aspx"   class="default" id="A3" runat="server">Contact
+                        Us</a> | <a href="../../../General/privacysecurity.aspx"   class="default"
+                            id="A4" runat="server">Privacy and Security</a> | <a href="../../../General/WebSiteUsageTerms_New.aspx"
+                                  class="default" id="A5" runat="server">Website Usage Terms</a> <br />
+                                    <span class="content">Registered address: Remedinet Technologies Private Limited., #829, 17th
+                                        F Main, Koramangala, Bangalore-560095<br />
+                                        © 2006 Health Sprint Networks Pvt. Ltd.All rights reserved </span>
+                </center>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>

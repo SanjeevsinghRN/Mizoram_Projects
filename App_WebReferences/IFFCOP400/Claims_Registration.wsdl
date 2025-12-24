@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:tns="http://schemas.cordys.com/bpm/vcmdemo10" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tns1="http://schemas.cordys.com/bpm/_C2Model" name="Claims_Registration" targetNamespace="http://schemas.cordys.com/bpm/vcmdemo10" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="http://schemas.cordys.com/bpm/vcmdemo10" xmlns="http://www.w3.org/2001/XMLSchema">
+      <xsd:import namespace="http://schemas.cordys.com/bpm/_C2Model" />
+      <xsd:element targetNamespace="http://schemas.cordys.com/bpm/_C2Model" name="Claims_Registration">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element ref="tns1:MESSAGE_HEADER" />
+            <xsd:element ref="tns1:MESSAGE_BODY" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="Claims_RegistrationResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element ref="tns1:P400CLAIM_NUMBER" />
+            <xsd:element ref="tns1:STATUS" />
+            <xsd:element ref="tns1:SIEBEL_ROW_ID" />
+            <xsd:element ref="tns1:RISK_CODE" />
+            <xsd:element ref="tns1:RISK_TYPE" />
+            <xsd:element ref="tns1:RE_INSURANCE" />
+            <xsd:element ref="tns1:COINSURANCE" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+    </schema>
+    <schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="http://schemas.cordys.com/bpm/_C2Model" xmlns="http://www.w3.org/2001/XMLSchema">
+      <xsd:element name="MESSAGE_HEADER">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="MESSAGE_ID" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="MESSAGE_BODY">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="CLAIM_REGSITRATION_DETAILS">
+              <xsd:complexType>
+                <xsd:sequence>
+                  <xsd:element name="BRANCH" />
+                  <xsd:element name="RISK" />
+                  <xsd:element name="RISK_CODE" />
+                  <xsd:element name="PRODUCT_CODE" />
+                  <xsd:element name="P400_POLICY_NUMBER" />
+                  <xsd:element name="MANUAL_CLAIM_NUMBER" />
+                  <xsd:element name="SIEBEL_CLAIM_NUMBER" />
+                  <xsd:element name="PENDING_REASON_CODE" />
+                  <xsd:element name="LOSS_DATE" />
+                  <xsd:element name="MAJOR_EVENT_CODE" />
+                  <xsd:element name="REPORTED_DATE" />
+                  <xsd:element name="LOSS_DESCRIPTION" />
+                  <xsd:element name="SURVEYOR_PROPOSED_CLIENT_ID" />
+                  <xsd:element name="CLAIM_RESERVES">
+                    <xsd:complexType>
+                      <xsd:sequence>
+                        <xsd:element minOccurs="0" maxOccurs="unbounded" name="RESERVE">
+                          <xsd:complexType>
+                            <xsd:sequence>
+                              <xsd:element name="PREMIUM_CLASS" />
+                              <xsd:element name="RESERVE_CODE" />
+                              <xsd:element name="PROPOSED_RESERVE" />
+                            </xsd:sequence>
+                          </xsd:complexType>
+                        </xsd:element>
+                      </xsd:sequence>
+                    </xsd:complexType>
+                  </xsd:element>
+                  <xsd:element name="STATISTICAL_DETAILS">
+                    <xsd:complexType>
+                      <xsd:sequence>
+                        <xsd:element name="AGE" />
+                        <xsd:element name="CAUSE_TYPE" />
+                        <xsd:element name="COUNTRY_LOSS_OCCURED" />
+                        <xsd:element name="DISEASE_CODE" />
+                        <xsd:element name="DRIVER_NAME" />
+                        <xsd:element name="ESTIMATE" />
+                        <xsd:element name="FACILITY" />
+                        <xsd:element name="FIRE_POLICY_NUMBER" />
+                        <xsd:element name="ITEM" />
+                        <xsd:element name="ITEM_DESCRIPTION" />
+                        <xsd:element name="ITEM_NO_TRAVEL" />
+                        <xsd:element name="LOSS_TYPE" />
+                        <xsd:element name="NAME_OF_INSURED_PERSON" />
+                        <xsd:element name="NAME_OF_INJURED" />
+                        <xsd:element name="NATURE_OF_INJURY" />
+                        <xsd:element name="NATURE_OF_PACKAGING" />
+                        <xsd:element name="NCB_AFFECTED" />
+                        <xsd:element name="OVERSEAS_CLAIM_SETTLING_AGENT" />
+                        <xsd:element name="PLACE_OF_ACCIDENT" />
+                        <xsd:element name="PLACE_OF_LOSS" />
+                        <xsd:element name="PLACE_OF_SICKNESS" />
+                        <xsd:element name="POLICE_REPORT" />
+                        <xsd:element name="REMARKS" />
+                        <xsd:element name="SURVEY_LOCATION" />
+                        <xsd:element name="TYPE_OF_ACCIDENT_OR_SICKNESS" />
+                        <xsd:element name="SELLING_AGENT_CLAIM_NUMBER" />
+                        <xsd:element name="NATURE_OF_LOSS" />
+                        <xsd:element name="CLAIM_CATEGORY" />
+                        <xsd:element name="TP_AFFECTED_PERSON">
+                          <xsd:complexType>
+                            <xsd:sequence>
+                              <xsd:element name="NAME" />
+                              <xsd:element name="AGE" />
+                              <xsd:element name="SEX" />
+                            </xsd:sequence>
+                          </xsd:complexType>
+                        </xsd:element>
+                      </xsd:sequence>
+                    </xsd:complexType>
+                  </xsd:element>
+                </xsd:sequence>
+              </xsd:complexType>
+            </xsd:element>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="P400CLAIM_NUMBER" type="xsd:string" />
+      <xsd:element name="STATUS" type="xsd:string" />
+      <xsd:element name="SIEBEL_ROW_ID" type="xsd:string" />
+      <xsd:element name="RISK_CODE" type="xsd:string" />
+      <xsd:element name="RISK_TYPE" type="xsd:string" />
+      <xsd:element name="RE_INSURANCE">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="0" maxOccurs="unbounded" name="RI">
+              <xsd:complexType>
+                <xsd:sequence>
+                  <xsd:element name="RI_ACCOUNT" type="xsd:string" />
+                  <xsd:element name="RI_TYPE" type="xsd:string" />
+                  <xsd:element name="UPPER_LIMIT" type="xsd:decimal" />
+                  <xsd:element name="RI_PERCENTAGE" type="xsd:string" />
+                </xsd:sequence>
+              </xsd:complexType>
+            </xsd:element>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="COINSURANCE">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="COI">
+              <xsd:complexType>
+                <xsd:sequence>
+                  <xsd:element name="AGENT" type="xsd:string" />
+                  <xsd:element name="PERCENTAGE" type="xsd:string" />
+                  <xsd:element name="TYPE" type="xsd:string" />
+                </xsd:sequence>
+              </xsd:complexType>
+            </xsd:element>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+    </schema>
+  </wsdl:types>
+  <wsdl:message name="Claims_RegistrationInput">
+    <wsdl:part name="body" element="tns:Claims_Registration" />
+  </wsdl:message>
+  <wsdl:message name="Claims_RegistrationOutput">
+    <wsdl:part name="body" element="tns:Claims_RegistrationResponse" />
+  </wsdl:message>
+  <wsdl:portType name="Claims_Registration_WebServicePortType">
+    <wsdl:operation name="Claims_Registration">
+      <wsdl:input message="tns:Claims_RegistrationInput" />
+      <wsdl:output message="tns:Claims_RegistrationOutput" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="Claims_Registration_WebServiceBinding" type="tns:Claims_Registration_WebServicePortType">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="Claims_Registration">
+      <soap:operation soapAction="" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="Claims_Registration_WebService">
+    <wsdl:port name="Claims_Registration_WebServicePort" binding="tns:Claims_Registration_WebServiceBinding">
+      <soap:address location="http://220.227.8.81/cordys/com.eibus.web.soap.Gateway.wcp?organization=o=ITGI,cn=cordys,o=itgi.co.in" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

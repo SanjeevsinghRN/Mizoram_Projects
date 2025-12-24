@@ -1,0 +1,175 @@
+using System;
+using System.Data;
+using System.Configuration;
+using System.Collections;
+using System.Web;
+using System.Web.Security;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+using System.Web.UI.WebControls.WebParts;
+using System.Web.UI.HtmlControls;
+using Oracle.ManagedDataAccess.Client;
+public partial class HealthsprintAdmin_demo : System.Web.UI.Page
+{
+    public string connStringModified = "";       
+    protected void Page_Load(object sender, EventArgs e)
+    {
+        MessageLBL.Text = "";
+        if (!IsPostBack)
+        {            
+           string entitycode=Session["entitycode"].ToString();
+           FillBankDDL();
+           FillBankAccountDetails(entitycode);
+        }
+        UpdateBTN.Visible = false;
+       
+    }
+    private void FillBankDDL()
+    {
+        if (Application["AllBank"] == null)
+        {
+            Application["AllBank"] = Helper.GetALLBank();
+        }
+        DataTable bankDT = (DataTable)Application["AllBank"];
+        DDLBank.DataSource = bankDT;
+        DDLBank.DataTextField = Convert.ToString(bankDT.Columns["ENTITYNAME"]);
+        DDLBank.DataValueField = Convert.ToString(bankDT.Columns["ENTITYCODE"]);
+        DDLBank.DataBind();
+
+        DDLBank.Items.Insert(0, "Select");
+        DDLBank.Items[0].Value = "Select";
+    }
+    protected void FillBankAccountDetails(string entitycode)
+    {
+        string connString = ConfigurationManager.ConnectionStrings["OracleConn"].ConnectionString;
+        OracleConnection conn = new OracleConnection(connString);
+        try
+        {
+            string selectQuery = "select * from ENTITY_BANK_ACCOUNT where ENTITYCODE='" + entitycode + "'";
+
+            OracleDataAdapter adpt = new OracleDataAdapter(selectQuery, conn);
+            DataTable globalDataTable = new DataTable();
+            adpt.Fill(globalDataTable);            
+            GridView2.DataSource = globalDataTable;
+            GridView2.DataBind();
+
+
+        }
+        catch (System.Exception ex)
+        {
+            Response.Write(ex.Message);
+        }
+    }
+    protected void GridView2_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        DDLBank.ClearSelection();
+        DDLBank.Items.FindByText(GridView2.SelectedRow.Cells[0].Text).Selected = true;
+        ACno.Text = GridView2.SelectedRow.Cells[1].Text;
+        MICRCode.Text = GridView2.SelectedRow.Cells[2].Text;
+        BranchCode.Text = GridView2.SelectedRow.Cells[3].Text;
+
+
+        ViewState["Bankname"] = GridView2.SelectedRow.Cells[0].Text;
+        ViewState["Accno"] = GridView2.SelectedRow.Cells[1].Text;
+        SaveBTN.Visible = false;
+        UpdateBTN.Visible = true;
+    }
+    protected void UpdateBTN_Click(object sender, EventArgs e)
+    {
+        if (DDLBank.SelectedIndex > 0)
+        {
+            string entitycode = Session["entitycode"].ToString();
+            SaveBTN.Visible = true;
+            string connString = ConfigurationManager.ConnectionStrings["OracleConn"].ConnectionString;
+            OracleConnection conn = new OracleConnection(connString);
+            string bankname = Convert.ToString(ViewState["Bankname"]);
+            string accno = Convert.ToString(ViewState["Accno"]);
+            string updateQuery = "UPDATE ENTITY_BANK_ACCOUNT SET  BANKNAME=:BANKNAME, BANKACCOUNT=:BANKACCOUNT, BANK_MICRCODE=:BANK_MICRCODE, BANK_BRANCHCODE=:BANK_BRANCHCODE WHERE ENTITYCODE=:ENTITYCODE AND BANKNAME='" + bankname + "' AND BANKACCOUNT='" + accno + "'";
+
+            OracleCommand AccCmd = new OracleCommand(updateQuery, conn);
+
+            AccCmd.Parameters.Add("BANKNAME", DDLBank.SelectedItem.Text);
+            AccCmd.Parameters.Add("BANKACCOUNT", ACno.Text);
+            AccCmd.Parameters.Add("BANK_MICRCODE", MICRCode.Text);
+            AccCmd.Parameters.Add("BANK_BRANCHCODE", BranchCode.Text);
+            AccCmd.Parameters.Add("ENTITYCODE", entitycode);
+
+            try
+            {
+                conn.Open();
+                AccCmd.ExecuteNonQuery();
+            }
+            catch (System.Exception ex)
+            {
+                Response.Write(ex.Message);
+            }
+            finally
+            {
+                if (conn.State == ConnectionState.Open)
+                    conn.Close();
+
+                ACno.Text = null;
+                MICRCode.Text = null;
+                BranchCode.Text = null;
+                DDLBank.ClearSelection();
+                FillBankAccountDetails(entitycode);
+            }
+        }
+        else
+        {
+            MessageLBL.Text = "Please select a Bank";
+            UpdateBTN.Visible =true ;
+            SaveBTN.Visible = false;
+        }
+    }
+    protected void SaveBTN_Click(object sender, EventArgs e)
+    {
+        if (DDLBank.SelectedIndex > 0)
+        {
+            string entitycode = Session["entitycode"].ToString();
+            string connString = ConfigurationManager.ConnectionStrings["OracleConn"].ConnectionString;
+            OracleConnection conn = new OracleConnection(connString);
+
+            string BankAcQuery = "INSERT INTO ENTITY_BANK_ACCOUNT (ENTITYCODE, BANKNAME, BANKACCOUNT, BANK_MICRCODE,BANK_BRANCHCODE) VALUES(:ENTITYCODE, :BANKNAME, :BANKACCOUNT, :BANK_MICRCODE, :BANK_BRANCHCODE)";
+
+
+            OracleCommand AccCmd = new OracleCommand(BankAcQuery, conn);
+            AccCmd.Parameters.Add("ENTITYCODE", entitycode);
+            AccCmd.Parameters.Add("BANKNAME", DDLBank.SelectedItem.Text);
+            AccCmd.Parameters.Add("BANKACCOUNT", ACno.Text);
+            AccCmd.Parameters.Add("BANK_MICRCODE", MICRCode.Text);
+            AccCmd.Parameters.Add("BANK_BRANCHCODE", BranchCode.Text);
+
+            try
+            {
+                conn.Open();
+                AccCmd.ExecuteNonQuery();
+            }
+
+            finally
+            {
+                if (conn.State == ConnectionState.Open)
+                    conn.Close();
+
+
+                ACno.Text = null;
+                MICRCode.Text = null;
+                BranchCode.Text = null;
+                DDLBank.ClearSelection();
+                FillBankAccountDetails(entitycode);
+            }
+        }
+        else
+        {
+            MessageLBL.Text = "Please select a Bank";   
+        }
+    }
+    protected void ACCancelBTN_Click(object sender, EventArgs e)
+    {
+        DDLBank.ClearSelection();
+        ACno.Text = "";
+        MICRCode.Text = "";
+        BranchCode.Text = "";        
+        SaveBTN.Visible = true;
+    }
+}

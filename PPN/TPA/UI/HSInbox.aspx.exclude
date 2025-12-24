@@ -1,0 +1,185 @@
+
+<%@ Page Language="C#" AutoEventWireup="true" EnableEventValidation="false" CodeFile="HSInbox.aspx.cs"
+ MasterPageFile="~/PPN/MasterPages/HS/HS_Admin_User.master" Inherits="UI_GenTPAinbox" Title="MSHCS" ValidateRequest="false" %>
+
+<asp:Content ContentPlaceHolderID="ContentPlaceHolder1" ID="tpainbox" runat="server">
+
+<script type="text/javascript" language="javascript">
+ function onUpdating(){ 
+ var pnlPopup = $get('<%= this.pnlPopup.ClientID %>');  
+ pnlPopup.style.display = '';	 
+ var x=400;
+ var y=140; 
+ 
+ Sys.UI.DomElement.setLocation(pnlPopup, x, y); 
+ }
+
+ function onUpdated() { 
+ var pnlPopup = $get('<%= this.pnlPopup.ClientID %>');  
+ pnlPopup.style.display = 'none';
+ } 
+ 
+</script>
+
+<script type="text/javascript" language="javascript"> 
+function EnterClick()
+{ 
+var btn = document.getElementById('<%=BtnSearch.ClientID %>'); 
+ if (event.keyCode == 13) 
+ { 
+ event.returnValue=false; 
+ btn.click(); 
+ } 
+} 
+
+function validateFields()
+{
+    var hospital=document.getElementById('<%=TxtHospital.ClientID%>').value;
+    var hospital1=document.getElementById('<%=Txthospcode.ClientID%>').value;
+    if(hospital !='Enter Hospital Name')
+    {
+      if((hospital.length > 1) && (hospital1.length < 3))
+      {
+         alert("Enter a Valid Hospital Name !!");
+         document.getElementById('<%=TxtHospital.ClientID%>').value="";
+         document.getElementById('<%=TxtHospital.ClientID%>').focus();
+         document.getElementById('<%=Txthospcode.ClientID%>').value="";
+        return false;
+      }    
+    }
+}
+
+
+function HospSelected(source, eventArgs ) 
+{
+document.getElementById('<%=Txthospcode.ClientID%>').value=eventArgs.get_value();
+}
+
+function Clearhospitalcode(eventRef)
+{
+var keyCode = (eventRef.which) ? eventRef.which : (window.event) ? window.event.keyCode : -1;
+if(keyCode != 13)
+{
+  document.getElementById('<%=Txthospcode.ClientID%>').value="";
+}
+}
+
+function ValidateHospcode()
+{
+var hospital=document.getElementById('<%=TxtHospital.ClientID%>').value;
+if(hospital =='Enter Hospital Name' ||hospital.length<1)
+{           
+     document.getElementById('<%=Txthospcode.ClientID%>').value="";
+}
+}
+</script>
+ <table  width="100%" class="content" >
+ <tr  class="gridheader">
+ <td colspan="4">
+ PreAuth
+ </td>
+ </tr>
+ <tr>
+ <td style="width:25%" class="contentbold">
+ Name</td>
+ <td style="width:25%">
+ <input id="txtname" type="text" runat="server" style="width: 98%" maxlength="30" onkeypress="EnterClick();" /></td>
+ <td style="width:25%">
+ <asp:ImageButton ID="BtnSearch" OnClientClick="return validateFields();" OnClick="btnsearch_ServerClick" runat="server" ImageUrl="../../../images/search.gif"></asp:ImageButton></td>
+ <td style="width:25%">
+ <asp:Label ID="lbltotal" runat="server" Visible="False"></asp:Label></td>
+ </tr>
+ <tr>
+ <td class="contentbold" >
+ Hospital</td>
+ <td>
+ <asp:TextBox ID="TxtHospital" runat="server" Width="98%"></asp:TextBox>
+<ajaxToolkit:TextBoxWatermarkExtender ID="TextBoxWatermarkExtender2" runat="server" TargetControlID="TxtHospital" WatermarkText="Enter Hospital Name" WatermarkCssClass="watermarked" />
+<ajaxToolkit:AutoCompleteExtender ID="AutoCompleteExtender2" runat="server" MinimumPrefixLength="3" ServiceMethod="GetCompletionListHospital" ServicePath="HospitalAutoComplete.asmx" OnClientItemSelected ="HospSelected" TargetControlID="TxtHospital"> </ajaxToolkit:AutoCompleteExtender>
+<input type="hidden" runat="server" id="Txthospcode" />
+ </td>
+ <td class="contentbold" >
+ Payer</td>
+ <td >
+ <asp:DropDownList ID="ddltpa" runat="server" Width="100%" CssClass="content" >
+ </asp:DropDownList></td> 
+ </tr>
+ <tr> 
+ <td colspan="4" >
+ <input id="BTNunprocessed" type="button" class="formbutton" value="Unprocessed" runat="server" onserverclick="BTNunprocessed_ServerClick" />
+ &nbsp; 
+ <input id="BTNprocessed" type="button" class="formbutton" value="Processed" runat="server" onserverclick="BTNprocessed_ServerClick" />
+ &nbsp; 
+ <input id="btnall" type="button" value="All Transactions" class="formbutton" 
+ runat="server" onserverclick="btnall_ServerClick" />
+ </td>
+ </tr>
+ <tr>
+ <td colspan="4" >
+ <asp:UpdatePanel id="UpdatePanel1" runat="server" UpdateMode="Conditional">
+ <contenttemplate> 
+ <asp:Label ID="Lblmsg" runat="server" CssClass="bluecontentbold"></asp:Label>
+ <asp:ObjectDataSource ID="ObjectDataSource1" runat="server" />
+ <asp:GridView ID="dgrdsearch" runat="server" Width="100%" CssClass="content"   
+ AutoGenerateColumns="False" AllowSorting="True" HorizontalAlign="Left" 
+ CaptionAlign="Left" AllowPaging="True" OnPageIndexChanging="dgrdsearch_PageIndexChanging" OnRowDataBound="dgrdsearch_RowDataBound" PageSize="20">
+ <Columns>
+ <asp:TemplateField HeaderText="Mail">
+ <ItemTemplate>
+ <asp:ImageButton runat="server" ID="ImageButton1" ImageUrl="#" CommandName="" CommandArgument=""/>
+ </ItemTemplate>
+ <ItemStyle HorizontalAlign="Center" />
+ <HeaderStyle HorizontalAlign="Center" />
+ </asp:TemplateField>
+ <asp:HyperLinkField DataTextField="refno" HeaderText="Ref ID" DataNavigateUrlFields="refno"
+ DataNavigateUrlFormatString="HShistoryView.aspx?refno={0}&amp;historyid=1" SortExpression="refno" />
+ <asp:BoundField HeaderText="Patient" DataField="pr_name" SortExpression="pr_name" />
+ <asp:BoundField HeaderText="Hospital" DataField="hospname" SortExpression="hospname" />
+ <asp:BoundField DataField="pr_tpa" HeaderText="TPA" SortExpression="pr_tpa" />
+ <asp:BoundField HeaderText="Submit Time" DataField="Adate" SortExpression="dateorder" />
+ <asp:BoundField HeaderText="Preauth Status" DataField="status" SortExpression="status" />
+ <asp:BoundField HeaderText="App Amt." DataField="TOTALAPPAMOUNT" SortExpression="TOTALAPPAMOUNT" />
+ <asp:BoundField DataField="mailstatus" Visible="False" />
+ <asp:BoundField DataField="lastpostedby" Visible="False" />
+ </Columns>
+ <HeaderStyle CssClass="gridheader1" HorizontalAlign="Left" />
+ <AlternatingRowStyle BackColor="GhostWhite" />
+ 
+ </asp:GridView> 
+ </contenttemplate>
+ 
+ <Triggers>
+ <asp:AsyncPostBackTrigger ControlID="BTNunprocessed" />
+ <asp:AsyncPostBackTrigger ControlID="BTNprocessed" />
+ <asp:AsyncPostBackTrigger ControlID="btnall" />
+ <asp:AsyncPostBackTrigger ControlID="BtnSearch" />
+ </Triggers>
+ </asp:UpdatePanel> 
+ 
+ <ajaxToolkit:UpdatePanelAnimationExtender ID="UpdatePanelAnimationExtender1" runat="server" TargetControlID="UpdatePanel1">
+ <Animations>
+ <OnUpdating>
+ <Parallel duration="0">
+ <ScriptAction Script="onUpdating();" /> 
+ </Parallel>
+ </OnUpdating>
+ <OnUpdated>
+ <Parallel duration="0">
+ <ScriptAction Script="onUpdated();" /> 
+ </Parallel> 
+ </OnUpdated>
+ </Animations>
+ </ajaxToolkit:UpdatePanelAnimationExtender> 
+ <asp:Panel ID="pnlPopup" runat="server" CssClass="progress" style="display:none;">
+ <div class="container">
+ <div class="header">Loading...</div>
+ <div class="body">
+ <img src="../../../imagesNew/activity.gif" alt="" />
+ </div>
+ </div>
+ </asp:Panel> 
+ 
+ </td>
+ </tr>
+ </table>
+</asp:Content>

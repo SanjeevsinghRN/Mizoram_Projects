@@ -1,0 +1,183 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeFile="HS_H_Manager.master.cs"
+    Inherits="HS_Hosp_User" %>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head id="Head1" runat="server">
+    <title>MSHCS     &nbsp;&nbsp;</title>
+   <link rel="stylesheet" href="../../../Style.css" type="text/css" />
+    <link href="/aspnet_client/System_Web/2_0_50727/CrystalReportWebFormViewer3/css/default.css"
+        rel="stylesheet" type="text/css" />
+    <!--#include file="../../../scriptPPN.js"-->   
+</head>
+<body ondragstart="return false" draggable="false" onselectstart="return false" oncontextmenu="return false">
+    <form id="Form1" runat="server">
+<table cellpadding="0" cellspacing="0" align="center" style="width: 900px">
+<tr>
+<td valign="top" style="width: 87px; height: 92px;">
+         <img alt="" src="../../../images/logo.png" />
+                </td>
+   <td style="height: 92px;" width="900" class="stripimage">
+    <table style="width: 900px;height: 92px;">
+
+<tr style="height:30px">
+        <td style="width: 100px; text-align:right"  class="contentField">
+                    Welcome&nbsp;</td>
+        <td style="width: 120px;">
+                    <asp:Label ID="usernamelbl" runat="server" CssClass="content"  ></asp:Label></td>
+        <td style="width: 126px; text-align:right"   class="contentField">
+            Last Login Time&nbsp;</td>
+        <td style="width: 150px;">
+                    <asp:Label ID="lastloggedinlbl" runat="server" CssClass="content"  ></asp:Label></td>
+        <td style="width: 100px;text-align:right"  class="contentField">
+                    Organization&nbsp;</td>
+        <td style="width: 180px;">
+                   <asp:Label   id="hospitalnamelbl" runat="server" CssClass="content"></asp:Label></td>
+    </tr>
+<tr style="height:18px">
+        <td>
+        </td>
+        <td>
+        </td>
+        <td  >
+        </td>
+        <td  >
+        </td>
+        <td  >
+        </td>
+        <td  >
+        </td>
+    </tr>
+<tr style="height:30px">
+        <td  style="width: 100px;text-align:right"  class="contentField">
+            Role&nbsp;</td>
+        <td>
+                    <asp:Label ID="rolenamelbl" runat="server" CssClass="content"  ></asp:Label></td>
+        <td  style="width: 126px;text-align:right" class="contentField">Current Login Time&nbsp;</td>
+        <td>
+                    <asp:Label ID="currenttimelbl" runat="server" CssClass="content"  ></asp:Label></td>
+        <td >
+        </td>
+        <td>
+        </td>
+    </tr>
+</table>
+</td>
+  
+</tr>
+
+<tr>
+<td colspan="4"  >
+<table cellpadding="0" cellspacing="0" class="inactive" width="100%" id="Table2">
+    <tr style="height:26px">
+        <td style=" width: 35px;" class="leftnav">
+            
+                </td>
+        <td class="inactive" align="center" onmouseover="this.style.cursor='hand';this.classname='active'"
+            onmouseout="this.classname='inactive'" style=" width: 13%">
+            Home</td>
+        <td style=" width: 2px;" class="navline">
+                </td>
+         <td class="inactive" align="center" onmouseover="this.style.cursor='hand';this.className='active';"
+            onmouseout="this.className='inactive';delayhidemenu()" style=" width: 13%">
+            Alerts</td>
+        <td style=" width: 2px;" class="navline">
+                </td>
+                <td class="inactive" align="center" onmouseover="this.style.cursor='hand';this.className='active';"
+            onmouseout="this.className='inactive';delayhidemenu()" style=" width: 13%;">
+            Settings</td>
+       <td style=" width: 2px;" class="navline">
+                </td>
+                <td class="inactive" align="center" onmouseover="this.style.cursor='hand';this.className='active';"
+            onmouseout="this.className='inactive';delayhidemenu()" style=" width: 13%;">
+            Audit Trail</td>
+        <td style=" width: 2px;" class="navline">
+                </td> 
+                <td class="inactive" align="center" onmouseover="this.style.cursor='hand';this.className='active';"
+            onmouseout="this.className='inactive';delayhidemenu()" style=" width: 13%;">
+            Communication</td>
+        <td style=" width: 2px;" class="navline">
+                </td>
+                <td class="inactive" align="center" onmouseover="this.style.cursor='hand';this.classname='active'"
+            onmouseout="this.classname='inactive'" style=" width: 13%;" >
+            Search</td>
+        <td style=" width: 2px;" class="navline">
+                </td>
+                <td class="inactive" align="center" onmouseover="this.style.cursor='hand';this.classname='active'"
+            style=" width: 13%;">
+            <asp:HyperLink ID="HyperLink1" runat="server" CssClass="contentPurpleLink"  NavigateUrl="~/UserManagement/Logout.aspx">Logout</asp:HyperLink>
+                </td>
+            <td style="width: 34px" class="rightnav">
+            </td>
+    </tr>
+</table>
+</td>
+</tr>
+<tr>
+<td colspan="4" class="content" valign="top">
+<table cellpadding="0" cellspacing="1" width="100%" height="350">
+    <tr>                               
+    <td valign="top" >
+            &nbsp;</td>
+        <td valign="top" width="150"  class="contentPurple">
+            <span style="height: 25px">
+                &nbsp; 
+            </span>
+        
+            <table cellpadding="0" cellspacing="0" width="150" id="Table3" class="contentPurpleImage">
+                <tr>
+                    <td height="2px" class="navlineh">
+                        </td>
+                </tr>
+                <tr>
+                    <td class="content">
+                        <asp:Menu Style="text-align: center; cursor: hand;" ID="Menu1" runat="server" CssClass="menuStatic"
+                         ItemWrap="True" Width="150px"  DynamicEnableDefaultPopOutImage="False">
+                            <StaticMenuItemStyle ItemSpacing="1px" VerticalPadding="3px" CssClass="menuStatic" />
+                            <DynamicHoverStyle Font-Names="Tahoma" Font-Size="12px" CssClass="active" />
+                            <DynamicMenuStyle HorizontalPadding="2px" BackColor="#BAA5C6" VerticalPadding="2px" CssClass="menuDynamic"/>
+                            <StaticSelectedStyle BorderStyle="Solid" />
+                            <DynamicMenuItemStyle VerticalPadding="3px" ItemSpacing="1px" Width="150px" HorizontalPadding="2px" CssClass="menuStatic"/>
+                            <Items>
+                                <asp:MenuItem Text="Health Insurance Claims WorkFlow" Value="PreAuth" NavigateUrl="~/PPN/Hospital/UI/HospitalPreauthInbox.aspx">
+                                    </asp:MenuItem>
+                                <asp:MenuItem Text="Pre-Policy Medical Data Exchange" Value="Pre-Policy" NavigateUrl="~/PPN/Hospital/UI/DCInbox.aspx">
+                                                                                                    
+                                </asp:MenuItem>
+                                <asp:MenuItem Text="Pre-Employment Health CheckUp WorkFlow" Value="Pre-Employment" NavigateUrl="~/PPN/Hospital/UI/DCInbox.aspx">
+                                    </asp:MenuItem> 
+                                    <asp:MenuItem Text="hComm" Value="hComm" NavigateUrl="~/hComm/HISInbox.aspx">
+                                </asp:MenuItem>   
+                                <asp:MenuItem Text="iSprint Usage Report" Value="iSprint Usage Report" NavigateUrl="~/PPN/Hospital/UI/HospitalReports.aspx">
+                                </asp:MenuItem>
+                            </Items>
+                        </asp:Menu>
+                        &nbsp;
+                    </td>
+                </tr>
+                <tr>
+                    <td style="height: 2px;" class="navlineh">
+                        </td>
+                         </tr>
+            </table>
+        </td>
+        <td valign="top" class="content" style="width: 800px;">
+            <img alt="" src="../../../images/innerban.jpg" width="796" />
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+            </asp:ContentPlaceHolder>
+        </td>
+    </tr>
+</table>
+</td>
+</tr>
+
+
+<tr> <td colspan="4" class="footershade"> 
+</td> 
+</tr>
+</table>  
+     
+      </form>       
+    
+        
+</body>
+</html>

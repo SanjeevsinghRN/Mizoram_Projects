@@ -1,0 +1,460 @@
+﻿* {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-size: 11px;
+    width: 100%;
+    font-family: Verdana;
+    background-color: #FFFFFF;
+    color: #000000;
+}
+
+.fl {
+    float: left;
+}
+
+.w100p {
+    width: 100%;
+}
+.w99p{
+    width:99%;
+}
+
+.fr {
+    float: right;
+}
+
+.clearfix:after {
+    display: block;
+    clear: both;
+    content: "";
+}
+
+.bb2px {
+    border-bottom: 2px solid #000000;
+}
+
+.nav-wrap {
+    width: 60%;
+    height: 17px;
+    padding-left: 50px;
+    margin-top: 5px;
+}
+
+    .nav-wrap > ul > li > a.acticolor {
+        border-bottom: 4px solid #fe4902;
+    }
+
+    .nav-wrap a {
+        border-bottom: 4px;
+        color: black;
+        font-size: 14px;
+        float: left;
+        padding: 0px 0px 0px 0px;
+        text-decoration: none;
+        height: 17px;
+        text-align: center;
+    }
+
+    .nav-wrap > a:hover {
+        color: #fe4902;
+    }
+
+    .nav-wrap a:last-child {
+        padding-right: 0px;
+    }
+
+    .nav-wrap ul ul a {
+        padding: 6px 12px 6px 12px;
+    }
+
+        .nav-wrap ul ul a:last-child {
+            padding-right: 10px;
+        }
+
+    .nav-wrap > ul {
+        list-style: none;
+        white-space: nowrap;
+    }
+
+        .nav-wrap > ul > li {
+            display: inline-block;
+            padding-right: 55px;
+            white-space: normal;
+        }
+
+            .nav-wrap > ul > li:last-child {
+                padding-right: 0px;
+            }
+
+            .nav-wrap > ul > li > ul {
+                border-top: 0px;
+                background-color: #fff;
+                box-shadow: 0 4px 6px -1px rgba(0,0,0,0.4);
+                position: absolute;
+                top: 55px;
+                z-index: 999;
+                display: none;
+            }
+
+                .nav-wrap > ul > li > ul li {
+                    margin: 0 !important;
+                    display: inline-block;
+                    list-style: none;
+                }
+
+            .nav-wrap > ul > li > a {
+                color: #000000;
+                border-bottom: 2px solid #000;
+            }
+
+                .nav-wrap > ul > li > a:hover {
+                    border-bottom: 2px solid #fe4902;
+                }
+
+            .nav-wrap > ul > li:hover ul {
+                display: block;
+            }
+
+            .nav-wrap > ul > li:hover #request {
+                display: block;
+            }
+            .mt5p{margin-top:5px;}
+.m5px{
+    margin:5px;
+}
+.mt10p {
+    margin-top: 10px;
+}
+
+.mt20p {
+    margin-top: 20px;
+}
+
+.mt25p {
+    margin-top: 25px;
+}
+.ml10p{
+    margin-left:10px;
+}
+
+.ml5p {
+    margin-left: 5px;
+}
+
+.pdr10p {
+    padding-right: 10px;
+}
+
+.pdt10p {
+    padding-top: 10px;
+}
+
+#tabs li div.current .numfont {
+    color: #ED1C24;
+}
+
+table {
+    display: table;
+    border-collapse: separate;
+    border-spacing: 0px;
+    border-color: gray;
+}
+
+#tabs {
+    margin: 0;
+    overflow: hidden;
+    padding: 0;
+    zoom: 1;
+    position: relative;
+    top: 2px;
+}
+
+    #tabs li {
+        display: block;
+        list-style: none;
+        margin-left: 0px;
+        margin-right: 5px;
+        padding: 0;
+        float: left;
+        z-index: 20;
+    }
+
+        #tabs li div.inactive {
+            display: block;
+            padding: 4px 16px;
+            margin-top: 0px;            
+            text-align: center;
+            font-size: 14px;
+            font-weight: normal;
+            text-decoration: none;
+            background-color: #f3f3f3;
+            color: #000000;
+        }
+
+            #tabs li div:hover {
+                cursor: pointer;
+            }
+
+.tab-section {
+    padding: 0px;
+    border-top: 1px solid #ED1C24;
+}
+
+#tabs li div.current {
+    background-color: #fff;
+    color: #ED1C24;
+    border-bottom: 0px;
+    border-top: 0px;
+    padding: 4px 16px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: normal;
+    text-decoration: none;
+}
+
+#tabs li.licurrent {
+    border: 1px solid #ED1C24;
+    border-top: 3px solid #ED1C24;
+    border-bottom: 0px;
+    color: #ED1C24;
+    margin-top:5px;
+}
+
+.numfont {
+    font-size: 11px;
+    color: #000000;
+    font-weight: normal;
+    cursor: pointer;
+}
+
+#tabs li div.current .numfont {
+    color: #ED1C24;
+}
+
+
+.numfont {
+    font-size: 11px;
+    color: #000000;
+    font-weight: normal;
+    cursor: pointer;
+}
+
+ul, div, table, tr, td, button {
+    -webkit-box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;
+}
+
+.headertable {
+    border-top: 1px solid #ED1C24;
+    border-left: 1px solid #ED1C24;
+    border-right: 1px solid #ED1C24;
+    table-layout: fixed;
+}
+
+    .headertable tr {
+        border-width: 0 1px 0 1px;
+        border-style: solid;
+        border-color: #ED1C24;        
+        width:100%;
+    }
+
+        .headertable tr th {
+            font-size: 12px;
+            font-weight: bold;
+            color: #444;
+            border-bottom: 2px solid #444;
+            margin: 0px;
+            padding:2px 0px 0px 0px;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            overflow: hidden;            
+        }
+
+            .headertable tr th a {
+                font-weight: bold;
+                color: #444;
+                text-decoration: none;
+            }
+
+.dashtable {
+    border: 1px solid black;
+    border-top: 0px;
+    table-layout: fixed;
+}
+
+    .dashtable tr {
+        border-width: 0 1px 0 1px;
+        border-style: solid;
+        border-color: #ED1C24;
+    }
+
+        .dashtable tr th {
+            font-weight: bold;
+            color: #444;
+            border-left: 0px;
+            border-right: 0px;
+            border-top: 0px;
+            border-bottom: 2px solid #444;
+            margin: 0px;
+            padding: 2px 6px;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+
+            .dashtable tr th a {
+                font-weight: bold;
+                color: #444;
+                text-decoration: none;
+            }
+
+        .dashtable tr td {
+            color: #444;
+            border: 1px solid #e2e2e2;
+            margin: 0px;
+            padding: 3px 3px;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+
+            .dashtable tr td a {
+                color: #444;
+                text-decoration: none;
+            }
+
+
+.link {
+    color: #444;
+    text-decoration: none;
+}
+
+.panel{
+    background-color:white;
+    border:1px solid gray;
+}
+.GridCheckBox
+{
+    text-align:center;
+}
+
+.buttonstyle:hover {
+    border: 1px solid #b7b7b7;
+    -webkit-box-shadow: #FE4902 2px 2px 2px;
+    -moz-box-shadow: #FE4902 2px 2px 2px;
+    box-shadow: rgba(5, 3, 3, 0.56) 2px 2px 2px;
+    -webkit-border-radius: 4px;
+    -moz-border-radius: 4px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-family: verdana, sans-serif;
+    padding: 1px;
+    text-decoration: none;
+    display: inline-block;
+    font-weight: bold;
+    color: #FFFFFF;
+    background-color: #d3d3d3;
+    background-image: -webkit-gradient(linear, left top, left bottom, from(#707070), to(#d3d3d3));
+    background-image: -webkit-linear-gradient(top, #d3d3d3, #707070);
+    background-image: -moz-linear-gradient(top,#707070, #d3d3d3);
+    background-image: -ms-linear-gradient(top, #707070, #d3d3d3);
+    white-space: nowrap;
+    background-image: -o-linear-gradient(top, #707070, #d3d3d3);
+    background-image: linear-gradient(to bottom,#707070, #d3d3d3);
+}
+
+.buttonstyle {
+    border: 1px solid #b7b7b7;
+    -webkit-box-shadow: #FE4902 2px 2px 2px;
+    -moz-box-shadow: #FE4902 2px 2px 2px;
+    box-shadow: rgba(5, 3, 3, 0.56) 2px 2px 2px;
+    -webkit-border-radius: 4px;
+    -moz-border-radius: 4px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-family: verdana, sans-serif;
+    padding: 1px;
+    text-decoration: none;
+    display: inline-block;
+    font-weight: bold;
+    color: #FFFFFF;
+    background-color: #d3d3d3;
+    background-image: -webkit-gradient(linear, left top, left bottom, from(#d3d3d3), to(#707070));
+    background-image: -webkit-linear-gradient(top, #d3d3d3, #707070);
+    background-image: -moz-linear-gradient(top, #d3d3d3, #707070);
+    background-image: -ms-linear-gradient(top, #d3d3d3, #707070);
+    background-image: -o-linear-gradient(top, #d3d3d3, #707070);
+    white-space: nowrap;
+    background-image: linear-gradient(to bottom, #d3d3d3, #707070);
+    cursor: pointer;
+}
+#accordion .contenthide {
+    padding: 5px;
+}
+
+#accordion .title {
+    list-style: none;
+    background-color: white;
+    border: 1px solid #ffffff;
+    cursor: pointer;
+    font-size: 12px;
+    color: #FFFFFF;
+}
+
+#accordionhistory .contenthide {
+    padding: 5px;
+}
+
+#accordionhistory .title {
+    list-style: none;
+    background-color: white;
+    border: 1px solid #ffffff;
+    cursor: pointer;
+    font-size: 12px;
+    color: #FFFFFF;
+}
+.searchdv {
+    /*background-color: rgba(186, 185, 165, 0.15);*/
+    border: 1px solid #000000;
+    margin-top: 10px;
+}
+.paging {
+    border: 1px solid black;
+    border-top: 0px;
+    padding: 3px 0px 0px 6px;
+}
+
+    .paging td table td {
+        display: inline-block;
+        padding: 0px 9px;
+        margin-right: 4px;
+        border-radius: 3px;
+        border: solid 1px #c0c0c0;
+        background: #e9e9e9;
+        box-shadow: inset 0px 1px 0px rgba(255,255,255, .8), 0px 1px 3px rgba(0,0,0, .1);
+        font-size: .875em;
+        font-weight: bold;
+        text-decoration: none;
+        text-shadow: 0px 1px 0px rgba(255,255,255, 1);
+    }
+
+    .paging td table td {
+        background: #e9e9e9;
+    }
+
+        .paging td table td a {
+            color: rgba(108, 106, 106, 1);
+        }
+
+            .paging td table td a:hover {
+                color: #fe4902;
+            }
+
+        .paging td table td span {
+            color: #fe4902;
+        }
+       

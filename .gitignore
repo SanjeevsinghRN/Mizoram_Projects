@@ -1,0 +1,29 @@
+# Visual Studio & IDE files
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Build output
+bin/
+obj/
+*.dll
+*.exe
+*.pdb
+*.cache
+*.zip
+
+# Logs
+*.log
+*.txt
+**/Error_log/
+
+# Azure DevOps self-hosted agent
+agent/
+
+# Temp / PowerShell / miscellaneous
+Add-Type
+cd
+mkdir
+main

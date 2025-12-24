@@ -1,0 +1,287 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:ns="http://services.com" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:ns1="http://org.apache.axis2/xsd" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" targetNamespace="http://services.com" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:documentation>
+		Please Type your service description here
+	</wsdl:documentation>
+  <wsdl:types>
+    <xs:schema attributeFormDefault="qualified" elementFormDefault="qualified" targetNamespace="http://services.com">
+      <xs:element name="unicodeSMSDataPopulation">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="unique_reference_number" nillable="true" type="xs:string" />
+            <xs:element minOccurs="0" name="num_mobile_number" nillable="true" type="xs:string" />
+            <xs:element minOccurs="0" name="txt_message" nillable="true" type="xs:string" />
+            <xs:element minOccurs="0" name="txt_user_id" nillable="true" type="xs:string" />
+            <xs:element minOccurs="0" name="txt_password" nillable="true" type="xs:string" />
+            <xs:element minOccurs="0" name="txt_identifier" nillable="true" type="xs:string" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="unicodeSMSDataPopulationResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="return" nillable="true" type="xs:string" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="StartMe">
+        <xs:complexType>
+          <xs:sequence />
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="StartMeResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="return" type="xs:boolean" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="StopMe">
+        <xs:complexType>
+          <xs:sequence />
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="StopMeResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="return" type="xs:boolean" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="Configure">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="param" nillable="true" type="xs:string" />
+            <xs:element minOccurs="0" name="val" nillable="true" type="xs:string" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="ConfigureResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="return" type="xs:boolean" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="getStatus">
+        <xs:complexType>
+          <xs:sequence />
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="getStatusResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="return" nillable="true" type="xs:string" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+    </xs:schema>
+  </wsdl:types>
+  <wsdl:message name="StartMeRequest">
+    <wsdl:part name="parameters" element="ns:StartMe" />
+  </wsdl:message>
+  <wsdl:message name="StartMeResponse">
+    <wsdl:part name="parameters" element="ns:StartMeResponse" />
+  </wsdl:message>
+  <wsdl:message name="ConfigureRequest">
+    <wsdl:part name="parameters" element="ns:Configure" />
+  </wsdl:message>
+  <wsdl:message name="ConfigureResponse">
+    <wsdl:part name="parameters" element="ns:ConfigureResponse" />
+  </wsdl:message>
+  <wsdl:message name="getStatusRequest">
+    <wsdl:part name="parameters" element="ns:getStatus" />
+  </wsdl:message>
+  <wsdl:message name="getStatusResponse">
+    <wsdl:part name="parameters" element="ns:getStatusResponse" />
+  </wsdl:message>
+  <wsdl:message name="StopMeRequest">
+    <wsdl:part name="parameters" element="ns:StopMe" />
+  </wsdl:message>
+  <wsdl:message name="StopMeResponse">
+    <wsdl:part name="parameters" element="ns:StopMeResponse" />
+  </wsdl:message>
+  <wsdl:message name="unicodeSMSDataPopulationRequest">
+    <wsdl:part name="parameters" element="ns:unicodeSMSDataPopulation" />
+  </wsdl:message>
+  <wsdl:message name="unicodeSMSDataPopulationResponse">
+    <wsdl:part name="parameters" element="ns:unicodeSMSDataPopulationResponse" />
+  </wsdl:message>
+  <wsdl:portType name="HealthRegionalSMSPortType">
+    <wsdl:operation name="StartMe">
+      <wsdl:input wsaw:Action="urn:StartMe" message="ns:StartMeRequest" />
+      <wsdl:output wsaw:Action="urn:StartMeResponse" message="ns:StartMeResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="Configure">
+      <wsdl:input wsaw:Action="urn:Configure" message="ns:ConfigureRequest" />
+      <wsdl:output wsaw:Action="urn:ConfigureResponse" message="ns:ConfigureResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="getStatus">
+      <wsdl:input wsaw:Action="urn:getStatus" message="ns:getStatusRequest" />
+      <wsdl:output wsaw:Action="urn:getStatusResponse" message="ns:getStatusResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="StopMe">
+      <wsdl:input wsaw:Action="urn:StopMe" message="ns:StopMeRequest" />
+      <wsdl:output wsaw:Action="urn:StopMeResponse" message="ns:StopMeResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="unicodeSMSDataPopulation">
+      <wsdl:input wsaw:Action="urn:unicodeSMSDataPopulation" message="ns:unicodeSMSDataPopulationRequest" />
+      <wsdl:output wsaw:Action="urn:unicodeSMSDataPopulationResponse" message="ns:unicodeSMSDataPopulationResponse" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="HealthRegionalSMSSoap11Binding" type="ns:HealthRegionalSMSPortType">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="StartMe">
+      <soap:operation soapAction="urn:StartMe" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Configure">
+      <soap:operation soapAction="urn:Configure" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getStatus">
+      <soap:operation soapAction="urn:getStatus" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="StopMe">
+      <soap:operation soapAction="urn:StopMe" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="unicodeSMSDataPopulation">
+      <soap:operation soapAction="urn:unicodeSMSDataPopulation" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="HealthRegionalSMSSoap12Binding" type="ns:HealthRegionalSMSPortType">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="StartMe">
+      <soap12:operation soapAction="urn:StartMe" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Configure">
+      <soap12:operation soapAction="urn:Configure" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getStatus">
+      <soap12:operation soapAction="urn:getStatus" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="StopMe">
+      <soap12:operation soapAction="urn:StopMe" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="unicodeSMSDataPopulation">
+      <soap12:operation soapAction="urn:unicodeSMSDataPopulation" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="HealthRegionalSMSHttpBinding" type="ns:HealthRegionalSMSPortType">
+    <http:binding verb="POST" />
+    <wsdl:operation name="StartMe">
+      <http:operation location="StartMe" />
+      <wsdl:input>
+        <mime:content part="parameters" type="application/xml" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="parameters" type="application/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Configure">
+      <http:operation location="Configure" />
+      <wsdl:input>
+        <mime:content part="parameters" type="application/xml" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="parameters" type="application/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getStatus">
+      <http:operation location="getStatus" />
+      <wsdl:input>
+        <mime:content part="parameters" type="application/xml" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="parameters" type="application/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="StopMe">
+      <http:operation location="StopMe" />
+      <wsdl:input>
+        <mime:content part="parameters" type="application/xml" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="parameters" type="application/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="unicodeSMSDataPopulation">
+      <http:operation location="unicodeSMSDataPopulation" />
+      <wsdl:input>
+        <mime:content part="parameters" type="application/xml" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="parameters" type="application/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="HealthRegionalSMS">
+    <wsdl:port name="HealthRegionalSMSHttpSoap11Endpoint" binding="ns:HealthRegionalSMSSoap11Binding">
+      <soap:address location="http://portal.uiic.in/UiicSMSforHealth/services/HealthRegionalSMS.HealthRegionalSMSHttpSoap11Endpoint/" />
+    </wsdl:port>
+    <wsdl:port name="HealthRegionalSMSHttpSoap12Endpoint" binding="ns:HealthRegionalSMSSoap12Binding">
+      <soap12:address location="http://portal.uiic.in/UiicSMSforHealth/services/HealthRegionalSMS.HealthRegionalSMSHttpSoap12Endpoint/" />
+    </wsdl:port>
+    <wsdl:port name="HealthRegionalSMSHttpEndpoint" binding="ns:HealthRegionalSMSHttpBinding">
+      <http:address location="http://portal.uiic.in/UiicSMSforHealth/services/HealthRegionalSMS.HealthRegionalSMSHttpEndpoint/" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

@@ -1,0 +1,185 @@
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeFile="HEM_MOU_Dashboard.aspx.cs" Inherits="HospEmpanel_HEM_MOU_Dashboard" MasterPageFile="~/PPN/MasterPages/TPA/HS_TPA_User.master" MaintainScrollPositionOnPostback="true" EnableEventValidation="false" ValidateRequest="false" %>
+
+<asp:Content ID="Content1" ContentPlaceHolderID="head" runat="Server">
+    <title>Entity Empanelment Management</title>
+    <!-- Minimized and fixed CSS/JS imports -->
+    <link type="text/css" href="../Content/bootstrap.css" rel="stylesheet" />
+    <link type="text/css" href="../Content/bootstrap.min.css" rel="stylesheet" />
+    <link type="text/css" href="../Content/Custom.css" rel="stylesheet" />
+    <link rel="stylesheet" href="../Js/jquery-ui.css" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+    <script type="text/javascript" src="../Scripts/bootstrap.bundle.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <%--<script type="text/javascript" src="https://www.google.com/jsapi"></script>--%>
+    <script type="text/javascript" src="../js/google_jsapi.js"></script>
+    <script type="text/javascript" language="JavaScript" src="../Js/jquery-ui.js"></script>
+    <script type="text/javascript" language="JavaScript" src="../CalendarPopup.js"></script>
+
+    <script src="../jquery-1.8.2.js"></script>
+    <script src="../mfs100.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            // Ensure the search filter displays properly
+            $('.nav-link').on('click', function () {
+                const clickedTab = $(this).text().trim();
+
+                if (clickedTab === "Government Public Hospital Registration") {
+                    $("#btnAddNewHospital").show();
+                    $("#accordion1").show();
+                } else if (clickedTab === "MIS") {
+                    $("#btnAddNewHospital").hide();
+                    $("#accordion1").hide();
+                } else {
+                    $("#btnAddNewHospital").hide();
+                }
+            });
+        });
+
+        function openHospitalTab() {
+            const url = "Stage1.aspx"; // URL for the new tab
+            window.open(url, '_blank');
+        }
+
+        function onUpdating() {
+            var pnlPopup = $get('<%= this.pnlPopup.ClientID %>');
+            pnlPopup.style.display = '';
+            var x = 450;
+            var y = 500;
+            Sys.UI.DomElement.setLocation(pnlPopup, x, y);
+        }
+        function onUpdated() {
+            var pnlPopup = $get('<%= this.pnlPopup.ClientID %>');
+            pnlPopup.style.display = 'none';
+        }
+    </script>
+</asp:Content>
+
+<asp:Content ID="Content2" ContentPlaceHolderID="CPB" runat="Server">
+    <div id="form2" runat="server" autocomplete="off">
+        <div class="content" style="overflow-x: auto; padding-top: 20px;">
+            <!-- Hidden Field for Role -->
+            <asp:HiddenField ID="hfUserRole" runat="server" Value='<%= ViewState["UserRole"] != null ? ViewState["UserRole"].ToString() : string.Empty %>' />
+            <!-- Search Filter -->
+            <asp:Panel ID="pnlSearchFilter" runat="server">
+                <div class="card-header">
+                    <a>Hospital/Provider Empanelment Request(MOU)</a>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-sm-3">
+                            <label for="txtHospRefNo" class="form-label small">Hospital Ref No</label>
+                            <asp:TextBox ID="txtHospRefNo" runat="server" CssClass="form-control medium" placeholder="Enter Hospital Reference Number"></asp:TextBox>
+                        </div>
+                        <div class="col-sm-3">
+                            <label for="txtHospname" class="form-label small">Hospital Name</label>
+                            <asp:TextBox ID="txtHospname" runat="server" CssClass="form-control medium" placeholder="Enter Hospital Name"></asp:TextBox>
+                        </div>
+                        <div class="col-sm-3">
+                            <label for="txtHospCode" class="form-label small">Hospital Code</label>
+                            <asp:TextBox ID="txtHospCode" runat="server" CssClass="form-control medium" placeholder="Enter Hospital Code"></asp:TextBox>
+                        </div>
+                        <div class="col-sm-3">
+                            <label for="txtEmailName" class="form-label small">Email</label>
+                            <asp:TextBox ID="txtEmailName" runat="server" CssClass="form-control medium" placeholder="Enter Email Address"></asp:TextBox>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-3">
+                            <label for="txtMobile" class="form-label small">Mobile Number</label>
+                            <asp:TextBox ID="txtMobile" runat="server" CssClass="form-control medium" placeholder="Enter Mobile Number"></asp:TextBox>
+                        </div>
+                        <div class="col-sm-3">
+                            <label for="lbldistrict" class="form-label small">District</label>
+                            <asp:DropDownList ID="Ddl_vDistrict" runat="server" Width="98%" CssClass="form-select small" AutoPostBack="true">
+                                <asp:ListItem Text="Select District" Value="" />
+                            </asp:DropDownList>
+                        </div>
+                        <div class="col-sm-3">
+                            <label for="txtHospType" class="form-label small">Hospital Type</label>
+                            <asp:TextBox ID="txtHospType" runat="server" CssClass="form-control medium" placeholder="Enter Hospital Type" autocomplete="off"></asp:TextBox>
+                        </div>
+                        <div class="col-sm-3">
+                            <asp:Button ID="BTNSearch" Style="margin-top: 8%" runat="server" Text="Search" CssClass="btn btn-primary btn-sm" OnClientClick="onUpdating(); return Validatesearch();" OnClick="btnsearch_ServerClick" />
+                            <asp:Button ID="BTNReset" Style="margin-top: 8%" runat="server" Text="Reset" CssClass="btn btn-primary btn-sm" OnClientClick="onUpdating(); return Validatesearch();" OnClick="btnReset_ServerClick" />
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-3"></div>
+                        <!-- Empty column for spacing -->
+                        <div class="col-sm-10 d-flex justify-content-center align-items-center" id="trbtn" runat="server" visible="false">
+                            <asp:Button ID="BTNUnProcessed" runat="server" Text="UnProcessed" CssClass="btn btn-primary btn-sm me-3" OnClick="BTNUnProcessed_Click" OnClientClick="onUpdating();" />
+                            <asp:Button ID="btnreceived" runat="server" Text="Processed" CssClass="btn btn-primary btn-sm me-3" OnClick="btnreceived_ServerClick" OnClientClick="onUpdating();" />
+                            <asp:Button ID="btnall" runat="server" Text="All Transaction" CssClass="btn btn-primary btn-sm me-3" OnClick="btnall_ServerClick" OnClientClick="onUpdating();" />
+                        </div>
+                    </div>
+                    <div class="row" style="overflow-x: auto !important; height: 250px; overflow-y: scroll; margin-top: 10px;">
+                        <asp:Label ID="LBLmsg" runat="server" CssClass="bluecontentbold" Visible="false"></asp:Label>
+                        <asp:Label ID="message" runat="server" CssClass="bluecontentbold"></asp:Label>
+                        <asp:GridView ID="Grid_MOU_Details" runat="server" CssClass="custom-grid display" Width="100%" PageSize="10" OnRowDataBound="MOU_RowDataBound" OnPageIndexChanging="MOU_PageIndexChanging" AllowPaging="True" CaptionAlign="Left" HorizontalAlign="Left" AllowSorting="True" AutoGenerateColumns="False" OnPageIndexChanged="MOU_PageIndexChanged" AlternatingRowStyle-BackColor="GhostWhite">
+                            <Columns>
+                                <asp:TemplateField HeaderText="SL No">
+                                    <ItemTemplate>
+                                        <%# Container.DataItemIndex + 1 %>
+                                    </ItemTemplate>
+                                </asp:TemplateField>
+                                <asp:HyperLinkField HeaderText="Hospital Ref No" DataTextField="REFNO" DataNavigateUrlFields="REFNO" DataNavigateUrlFormatString="~/HospEmpanel/HEM_MOU_Details.aspx?refno={0}" />
+                                <asp:BoundField HeaderText="Hospital Code" DataField="PAYER_CODE" />
+                                <asp:BoundField HeaderText="Hospital Name" DataField="PROVIDER_ENTITY_NAME" />
+                                <asp:BoundField HeaderText="Hospital Type" DataField="PROVIDER_OWNERSHIP" />
+                                <asp:BoundField HeaderText="Email" DataField="Email" />
+                                <asp:BoundField HeaderText="Phone Number" DataField="MD_MOBILE" />
+                                <asp:BoundField HeaderText="Status" DataField="PROVIDER_STATUS" />
+                                <asp:TemplateField HeaderText="Update">
+                                    <ItemTemplate>
+                                        <asp:Button ID="Btn_MOU" runat="server"
+                                            Text="Update"
+                                            CommandName="UpdateMOU"
+                                            CommandArgument='<%# Eval("REFNO") %>' CssClass="btn btn-primary" OnClick="btnGo_Click" />
+                                    </ItemTemplate>
+                                </asp:TemplateField>
+
+                                <%--   <asp:BoundField HeaderText="Incentive Category Name" DataField="CATEGORY_NAME" />
+                                <asp:BoundField HeaderText="Incentive Score" DataField="INCENTIVE_PERCENT" DataFormatString="{0}%" />
+                            <asp:TemplateField HeaderText="Incentive Update">
+                                    <ItemTemplate>
+                                        <asp:Button ID="btnIncentiveUpdate" runat="server"
+                                            Text="Update"
+                                            CommandName="UpdateIncentive"
+                                            CommandArgument='<%# Eval("REFNO") %>' CssClass="btn btn-primary" OnClick="btnGo_Click" />
+                                    </ItemTemplate>
+                                </asp:TemplateField>--%>
+                            </Columns>
+                            <PagerTemplate>
+                                <div class="pager">
+                                    <asp:LinkButton ID="lnkFirst" runat="server" CommandName="Page" class="form-label small" CommandArgument="First" Text="«" Font-Bold="true" />
+                                    <asp:LinkButton ID="lnkPrev" runat="server" CommandName="Page" class="form-label small" CommandArgument="Prev" Text="‹" Font-Bold="true" />
+                                    <asp:Label ID="lblPageInfo" runat="server" class="form-label small"
+                                        Text='<%# "Page " + (((GridView)Container.NamingContainer).PageIndex + 1) + " of " + ((GridView)Container.NamingContainer).PageCount %>' />
+                                    <asp:LinkButton ID="lnkNext" runat="server" CommandName="Page" class="form-label small" CommandArgument="Next" Text="›" Font-Bold="true" />
+                                    <asp:LinkButton ID="lnkLast" runat="server" CommandName="Page" class="form-label small" CommandArgument="Last" Text="»" Font-Bold="true" />
+                                </div>
+                            </PagerTemplate>
+                            </asp:GridView>
+                    </div>
+                </div>
+            </asp:Panel>
+            <asp:Panel ID="pnlPopup" runat="server" Style="display: none;">
+                <div class="modal-fullscreen">
+                    <div class="d-flex justify-content-center align-items-center vh-100">
+                        <div class="container-wrapper ">
+                            <div class="body">
+                                <span style="color: white;">Loading...</span>
+                                <br />
+                                <img src="../imagesNew/ajax2.gif" height="25" width="25" alt="" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </asp:Panel>
+        </div>
+    </div>
+</asp:Content>
+

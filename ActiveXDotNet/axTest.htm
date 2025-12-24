@@ -1,0 +1,31 @@
+<html>
+ <body color=white>
+<hr>
+Please note that you MUST load this HTML document from your local IIS, or from a TRUSTED SITE or the control will not load properly on the page due to security policy.
+<br>
+To fix this:<br>
+<li>copy the HTM file and the DLL into your c:\inetpub\wwwroot folder (or applicable IIS root directory)
+<li>load the document in your browser with the url:  http://localhost/axTest.htm
+
+  <hr>
+
+	<font face=arial size=1>
+	 <OBJECT id="myControl1" name="myControl1" classid="ActiveXDotNet.dll#ActiveXDotNet.myControl" width=288 height=72>
+	 </OBJECT>
+	</font>
+
+	<form name="frm" id="frm">
+ 	 <input type="text" name="txt" value="enter text here"><input type=button value="Click me" onClick="doScript();">
+	</form>
+
+  <hr>
+ </body>
+
+<script language="javascript">
+	function doScript()
+	 {
+	  myControl1.UserText = frm.txt.value;
+	 }
+</script>
+
+</html>

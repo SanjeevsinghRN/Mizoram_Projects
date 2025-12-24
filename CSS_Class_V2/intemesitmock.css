@@ -1,0 +1,256 @@
+@charset "utf-8";
+.main {
+	background-color: #2C2C2C;
+	height: 634px;
+	width: 984px;
+	padding-top: 8px;
+	padding-right: 9px;
+	padding-bottom: 8px;
+	padding-left: 9px;
+	margin-right: auto;
+	margin-left: auto;
+}
+.Tottal {
+	height: 634px;
+	width: 984px;
+	background-image: url(../Images_V2/bg.jpg);
+}
+.bd1 {
+	background-image: url(../Images_V2/bd1.jpg);
+	background-repeat: repeat-y;
+	float: left;
+	height: 634px;
+	width: 2px;
+}
+
+
+.bd2Tottal {
+	float: left;
+	height: 634px;
+	width: 980px;
+}
+.bd2Tottal_bdup {
+	background-image: url(../Images_V2/bdup.jpg);
+	background-repeat: repeat-x;
+	float: left;
+	height: 2px;
+	width: 980px;
+}
+.bd2Tottal_Contant {
+	float: left;
+	height: 630px;
+	width: 980px;
+}
+
+
+.bd2Tottal_Contant_Hdr {
+	float: left;
+	height: 157px;
+	width: 980px;
+	background-image: url(../Images_V2/hdr_bdrdown.jpg);
+	background-repeat: repeat-x;
+	background-position: bottom;
+}
+.bd2Tottal_Contant_hdr_helthsprint {
+	float: left;
+	height: 32px;
+	width: 401px;
+	margin-top: 29px;
+	margin-right: 290px;
+	margin-bottom: 13px;
+	margin-left: 289px;
+}
+.bd2Tottal_Contnt_hdr_after6years {
+	float: left;
+	height: 73px;
+	width: 731px;
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 17px;
+	padding-top: 8px;
+	padding-left: 249px;
+	color: #FFF;
+	font-weight: bold;
+}
+
+.bd2Tottal_Contant_Body {
+	float: left;
+	height: 431px;
+	width: 980px;
+	background-image: url(../Images_V2/hdr_bdrdown.jpg);
+	background-repeat: repeat-x;
+	background-position: bottom;
+}
+
+
+
+
+
+.bd2Tottal_Contant_Body_imagetottal {
+	float: left;
+	height: 429px;
+	width: 612px;
+	background-image: url(../Images_V2/imageSid_Bdr.jpg);
+	background-repeat: repeat-y;
+	background-position: right;
+}
+.bd2Tottal_contant_Bdoy_ImageTottal_image {
+	float: left;
+	height: 362px;
+	width: 460px;
+	padding-top: 12px;
+	padding-right: 84px;
+	padding-left: 66px;
+}
+.bd2Tottal_Contnt_Body_ImageTottal_Wewillback {
+	float: left;
+	height: 50px;
+	width: 415px;
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 18px;
+	color: #FF9226;
+	padding-top: 5px;
+	padding-left: 195px;
+}
+.bd2Tottal_Contant_Body_LgoinTottal {
+	float: left;
+	height: 429px;
+	width: 368px;
+}
+.bd2Tottal_Contant_Body_LoginTottal_ClintLogin {
+	float: left;
+	height: 33px;
+	width: 323px;
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 18px;
+	color: #FF8000;
+	background-image: url(../Images_V2/LoingDownBar.jpg);
+	background-repeat: repeat-x;
+	background-position: bottom;
+	padding-top: 14px;
+	padding-left: 45px;
+}
+.bd2Tottal_Contnt_Body_LoginTottal_usernameTottal {
+	background-image: url(../Images_V2/LoingDownBar.jpg);
+	float: left;
+	height: 152px;
+	width: 368px;
+	background-repeat: repeat-x;
+	background-position: bottom;
+}
+.bd2Tottal_Contnt_Body_LoginTottal_usernameTottal_username {
+	float: left;
+	height: 71px;
+	width: 287px;
+	padding-left: 45px;
+	font-family: Arial, Helvetica, sans-serif;
+	color: #FFF;
+	font-size: 14px;
+	font-weight: normal;
+	padding-top: 26px;
+}
+
+.bd2Tottal_Contnt_Body_LoginTottal_usernameTottal_forgotpass {
+	float: left;
+	height: 53px;
+	width: 368px;
+}
+.bd2Tottal_Contnt_Body_LoginTottal_usernameTottal_forgotpass_forgotpass {
+	float: left;
+	height: 53px;
+	width: 119px;
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 14px;
+	font-weight: normal;
+	color: #FF7F00;
+	line-height: 52px;
+	padding-left: 137px;
+}
+.bd2Tottal_Contnt_Body_LoginTottal_usernameTottal_forgotpass_GoIcon {
+	float: left;
+	height: 32px;
+	width: 76px;
+	padding-top: 11px;
+	padding-right: 36px;
+	padding-bottom: 10px;
+}
+
+
+
+
+.bd2Tottal_Contnt_Body_LoginTottal_ReachUs {
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 18px;
+	color: #FF7F00;
+	float: left;
+	height: 33px;
+	width: 323px;
+	padding-left: 44px;
+	background-image: url(../Images_V2/LoingDownBar.jpg);
+	background-repeat: repeat-x;
+	background-position: bottom;
+	padding-top: 14px;
+}
+.bd2Tottal_Contnt_Body_LoginTottal_morinformation {
+	float: left;
+	height: 162px;
+	width: 323px;
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 14px;
+	font-weight: normal;
+	color: #FFF;
+	padding-top: 21px;
+	padding-left: 45px;
+}
+.bd2Tottal_Contnt_Body_LoginTottal_morinformation_mailIDOrange {
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 14px;
+	font-weight: normal;
+	color: #FF7F00;
+}
+.bd2Tottal_Contnt_Body_Foooter {
+	height: 42px;
+	width: 944px;
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	font-weight: normal;
+	color: #FFF;
+	line-height: 42px;
+	padding-right: 36px;
+	text-align: right;
+}
+.bd2Tottal_bdDown {
+	background-image: url(../Images_V2/bdDown.jpg);
+	float: left;
+	height: 2px;
+	width: 980px;
+}
+td {
+	height: 35px;
+}
+
+input {
+	background-color: #888888;
+	width: 182px;
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 15px;
+	font-weight: normal;
+	border: 1px solid #888888;
+	height: 28px;
+	color: #FFF;
+	padding-left: 10px;
+}
+
+
+
+
+
+
+
+
+
+.bd3 {
+	float: left;
+	height: 634px;
+	width: 2px;
+	background-image: url(../Images_V2/bd1.jpg);
+}

@@ -1,0 +1,135 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeFile="HS_Report_Trigger.master.cs"  Inherits="HS_Report_Trigger" %>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head id="Head1" runat="server">
+  <title>MSHCS.  Remedinet.com</title>
+ <link rel="stylesheet" href="" type="text/css" runat="server" id="hConStyle" />
+ <link type="text/css" href="../Progress.css" rel="stylesheet" />
+ <link rel="stylesheet" href="../dhtmlwindow/dhtmlwindow.css" type="text/css" />
+ 
+    <link rel="stylesheet" href="../js/jquery-ui.css"/>
+    <script src="../js/jquery-1.12.4.js"></script>
+    <script src="../js/jquery-ui.js"></script>
+
+        <script type="text/javascript" language="javascript">
+            $(function () {
+                $(".date_format").datepicker({
+                    changeMonth: true,
+                    changeYear: true,
+                    dateFormat: "dd/mm/yy",
+                    yearRange: "-10:+0"
+                });
+            });
+
+            function InIEvent() {
+                $(".date_format").bind("keydown", function (e) {
+                    if (e.keyCode == 46) {
+                        return true;
+                    }
+                    else {
+                        return false;
+                    }
+                });
+
+            }
+            $(document).ready(InIEvent);
+	</script>
+
+<%--    <script type="text/javascript">
+        Sys.WebForms.PageRequestManager.getInstance().add_endRequest(InIEvent);
+    </script>--%>
+
+</head>
+
+<body ondragstart="return false" draggable="false">
+  <form id="Form1" runat="server" autocomplete="off">
+  <table style="width: 100%; text-align:left" class="contents" cellpadding="0" cellspacing="0">
+ <tr>
+ <td>
+ <img alt="" src="" runat="server" id="hconlogo" /></td>
+ <td style="width:95%; background-color:#f6f6ff">
+  <table style="width: 100%;" class="contents" runat="server" id="tblLinks">
+ <tr >
+ <td align="right" >
+ Welcome <asp:Label ID="usernamelbl" runat="server"  CssClass="bluecontent"></asp:Label> &nbsp; 
+ of Role <asp:Label ID="rolenamelbl" runat="server"  CssClass="bluecontent"></asp:Label> &nbsp; 
+ at <asp:Label ID="hospitalnamelbl" runat="server"  CssClass="bluecontent"></asp:Label> 
+  <asp:Label ID="lastloggedinlbl" runat="server" Visible="false" ></asp:Label>  
+  <asp:Label ID="currenttimelbl" runat="server" Visible="false"></asp:Label>
+  
+  &nbsp;  <a href="../UserManagement/Logout.aspx"> Log-Out</a>
+  
+ 
+  </td>
+  </tr>
+  <tr style="font-size:10px" >
+<td class="glowingtabs" > 
+<ul id="ddtabs2" >
+<li><a id="a_mis" href="MIS_Status.aspx" runat="server"><span>Home</span></a></li>
+
+<li><a id="A1" href="Trigger_SameUrnSamePackage.aspx" runat="server"><span>Same Urn Same Package Report</span></a></li>
+<li><a id="A2" href="Trigger_SamePackageInWeek.aspx" runat="server"><span>Same Package in a Week Report</span></a></li>
+<li><a id="A3" href="Trigger_EECP.aspx" runat="server"><span>EECP Package Report</span></a></li>
+<li><a id="A4" href="Trigger_Paediatric_Cases.aspx" runat="server"><span>Paediatric Package Report</span></a></li>
+<li><a id="A5" href="Trigger_Hospital_NoResponse_Cases.aspx" runat="server"><span>Hospital Not Response Report</span></a></li>
+<li><a id="A6" href="Trigger_NonEmergencyPackage.aspx" runat="server"><span>Non Emergency Package Report</span></a></li>
+<li><a id="A7" href="Trigger_EmergencyAfterSurgery_Cases.aspx" runat="server"><span>Emergency After Surgery Report</span></a></li>
+<li><a id="A8" href="Trigger_MedicalOncology_Cases.aspx" runat="server"><span>Medical Oncology Package Report</span></a></li>
+<li><a id="A9" href="Trigger_AmountDifference_Cases.aspx" runat="server"><span>Amount Difference Report</span></a></li>
+<li><a id="A10" href="Trigger_ProlongedStay_Cases.aspx" runat="server"><span>Prolonged Stay Report</span></a></li>
+
+<li><a href="../hConnect/ProfilehCon.aspx" target="_blank" ><span>Profile</span></a></li>    
+</ul>
+
+
+ </td>
+ </tr>
+ </table>
+ </td>
+ 
+ </tr>
+ 
+ <tr>
+ <td colspan="2">
+ <img alt="" src="" style="width:99%" id="hConInnerban" runat="server" visible="false" />
+ <ajaxToolkit:ToolkitScriptManager ID="ScriptManager1" runat="server"></ajaxToolkit:ToolkitScriptManager> 
+ 
+
+ <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+ </asp:ContentPlaceHolder>
+ </td>
+ </tr>
+ 
+ <tr> <td colspan="2" class="footershade"> 
+ </td> 
+ </tr>
+ <tr>
+ <td colspan="2" >
+  <table id="tblScrolling" cellspacing="1"  style="width:100%;height:100%"  class="contentNews" cellpadding="0" border="0" runat="server"> 
+  <tr id="Tr_ImpNews" style="height:35%"  runat="server"  > 
+  <td style="width:6%;"  rowspan="3" id="td1" runat="server" align="left" >
+  <img src ="../images/news_logo4.png" width="80px"/>
+  </td>
+  <td style="width:8.5%;  font-weight: bold;color: #0000ff;" rowspan="3" id="td_News" runat="server" align="right" ></td>
+<td id="cellScrollImp" runat="server" style="width:73.5%"></td> 
+<td style="width:10%; font-weight: bold; color: purple;text-align:center;" rowspan="3" id="td_NewsPneding" runat="server" ></td>
+ </tr>
+  <tr id="Tr_RegNews" runat="server" style="background-color:#9879a0;height:35%"> 
+  <td id="cellScrollReg" runat="server" style="width:70%" ></td> 
+ </tr>
+ <tr id="rowScrolling"  style="background-color:#9879a0;height:30%" runat="server" > 
+     <td id="cellScrolling" runat="server" style="width: 70%" >
+     </td>
+
+ </tr>
+ </table>
+ </td>
+ 
+ </tr>
+ </table>
+  
+ </form> 
+  
+ 
+</body>
+</html>

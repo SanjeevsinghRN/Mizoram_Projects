@@ -1,0 +1,322 @@
+using System;
+using System.Data;
+using System.Web;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+
+public partial class UI_GenTPAinbox : System.Web.UI.Page
+{
+    #region PRIVATE FIELDS
+    string CacheKey = "";
+    int CacheExp = 5;
+    PreAuthBAL objPreAuthBAL = null;
+    #endregion
+
+    #region EVENT METHODS
+    protected void Page_Load(object sender, EventArgs e)
+    {
+        try
+        {
+            if (Session["userid"] == null)
+            {
+                Response.Redirect("~/hConnect/LoginPPN.aspx");
+            }
+            else
+            {
+                Lblmsg.Text = "";
+
+                if (!IsPostBack)
+                {
+                    TxtHospital.Attributes.Add("onkeyup", "javascript:Clearhospitalcode(event);");
+                    TxtHospital.Attributes.Add("onBlur", "javascript:ValidateHospcode();");
+                    txtname.Focus();
+                    getAffHospitalsAndTPA();
+                    CacheKey = "HSInbox_" + Session.SessionID;
+                    if (Cache[CacheKey] != null)
+                    {
+                        Cache.Remove(CacheKey);
+                    }
+                    FillHSGridView();
+                }
+
+                ObjectDataSource1.SelectMethod = "Select";
+                ObjectDataSource1.TypeName = "HSInbox";
+                dgrdsearch.DataSourceID = "ObjectDataSource1";
+            }
+        }
+        catch (HttpException ex)
+        {
+            Lblmsg.Text = ex.ToString() + " There seems to be problem in Network Connectivity. Please try again.";
+        }
+        catch (Exception ex)
+        {
+            Lblmsg.Text = ex.ToString() + " There seems to be an Exception.  !!";
+        }
+    }
+
+    protected void BTNunprocessed_ServerClick(object sender, EventArgs e)
+    {
+        try
+        {
+            ViewState["searchQuery"] = " and tparesponse is Null";
+            GetSearchDetail();
+        }
+        catch (HttpException ex)
+        {
+            Lblmsg.Text = ex.ToString() + " There seems to be problem in Network Connectivity. Please try again.";
+        }
+        catch (Exception ex)
+        {
+            Lblmsg.Text = ex.ToString() + " There seems to be an Exception.  !!";
+        }
+    }
+
+    protected void BTNprocessed_ServerClick(object sender, EventArgs e)
+    {
+        try
+        {
+            ViewState["searchQuery"] = " and tparesponse is Not Null";
+            GetSearchDetail();
+        }
+        catch (HttpException ex)
+        {
+            Lblmsg.Text = ex.ToString() + " There seems to be problem in Network Connectivity. Please try again.";
+        }
+        catch (Exception ex)
+        {
+            Lblmsg.Text = ex.ToString() + " There seems to be an Exception.  !!";
+        }
+    }
+
+    protected void btnall_ServerClick(object sender, EventArgs e)
+    {
+        try
+        {
+            ViewState["searchQuery"] = "";
+            GetSearchDetail();
+        }
+        catch (HttpException ex)
+        {
+            Lblmsg.Text = ex.ToString() + " There seems to be problem in Network Connectivity. Please try again.";
+        }
+        catch (Exception ex)
+        {
+            Lblmsg.Text = ex.ToString() + " There seems to be an Exception.  !!";
+        }
+    }
+
+    protected void dgrdsearch_PageIndexChanging(object sender, GridViewPageEventArgs e)
+    {
+        try
+        {
+            //DataTable newdt = null;
+            DataTable globalDataTable = null;
+            CacheKey = "HSInbox_" + Session.SessionID;
+            if (Cache[CacheKey] == null)
+            {
+                GetSearchDetail();
+            }
+            globalDataTable = (DataTable)Cache[CacheKey];
+            dgrdsearch.PageIndex = e.NewPageIndex;
+        }
+        catch (HttpException ex)
+        {
+            Lblmsg.Text = ex.ToString() + " There seems to be problem in Network Connectivity. Please try again.";
+        }
+        catch (Exception ex)
+        {
+            Lblmsg.Text = ex.ToString() + " There seems to be an Exception.  !!";
+        }
+    }
+
+    protected void btnsearch_ServerClick(object sender, ImageClickEventArgs e)
+    {
+        try
+        {
+            ViewState["searchQuery"] = "";
+            GetSearchDetail();
+        }
+        catch (HttpException ex)
+        {
+            Lblmsg.Text = ex.ToString() + " There seems to be problem in Network Connectivity. Please try again.";
+        }
+        catch (Exception ex)
+        {
+            Lblmsg.Text = ex.ToString() + " There seems to be an Exception.  !!";
+        }
+    }
+
+    protected void Imagebutton_command(object sender, CommandEventArgs e)
+    {
+        try
+        {
+            if (e.CommandName == "reply")
+            {
+                String reffno = Convert.ToString(e.CommandArgument);
+                Server.Transfer("~/PPN/TPA/UI/HSMessageBox.aspx?refno=" + reffno);
+            }
+        }
+        catch (HttpException ex)
+        {
+            Lblmsg.Text = ex.ToString() + " There seems to be problem in Network Connectivity. Please try again.";
+        }
+        catch (Exception ex)
+        {
+            Lblmsg.Text = ex.ToString() + " There seems to be an Exception.  !!";
+        }
+    }
+
+    protected void dgrdsearch_RowDataBound(object sender, GridViewRowEventArgs e)
+    {
+        if (!IsCallback)
+        {
+            try
+            {
+                if (e.Row.RowType == DataControlRowType.DataRow)
+                {
+                    Object ob = DataBinder.Eval(e.Row.DataItem, "lastpostedby");
+                    Object ob_reffno = DataBinder.Eval(e.Row.DataItem, "refno");
+                    Object ob_status = DataBinder.Eval(e.Row.DataItem, "mailstatus");
+
+                    string reffno = ob_reffno.ToString();
+
+                    String lastpost = ob.ToString();
+                    String status = ob_status.ToString();
+
+                    ImageButton btn = (ImageButton)e.Row.Cells[0].Controls[1];
+                    btn.ID = "ImageButton1";
+                    btn.ToolTip = "click";
+
+                    if (Convert.IsDBNull(ob))
+                    {
+                        btn.ImageUrl = "~/images/ReadMail.gif";
+                    }
+
+                    else
+                    {
+                        if (lastpost.Equals(Session["userid"].ToString()))
+                        {
+                            btn.ImageUrl = "~/images/RepliedMail.gif";
+                        }
+                        else
+                        {
+                            if (status.Equals("new"))
+                            {
+                                btn.ImageUrl = "~/images/UnreadMail.gif";
+                            }
+                            else
+                            {
+                                btn.ImageUrl = "~/images/ReadMail.gif";
+                            }
+                        }
+                    }
+                    btn.PostBackUrl = "~/PPN/TPA/UI/HSMessageBox.aspx?refno=" + reffno;
+                }
+            }
+            catch (HttpException ex)
+            {
+                Lblmsg.Text = ex.ToString() + " There seems to be problem in Network Connectivity. Please try again.";
+            }
+            catch (Exception ex)
+            {
+                Lblmsg.Text = ex.ToString() + " There seems to be an Exception.  !!";
+            }
+        }
+    }
+    #endregion
+
+    #region PRIVATE METHODS
+    public void FillHSGridView()
+    {
+        DataTable globalDataTable = null;
+        objPreAuthBAL = new PreAuthBAL();
+        try
+        {
+            globalDataTable = new DataTable();
+            int ddltpaIndex = ddltpa.SelectedIndex;
+            string hospcode = Txthospcode.Value.Trim().ToString();
+            string userName = txtname.Value.Trim().ToString();
+
+            globalDataTable = objPreAuthBAL.FillHSGridView(hospcode, userName, ddltpaIndex);
+
+            CacheKey = "HSInbox_" + Session.SessionID;
+            Cache.Insert(CacheKey, globalDataTable, null, DateTime.Now.AddMinutes(CacheExp), TimeSpan.Zero);
+
+            if (globalDataTable.Rows.Count < 1)
+            {
+                Lblmsg.Text = "There is no Item to Show !!";
+            }
+        }
+        finally
+        {
+            if (globalDataTable != null)
+                globalDataTable.Dispose();
+            objPreAuthBAL = null;
+        }
+    }
+
+    public void getAffHospitalsAndTPA()
+    {
+        DataTable alltpaDT = null;
+        try
+        {
+            alltpaDT = (DataTable)Application["AllTPA"];
+            ddltpa.DataSource = alltpaDT;
+            ddltpa.DataTextField = Convert.ToString(alltpaDT.Columns[1]);
+            ddltpa.DataValueField = Convert.ToString(alltpaDT.Columns[0]);
+            ddltpa.DataBind();
+            ddltpa.Items.Insert(0,"All");
+        }
+        finally
+        {
+            if (alltpaDT != null)
+                alltpaDT.Dispose();
+        }
+    }
+
+    protected void GetSearchDetail()
+    {
+        DataTable globalDataTable = null;
+        objPreAuthBAL = new PreAuthBAL();
+        try
+        {
+            globalDataTable = new DataTable();
+            string hospcode = Txthospcode.Value.Trim().ToString();
+            string tpacode = ddltpa.SelectedValue.Trim().ToString();
+            string userName = txtname.Value.Trim().ToUpper().ToString();
+            string searchQuery = ViewState["searchQuery"].ToString();
+            int ddltpaIndex = ddltpa.SelectedIndex;
+
+            globalDataTable = objPreAuthBAL.GetHSSearchDetail(hospcode, userName, tpacode, searchQuery,ddltpaIndex);
+
+            CacheKey = "HSInbox_" + Session.SessionID;
+            Cache.Insert(CacheKey, globalDataTable, null, DateTime.Now.AddMinutes(CacheExp), TimeSpan.Zero);
+           
+            dgrdsearch.AllowSorting = true;
+            txtname.Value = "";
+
+            if (globalDataTable.Rows.Count < 1)
+            {
+                Lblmsg.Text = "There is no Item to Show !!";
+            }
+        }
+        catch (HttpException ex)
+        {
+            Lblmsg.Text = ex.ToString() + " There seems to be problem in Network Connectivity. Please try again.";
+        }
+        catch (Exception ex)
+        {
+            Lblmsg.Text = ex.ToString() + " There seems to be an Exception.  !!";
+        }
+        finally
+        {
+            if (globalDataTable != null)
+            {
+                globalDataTable.Dispose();
+            }
+            objPreAuthBAL = null;
+        }
+    }
+    #endregion
+}
+

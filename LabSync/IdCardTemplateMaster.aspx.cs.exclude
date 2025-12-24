@@ -1,0 +1,3197 @@
+/*
+Common Display and Capture Devices
+Computer Display	about 1/75th of an inch	75
+ 
+*/
+using System;
+using System.Data;
+using System.Configuration;
+using System.Collections;
+using System.Web;
+using System.Web.Security;
+using System.Web.UI;
+using System.Web.UI.WebControls.WebParts;
+using System.Web.UI.HtmlControls;
+using System.Web.UI.WebControls;
+using System.Data.OleDb; 
+using System.Drawing;
+using System.Drawing.Imaging;
+using System.Drawing.Drawing2D;
+using System.Drawing;
+using PdfSharp.Drawing;
+
+
+public partial class LabSync_IdCardTemplateMaster : System.Web.UI.Page
+{
+    #region PRIVATE FIELDS
+    //OleDbConnection conn = new OleDbConnection(ConfigurationManager.ConnectionStrings["IBMConn"].ConnectionString);
+    String strSaveLocationDir = Convert.ToString(ConfigurationManager.AppSettings["IdCardTemplate"].ToString());
+    string imageVPath = ConfigurationManager.AppSettings["vPathIdCard"];
+    IdcardTemplateDAL objIdTempDAL = new IdcardTemplateDAL();
+    IdCardTemplateBO objIdTempBO = new IdCardTemplateBO();
+    IdCardTemplateBAL objIdTempBAL = new IdCardTemplateBAL();   
+ 
+    #endregion
+
+    #region EVENT METHODS
+
+    protected void Page_Load(object sender, EventArgs e)
+    {
+        if (Session["userid"] == null)
+        {
+            ScriptManager.RegisterStartupScript(this, this.GetType(), "myscript", "popup_window=window.open('../hConnect/LoginPPN.aspx','_top','menubar=1,scrollbars=1,resizable=1');", true);
+        }
+        else
+        {
+            Lblmsg.Text = "";
+            tblIdCard.Rows.Clear();
+            tblIdBkCard.Rows.Clear();
+            tblIdBkCard.BorderColor = System.Drawing.ColorTranslator.FromHtml("#FFFFFF");
+            tblIdCard.BorderColor = System.Drawing.ColorTranslator.FromHtml("#FFFFFF");
+            tblIdCard.Width = 0;
+            tblIdCard.Height = 0;
+            tblIdBkCard.Width = 0;
+            tblIdBkCard.Height = 0;
+            btnFrImage.Visible = false;
+            btnBkImage.Visible = false;
+            BtnLogo1Delete.Visible = false;
+            BtnLogo2Delete.Visible = false;
+            BtnLogo3Delete.Visible = false;
+
+            if (!IsPostBack)
+            {
+                //*********************    Bind System font to Dropdownlist   *********************
+                hidTpacode.Value = Session["entitycode"].ToString();
+                BindFonts(DdlBackFont);
+                BindFonts(DdlFrontFont);
+                BindFonts(DdlHdFontFamily);
+                BindFonts(DdlFtFontFamily);
+
+                bindAllValusToGrid();
+
+                TextBox[] txtLoc = new System.Web.UI.WebControls.TextBox[] { TxtTpaLocation, TxtHospLocation, TxtMemberLcation, TxtDobLocation, TxtMembIdLocation, TxtMembBGLocation, TxtInsuranceCoLocation, TxtFatHusLocation, TxtMembAgeLocation, TxtPolicyLocation, TxtMembAddressLocation, TxtMobileNoLocation, TxtEmailLocation, TxtEmergNoLocation ,txtEmployeeIdLocation,txtMainMembLocation,txtPolicyValLocation ,txtMembRerltnLocation,txtNpsLocation,txtEmpGradeLocation  };
+                TextBox[] txtPriority = new System.Web.UI.WebControls.TextBox[] { TxtTpaPririoty, TxtHospPririoty, txtMembPriority, TxtDobPriority, txtMembIdPriority, TxtMembBGPriority, txtInsurancePriority, TxtFatHusPriority, txtMembAgePriority, txtPolicyPriority, TxtMembAddressPriority, TxtMobileNoPriority, TxtEmailPriority, TxtEmergNoPriority, txtEmployeeIdPriority ,txtMainMembPriority ,txtPolicyValPriority,txtMembReltnPriority,txtNpsPriority,txtEmpGradePriority };
+                CheckBox[] rdbHead = new CheckBox[] { ChkHeadVisibleTPA, ChkHeadVisibleHosp, ChkHeadVisibleMember, ChkHeadVisiBleDob, ChkHeadVisibleMembId, ChkHeadVisibleMembBG, ChkHeadVisibleInsurCo, ChkHeadVisibleFatHus, ChkHeadVisibleMembAge, ChkHeadVisiblePolicy, ChkHeadVisibleMembAddress, ChkHeadVisibleMobileNo, ChkHeadVisibleEmail, ChkheadVisibleEmergNo, chkHeadEmpId, chkHeadMainMemb, chkHeadPolicyVal, chkHeadMembRelatn ,chkHeadNps,chkHeadEmpGrade };
+                CheckBox[] rbtShown = new CheckBox[] { ChkShownTpaName, ChkHospitalShown, ChkMemberShown, ChkShownDob, ChkShownMemberId, ChkShownMemmbBG, ChkShownInsurCo, ChkShownFatHus, ChkShownMembAge, ChkShownPolicyNo, ChkShownMemAddress, ChkShownMobileNo, ChkShownEmail, ChkShownEmergencyNo, chkShownEmpId, chkShownMainMemb, chkShownPolicyVal, chkShownMembRelatn, chkShownNps, chkShownEmpGrade };
+                
+                for (int i = 0; i < rdbHead.Length; i++)
+                {
+                    rbtShown[i].Attributes.Add("OnClick", "javascript:enableTPATextbox(" + rbtShown[i].ClientID + "," + rdbHead[i].ClientID + "," + txtLoc[i].ClientID + "," + txtPriority[i].ClientID + ");");
+                }
+                
+                TxtWidth.Attributes.Add("OnKeyPress", "javascript:return FloatValidate(event);");
+                TxtWidth.Attributes.Add("OnKeyPress", "javascript:return FloatValidate(event);");
+                TxtHeight.Attributes.Add("OnKeyPress", "javascript:return FloatValidate(event);");
+                TxtFrontFontSize.Attributes.Add("OnKeyPress", "javascript:return NumValidate(event);");
+                TxtBackFontSize.Attributes.Add("OnKeyPress", "javascript:return NumValidate(event);");
+                TxtHdFontSize.Attributes.Add("OnKeyPress", "javascript:return NumValidate(event);");
+                TxtFtFontSize.Attributes.Add("OnKeyPress", "javascript:return NumValidate(event);");
+                TxtCell1WidthPerc.Attributes.Add("OnKeyPress", "javascript:return NumValidate(event);");
+                TxtCell2WidthPerc.Attributes.Add("OnKeyPress", "javascript:return NumValidate(event);");
+                TxtCell1HeightPerc.Attributes.Add("OnKeyPress", "javascript:return NumValidate(event);");
+                TxtCell4HeightPerc.Attributes.Add("OnKeyPress", "javascript:return NumValidate(event);");
+                TxtFile1Location.Attributes.Add("OnKeyPress", "javascript:return NumValidate(event);");
+                TxtFile1Height.Attributes.Add("OnKeyPress", "javascript:return FloatValidate(event);");
+                TxtFile2Location.Attributes.Add("OnKeyPress", "javascript:return NumValidate(event);");
+                TxtFile2Height.Attributes.Add("OnKeyPress", "javascript:return FloatValidate(event);");
+                TxtFile3Location.Attributes.Add("OnKeyPress", "javascript:return NumValidate(event);");
+                TxtFile3Height.Attributes.Add("OnKeyPress", "javascript:return FloatValidate(event);");
+                TxtMembImgLocation.Attributes.Add("OnKeyPress", "javascript:return NumValidate(event);");
+                TxtPhotoHeight.Attributes.Add("OnKeyPress", "javascript:return FloatValidate(event);");
+                TxtMemSignLocation.Attributes.Add("OnKeyPress", "javascript:return NumValidate(event);");
+                TxtSignHeight.Attributes.Add("OnKeyPress", "javascript:return FloatValidate(event);");
+                TxtBackCell1Wd.Attributes.Add("OnKeyPress", "javascript:return NumValidate(event);");
+                TxtBackCell2Wd.Attributes.Add("OnKeyPress", "javascript:return NumValidate(event);");
+                TxtCell1Height.Attributes.Add("OnKeyPress", "javascript:return NumValidate(event);");
+                TxtCell2Height.Attributes.Add("OnKeyPress", "javascript:return NumValidate(event);");
+                TxtTpaLocation.Attributes.Add("OnKeyPress", "javascript:return NumValidate(event);");
+                TxtHospLocation.Attributes.Add("OnKeyPress", "javascript:return NumValidate(event);");
+                TxtMemberLcation.Attributes.Add("OnKeyPress", "javascript:return NumValidate(event);");
+                TxtDobLocation.Attributes.Add("OnKeyPress", "javascript:return NumValidate(event);");
+                TxtMembIdLocation.Attributes.Add("OnKeyPress", "javascript:return NumValidate(event);");
+                TxtMembBGLocation.Attributes.Add("OnKeyPress", "javascript:return NumValidate(event);");
+                TxtInsuranceCoLocation.Attributes.Add("OnKeyPress", "javascript:return NumValidate(event);");
+                TxtFatHusLocation.Attributes.Add("OnKeyPress", "javascript:return NumValidate(event);");
+                TxtMembAgeLocation.Attributes.Add("OnKeyPress", "javascript:return NumValidate(event);");
+                TxtPolicyLocation.Attributes.Add("OnKeyPress", "javascript:return NumValidate(event);");
+                TxtMembAddressLocation.Attributes.Add("OnKeyPress", "javascript:return NumValidate(event);");
+                TxtMobileNoLocation.Attributes.Add("OnKeyPress", "javascript:return NumValidate(event);");
+                TxtEmailLocation.Attributes.Add("OnKeyPress", "javascript:return NumValidate(event);");
+
+
+                ViewState["IdCardBOTempId"] = "0";
+                try
+                {
+
+                    #region bind Cell Merge Groups to dropdown
+
+                    //ListItem[] listMergeCellValue1 = cellMergeListItem(1);
+                    ListItem[] listMergeCellValue1 = cellMergeListItem();
+                    bindCellMergDdl(ddlCellMrgGrp1, listMergeCellValue1);
+                    bindCellMergDdl(ddlBkCellMrgGrp1, listMergeCellValue1);
+
+                    ListItem[] listMergeCellValue2 = cellMergeListItem();
+                    bindCellMergDdl(ddlCellMrgGrp2, listMergeCellValue2);
+                    bindCellMergDdl(ddlBkCellMrgGrp2, listMergeCellValue2);
+
+                    ListItem[] listMergeCellValue3 = cellMergeListItem();
+                    bindCellMergDdl(ddlCellMrgGrp3, listMergeCellValue3);
+
+                    ListItem[] listMergeCellValue4 = cellMergeListItem();
+                    bindCellMergDdl(ddlCellMrgGrp4, listMergeCellValue4);
+
+                    ListItem[] listMergeCellValue5 = cellMergeListItem();
+                    bindCellMergDdl(ddlCellMrgGrp5, listMergeCellValue5);
+
+                    ListItem[] listMergeCellValue6 = cellMergeListItem();
+                    bindCellMergDdl(ddlCellMrgGrp6, listMergeCellValue6);
+
+                    #endregion
+
+                    cellFontWeight(DdlFrontFontContWt);
+                    cellFontWeight(DdlBackFontWt);
+                    cellFontWeight(DdlHdFontWeight);
+                    cellFontWeight(DdlFtFontWeight);
+
+
+                    FillInsurance();
+
+                }
+                catch (Exception Ex)
+                {
+                    Lblmsg.Text = Ex.ToString();
+                }
+
+            }
+        }
+    }
+
+    protected void BTNCANCEl_Click(object sender, EventArgs e)
+    {
+        FillInsurance();
+        clearAllControl();
+    }
+
+    protected void BtnShow_Click(object sender, EventArgs e)
+    {
+        if (validate())
+        {
+            //ModalPanel.Visible = true;
+            string strMerge = null;
+            int[] intCell1Arr, intCell1Arr1, intCell1Arr2, intCell1Arr3, intCell1Arr4, intCell1Arr5, intCell1Arr6s;
+            int[] intArrMergeValue;
+            HtmlInputHidden[] lblFileName = new HtmlInputHidden[5] { hidFile1, hidFile2, hidLogo1, hidLogo2, hidLogo3 };
+            FileUpload[] file = new FileUpload[5] { FrontBgFile, BackBgFile, FudLogo1, FudLogo2, FudLogo3 };
+            try
+            {
+                //Create a table with 3 rows and 3 column
+                createTable(tblIdCard, 3, 3, "Grid");
+                createTable(tblIdBkCard, 3, 3, "Grid");
+
+                for (int intRow = 0; intRow < tblIdCard.Rows.Count; intRow++)
+                {
+                    tblIdCard.Rows[intRow].Cells[0].Text = "";
+                    tblIdCard.Rows[intRow].Cells[1].Text = "";
+                    tblIdCard.Rows[intRow].Cells[2].Text = "";
+                }
+                string cardWidth, cardHeight;
+
+                //string cstyle = "width:" + TxtWidth.Text + "in; height:" + TxtHeight.Text + "in; background-repeat:no-repeat;";
+                //tblIdCard.Attributes.Add("style", cstyle);
+                //tblIdBkCard.Attributes.Add("style", cstyle);
+                objIdTempBAL.setTableWidthHeight(tblIdCard, Convert.ToDouble(checkHeightIsNull(TxtWidth.Text)), Convert.ToDouble(checkHeightIsNull(TxtHeight.Text)));
+                objIdTempBAL.setTableWidthHeight(tblIdBkCard, Convert.ToDouble(checkHeightIsNull(TxtWidth.Text)), Convert.ToDouble(checkHeightIsNull(TxtHeight.Text)));
+
+                #region Table Colour and Font
+
+                TableItemStyle tableStyle = new TableItemStyle();
+                tableStyle.BackColor = System.Drawing.ColorTranslator.FromHtml("#" + colorfield1.Text);
+                tblIdCard.ApplyStyle(tableStyle);
+                tblIdCard.Font.Name = DdlFrontFont.SelectedItem.Text;
+                tblIdCard.Font.Size = Convert.ToInt32(checkLocationIsNull(TxtFrontFontSize.Text));
+                tblIdCard.ForeColor = System.Drawing.ColorTranslator.FromHtml("#" + colorfield2.Text);
+
+                TableItemStyle tableBkStyle = new TableItemStyle();
+                tableBkStyle.BackColor = System.Drawing.ColorTranslator.FromHtml("#" + colorfield3.Text);
+                tblIdBkCard.ApplyStyle(tableBkStyle);
+                tblIdBkCard.Font.Name = DdlBackFont.SelectedItem.Text;
+                tblIdBkCard.Font.Size = Convert.ToInt32(checkLocationIsNull(TxtBackFontSize.Text));
+                tblIdBkCard.ForeColor = System.Drawing.ColorTranslator.FromHtml("#" + colorfield4.Text);
+
+                #endregion
+
+                #region Table Header and Footer Font with Text
+
+                objIdTempBAL.bindTextToCell(tblIdCard, 0, 0, TxtHead1.Text + "<br/>", DdlHdFontFamily.SelectedItem.Text, Convert.ToInt32(checkLocationIsNull(TxtHdFontSize.Text)), DdlHdFontWeight.SelectedItem.Text);
+                objIdTempBAL.bindTextToCell(tblIdCard, 0, 1, TxtHead2.Text + "<br/>", DdlHdFontFamily.SelectedItem.Text, Convert.ToInt32(checkLocationIsNull(TxtHdFontSize.Text)), DdlHdFontWeight.SelectedItem.Text);
+                objIdTempBAL.bindTextToCell(tblIdCard, 0, 2, TxtHead3.Text + "<br/>", DdlHdFontFamily.SelectedItem.Text, Convert.ToInt32(checkLocationIsNull(TxtHdFontSize.Text)), DdlHdFontWeight.SelectedItem.Text);
+                objIdTempBAL.bindTextToCell(tblIdCard, 2, 0, TxtFooter1.Text + "<br/>", DdlFtFontFamily.SelectedItem.Text, Convert.ToInt32(checkLocationIsNull(TxtFtFontSize.Text)), DdlFtFontWeight.SelectedItem.Text);
+                objIdTempBAL.bindTextToCell(tblIdCard, 2, 1, TxtFooter2.Text + "<br/>", DdlFtFontFamily.SelectedItem.Text, Convert.ToInt32(checkLocationIsNull(TxtFtFontSize.Text)), DdlFtFontWeight.SelectedItem.Text);
+                objIdTempBAL.bindTextToCell(tblIdCard, 2, 2, TxtFooter3.Text + "<br/>", DdlFtFontFamily.SelectedItem.Text, Convert.ToInt32(checkLocationIsNull(TxtFtFontSize.Text)), DdlFtFontWeight.SelectedItem.Text);
+
+                objIdTempBAL.bindTextToCell(tblIdBkCard, 0, 0, TxtBackHeader1.Text + "<br/>", DdlHdFontFamily.SelectedItem.Text, Convert.ToInt32(checkLocationIsNull(TxtHdFontSize.Text)), DdlHdFontWeight.SelectedItem.Text);
+                objIdTempBAL.bindTextToCell(tblIdBkCard, 0, 1, TxtBackHeader2.Text + "<br/>", DdlHdFontFamily.SelectedItem.Text, Convert.ToInt32(checkLocationIsNull(TxtHdFontSize.Text)), DdlHdFontWeight.SelectedItem.Text);
+                objIdTempBAL.bindTextToCell(tblIdBkCard, 0, 2, TxtBackHeader3.Text + "<br/>", DdlHdFontFamily.SelectedItem.Text, Convert.ToInt32(checkLocationIsNull(TxtHdFontSize.Text)), DdlHdFontWeight.SelectedItem.Text);
+                objIdTempBAL.bindTextToCell(tblIdBkCard, 2, 0, TxtBackFooter1.Text + "<br/>", DdlFtFontFamily.SelectedItem.Text, Convert.ToInt32(checkLocationIsNull(TxtFtFontSize.Text)), DdlFtFontWeight.SelectedItem.Text);
+                objIdTempBAL.bindTextToCell(tblIdBkCard, 2, 1, TxtBackFooter2.Text + "<br/>", DdlFtFontFamily.SelectedItem.Text, Convert.ToInt32(checkLocationIsNull(TxtFtFontSize.Text)), DdlFtFontWeight.SelectedItem.Text);
+                objIdTempBAL.bindTextToCell(tblIdBkCard, 2, 2, TxtBackFooter3.Text + "<br/>", DdlFtFontFamily.SelectedItem.Text, Convert.ToInt32(checkLocationIsNull(TxtFtFontSize.Text)), DdlFtFontWeight.SelectedItem.Text);
+
+                #endregion
+
+                #region Save and Bind Front Cell Images
+
+                saveFileToDirectory(file, lblFileName);
+
+                if (file[2].HasFile || hidLogo1.Value.Trim().Length > 1)
+                {
+                    objIdTempBAL.imageBind(tblIdCard, TxtFile1Location.Text.Trim(), hidLogo1.Value, checkHeightIsNull(TxtFile1Height.Text));
+                }
+                if (file[3].HasFile || hidLogo2.Value.Trim().Length > 1)
+                {
+                    objIdTempBAL.imageBind(tblIdCard, TxtFile2Location.Text.Trim(), hidLogo2.Value, checkHeightIsNull(TxtFile2Height.Text));
+                }
+                if (file[4].HasFile || hidLogo3.Value.Trim().Length > 1)
+                {
+                    objIdTempBAL.imageBind(tblIdCard, TxtFile3Location.Text.Trim(), hidLogo3.Value, checkHeightIsNull(TxtFile3Height.Text));
+                }
+
+                #endregion
+
+                #region Bind Table Image
+
+                if (hidFile1.Value.Length > 0)
+                {
+                    string imageloc = ConfigurationManager.AppSettings["IdCardTemplate"] + "\\" + hidFile1.Value;
+
+                    if (System.IO.File.Exists(imageloc))
+                    {
+                        tblIdCard.BackImageUrl = imageVPath + "/preauthfiles/IDCARDTEMPLATE/" + hidFile1.Value;
+                    }
+                }
+                if (hidFile2.Value.Length > 0)
+                {
+                    string imageloc = ConfigurationManager.AppSettings["IdCardTemplate"] + "\\" + hidFile2.Value;
+                    if (System.IO.File.Exists(imageloc))
+                    {
+                        tblIdBkCard.BackImageUrl = imageVPath + "/preauthfiles/IDCARDTEMPLATE/" + hidFile2.Value;
+                    }
+                }
+
+
+                #endregion
+
+                #region Member Photo and Signature
+
+                int intHt = 0;
+                if (TxtMembImgLocation.Text.Trim().Length > 0 && TxtPhotoHeight.Text.Trim().Length > 0)
+                {
+                    objIdTempBAL.imageBind(tblIdCard, TxtMembImgLocation.Text.Trim(), "nophoto.bmp", double.Parse(TxtPhotoHeight.Text));
+
+                }
+
+                if (TxtMemSignLocation.Text.Trim().Length > 0 && TxtSignHeight.Text.Trim().Length > 0)
+                {
+                    objIdTempBAL.imageBind(tblIdCard, TxtMemSignLocation.Text.Trim(), "Signature.jpg", double.Parse(TxtSignHeight.Text));
+                }
+
+                #endregion
+
+                #region Cell Merging
+
+                resetTable(tblIdCard);
+                resetTable(tblIdBkCard);
+
+                if (int.Parse(ddlCellMrgGrp1.SelectedItem.Value) != 0)
+                {
+                    strMerge = checkRowOrColumnMerge(tblIdCard, ddlCellMrgGrp1.SelectedItem.Text, 0, 0);
+                    intCell1Arr = sortIntArray(ddlCellMrgGrp1.SelectedItem.Text);
+                    intArrMergeValue = getCellIndex((intCell1Arr[0] - 1), 3);
+                    objIdTempBAL.mergTableCell(tblIdCard, strMerge, intCell1Arr, intArrMergeValue[0], intArrMergeValue[1]);
+                }
+
+                if (int.Parse(ddlBkCellMrgGrp1.SelectedItem.Value) != 0)
+                {
+                    strMerge = checkRowOrColumnMerge(tblIdBkCard, ddlBkCellMrgGrp1.SelectedItem.Text, 0, 0);
+                    intCell1Arr = sortIntArray(ddlBkCellMrgGrp1.SelectedItem.Text);
+                    intArrMergeValue = getCellIndex((intCell1Arr[0] - 1), 3);
+                    objIdTempBAL.mergTableCell(tblIdBkCard, strMerge, intCell1Arr, intArrMergeValue[0], intArrMergeValue[1]);
+                   // objIdTempBAL.mergTableCell(tblIdBkCard, strMerge, intCell1Arr, 0, 0);
+                }
+
+                if (int.Parse(ddlCellMrgGrp2.SelectedItem.Value) != 0)
+                {
+                    strMerge = checkRowOrColumnMerge(tblIdCard, ddlCellMrgGrp2.SelectedItem.Text, 0, 1);
+                    intCell1Arr = sortIntArray(ddlCellMrgGrp2.SelectedItem.Text);
+                    intArrMergeValue = getCellIndex((intCell1Arr[0] - 1), 3);
+                    objIdTempBAL.mergTableCell(tblIdCard, strMerge, intCell1Arr, intArrMergeValue[0], intArrMergeValue[1]);
+                    //objIdTempBAL.mergTableCell(tblIdCard, strMerge, intCell1Arr, 0, 1);
+                }
+
+                if (int.Parse(ddlBkCellMrgGrp2.SelectedItem.Value) != 0)
+                {
+                    strMerge = checkRowOrColumnMerge(tblIdBkCard, ddlBkCellMrgGrp2.SelectedItem.Text, 0, 1);
+                    intCell1Arr = sortIntArray(ddlBkCellMrgGrp2.SelectedItem.Text);
+                    intArrMergeValue = getCellIndex((intCell1Arr[0] - 1), 3);
+                    objIdTempBAL.mergTableCell(tblIdBkCard, strMerge, intCell1Arr, intArrMergeValue[0], intArrMergeValue[1]);
+                    //objIdTempBAL.mergTableCell(tblIdBkCard, strMerge, intCell1Arr, 0, 1);
+                }
+
+                if (int.Parse(ddlCellMrgGrp3.SelectedItem.Value) != 0)
+                {
+                    strMerge = checkRowOrColumnMerge(tblIdCard, ddlCellMrgGrp3.SelectedItem.Text, 0, 2);
+                    intCell1Arr = sortIntArray(ddlCellMrgGrp3.SelectedItem.Text);
+                    intArrMergeValue = getCellIndex((intCell1Arr[0] - 1), 3);
+                    objIdTempBAL.mergTableCell(tblIdCard, strMerge, intCell1Arr, intArrMergeValue[0], intArrMergeValue[1]);
+                    //objIdTempBAL.mergTableCell(tblIdCard, strMerge, intCell1Arr, 0, 2);
+                }
+
+                if (int.Parse(ddlCellMrgGrp4.SelectedItem.Value) != 0)
+                {
+                    strMerge = checkRowOrColumnMerge(tblIdCard, ddlCellMrgGrp4.SelectedItem.Text, 1, 0);
+                    intCell1Arr = sortIntArray(ddlCellMrgGrp4.SelectedItem.Text);
+                    intArrMergeValue = getCellIndex((intCell1Arr[0] - 1), 3);
+                    objIdTempBAL.mergTableCell(tblIdCard, strMerge, intCell1Arr, intArrMergeValue[0], intArrMergeValue[1]);
+                    //objIdTempBAL.mergTableCell(tblIdCard, strMerge, intCell1Arr, 1, 0);
+                }
+
+                if (int.Parse(ddlCellMrgGrp5.SelectedItem.Value) != 0)
+                {
+                    strMerge = checkRowOrColumnMerge(tblIdCard, ddlCellMrgGrp5.SelectedItem.Text, 1, 1);
+                    intCell1Arr = sortIntArray(ddlCellMrgGrp5.SelectedItem.Text);
+                    intArrMergeValue = getCellIndex((intCell1Arr[0] - 1), 3);
+                    objIdTempBAL.mergTableCell(tblIdCard, strMerge, intCell1Arr, intArrMergeValue[0], intArrMergeValue[1]);
+                    //objIdTempBAL.mergTableCell(tblIdCard, strMerge, intCell1Arr, 1, 1);
+                }
+
+                if (int.Parse(ddlCellMrgGrp6.SelectedItem.Value) != 0)
+                {
+                        strMerge = checkRowOrColumnMerge(tblIdCard, ddlCellMrgGrp6.SelectedItem.Text, 1, 2);
+                        intCell1Arr = sortIntArray(ddlCellMrgGrp6.SelectedItem.Text);
+                        intArrMergeValue = getCellIndex((intCell1Arr[0] - 1), 3);
+                        objIdTempBAL.mergTableCell(tblIdCard, strMerge, intCell1Arr, intArrMergeValue[0], intArrMergeValue[1]);
+                        //objIdTempBAL.mergTableCell(tblIdCard, strMerge, intCell1Arr, 1, 2);
+                   
+                }
+
+                #endregion
+
+                #region Set Cell Width and Cell Height
+
+                //int intMax = 100;
+                //int intCell3Width = Convert.ToInt32(intMax) - (int.Parse(TxtCell1WidthPerc.Text) + int.Parse(TxtCell2WidthPerc.Text));
+                //objIdTempBAL.setCellWidth(tblIdCard, 0, 0, objIdTempBAL.cellWidth(Convert.ToInt32(TxtCell1WidthPerc.Text), Convert.ToDouble(TxtWidth.Text)));
+                //objIdTempBAL.setCellWidth(tblIdCard, 0, 1, objIdTempBAL.cellWidth(Convert.ToInt32(TxtCell2WidthPerc.Text), Convert.ToDouble(TxtWidth.Text)));
+                //objIdTempBAL.setCellWidth(tblIdCard, 0, 2, objIdTempBAL.cellWidth(intCell3Width, Convert.ToDouble(TxtWidth.Text)));
+
+                //int intCell3Hgt = Convert.ToInt32(intMax) - (int.Parse(TxtCell4HeightPerc.Text) + int.Parse(TxtCell1HeightPerc.Text));
+                //objIdTempBAL.setCellHeight(tblIdCard, 0, 0, objIdTempBAL.columnHeight(Convert.ToInt32(TxtCell1HeightPerc.Text), Convert.ToDouble(TxtHeight.Text)));
+                //objIdTempBAL.setCellHeight(tblIdCard, 1, 0, objIdTempBAL.columnHeight(Convert.ToInt32(TxtCell4HeightPerc.Text), Convert.ToDouble(TxtHeight.Text)));
+                //objIdTempBAL.setCellHeight(tblIdCard, 2, 0, objIdTempBAL.columnHeight(intCell3Hgt, Convert.ToDouble(TxtHeight.Text)));
+
+
+                //intCell3Width = Convert.ToInt32(intMax) - (int.Parse(TxtCell1WidthPerc.Text) + int.Parse(TxtCell2WidthPerc.Text));
+                //objIdTempBAL.setCellWidth(tblIdBkCard, 0, 0, objIdTempBAL.cellWidth(Convert.ToInt32(TxtCell1WidthPerc.Text), Convert.ToDouble(TxtWidth.Text)));
+                //objIdTempBAL.setCellWidth(tblIdBkCard, 0, 1, objIdTempBAL.cellWidth(Convert.ToInt32(TxtCell2WidthPerc.Text), Convert.ToDouble(TxtWidth.Text)));
+                //objIdTempBAL.setCellWidth(tblIdBkCard, 0, 2, objIdTempBAL.cellWidth(intCell3Width, Convert.ToDouble(TxtWidth.Text)));
+
+                //intCell3Hgt = Convert.ToInt32(intMax) - (int.Parse(TxtCell4HeightPerc.Text) + int.Parse(TxtCell1HeightPerc.Text));
+                //objIdTempBAL.setCellHeight(tblIdBkCard, 0, 0, objIdTempBAL.columnHeight(Convert.ToInt32(TxtCell1HeightPerc.Text), Convert.ToDouble(TxtHeight.Text)));
+                //objIdTempBAL.setCellHeight(tblIdBkCard, 1, 0, objIdTempBAL.columnHeight(Convert.ToInt32(TxtCell4HeightPerc.Text), Convert.ToDouble(TxtHeight.Text)));
+                //objIdTempBAL.setCellHeight(tblIdBkCard, 2, 0, objIdTempBAL.columnHeight(intCell3Hgt, Convert.ToDouble(TxtHeight.Text)));
+
+
+                tblIdCard=setCellWidthHeight(tblIdCard, TxtWidth.Text, TxtHeight.Text, TxtCell1WidthPerc.Text, TxtCell2WidthPerc.Text, TxtCell1HeightPerc.Text, TxtCell4HeightPerc.Text);
+                tblIdBkCard=setCellWidthHeight(tblIdBkCard, TxtWidth.Text, TxtHeight.Text, TxtBackCell1Wd.Text, TxtBackCell2Wd.Text, TxtCell1Height.Text, TxtCell2Height.Text);
+                #endregion
+
+                //Bind FieldName values to specified location
+
+                bindFieldNamesToTable(tblIdCard, DdlFrontFont.SelectedItem.Text, DdlBackFont.SelectedItem.Text, checkLocationIsNull( TxtFrontFontSize.Text),  checkLocationIsNull( TxtBackFontSize.Text), DdlFrontFontContWt.SelectedItem.Text);
+
+                objIdTempBAL.backContent(tblIdBkCard, TxtBackContent1.Text, TxtBackContent2.Text, TxtBackContent3.Text);
+                tblIdCard.CssClass = "WideTable";
+                tblIdBkCard.CssClass = "WideTable";
+
+                ModalPopupExtender1.Show();
+            }
+            catch (Exception Ex)
+            {
+                Lblmsg.Text = Ex.ToString();
+            }
+        }
+    }
+
+    protected void BTNUpdate_Click(object sender, EventArgs e)
+    {
+        if (validate())
+        {
+            String strShown = null;
+            IdCardTemplateBO objIdCardBO = new IdCardTemplateBO();
+            IdCardTemplateBAL objIdcardBAL = new IdCardTemplateBAL();
+            IdcardTemplateDAL objIdTempDAL = new IdcardTemplateDAL();
+            String strFileName = "", strFileLoc, strFileLoc1;
+            FileUpload[] file = new FileUpload[5] { FrontBgFile, BackBgFile, FudLogo1, FudLogo2, FudLogo3 };
+            //DataTable dtTable1 = new DataTable();
+            DataTable dtTable = new DataTable();
+           // HtmlGenericControl[] lblFileName = new HtmlGenericControl[5] { LblFile1, LblFile2, LblLogo1, LblLogo2, LblLogo3 };
+            HtmlInputHidden[] lblFileName = new HtmlInputHidden[5] { hidFile1, hidFile2, hidLogo1, hidLogo2, hidLogo2 };
+            saveFileToDirectory(file, lblFileName);
+
+
+            TextBox[] txtLoc = new System.Web.UI.WebControls.TextBox[] { TxtTpaLocation, TxtHospLocation, TxtMemberLcation, TxtDobLocation, TxtMembIdLocation, TxtMembBGLocation, TxtInsuranceCoLocation, TxtFatHusLocation, TxtMembAgeLocation, TxtPolicyLocation, TxtMembAddressLocation, TxtMobileNoLocation, TxtEmailLocation, TxtEmergNoLocation, txtEmployeeIdLocation, txtMainMembLocation, txtPolicyValLocation, txtMembRerltnLocation, txtNpsLocation, txtEmpGradeLocation };
+            TextBox[] txtPriority = new System.Web.UI.WebControls.TextBox[] { TxtTpaPririoty, TxtHospPririoty, txtMembPriority, TxtDobPriority, txtMembIdPriority, TxtMembBGPriority, txtInsurancePriority, TxtFatHusPriority, txtMembAgePriority, txtPolicyPriority, TxtMembAddressPriority, TxtMobileNoPriority, TxtEmailPriority, TxtEmergNoPriority, txtEmployeeIdPriority, txtMainMembPriority, txtPolicyValPriority, txtMembReltnPriority, txtNpsPriority, txtEmpGradePriority };
+            CheckBox[] rdbHead = new CheckBox[] { ChkHeadVisibleTPA, ChkHeadVisibleHosp, ChkHeadVisibleMember, ChkHeadVisiBleDob, ChkHeadVisibleMembId, ChkHeadVisibleMembBG, ChkHeadVisibleInsurCo, ChkHeadVisibleFatHus, ChkHeadVisibleMembAge, ChkHeadVisiblePolicy, ChkHeadVisibleMembAddress, ChkHeadVisibleMobileNo, ChkHeadVisibleEmail, ChkheadVisibleEmergNo, chkHeadEmpId, chkHeadMainMemb, chkHeadPolicyVal, chkHeadMembRelatn, chkHeadNps, chkHeadEmpGrade };
+            CheckBox[] rbtShown = new CheckBox[] { ChkShownTpaName, ChkHospitalShown, ChkMemberShown, ChkShownDob, ChkShownMemberId, ChkShownMemmbBG, ChkShownInsurCo, ChkShownFatHus, ChkShownMembAge, ChkShownPolicyNo, ChkShownMemAddress, ChkShownMobileNo, ChkShownEmail, ChkShownEmergencyNo, chkShownEmpId, chkShownMainMemb, chkShownPolicyVal, chkShownMembRelatn, chkShownNps, chkShownEmpGrade };
+               
+            try
+            {
+                String[] strArrField = new string[20];
+                objIdCardBO.strIdCardEndityCode = Session["entitycode"].ToString();
+                objIdCardBO.strIdCardBOTempId = ViewState["IdCardBOTempId"].ToString();
+                objIdCardBO.strIdCardBOTempName = TxtIdName.Text.Trim().ToString();
+                objIdCardBO.dblIdCardBOTempWidth = Convert.ToDouble(checkHeightIsNull(TxtWidth.Text));
+                objIdCardBO.dblIdCardBOTempHeight = Convert.ToDouble(checkHeightIsNull(TxtHeight.Text));
+
+                objIdCardBO.strIdCardBOInsurance = DdlInsTPA.SelectedItem.Value;
+                objIdCardBO.strIdCardBOPolicy = ddlpolicytype.SelectedItem.Value;
+                objIdCardBO.strIdCardBOFrColor = colorfield1.Text.Replace("#", "").ToString();
+                objIdCardBO.strIdCardBOFrContColor = colorfield2.Text.Replace("#", "").ToString();
+
+                objIdCardBO.strIdCardBOBkColor = colorfield3.Text.Replace("#", "").ToString();
+                objIdCardBO.strIdCardBOBkContColor = colorfield4.Text.Replace("#", "").ToString();
+                objIdCardBO.strIdCardBOFrFont = DdlFrontFont.SelectedItem.Text;
+
+                objIdCardBO.intIdCardBOFrFontSize = Convert.ToInt32(checkLocationIsNull(TxtFrontFontSize.Text.ToString()));
+                objIdCardBO.strIdCardBOBkFont = DdlBackFont.SelectedItem.Text.Trim().ToString();
+                objIdCardBO.intIdCardBOBkFontSize = Convert.ToInt32(checkLocationIsNull(TxtBackFontSize.Text));
+                objIdCardBO.strIdCardBOFrImage = hidFile1.Value.ToString();
+                objIdCardBO.strIdCardBOBkImage = hidFile2.Value.ToString();
+
+                objIdCardBO.strIdCardBOHdFont = DdlHdFontFamily.SelectedItem.Text.ToString();
+                objIdCardBO.intIdCardBOHdFontSize = Convert.ToInt32(checkLocationIsNull(TxtHdFontSize.Text.ToString()));
+                objIdCardBO.strIdCardBOFtFont = DdlFtFontFamily.SelectedItem.Text;
+                objIdCardBO.intIdCardBOFtFontSize = Convert.ToInt32(checkLocationIsNull(TxtFtFontSize.Text));
+
+                objIdCardBO.strIdCardBOFrHeader1 = TxtHead1.Text.ToString();
+                objIdCardBO.strIdCardBOFrHeader2 = TxtHead2.Text.ToString();
+                objIdCardBO.strIdCardBOFrHeader3 = TxtHead3.Text.ToString();
+                objIdCardBO.strIdCardBOFrFooter1 = TxtFooter1.Text.ToString();
+
+                objIdCardBO.strIdCardBOFrFooter2 = TxtFooter2.Text.ToString();
+                objIdCardBO.strIdCardBOFrFooter3 = TxtFooter3.Text.ToString();
+                objIdCardBO.intIdCardBOFrCellWidth1 = Convert.ToInt32(checkLocationIsNull(TxtCell1WidthPerc.Text.ToString()));
+                objIdCardBO.intIdCardBOFrCellWidth2 = Convert.ToInt32(checkLocationIsNull(TxtCell2WidthPerc.Text.ToString()));
+
+                objIdCardBO.strIdCardBOFrMerge1 = ddlCellMrgGrp1.SelectedItem.Text.ToString();
+                objIdCardBO.strIdCardBOFrMerge2 = ddlCellMrgGrp2.SelectedItem.Text.ToString();
+                objIdCardBO.intIdCardBOFrCellHeight1 = Convert.ToInt32(checkLocationIsNull(TxtCell1HeightPerc.Text.ToString()));
+                objIdCardBO.intIdCardBOFrCellHeight4 = Convert.ToInt32(checkLocationIsNull(TxtCell4HeightPerc.Text.ToString()));
+
+                objIdCardBO.strIdCardBOFrMerge3 = ddlCellMrgGrp3.SelectedItem.Text.ToString();
+                objIdCardBO.strIdCardBOFrMerge4 = ddlCellMrgGrp4.SelectedItem.Text.ToString();
+                objIdCardBO.strIdCardBOFrMerge5 = ddlCellMrgGrp5.SelectedItem.Text.ToString();
+                objIdCardBO.strIdCardBOFrMerge6 = ddlCellMrgGrp6.SelectedItem.Text.ToString();
+
+                objIdCardBO.strIdCardBOFrLogo1 = hidLogo1.Value;
+                objIdCardBO.intIdCardBOFrLogoLoc1 = Convert.ToInt32(checkLocationIsNull(TxtFile1Location.Text));
+                objIdCardBO.dblIdCardBOFrLogoHgt1 = Convert.ToDouble(checkHeightIsNull(TxtFile1Height.Text));
+                objIdCardBO.strIdCardBOFrLogo2 = hidLogo2.Value;
+
+                objIdCardBO.intIdCardBOFrLogoLoc2 = Convert.ToInt32(checkLocationIsNull(TxtFile2Location.Text));
+                objIdCardBO.dblIdCardBOFrLogoHgt2 = Convert.ToDouble(checkHeightIsNull(TxtFile2Height.Text));
+                objIdCardBO.strIdCardBOFrLogo3 = hidLogo3.Value;
+                objIdCardBO.intIdCardBOFrLogoLoc3 = Convert.ToInt32(checkLocationIsNull(TxtFile3Location.Text));
+
+                objIdCardBO.dblIdCardBOFrLogoHgt3 = Convert.ToDouble(checkHeightIsNull(TxtFile3Height.Text));
+                objIdCardBO.intIdCardBOFrMembLoc = Convert.ToInt32(checkLocationIsNull(TxtMembImgLocation.Text));
+                objIdCardBO.dblIdCardBOFrMembHgt = Convert.ToDouble(checkHeightIsNull(TxtPhotoHeight.Text));
+                objIdCardBO.intIdCardBOFrSignLoc = Convert.ToInt32(checkLocationIsNull(TxtMemSignLocation.Text));
+
+                objIdCardBO.dblIdCardBOFrSignHgt = Convert.ToDouble(checkHeightIsNull(TxtSignHeight.Text));
+                objIdCardBO.strIdCardBOBkHeader1 = TxtBackHeader1.Text;
+                objIdCardBO.strIdCardBOBkHeader2 = TxtBackHeader2.Text;
+                objIdCardBO.strIdCardBOBkHeader3 = TxtBackHeader3.Text;
+
+                objIdCardBO.strIdCardBOBkFooter1 = TxtBackFooter1.Text;
+                objIdCardBO.strIdCardBOBkFooter2 = TxtBackFooter2.Text;
+                objIdCardBO.strIdCardBOBkFooter3 = TxtBackFooter3.Text;
+                objIdCardBO.intIdCardBOBkCellWidth1 = Convert.ToInt32(checkLocationIsNull(TxtBackCell1Wd.Text));
+
+                objIdCardBO.intIdCardBOBkCellWidth2 = Convert.ToInt32(checkLocationIsNull(TxtBackCell2Wd.Text));
+                objIdCardBO.intIdCardBOBkCellHeight1 = Convert.ToInt32(checkLocationIsNull(TxtCell1HeightPerc.Text));
+                objIdCardBO.intIdCardBOBkCellHeight4 = Convert.ToInt32(checkLocationIsNull(TxtCell4HeightPerc.Text));
+                objIdCardBO.strIdCardBOBkContent1 = TxtBackContent1.Text;
+
+                objIdCardBO.strIdCardBOBkContent2 = TxtBackContent2.Text;
+                objIdCardBO.strIdCardBOBkContent3 = TxtBackContent3.Text;
+
+                objIdCardBO.strIdCardBOBkMerge1 = ddlBkCellMrgGrp1.SelectedItem.Text;
+                objIdCardBO.strIdCardBOBkMerge2 = ddlBkCellMrgGrp2.SelectedItem.Text;
+
+                for (int intCount = 0; intCount < 20; intCount++)
+                {
+                    strShown = "";
+                    if (rbtShown[intCount].Checked == true)
+                    {
+                        strShown = "1";
+                    }
+                    else
+                    {
+                        strShown = "0";
+                    }
+                    if (rdbHead[intCount].Checked == true)
+                    {
+                        strShown += "-" + "1";
+                    }
+                    else
+                    {
+                        strShown += "-" + "0";
+                    }
+                    if (txtLoc[intCount].Text.Trim().Length > 0)
+                    {
+                        strShown += "-" + checkLocationIsNull(txtLoc[intCount].Text);
+                    }
+                    else
+                    {
+                        strShown += "-" + "0";
+                    }
+                    if (txtPriority[intCount].Text.Trim().Length > 0)
+                    {
+                        strShown += "-" + checkLocationIsNull(txtPriority[intCount].Text);
+                    }
+                    else
+                    {
+                        strShown += "-" + "0";
+                    }
+
+
+                    strArrField[intCount] = strShown;
+
+                }
+
+                objIdCardBO.strIdCardBOTpaName = strArrField[0].ToString();
+                objIdCardBO.strIdCardBOHospName = strArrField[1].ToString();
+                objIdCardBO.strIdCardBOMemberName = strArrField[2].ToString();
+                objIdCardBO.strIdCardBOMemberDob = strArrField[3].ToString();
+                
+                objIdCardBO.strIdCardBOMemberId = strArrField[4].ToString();
+                objIdCardBO.strIdCardBOMemberBg = strArrField[5].ToString();
+                objIdCardBO.strIdCardBOInsuranceCo = strArrField[6].ToString();
+                objIdCardBO.strIdCardBOFather = strArrField[7].ToString();
+                
+                objIdCardBO.strIdCardBOMemberAge=strArrField[8].ToString();
+                objIdCardBO.strIdCardBOPolicyno = strArrField[9].ToString();
+                objIdCardBO.strIdCardBOMemberAdds = strArrField[10].ToString();
+                objIdCardBO.strIdCardBOMemberMob = strArrField[11].ToString();
+                
+                objIdCardBO.strIdCardBOMemberEmail = strArrField[12].ToString();
+                objIdCardBO.strIdCardBOMemberContNo=strArrField[13].ToString();
+                objIdCardBO.strIdCardBOEmployeeId=strArrField[14].ToString();
+                objIdCardBO.strIdCardBOMainMembName = strArrField[15].ToString();
+                
+                objIdCardBO.strIdCardBOPolicyVal = strArrField[16].ToString();
+                objIdCardBO.strIdCardBOMainMembReltn = strArrField[17].ToString();
+                objIdCardBO.strIdCardBONpsNumber = strArrField[18].ToString();
+                objIdCardBO.strIdCardBOEmpGrade = strArrField[19].ToString();
+
+                objIdCardBO.strIdCardBOFtContWt = DdlFrontFontContWt.SelectedItem.Text ;
+                objIdCardBO.strIdCardBOBkContWt = DdlBackFontWt.SelectedItem.Text;
+                objIdCardBO.strIdCardBOHeaderWt=DdlHdFontWeight.SelectedItem.Text;
+                objIdCardBO.strIdCardBOFooterWt = DdlFtFontWeight.SelectedItem.Text;
+
+                objIdCardBO = objIdcardBAL.insertData(objIdCardBO, BTNUpdate.Text);
+                Lblmsg.Text = objIdCardBO.strIdCardBOStatus;
+
+                BTNUpdate.Text = "Save";
+
+                string entitycode = Session["entitycode"].ToString();
+                string keyEntityCodeCahe = entitycode + "_InsIdCard";
+
+                IdCardTemplateBO objIdcBO = new IdCardTemplateBO();
+                IdCardTemplateBAL objIdcBAL=new IdCardTemplateBAL();
+                string strQry = "(( SELECT I.*,M.INSCOMPNAME,  P.POLICYNAME ,P.ENTITYCODE FROM IDCARD_TEMPLATE_FORMAT I ,PAYER_POLICY  P, MASTERINSURANCECOMPANY M  " +
+                               " WHERE I.INSURANCE_ID = M.INSCOMPCODE AND I.POLICYPRODUCT_ID = p.POLICYID AND P.ENTITYCODE =:ENDITY_CODE )  UNION " +
+                               " (SELECT I.*,M.INSCOMPNAME, 'ALL' POLICYNAME ,I.ENTITYCODE FROM IDCARD_TEMPLATE_FORMAT I , MASTERINSURANCECOMPANY M  " +
+                               " WHERE I.INSURANCE_ID = M.INSCOMPCODE AND I.POLICYPRODUCT_ID = '0' AND I.ENTITYCODE =:ENDITY_CODE )  UNION  " +
+                               " (SELECT I.*, 'ALL'  INSCOMPNAME, 'ALL' POLICYNAME ,I.ENTITYCODE FROM IDCARD_TEMPLATE_FORMAT I , MASTERINSURANCECOMPANY M  " +
+                               " WHERE I.INSURANCE_ID = '0'  AND I.POLICYPRODUCT_ID = '0' AND I.ENTITYCODE =:ENDITY_CODE )) ORDER BY INSCOMPNAME ";
+                objIdcBO.strIdCardBOEntityCode = entitycode;
+                dtTable = objIdcBAL.selectPolicy(objIdcBO, strQry);
+
+                    //objIdTempDAL.selectData(strQry);
+                GV1.DataSource = dtTable;
+                GV1.DataBind();
+                Cache.Insert(keyEntityCodeCahe, dtTable, null, DateTime.MaxValue, TimeSpan.FromMinutes(30));
+
+                TxtIdName.Focus();
+                BTNCANCEl_Click(sender, e);
+            }
+            catch (Exception Ex)
+            {
+                Lblmsg.Text = Ex.ToString();
+            }
+            finally
+            {
+                if (dtTable != null)
+                {
+                    dtTable.Dispose();
+                }
+            }
+        }
+    }
+
+    protected void GV1_RowCommand(object sender, GridViewCommandEventArgs e)
+    {
+        DataTable dtTable=new DataTable();
+        try
+        {
+            enableLabelControlFalse();
+            clearAllControl();
+            int rowIndex =0;
+            if (e.CommandName == "Update1")
+            {
+                rowIndex = int.Parse(e.CommandArgument.ToString());
+                string strIdCardNo = this.GV1.DataKeys[rowIndex]["IDCTEMPLATEID"].ToString();
+                ViewState["IdCardBOTempId"] = strIdCardNo; 
+                BTNUpdate.Text = "Update";
+                dtTable=selectAllValuesToControls(strIdCardNo);
+                fillAllValuesToControls(dtTable);
+            }
+            if (e.CommandName == "ShowIdCard")
+            {
+                GridViewRow item = (GridViewRow)(((LinkButton)e.CommandSource).NamingContainer);
+                rowIndex = item.RowIndex;
+                string strIdCardNo = this.GV1.DataKeys[rowIndex]["IDCTEMPLATEID"].ToString();
+                ViewState["IdCardBOTempId"] = strIdCardNo; 
+                createCard(strIdCardNo);
+                ModalPopupExtender1.Show();
+            }
+        }
+        catch (Exception Ex)
+        {
+            Lblmsg.Text = Ex.ToString();
+        }
+        finally
+        {
+            if (dtTable != null)
+            {
+                dtTable.Dispose();
+            }
+
+        }
+    }
+
+    protected void GV1_PageIndexChanging(object sender, GridViewPageEventArgs e)
+    {
+        try
+        {
+            GV1.PageIndex = e.NewPageIndex;
+            bindAllValusToGrid();
+        }
+        catch (Exception Ex)
+        {
+            Lblmsg.Text = Ex.ToString();
+        }
+    }
+    
+    protected void DdlInsTPA_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        string entitycode = Session["entitycode"].ToString();
+        hidInsTPA.Value = DdlInsTPA.SelectedItem.Value.ToString();
+        string cachekey = entitycode + "_" + DdlInsTPA .SelectedValue + "_InsPolicy";
+        DataTable dtInsPolicy = null;
+        try
+        {
+            if (Cache[cachekey] == null)
+            {
+                string strSelectQuerry = "SELECT POLICYNAME,POLICYID  FROM PAYER_POLICY WHERE INSCOMP_CODE =:INSCOMPCODE  AND ENTITYCODE =:ENDITY_CODE";
+                objIdTempBO.strIdCardBOInsuranceCode = DdlInsTPA.SelectedItem.Value.ToString();
+                objIdTempBO.strIdCardBOEntityCode = entitycode;
+                dtInsPolicy = objIdTempBAL.selectData(objIdTempBO, strSelectQuerry);
+                Cache.Insert(cachekey, dtInsPolicy, null, DateTime.MaxValue, TimeSpan.FromMinutes(25));
+            }
+            dtInsPolicy = (DataTable)Cache[cachekey];
+            ddlpolicytype.DataSource = dtInsPolicy;
+            ddlpolicytype.DataTextField = dtInsPolicy.Columns[0].ToString();
+            ddlpolicytype.DataValueField = dtInsPolicy.Columns[1].ToString();
+            ddlpolicytype.DataBind();
+            ddlpolicytype.Items.Insert(0, new ListItem("ALL ", "0"));
+            ddlpolicytype.SelectedIndex = 0;
+        }
+        catch (Exception Ex)
+        {
+            Lblmsg.Text = Ex.ToString();
+        }
+        finally
+        {
+            if (dtInsPolicy != null)
+            {
+                dtInsPolicy.Dispose();
+            }
+
+        }
+    }
+
+    #endregion
+    
+    # region Private Method
+
+    private void clearAllControl()
+    {
+        tblIdBkCard.Visible = false;
+        tblIdCard.Visible = false;
+        BTNUpdate.Text = "Save";
+
+        ddlpolicytype.Enabled = true;
+        DdlInsTPA.Enabled = true;
+
+        TxtIdName.Text = "";
+        TxtWidth.Text = "";
+        TxtHeight.Text = "";
+
+        DdlInsTPA.SelectedIndex = 0;
+        //ddlpolicytype.ClearSelection();
+       // FillPolicy("0");
+        //ddlpolicytype.Items.FindByText("ALL").Selected = true;
+
+        btnFrImage.Visible = false;
+        btnBkImage.Visible = false;
+        BtnLogo1Delete.Visible = false;
+        BtnLogo2Delete.Visible = false;
+        BtnLogo3Delete.Visible = false;
+
+        colorfield1.Text = "FFFFFF";
+        colorfield2.Text = "FFFFFF";
+        colorfield3.Text = "FFFFFF";
+
+        colorfield4.Text = "FFFFFF";
+        TxtFrontFontSize.Text = "";
+
+        TxtBackFontSize.Text = "";
+        hidFile1.Value = "";
+        hidFile2.Value = "";
+        LblFile1.Text = "";
+        LblFile2.Text = "";
+
+        TxtHdFontSize.Text = "";
+        TxtFtFontSize.Text = "";
+        TxtHead1.Text = "";
+
+        TxtHead2.Text = "";
+        TxtHead3.Text = "";
+        TxtFooter1.Text = "";
+        TxtFooter2.Text = "";
+
+        TxtFooter3.Text = "";
+        TxtCell1WidthPerc.Text = "";
+        TxtCell2WidthPerc.Text = "";
+        ddlCellMrgGrp1.SelectedIndex = 0;
+
+        ddlCellMrgGrp2.SelectedIndex = 0;
+        TxtCell1HeightPerc.Text = "";
+        TxtCell4HeightPerc.Text = "";
+        ddlCellMrgGrp3.SelectedIndex = 0;
+
+        ddlCellMrgGrp4.SelectedIndex = 0;
+        ddlCellMrgGrp5.SelectedIndex = 0;
+        ddlCellMrgGrp6.SelectedIndex = 0;
+        hidLogo1.Value = "";
+        LblLogo1.Text = "";
+
+        TxtFile1Location.Text = "";
+        TxtFile1Height.Text = "";
+        hidLogo2.Value = "";
+        LblLogo2.Text = "";
+        TxtFile2Location.Text = "";
+
+        TxtFile2Height.Text = "";
+        hidLogo3.Value = "";
+        LblLogo3.Text = "";
+        TxtFile3Location.Text = "";
+        TxtFile3Height.Text = "";
+
+        TxtMembImgLocation.Text = "";
+        TxtPhotoHeight.Text = "";
+        TxtMemSignLocation.Text = "";
+        TxtSignHeight.Text = "";
+
+        TxtBackHeader1.Text = "";
+        TxtBackHeader2.Text = "";
+        TxtBackHeader3.Text = "";
+        TxtBackFooter1.Text = "";
+
+        TxtBackFooter2.Text = "";
+        TxtBackFooter3.Text = "";
+        TxtBackCell1Wd.Text = "";
+        TxtBackCell2Wd.Text = "";
+
+        ddlBkCellMrgGrp1.SelectedIndex = 0;
+        ddlBkCellMrgGrp2.SelectedIndex = 0;
+        TxtCell1Height.Text = "";
+        TxtCell2Height.Text = "";
+
+        TxtBackContent1.Text = "";
+        TxtBackContent2.Text = "";
+        TxtBackContent3.Text = "";
+
+        ChkShownTpaName.Checked = false;
+        ChkHeadVisibleTPA.Checked = false;
+        ChkHeadVisibleTPA.Enabled = false;
+        TxtTpaLocation.Text = "";
+        TxtTpaPririoty.Text = "";
+        TxtTpaLocation.Enabled = false;
+        TxtTpaPririoty.Enabled = false;
+
+        ChkHospitalShown.Checked = false;
+        ChkHeadVisibleHosp.Checked = false;
+        TxtHospLocation.Text = "";
+        TxtHospPririoty.Text = "";
+        ChkHeadVisibleHosp.Enabled = false;
+        TxtHospLocation.Enabled = false;
+        TxtHospPririoty.Enabled = false;
+
+        ChkMemberShown.Checked = false;
+        ChkHeadVisibleMember.Checked = false;
+        TxtMemberLcation.Text = "";
+        txtMembPriority.Text = "";
+        ChkHeadVisibleMember.Enabled = false;
+        TxtMemberLcation.Enabled = false;
+        txtMembPriority.Enabled = false;
+
+        ChkShownDob.Checked = false;
+        ChkHeadVisiBleDob.Checked = false;
+        TxtDobLocation.Text = "";
+        TxtDobPriority.Text = "";
+        ChkHeadVisiBleDob.Enabled = false;
+        TxtDobLocation.Enabled = false;
+        TxtDobPriority.Enabled = false;
+
+        ChkShownMemberId.Checked = false;
+        ChkHeadVisibleMembId.Checked = false;
+        TxtMembIdLocation.Text = "";
+        txtMembIdPriority.Text = "";
+        ChkHeadVisibleMembId.Enabled = false;
+        TxtMembIdLocation.Enabled = false;
+        txtMembIdPriority.Enabled = false;
+
+        ChkShownMemmbBG.Checked = false;
+        ChkHeadVisibleMembBG.Checked = false;
+        TxtMembBGLocation.Text = "";
+        TxtMembBGPriority.Text = "";
+        ChkHeadVisibleMembBG.Enabled = false;
+        TxtMembBGLocation.Enabled = false;
+        TxtMembBGPriority.Enabled = false;
+
+        ChkShownInsurCo.Checked = false;
+        ChkHeadVisibleInsurCo.Checked = false;
+        TxtInsuranceCoLocation.Text = "";
+        txtInsurancePriority.Text = "";
+        ChkHeadVisibleInsurCo.Enabled = false;
+        TxtInsuranceCoLocation.Enabled = false;
+        txtInsurancePriority.Enabled = false;
+
+        ChkShownFatHus.Checked = false;
+        ChkHeadVisibleFatHus.Checked = false;
+        TxtFatHusLocation.Text = "";
+        TxtFatHusPriority.Text = "";
+        ChkHeadVisibleFatHus.Enabled = false;
+        TxtFatHusLocation.Enabled = false;
+        TxtFatHusPriority.Enabled = false;
+
+        ChkShownMembAge.Checked = false;
+        ChkHeadVisibleMembAge.Checked = false;
+        TxtMembAgeLocation.Text = "";
+        txtMembAgePriority.Text = "";
+        ChkHeadVisibleMembAge.Enabled = false;
+        TxtMembAgeLocation.Enabled = false;
+        txtMembAgePriority.Enabled = false;
+
+        ChkShownPolicyNo.Checked = false;
+        ChkHeadVisiblePolicy.Checked = false;
+        TxtPolicyLocation.Text = "";
+        txtPolicyPriority.Text = "";
+        ChkHeadVisiblePolicy.Enabled = false;
+        TxtPolicyLocation.Enabled = false;
+        txtPolicyPriority.Enabled = false;
+
+        ChkShownMemAddress.Checked = false;
+        ChkHeadVisibleMembAddress.Checked = false;
+        TxtMembAddressLocation.Text = "";
+        TxtMembAddressPriority.Text = "";
+        ChkHeadVisibleMembAddress.Enabled = false;
+        TxtMembAddressLocation.Enabled = false;
+        TxtMembAddressPriority.Enabled = false;
+
+        ChkShownMobileNo.Checked = false;
+        ChkHeadVisibleMobileNo.Checked = false;
+        TxtMobileNoLocation.Text = "";
+        TxtMobileNoPriority.Text = "";
+        ChkHeadVisibleMobileNo.Enabled = false;
+        TxtMobileNoLocation.Enabled = false;
+        TxtMobileNoPriority.Enabled = false;
+
+        ChkShownEmail.Checked = false;
+        ChkHeadVisibleEmail.Checked = false;
+        TxtEmailLocation.Text = "";
+        TxtEmailPriority.Text = "";
+        ChkHeadVisibleEmail.Enabled = false;
+        TxtEmailLocation.Enabled = false;
+        TxtEmailPriority.Enabled = false;
+
+        ChkShownEmergencyNo.Checked = false;
+        ChkheadVisibleEmergNo.Checked = false;
+        TxtEmergNoLocation.Text = "";
+        TxtEmergNoPriority.Text = "";
+        ChkheadVisibleEmergNo.Enabled = false;
+        TxtEmergNoLocation.Enabled = false;
+        TxtEmergNoPriority.Enabled = false;
+
+        chkShownEmpId.Checked = false;
+        chkHeadEmpId.Checked = false;
+        txtEmployeeIdLocation.Text = "";
+        txtEmployeeIdPriority.Text = "";
+        chkHeadEmpId.Enabled = false;
+        txtEmployeeIdLocation.Enabled = false;
+        txtEmployeeIdPriority.Enabled = false;
+
+        chkHeadMainMemb.Checked = false;
+        chkShownMainMemb.Checked = false;
+        txtMainMembLocation.Text = "";
+        txtMainMembPriority.Text = "";
+        chkHeadMainMemb.Enabled = false;
+        txtMainMembLocation.Enabled = false;
+        txtMainMembPriority.Enabled = false;
+
+        chkHeadPolicyVal.Checked = false;
+        chkShownPolicyVal.Checked = false;
+        txtPolicyValLocation.Text = "";
+        txtPolicyValPriority.Text = "";
+        chkHeadPolicyVal.Enabled = false;
+        txtPolicyValLocation.Enabled = false;
+        txtPolicyValPriority.Enabled = false;
+
+        chkHeadMembRelatn.Checked = false;
+        chkShownMembRelatn.Checked = false;
+        txtMembRerltnLocation.Text = "";
+        txtMembReltnPriority.Text = "";
+        chkHeadMembRelatn.Enabled = false;
+        txtMembRerltnLocation.Enabled = false;
+        txtMembReltnPriority.Enabled = false;
+
+        chkHeadNps.Checked = false;
+        chkShownNps.Checked = false;
+        txtNpsLocation.Text = "";
+        txtNpsPriority.Text = "";
+        chkHeadNps.Enabled = false;
+        txtNpsLocation.Enabled = false;
+        txtNpsPriority.Enabled = false;
+
+        chkHeadEmpGrade.Checked = false;
+        chkShownEmpGrade.Checked = false;
+        txtEmpGradeLocation.Text = "";
+        txtEmpGradePriority.Text = "";
+        chkHeadEmpGrade.Enabled = false;
+        txtEmpGradeLocation.Enabled = false;
+        txtEmpGradePriority.Enabled = false;
+
+        DdlFrontFontContWt.ClearSelection();
+        DdlFrontFontContWt.SelectedIndex=0;
+        DdlBackFontWt.ClearSelection();
+        DdlBackFontWt.SelectedIndex = 0;
+        DdlHdFontWeight.ClearSelection();
+        DdlHdFontWeight.SelectedIndex = 0;
+        DdlFtFontWeight.ClearSelection();
+        DdlFtFontWeight.SelectedIndex = 0;
+    }
+
+    private void enableLabelControlFalse()
+    {
+        if(ChkShownTpaName.Checked == false)
+        {
+        ChkShownTpaName.Checked = false;
+        ChkHeadVisibleTPA.Checked = false;
+        ChkHeadVisibleTPA.Enabled = false;
+        TxtTpaLocation.Enabled = false;
+        TxtTpaPririoty.Enabled = false;
+        TxtTpaLocation.Text = "";
+        TxtTpaPririoty.Text = "";
+        }
+
+        if (ChkHospitalShown.Checked == false)
+        {
+            ChkHospitalShown.Checked = false;
+            ChkHeadVisibleHosp.Checked = false;
+            ChkHeadVisibleHosp.Enabled = false;
+            TxtHospLocation.Enabled = false;
+            TxtHospPririoty.Enabled = false;
+            TxtHospLocation.Text = "";
+            TxtHospPririoty.Text = "";
+        }
+
+        if (ChkMemberShown.Checked == false)
+        {
+            ChkMemberShown.Checked = false;
+            ChkHeadVisibleMember.Checked = false;
+            ChkHeadVisibleMember.Enabled = false;
+            TxtMemberLcation.Enabled = false;
+            txtMembPriority.Enabled = false;
+            TxtMemberLcation.Text = "";
+            txtMembPriority.Text = "";
+        }
+
+        if (ChkShownDob.Checked == false)
+        {
+            ChkShownDob.Checked = false;
+            ChkHeadVisiBleDob.Checked = false;
+            ChkHeadVisiBleDob.Enabled = false;
+            TxtDobLocation.Enabled = false;
+            TxtDobPriority.Enabled = false;
+            TxtDobLocation.Text = "";
+            TxtDobPriority.Text = "";
+        }
+
+        if (ChkShownMemberId.Checked == false)
+        {
+            ChkShownMemberId.Checked = false;
+            ChkHeadVisibleMembId.Checked = false;
+            ChkHeadVisibleMembId.Enabled = false;
+            TxtMembIdLocation.Enabled = false;
+            txtMembIdPriority.Enabled = false;
+            TxtMembIdLocation.Text = "";
+            txtMembIdPriority.Text = "";
+        }
+
+        if (ChkShownMemmbBG.Checked == false)
+        {
+            ChkShownMemmbBG.Checked = false;
+            ChkHeadVisibleMembBG.Checked = false;
+            ChkHeadVisibleMembBG.Enabled = false;
+            TxtMembBGLocation.Enabled = false;
+            TxtMembBGPriority.Enabled = false;
+            TxtMembBGLocation.Text = "";
+            TxtMembBGPriority.Text = "";
+        }
+
+        if (ChkShownInsurCo.Checked == false)
+        {
+            ChkShownInsurCo.Checked = false;
+            ChkHeadVisibleInsurCo.Checked = false;
+            ChkHeadVisibleInsurCo.Enabled = false;
+            TxtInsuranceCoLocation.Enabled = false;
+            txtInsurancePriority.Enabled = false;
+            TxtInsuranceCoLocation.Text = "";
+            txtInsurancePriority.Text = "";
+        }
+
+        if (ChkShownFatHus.Checked == false)
+        {
+            ChkShownFatHus.Checked = false;
+            ChkHeadVisibleFatHus.Checked = false;
+            ChkHeadVisibleFatHus.Enabled = false;
+            TxtFatHusLocation.Enabled = false;
+            TxtFatHusPriority.Enabled = false;
+            TxtFatHusLocation.Text = "";
+            TxtFatHusPriority.Text = "";
+        }
+
+        if (ChkShownMembAge.Checked == false)
+        {
+            ChkShownMembAge.Checked = false;
+            ChkHeadVisibleMembAge.Checked = false;
+            ChkHeadVisibleMembAge.Enabled = false;
+            TxtMembAgeLocation.Enabled = false;
+            txtMembAgePriority.Enabled = false;
+            TxtMembAgeLocation.Text = "";
+            txtMembAgePriority.Text = "";
+        }
+
+        if (ChkShownPolicyNo.Checked == false)
+        {
+            ChkShownPolicyNo.Checked = false;
+            ChkHeadVisiblePolicy.Checked = false;
+            ChkHeadVisiblePolicy.Enabled = false;
+            TxtPolicyLocation.Enabled = false;
+            txtPolicyPriority.Enabled = false;
+            TxtPolicyLocation.Text = "";
+            txtPolicyPriority.Text = "";
+        }
+
+        if (ChkShownMemAddress.Checked == false)
+        {
+            ChkShownMemAddress.Checked = false;
+            ChkHeadVisibleMembAddress.Checked = false;
+            ChkHeadVisibleMembAddress.Enabled = false;
+            TxtMembAddressLocation.Enabled = false;
+            TxtMembAddressPriority.Enabled = false;
+            TxtMembAddressLocation.Text = "";
+            TxtMembAddressPriority.Text = "";
+        }
+
+        if (ChkShownMobileNo.Checked == false)
+        {
+            ChkShownMobileNo.Checked = false;
+            ChkHeadVisibleMobileNo.Checked = false;
+            ChkHeadVisibleMobileNo.Enabled = false;
+            TxtMobileNoLocation.Enabled = false;
+            TxtMobileNoPriority.Enabled = false;
+            TxtMobileNoLocation.Text = "";
+            TxtMobileNoPriority.Text = "";
+        }
+
+        if (ChkShownEmail.Checked == false)
+        {
+            ChkShownEmail.Checked = false;
+            ChkHeadVisibleEmail.Checked = false;
+            ChkHeadVisibleEmail.Enabled = false;
+            TxtEmailLocation.Enabled = false;
+            TxtEmailPriority.Enabled = false;
+            TxtEmailLocation.Text = "";
+            TxtEmailPriority.Text = "";
+        }
+
+        if (ChkShownEmergencyNo.Checked == false)
+        {
+            ChkShownEmergencyNo.Checked = false;
+            ChkheadVisibleEmergNo.Checked = false;
+            ChkheadVisibleEmergNo.Enabled = false;
+            TxtEmergNoLocation.Enabled = false;
+            TxtEmergNoPriority.Enabled = false;
+            TxtEmergNoLocation.Text = "";
+            TxtEmergNoPriority.Text = "";
+        }
+
+        if (chkShownEmpId.Checked == false)
+        {
+            chkShownEmpId.Checked = false;
+            chkHeadEmpId.Checked = false;
+            chkHeadEmpId.Enabled = false;
+            txtEmployeeIdLocation.Enabled = false;
+            txtEmployeeIdPriority.Enabled = false;
+            txtEmployeeIdLocation.Text = "";
+            txtEmployeeIdPriority.Text = "";
+        }
+
+        if (chkHeadMainMemb.Checked == false)
+        {
+            chkHeadMainMemb.Checked = false;
+            chkShownMainMemb.Checked = false;
+            chkHeadMainMemb.Enabled = false;
+            txtMainMembLocation.Enabled = false;
+            txtMainMembPriority.Enabled = false;
+            txtMainMembLocation.Text = "";
+            txtMainMembPriority.Text = "";
+        }
+
+        if (chkHeadPolicyVal.Checked == false)
+        {
+            chkHeadPolicyVal.Checked = false;
+            chkShownPolicyVal.Checked = false;
+            chkHeadPolicyVal.Enabled = false;
+            txtPolicyValLocation.Enabled = false;
+            txtPolicyValPriority.Enabled = false;
+            txtPolicyValLocation.Text = "";
+            txtPolicyValPriority.Text = "";
+        }
+
+        if (chkHeadMembRelatn.Checked == false)
+        {
+            chkHeadMembRelatn.Checked = false;
+            chkShownMembRelatn.Checked = false;
+            chkHeadMembRelatn.Enabled = false;
+            txtMembRerltnLocation.Enabled = false;
+            txtMembReltnPriority.Enabled = false;
+            txtMembRerltnLocation.Text = "";
+            txtMembReltnPriority.Text = "";
+        }
+
+        if (chkHeadNps.Checked == false)
+        {
+            chkHeadNps.Checked = false;
+            chkShownNps.Checked = false;
+            chkHeadNps.Enabled = false;
+            txtNpsLocation.Enabled = false;
+            txtNpsPriority.Enabled = false;
+            txtNpsLocation.Text = "";
+            txtNpsPriority.Text = "";
+        }
+
+        if (chkHeadEmpGrade.Checked == false)
+        {
+            chkHeadEmpGrade.Checked = false;
+            chkShownEmpGrade.Checked = false;
+            chkHeadEmpGrade.Enabled = false;
+            txtEmpGradeLocation.Enabled = false;
+            txtEmpGradePriority.Enabled = false;
+            txtEmpGradeLocation.Text = "";
+            txtEmpGradePriority.Text = "";
+        }
+    }
+
+    private Boolean validate()
+    { 
+    
+     if( Convert.ToInt32( TxtCell2Height.Text)  + Convert.ToInt32(TxtCell1Height.Text) >100 )
+     {
+
+         Response.Write("<script language=javascript> alert('Sum of Cell1 and Cell 2 Height Percentage Should be Less than 100!!')</script>");
+         TxtCell1Height.Focus();
+         return false;
+     }
+ 
+     if(Convert.ToInt32(TxtCell1WidthPerc.Text) + Convert.ToInt32(TxtCell2WidthPerc.Text) >100)
+     {
+         Response.Write("<script language=javascript> alert('Sum of Cell 1 and Cell 2 Width Percentage Should be Less than 100!!')</script>");
+         TxtCell1WidthPerc.Focus();
+         return false;
+     }
+
+     if (Convert.ToInt32(TxtBackCell2Wd.Text) + Convert.ToInt32(TxtBackCell1Wd.Text) > 100)
+     {
+         Response.Write("<script language=javascript> alert('Sum of Cell 1 and Cell 2 Width Percentage Should be Less than 100!!')</script>");
+         TxtBackCell1Wd.Focus();
+         return false;
+     }
+ 
+     if(Convert.ToInt32(TxtCell1HeightPerc.Text) + Convert.ToInt32(TxtCell4HeightPerc.Text)>100)
+     {
+         Response.Write("<script language=javascript> alert('Sum of Cell 1 and Cell 4 Height Percentage Should be Less than 100 !! ')</script>");
+         TxtCell1HeightPerc.Focus();
+         return false;
+     }
+
+     if (Convert.ToInt32(TxtCell1Height.Text) + Convert.ToInt32(TxtCell2Height.Text) > 100)
+     {
+         Response.Write("<script language=javascript> alert('Sum of Back Cell 1 and Cell 4 Height Percentage Should be Less than 100 !! ')</script>");
+         TxtCell1Height.Focus();
+         return false;
+     }
+     if (validateForntMergeGroupValues() != true)
+     {
+         Response.Write("<script language=javascript> alert('Invalid Front Cell Merge Options !! ')</script>");
+         ddlCellMrgGrp1.Focus();
+         return false;
+     }
+     if (validateBackMergeGroupValues() != true)
+     {
+         Response.Write("<script language=javascript> alert('Invalid Back Cell Merge Options !! ')</script>");
+         ddlBkCellMrgGrp1.Focus();
+         return false;
+     }
+
+
+     return true;
+    }
+
+    private void createCard(string strIdCardNo)
+    {
+        DataTable dtTable = new DataTable();
+        int[] intArrMergeValue;
+        tblIdCard.Rows.Clear();
+        tblIdBkCard.Rows.Clear();
+        createTable(tblIdCard, 3, 3, "Show");
+        createTable(tblIdBkCard, 3, 3, "Show");
+
+        tblIdBkCard.BackImageUrl = "";
+        tblIdCard.BackImageUrl = "";
+
+
+
+        try
+        {
+
+            for (int intRow = 0; intRow < tblIdCard.Rows.Count; intRow++)
+        {
+            tblIdCard.Rows[intRow].Cells[0].Text = "";
+            tblIdCard.Rows[intRow].Cells[1].Text = "";
+            tblIdCard.Rows[intRow].Cells[2].Text = "";
+        }
+
+            dtTable = selectAllValuesToControls(strIdCardNo);
+            if (dtTable.Rows.Count > 0)
+            {
+                objIdTempBAL.setTableWidthHeight(tblIdCard, Convert.ToDouble(checkHeightIsNull(dtTable.Rows[0]["IDC_WIDTH"].ToString())), Convert.ToDouble(checkHeightIsNull(dtTable.Rows[0]["IDC_HEIGHT"].ToString())));
+                objIdTempBAL.setTableWidthHeight(tblIdBkCard, Convert.ToDouble(checkHeightIsNull(dtTable.Rows[0]["IDC_WIDTH"].ToString())), Convert.ToDouble(checkHeightIsNull(dtTable.Rows[0]["IDC_HEIGHT"].ToString())));
+
+                #region Table Colour and Font
+
+                TableItemStyle tableStyle = new TableItemStyle();
+                tableStyle.BackColor = System.Drawing.ColorTranslator.FromHtml("#" + dtTable.Rows[0]["FRONT_COLOR"].ToString());
+                tblIdCard.ApplyStyle(tableStyle);
+                tblIdCard.Font.Name = dtTable.Rows[0]["FRONTFONT"].ToString();
+                tblIdCard.Font.Size = Convert.ToInt32(checkLocationIsNull(dtTable.Rows[0]["FRONTFONTSIZE"].ToString()));
+                tblIdCard.ForeColor = System.Drawing.ColorTranslator.FromHtml("#" + dtTable.Rows[0]["FRCONTENT_COLOR"].ToString());
+
+                TableItemStyle tableBkStyle = new TableItemStyle();
+                tableBkStyle.BackColor = System.Drawing.ColorTranslator.FromHtml("#" + dtTable.Rows[0]["BACK_COLOR"].ToString());
+                tblIdBkCard.ApplyStyle(tableBkStyle);
+                tblIdBkCard.Font.Name = dtTable.Rows[0]["BACKFONT"].ToString();
+                tblIdBkCard.Font.Size = Convert.ToInt32(checkLocationIsNull(dtTable.Rows[0]["BACKFONTSIZE"].ToString()));
+                tblIdBkCard.ForeColor = System.Drawing.ColorTranslator.FromHtml("#" + dtTable.Rows[0]["BKCONTENT_COLOR"].ToString());
+
+                #endregion
+
+                #region Table Header and Footer Font with Text
+
+
+                objIdTempBAL.bindTextToCell(tblIdCard, 0, 0, dtTable.Rows[0]["HEADER1"].ToString() + "<br/>", dtTable.Rows[0]["HEADER_FONT"].ToString(), Convert.ToInt32(checkLocationIsNull(dtTable.Rows[0]["HEADER_FONTSIZE"].ToString())), dtTable.Rows[0]["HEADER_FONT_WT"].ToString());
+                objIdTempBAL.bindTextToCell(tblIdCard, 0, 1, dtTable.Rows[0]["HEADER2"].ToString() + "<br/>", dtTable.Rows[0]["HEADER_FONT"].ToString(), Convert.ToInt32(checkLocationIsNull(dtTable.Rows[0]["HEADER_FONTSIZE"].ToString())), dtTable.Rows[0]["HEADER_FONT_WT"].ToString());
+                objIdTempBAL.bindTextToCell(tblIdCard, 0, 2, dtTable.Rows[0]["HEADER3"].ToString() + "<br/>", dtTable.Rows[0]["HEADER_FONT"].ToString(), Convert.ToInt32(checkLocationIsNull(dtTable.Rows[0]["HEADER_FONTSIZE"].ToString())), dtTable.Rows[0]["HEADER_FONT_WT"].ToString());
+                objIdTempBAL.bindTextToCell(tblIdCard, 2, 0, dtTable.Rows[0]["FOOTER1"].ToString() + "<br/>", dtTable.Rows[0]["FOOTER_FONT"].ToString(), Convert.ToInt32(checkLocationIsNull(dtTable.Rows[0]["FOOTER_FONTSIZE"].ToString())), dtTable.Rows[0]["FOOTER_FONT_WT"].ToString());
+                objIdTempBAL.bindTextToCell(tblIdCard, 2, 1, dtTable.Rows[0]["FOOTER2"].ToString() + "<br/>", dtTable.Rows[0]["FOOTER_FONT"].ToString(), Convert.ToInt32(checkLocationIsNull(dtTable.Rows[0]["FOOTER_FONTSIZE"].ToString())), dtTable.Rows[0]["FOOTER_FONT_WT"].ToString());
+                objIdTempBAL.bindTextToCell(tblIdCard, 2, 2, dtTable.Rows[0]["FOOTER3"].ToString() + "<br/>", dtTable.Rows[0]["FOOTER_FONT"].ToString(), Convert.ToInt32(checkLocationIsNull(dtTable.Rows[0]["FOOTER_FONTSIZE"].ToString())), dtTable.Rows[0]["FOOTER_FONT_WT"].ToString());
+
+                objIdTempBAL.bindTextToCell(tblIdBkCard, 0, 0, dtTable.Rows[0]["BACK_HEADER1"].ToString() + "<br/>", dtTable.Rows[0]["HEADER_FONT"].ToString(), Convert.ToInt32(checkLocationIsNull(dtTable.Rows[0]["HEADER_FONTSIZE"].ToString())), dtTable.Rows[0]["HEADER_FONT_WT"].ToString());
+                objIdTempBAL.bindTextToCell(tblIdBkCard, 0, 1, dtTable.Rows[0]["BACK_HEADER2"].ToString() + "<br/>", dtTable.Rows[0]["HEADER_FONT"].ToString(), Convert.ToInt32(checkLocationIsNull(dtTable.Rows[0]["HEADER_FONTSIZE"].ToString())), dtTable.Rows[0]["HEADER_FONT_WT"].ToString());
+                objIdTempBAL.bindTextToCell(tblIdBkCard, 0, 2, dtTable.Rows[0]["BACK_HEADER3"].ToString() + "<br/>", dtTable.Rows[0]["HEADER_FONT"].ToString(), Convert.ToInt32(checkLocationIsNull(dtTable.Rows[0]["HEADER_FONTSIZE"].ToString())), dtTable.Rows[0]["HEADER_FONT_WT"].ToString());
+                objIdTempBAL.bindTextToCell(tblIdBkCard, 2, 0, dtTable.Rows[0]["BACK_FOOTER1"].ToString() + "<br/>", dtTable.Rows[0]["FOOTER_FONT"].ToString(), Convert.ToInt32(checkLocationIsNull(dtTable.Rows[0]["FOOTER_FONTSIZE"].ToString())), dtTable.Rows[0]["FOOTER_FONT_WT"].ToString());
+                objIdTempBAL.bindTextToCell(tblIdBkCard, 2, 1, dtTable.Rows[0]["BACK_FOOTER2"].ToString() + "<br/>", dtTable.Rows[0]["FOOTER_FONT"].ToString(), Convert.ToInt32(checkLocationIsNull(dtTable.Rows[0]["FOOTER_FONTSIZE"].ToString())), dtTable.Rows[0]["FOOTER_FONT_WT"].ToString());
+                objIdTempBAL.bindTextToCell(tblIdBkCard, 2, 2, dtTable.Rows[0]["BACK_FOOTER3"].ToString() + "<br/>", dtTable.Rows[0]["FOOTER_FONT"].ToString(), Convert.ToInt32(checkLocationIsNull(dtTable.Rows[0]["FOOTER_FONTSIZE"].ToString())), dtTable.Rows[0]["FOOTER_FONT_WT"].ToString());
+
+
+
+                #endregion
+
+                #region Bind Table Image
+
+                String strFrImage = dtTable.Rows[0]["FRONTIMAGE_NAME"].ToString();
+                if (strFrImage.Length > 0)
+                {
+                    string imageloc = ConfigurationManager.AppSettings["IDCARDTEMPLATE"] + dtTable.Rows[0]["FRONTIMAGE_NAME"].ToString();
+                    if (System.IO.File.Exists(imageloc))
+                    {
+                        tblIdCard.BackImageUrl = imageVPath + "/preauthfiles/IDCARDTEMPLATE/" + dtTable.Rows[0]["FRONTIMAGE_NAME"].ToString();
+                    }
+
+                }
+                String strBkImage = dtTable.Rows[0]["BACKIMAGE_NAME"].ToString();
+                if (strBkImage.Length > 0)
+                {
+                    string imageloc = ConfigurationManager.AppSettings["IDCARDTEMPLATE"] + dtTable.Rows[0]["BACKIMAGE_NAME"].ToString();
+                    if (System.IO.File.Exists(imageloc))
+                    {
+                        tblIdBkCard.BackImageUrl = imageVPath + "/preauthfiles/IDCARDTEMPLATE/" + dtTable.Rows[0]["BACKIMAGE_NAME"].ToString();
+                    }
+
+                }
+
+                objIdTempBAL.imageBind(tblIdCard, dtTable.Rows[0]["LOGO1_LOCA"].ToString(), dtTable.Rows[0]["LOGO1_NAME"].ToString(), Convert.ToDouble(dtTable.Rows[0]["LOGO1_HEIGHT"].ToString()));
+                objIdTempBAL.imageBind(tblIdCard, dtTable.Rows[0]["LOGO2_LOCA"].ToString(), dtTable.Rows[0]["LOGO2_NAME"].ToString(), Convert.ToDouble(dtTable.Rows[0]["LOGO2_HEIGHT"].ToString()));
+                objIdTempBAL.imageBind(tblIdCard, dtTable.Rows[0]["LOGO3_LOCA"].ToString(), dtTable.Rows[0]["LOGO3_NAME"].ToString(), Convert.ToDouble(dtTable.Rows[0]["LOGO3_HEIGHT"].ToString()));
+
+
+
+                #endregion
+
+                #region Member Photo and Signature
+
+                int intHt = 0;
+                if (dtTable.Rows[0]["MEMBER_IMGLOCA"].ToString().Length > 0 && dtTable.Rows[0]["MEMP_PHOTO_HT"].ToString().Length > 0)
+                {
+                    objIdTempBAL.imageBind(tblIdCard, dtTable.Rows[0]["MEMBER_IMGLOCA"].ToString(), "nophoto.bmp", double.Parse(dtTable.Rows[0]["MEMP_PHOTO_HT"].ToString()));
+                }
+
+                if (dtTable.Rows[0]["MEMBER_SIGNLOC_HEIGHT"].ToString().Length > 0 && dtTable.Rows[0]["SIGNATURE_HT"].ToString().Length > 0)
+                {
+                    objIdTempBAL.imageBind(tblIdCard, dtTable.Rows[0]["MEMBER_SIGNLOC_HEIGHT"].ToString(), "Signature.jpg", double.Parse(dtTable.Rows[0]["SIGNATURE_HT"].ToString()));
+                }
+
+
+                #endregion
+
+                #region Set Cell Width and Cell Height
+
+                //int intMax = 100;
+                //int intCell3Width = Convert.ToInt32(intMax) - (int.Parse(dtTable.Rows[0]["CELL1WIDTHPERC"].ToString()) + int.Parse(dtTable.Rows[0]["CELL2WIDTHPERC"].ToString()));
+                //objIdTempBAL.setCellWidth(tblIdCard, 0, 0, objIdTempBAL.cellWidth(Convert.ToInt32(dtTable.Rows[0]["CELL1WIDTHPERC"].ToString()), Convert.ToDouble(dtTable.Rows[0]["IDC_WIDTH"].ToString())));
+                //objIdTempBAL.setCellWidth(tblIdCard, 0, 1, objIdTempBAL.cellWidth(Convert.ToInt32(dtTable.Rows[0]["CELL2WIDTHPERC"].ToString()), Convert.ToDouble(dtTable.Rows[0]["IDC_WIDTH"].ToString())));
+                //objIdTempBAL.setCellWidth(tblIdCard, 0, 2, objIdTempBAL.cellWidth(intCell3Width, Convert.ToDouble(dtTable.Rows[0]["IDC_WIDTH"].ToString())));
+
+                //int intCell3Hgt = Convert.ToInt32(intMax) - (int.Parse(dtTable.Rows[0]["CELL4_HEIGHTPERC"].ToString()) + int.Parse(dtTable.Rows[0]["CELL1_HEIGHTPERC"].ToString()));
+                //objIdTempBAL.setCellHeight(tblIdCard, 0, 0, objIdTempBAL.columnHeight(Convert.ToInt32(dtTable.Rows[0]["CELL1_HEIGHTPERC"].ToString()), Convert.ToDouble(dtTable.Rows[0]["IDC_HEIGHT"].ToString())));
+                //objIdTempBAL.setCellHeight(tblIdCard, 1, 0, objIdTempBAL.columnHeight(Convert.ToInt32(dtTable.Rows[0]["CELL4_HEIGHTPERC"].ToString()), Convert.ToDouble(dtTable.Rows[0]["IDC_HEIGHT"].ToString())));
+                //objIdTempBAL.setCellHeight(tblIdCard, 2, 0, objIdTempBAL.columnHeight(intCell3Hgt, Convert.ToDouble(dtTable.Rows[0]["IDC_HEIGHT"].ToString())));
+
+
+                //intCell3Width = Convert.ToInt32(intMax) - (int.Parse(dtTable.Rows[0]["CELL1WIDTHPERC"].ToString()) + int.Parse(dtTable.Rows[0]["CELL2WIDTHPERC"].ToString()));
+                //objIdTempBAL.setCellWidth(tblIdBkCard, 0, 0, objIdTempBAL.cellWidth(Convert.ToInt32(dtTable.Rows[0]["CELL1WIDTHPERC"].ToString()), Convert.ToDouble(dtTable.Rows[0]["IDC_WIDTH"].ToString())));
+                //objIdTempBAL.setCellWidth(tblIdBkCard, 0, 1, objIdTempBAL.cellWidth(Convert.ToInt32(dtTable.Rows[0]["CELL2WIDTHPERC"].ToString()), Convert.ToDouble(dtTable.Rows[0]["IDC_WIDTH"].ToString())));
+                //objIdTempBAL.setCellWidth(tblIdBkCard, 0, 2, objIdTempBAL.cellWidth(intCell3Width, Convert.ToDouble(dtTable.Rows[0]["IDC_WIDTH"].ToString())));
+
+                //intCell3Hgt = Convert.ToInt32(intMax) - (int.Parse(dtTable.Rows[0]["CELL4_HEIGHTPERC"].ToString()) + int.Parse(dtTable.Rows[0]["CELL1_HEIGHTPERC"].ToString()));
+                //objIdTempBAL.setCellHeight(tblIdBkCard, 0, 0, objIdTempBAL.columnHeight(Convert.ToInt32(dtTable.Rows[0]["CELL1_HEIGHTPERC"].ToString()), Convert.ToDouble(dtTable.Rows[0]["IDC_HEIGHT"].ToString())));
+                //objIdTempBAL.setCellHeight(tblIdBkCard, 1, 0, objIdTempBAL.columnHeight(Convert.ToInt32(dtTable.Rows[0]["CELL4_HEIGHTPERC"].ToString()), Convert.ToDouble(dtTable.Rows[0]["IDC_HEIGHT"].ToString())));
+                //objIdTempBAL.setCellHeight(tblIdBkCard, 2, 0, objIdTempBAL.columnHeight(intCell3Hgt, Convert.ToDouble(dtTable.Rows[0]["IDC_HEIGHT"].ToString())));
+
+
+                tblIdCard = setCellWidthHeight(tblIdCard, dtTable.Rows[0]["IDC_HEIGHT"].ToString(), dtTable.Rows[0]["IDC_HEIGHT"].ToString(), dtTable.Rows[0]["CELL1WIDTHPERC"].ToString(), dtTable.Rows[0]["CELL2WIDTHPERC"].ToString(), dtTable.Rows[0]["CELL1_HEIGHTPERC"].ToString(), dtTable.Rows[0]["CELL4_HEIGHTPERC"].ToString());
+                tblIdBkCard = setCellWidthHeight(tblIdBkCard, dtTable.Rows[0]["IDC_HEIGHT"].ToString(), dtTable.Rows[0]["IDC_HEIGHT"].ToString(), dtTable.Rows[0]["BACK_CELL1_WIDTHPERC"].ToString(), dtTable.Rows[0]["BACK_CELL2_WIDTHPERC"].ToString(), dtTable.Rows[0]["BACK_CELL1_HEIGHTPERC"].ToString(), dtTable.Rows[0]["BACK_CELL4_HEIGHTPERC"].ToString());
+                
+                #endregion
+
+                #region Cell Merging
+                int[] intCell1Arr, intCell1Arr1, intCell1Arr2, intCell1Arr3, intCell1Arr4, intCell1Arr5, intCell1Arr6;
+                resetTable(tblIdCard);
+                resetTable(tblIdBkCard);
+                string strMerge = null;
+                if (dtTable.Rows[0]["CELL_MERGE_GRP1"].ToString() != "Select Merge Group")
+                {
+                    strMerge = checkRowOrColumnMerge(tblIdCard, dtTable.Rows[0]["CELL_MERGE_GRP1"].ToString(), 0, 0);
+                    intCell1Arr = sortIntArray(dtTable.Rows[0]["CELL_MERGE_GRP1"].ToString());
+                    intArrMergeValue = getCellIndex((intCell1Arr[0] - 1), 3);
+                    objIdTempBAL.mergTableCell(tblIdCard, strMerge, intCell1Arr, intArrMergeValue[0], intArrMergeValue[1]);
+                    //objIdTempBAL.mergTableCell(tblIdCard, strMerge, intCell1Arr, 0, 0);
+                }
+
+                if (dtTable.Rows[0]["BK_CELL_MERGE_GRP1"].ToString() != "Select Merge Group")
+                {
+                    strMerge = checkRowOrColumnMerge(tblIdBkCard, dtTable.Rows[0]["BK_CELL_MERGE_GRP1"].ToString(), 0, 0);
+                    intCell1Arr = sortIntArray(dtTable.Rows[0]["BK_CELL_MERGE_GRP1"].ToString());
+                    intArrMergeValue = getCellIndex((intCell1Arr[0] - 1), 3);
+                    objIdTempBAL.mergTableCell(tblIdBkCard, strMerge, intCell1Arr, intArrMergeValue[0], intArrMergeValue[1]);
+                    //objIdTempBAL.mergTableCell(tblIdBkCard, strMerge, intCell1Arr, 0, 0);
+                }
+
+
+                strMerge = null;
+                if (dtTable.Rows[0]["CELL_MERGE_GRP2"].ToString() != "Select Merge Group")
+                {
+                    strMerge = checkRowOrColumnMerge(tblIdCard, dtTable.Rows[0]["CELL_MERGE_GRP2"].ToString(), 0, 1);
+                    intCell1Arr1 = sortIntArray(dtTable.Rows[0]["CELL_MERGE_GRP2"].ToString());
+                    intArrMergeValue = getCellIndex((intCell1Arr1[0] - 1), 3);
+                    objIdTempBAL.mergTableCell(tblIdCard, strMerge, intCell1Arr1, intArrMergeValue[0], intArrMergeValue[1]);
+                    //objIdTempBAL.mergTableCell(tblIdCard, strMerge, intCell1Arr1, 0, 1);
+                }
+
+                if (dtTable.Rows[0]["BK_CELL_MERGE_GRP2"].ToString() != "Select Merge Group")
+                {
+                    strMerge = checkRowOrColumnMerge(tblIdBkCard, dtTable.Rows[0]["BK_CELL_MERGE_GRP2"].ToString(), 0, 1);
+                    intCell1Arr = sortIntArray(dtTable.Rows[0]["BK_CELL_MERGE_GRP2"].ToString());
+                    intArrMergeValue = getCellIndex((intCell1Arr[0] - 1), 3);
+                    objIdTempBAL.mergTableCell(tblIdBkCard, strMerge, intCell1Arr, intArrMergeValue[0], intArrMergeValue[1]);
+                    // objIdTempBAL.mergTableCell(tblIdBkCard, strMerge, intCell1Arr, 0, 1);
+                }
+
+                strMerge = null;
+                if (dtTable.Rows[0]["CELL_MERGE_GRP3"].ToString() != "Select Merge Group")
+                {
+                    strMerge = checkRowOrColumnMerge(tblIdCard, dtTable.Rows[0]["CELL_MERGE_GRP3"].ToString(), 0, 2);
+                    intCell1Arr2 = sortIntArray(dtTable.Rows[0]["CELL_MERGE_GRP3"].ToString());
+                    intArrMergeValue = getCellIndex((intCell1Arr2[0] - 1), 3);
+                    objIdTempBAL.mergTableCell(tblIdCard, strMerge, intCell1Arr2, intArrMergeValue[0], intArrMergeValue[1]);
+                    //objIdTempBAL.mergTableCell(tblIdCard, strMerge, intCell1Arr2, 0, 2);
+
+                }
+
+                strMerge = null;
+                if (dtTable.Rows[0]["CELL_MERGE_GRP4"].ToString() != "Select Merge Group")
+                {
+                    strMerge = checkRowOrColumnMerge(tblIdCard, dtTable.Rows[0]["CELL_MERGE_GRP4"].ToString(), 1, 0);
+                    intCell1Arr3 = sortIntArray(dtTable.Rows[0]["CELL_MERGE_GRP4"].ToString());
+                    intArrMergeValue = getCellIndex((intCell1Arr3[0] - 1), 3);
+                    objIdTempBAL.mergTableCell(tblIdCard, strMerge, intCell1Arr3, intArrMergeValue[0], intArrMergeValue[1]);
+                    //objIdTempBAL.mergTableCell(tblIdCard, strMerge, intCell1Arr3, 1, 0);
+                }
+
+                strMerge = null;
+                if (dtTable.Rows[0]["CELL_MERGE_GRP5"].ToString() != "Select Merge Group")
+                {
+                    strMerge = checkRowOrColumnMerge(tblIdCard, dtTable.Rows[0]["CELL_MERGE_GRP5"].ToString(), 1, 1);
+                    intCell1Arr4 = sortIntArray(dtTable.Rows[0]["CELL_MERGE_GRP5"].ToString());
+                    intArrMergeValue = getCellIndex((intCell1Arr4[0] - 1), 3);
+                    objIdTempBAL.mergTableCell(tblIdCard, strMerge, intCell1Arr4, intArrMergeValue[0], intArrMergeValue[1]);
+                    //objIdTempBAL.mergTableCell(tblIdCard, strMerge, intCell1Arr4, 1, 1);
+                }
+
+                strMerge = null;
+                if (dtTable.Rows[0]["CELL_MERGE_GRP6"].ToString() != "Select Merge Group" || dtTable.Rows[0]["CELL_MERGE_GRP6"].ToString() == "0")
+                {
+                    strMerge = checkRowOrColumnMerge(tblIdCard, dtTable.Rows[0]["CELL_MERGE_GRP6"].ToString(), 2, 0);
+                    intCell1Arr5 = sortIntArray(dtTable.Rows[0]["CELL_MERGE_GRP6"].ToString());
+                    intArrMergeValue = getCellIndex((intCell1Arr5[0] - 1), 3);
+                    objIdTempBAL.mergTableCell(tblIdCard, strMerge, intCell1Arr5, intArrMergeValue[0], intArrMergeValue[1]);
+                    //objIdTempBAL.mergTableCell(tblIdCard, strMerge, intCell1Arr5, 2, 0);
+                }
+
+
+                #endregion
+
+                #region BindValuesToTable
+
+                objIdTempBAL.bindFiedsToTable(tblIdCard, dtTable, dtTable.Rows[0]["FRONTFONT"].ToString(), Convert.ToInt32(dtTable.Rows[0]["FRONTFONTSIZE"]), dtTable.Rows[0]["FRONT_CONT_FONT_WT"].ToString());
+                #endregion
+
+               objIdTempBAL.backContent(tblIdBkCard, dtTable.Rows[0]["BACK_CONTENT1"].ToString(), dtTable.Rows[0]["BACK_CONTENT2"].ToString(), dtTable.Rows[0]["BACK_CONTENT3"].ToString());
+            
+            }
+            tblIdCard.CssClass = "WideTable";
+            tblIdBkCard.CssClass = "WideTable";
+        }
+        catch (Exception Ex)
+        {
+            Lblmsg.Text = Ex.ToString();
+        }
+        finally
+        {
+            if (dtTable != null)
+            {
+                dtTable.Dispose();
+            }
+
+        }
+    }
+
+    private void bindAllValusToGrid()
+    {
+        DataTable dtTable=new DataTable();
+        string entitycode = Session["entitycode"].ToString();
+        string keyEntityCodeCahe = entitycode + "_InsIdCard";
+        IdCardTemplateBO objIdcBO = new IdCardTemplateBO();
+        IdCardTemplateBAL objIdcBAL = new IdCardTemplateBAL();
+        try
+        {
+            if (Cache[keyEntityCodeCahe] == null)
+            {
+
+                string strQry = "  ((SELECT I.*,M.INSCOMPNAME,  P.POLICYNAME ,P.ENTITYCODE FROM IDCARD_TEMPLATE_FORMAT I ,PAYER_POLICY  P, MASTERINSURANCECOMPANY M  " +
+                                " WHERE I.INSURANCE_ID = M.INSCOMPCODE AND I.POLICYPRODUCT_ID = p.POLICYID AND P.ENTITYCODE =:ENDITY_CODE  )  UNION " +
+                                " (SELECT I.*,M.INSCOMPNAME, 'ALL' POLICYNAME ,I.ENTITYCODE FROM IDCARD_TEMPLATE_FORMAT I , MASTERINSURANCECOMPANY M  " +
+                                " WHERE I.INSURANCE_ID = M.INSCOMPCODE AND I.POLICYPRODUCT_ID = '0' AND I.ENTITYCODE =:ENDITY_CODE  )  UNION  " +
+                                " (SELECT I.*, 'ALL'  INSCOMPNAME, 'ALL' POLICYNAME ,I.ENTITYCODE FROM IDCARD_TEMPLATE_FORMAT I , MASTERINSURANCECOMPANY M  " +
+                                " WHERE I.INSURANCE_ID = '0'  AND I.POLICYPRODUCT_ID = '0' AND I.ENTITYCODE =:ENDITY_CODE  )) ORDER BY INSCOMPNAME ";
+                objIdcBO.strIdCardBOEntityCode = entitycode;
+                dtTable = objIdcBAL.selectPolicy(objIdcBO, strQry);
+                // dtTable = objIdTempDAL.selectData(strQry);
+                Cache.Insert(keyEntityCodeCahe, dtTable, null, DateTime.MaxValue, TimeSpan.FromMinutes(30));
+            }
+            dtTable = (DataTable)Cache[keyEntityCodeCahe];
+            GV1.DataSource = dtTable;
+            GV1.DataBind();
+        }
+        catch (Exception Ex)
+        {
+            Lblmsg.Text = Ex.ToString();
+        }
+        finally
+        {
+            if (dtTable != null)
+            {
+                dtTable.Dispose();
+            }
+        }
+    }
+    
+    private void fillAllValuesToControls(DataTable dtTable)
+    {
+        try
+        {
+            if (dtTable.Rows.Count > 0)
+            {
+                ddlpolicytype.Enabled = true;
+                DdlInsTPA.Enabled = true;
+
+                hidTemplateId.Value = dtTable.Rows[0]["IDCTEMPLATEID"].ToString();
+                TxtIdName.Text = dtTable.Rows[0]["IDCNAME"].ToString();
+                TxtWidth.Text = dtTable.Rows[0]["IDC_WIDTH"].ToString();
+                TxtHeight.Text = dtTable.Rows[0]["IDC_HEIGHT"].ToString();
+
+                DdlInsTPA.SelectedValue=dtTable.Rows[0]["INSURANCE_ID"].ToString();
+                
+
+                ddlpolicytype.Items.Clear();
+                string entitycode = Session["entitycode"].ToString();
+                string keyEntityCodeCahe = entitycode + "_InsPolicy";
+                DataTable dtInsPolicy;
+                string strSelectQuerry = "SELECT POLICYNAME,POLICYID  FROM PAYER_POLICY WHERE INSCOMP_CODE =:INSCOMPCODE  AND ENTITYCODE =:ENDITY_CODE";
+                objIdTempBO.strIdCardBOInsuranceCode = DdlInsTPA.SelectedItem.Value.ToString();
+                objIdTempBO.strIdCardBOEntityCode = entitycode;
+                dtInsPolicy = objIdTempBAL.selectData(objIdTempBO, strSelectQuerry);
+                Cache.Insert(keyEntityCodeCahe, dtInsPolicy, null, DateTime.MaxValue, TimeSpan.FromMinutes(25));
+                if (dtInsPolicy.Rows.Count > 0)
+                {
+                    ddlpolicytype.DataSource = dtInsPolicy;
+                    ddlpolicytype.DataTextField = dtInsPolicy.Columns[0].ToString();
+                    ddlpolicytype.DataValueField = dtInsPolicy.Columns[1].ToString();
+                    ddlpolicytype.DataBind();
+                    ddlpolicytype.Items.Insert(0, new ListItem("ALL ", "0"));
+                }
+                else
+                {
+                    FillPolicy("0");
+                }
+                ddlpolicytype.SelectedItem.Text = dtTable.Rows[0]["POLICYNAME"].ToString();
+                ddlpolicytype.SelectedItem.Value = dtTable.Rows[0]["POLICYPRODUCT_ID"].ToString();
+                
+
+                colorfield1.Text = dtTable.Rows[0]["FRONT_COLOR"].ToString();
+                colorfield2.Text = dtTable.Rows[0]["FRCONTENT_COLOR"].ToString();
+                colorfield3.Text = dtTable.Rows[0]["BACK_COLOR"].ToString();
+
+                colorfield4.Text = dtTable.Rows[0]["BKCONTENT_COLOR"].ToString();
+                DdlFrontFont.ClearSelection();
+                if (DdlFrontFont.Items.FindByText(dtTable.Rows[0]["FRONTFONT"].ToString()).Selected)
+                {
+                    DdlFrontFont.SelectedItem.Text = dtTable.Rows[0]["FRONTFONT"].ToString();
+                }
+                TxtFrontFontSize.Text = zereToNull(dtTable.Rows[0]["FRONTFONTSIZE"].ToString());
+                if (DdlBackFont.Items.FindByText(dtTable.Rows[0]["BACKFONT"].ToString()).Selected)
+                {
+                    DdlBackFont.SelectedItem.Text = dtTable.Rows[0]["BACKFONT"].ToString();
+                }
+                TxtBackFontSize.Text = zereToNull( dtTable.Rows[0]["BACKFONTSIZE"].ToString());
+                string strLblFile1=dtTable.Rows[0]["FRONTIMAGE_NAME"].ToString();
+                string strLblFile2=dtTable.Rows[0]["BACKIMAGE_NAME"].ToString();
+                if (strLblFile1.Length > 4)
+                {
+                    btnFrImage.Visible = true;
+                }
+                if (strLblFile2.Length > 4)
+                {
+                    btnBkImage.Visible = true;
+                }
+                hidFile1.Value = strLblFile1;
+                hidFile2.Value = strLblFile2;
+                LblFile1.Text = strLblFile1;
+                LblFile2.Text = strLblFile2;
+                
+                DdlHdFontFamily.ClearSelection();
+                if (DdlHdFontFamily.Items.FindByText(dtTable.Rows[0]["HEADER_FONT"].ToString()).Selected)
+                {
+                    DdlHdFontFamily.Items.FindByText(dtTable.Rows[0]["HEADER_FONT"].ToString()).Selected = true;
+                }
+
+                TxtHdFontSize.Text = zereToNull(dtTable.Rows[0]["HEADER_FONTSIZE"].ToString());
+                DdlFtFontFamily.ClearSelection();
+                if (DdlFtFontFamily.Items.FindByText(dtTable.Rows[0]["FOOTER_FONT"].ToString()).Selected)
+                {
+                    DdlFtFontFamily.Items.FindByText(dtTable.Rows[0]["FOOTER_FONT"].ToString()).Selected = true;
+                }
+                TxtFtFontSize.Text =zereToNull( dtTable.Rows[0]["FOOTER_FONTSIZE"].ToString());
+                TxtHead1.Text = dtTable.Rows[0]["HEADER1"].ToString();
+
+                TxtHead2.Text = dtTable.Rows[0]["HEADER2"].ToString();
+                TxtHead3.Text = dtTable.Rows[0]["HEADER3"].ToString();
+                TxtFooter1.Text = dtTable.Rows[0]["FOOTER1"].ToString();
+                TxtFooter2.Text = dtTable.Rows[0]["FOOTER2"].ToString();
+
+                TxtFooter3.Text = dtTable.Rows[0]["FOOTER3"].ToString();
+                TxtCell1WidthPerc.Text = dtTable.Rows[0]["CELL1WIDTHPERC"].ToString();
+                TxtCell2WidthPerc.Text = dtTable.Rows[0]["CELL2WIDTHPERC"].ToString();
+                ddlCellMrgGrp1.ClearSelection();
+                ddlCellMrgGrp1.Items.FindByText(dtTable.Rows[0]["CELL_MERGE_GRP1"].ToString()).Selected = true;
+
+                ddlCellMrgGrp2.ClearSelection();
+                ddlCellMrgGrp2.Items.FindByText(dtTable.Rows[0]["CELL_MERGE_GRP2"].ToString()).Selected = true;
+                TxtCell1HeightPerc.Text = dtTable.Rows[0]["CELL1_HEIGHTPERC"].ToString();
+                TxtCell4HeightPerc.Text = dtTable.Rows[0]["CELL4_HEIGHTPERC"].ToString();
+                ddlCellMrgGrp3.ClearSelection();
+                ddlCellMrgGrp3.Items.FindByText(dtTable.Rows[0]["CELL_MERGE_GRP3"].ToString()).Selected = true;
+
+                ddlCellMrgGrp4.ClearSelection();
+                ddlCellMrgGrp4.Items.FindByText(dtTable.Rows[0]["CELL_MERGE_GRP4"].ToString()).Selected = true;
+                ddlCellMrgGrp5.ClearSelection();
+                ddlCellMrgGrp5.Items.FindByText(dtTable.Rows[0]["CELL_MERGE_GRP5"].ToString()).Selected = true;
+                ddlCellMrgGrp6.ClearSelection();
+                ddlCellMrgGrp6.Items.FindByText(dtTable.Rows[0]["CELL_MERGE_GRP6"].ToString()).Selected = true;
+                string strLogo1= dtTable.Rows[0]["LOGO1_NAME"].ToString();
+                if (strLogo1.Length > 4)
+                {
+                    BtnLogo1Delete.Visible = true;
+                }
+                hidLogo1.Value = strLogo1;
+                LblLogo1.Text = strLogo1;
+                TxtFile1Location.Text =zereToNull( dtTable.Rows[0]["LOGO1_LOCA"].ToString());
+                TxtFile1Height.Text = zereToNull(dtTable.Rows[0]["LOGO1_HEIGHT"].ToString());
+                string strLogo2 = dtTable.Rows[0]["LOGO2_NAME"].ToString();
+                if (strLogo2.Length > 4)
+                {
+                    BtnLogo2Delete.Visible = true;
+                }
+                hidLogo2.Value = strLogo2;
+                LblLogo2.Text = strLogo2;
+                TxtFile2Location.Text = zereToNull(dtTable.Rows[0]["LOGO2_LOCA"].ToString());
+
+                TxtFile2Height.Text = zereToNull(dtTable.Rows[0]["LOGO2_HEIGHT"].ToString());
+                string strLogo3 = dtTable.Rows[0]["LOGO3_NAME"].ToString();
+                if (strLogo3.Length > 4)
+                {
+                    BtnLogo3Delete.Visible = true;
+                }
+                hidLogo3.Value = strLogo3;
+                LblLogo3.Text = strLogo3;
+                TxtFile3Location.Text = zereToNull( dtTable.Rows[0]["LOGO3_LOCA"].ToString());
+                TxtFile3Height.Text =zereToNull( dtTable.Rows[0]["LOGO3_HEIGHT"].ToString());
+
+                TxtMembImgLocation.Text = zereToNull( dtTable.Rows[0]["MEMBER_IMGLOCA"].ToString());
+                TxtPhotoHeight.Text = zereToNull( dtTable.Rows[0]["MEMP_PHOTO_HT"].ToString());
+                TxtMemSignLocation.Text = zereToNull( dtTable.Rows[0]["MEMBER_SIGNLOC_HEIGHT"].ToString());
+                TxtSignHeight.Text = zereToNull( dtTable.Rows[0]["SIGNATURE_HT"].ToString());
+
+                TxtBackHeader1.Text = dtTable.Rows[0]["BACK_HEADER1"].ToString();
+                TxtBackHeader2.Text = dtTable.Rows[0]["BACK_HEADER2"].ToString();
+                TxtBackHeader3.Text = dtTable.Rows[0]["BACK_HEADER3"].ToString();
+                TxtBackFooter1.Text = dtTable.Rows[0]["BACK_FOOTER1"].ToString();
+
+                DdlFrontFontContWt.ClearSelection();
+                DdlFrontFontContWt.SelectedValue = dtTable.Rows[0]["FRONT_CONT_FONT_WT"].ToString();
+                DdlBackFontWt.ClearSelection();
+                DdlBackFontWt.SelectedValue = dtTable.Rows[0]["BACK_CONT_FONT_WT"].ToString();
+
+
+                DdlHdFontWeight.ClearSelection();
+                DdlHdFontWeight.SelectedValue = dtTable.Rows[0]["HEADER_FONT_WT"].ToString();
+                DdlFtFontWeight.ClearSelection();
+                DdlFtFontWeight.SelectedValue = dtTable.Rows[0]["FOOTER_FONT_WT"].ToString();
+
+                TxtBackFooter2.Text = dtTable.Rows[0]["BACK_FOOTER2"].ToString();
+                TxtBackFooter3.Text = dtTable.Rows[0]["BACK_FOOTER3"].ToString();
+                TxtBackCell1Wd.Text = dtTable.Rows[0]["BACK_CELL1_WIDTHPERC"].ToString();
+                TxtBackCell2Wd.Text = dtTable.Rows[0]["BACK_CELL2_WIDTHPERC"].ToString();
+
+                ddlBkCellMrgGrp1.ClearSelection();
+                ddlBkCellMrgGrp1.Items.FindByText(dtTable.Rows[0]["BK_CELL_MERGE_GRP1"].ToString()).Selected = true;
+                ddlBkCellMrgGrp2.ClearSelection();
+                ddlBkCellMrgGrp2.Items.FindByText(dtTable.Rows[0]["BK_CELL_MERGE_GRP2"].ToString()).Selected = true;
+                TxtCell1Height.Text = dtTable.Rows[0]["BACK_CELL1_HEIGHTPERC"].ToString();
+                TxtCell2Height.Text = dtTable.Rows[0]["BACK_CELL4_HEIGHTPERC"].ToString();
+
+                TxtBackContent1.Text = dtTable.Rows[0]["BACK_CONTENT1"].ToString();
+                TxtBackContent2.Text = dtTable.Rows[0]["BACK_CONTENT2"].ToString();
+                TxtBackContent3.Text = dtTable.Rows[0]["BACK_CONTENT3"].ToString();
+
+
+
+                string strValue = null;
+                strValue = dtTable.Rows[0]["TPANAME"].ToString();
+                string[] strArr1 = strValue.Split('-');
+                if (strArr1[0] == "1")
+                {
+                    ChkShownTpaName.Checked = true;
+                    TxtTpaLocation.Enabled = true;
+                    TxtTpaPririoty.Enabled = true;
+                    ChkHeadVisibleTPA.Enabled = true;
+                }
+                else
+                {
+                    ChkShownTpaName.Checked = false;
+                }
+                if (strArr1[1] == "1")
+                {
+                    ChkHeadVisibleTPA.Checked = true;
+                    ChkHeadVisibleTPA.Enabled = true;
+                }
+                else
+                {
+                    ChkHeadVisibleTPA.Checked = false;
+                }
+                TxtTpaLocation.Text =zereToNull(strArr1[2].ToString());
+                TxtTpaPririoty.Text=zereToNull(strArr1[3].ToString());
+
+                strValue = null;
+                strValue = dtTable.Rows[0]["HOSPITALNAME"].ToString();
+                string[] strArr2 = strValue.Split('-');
+                if (strArr2[0] == "1")
+                {
+                    ChkHospitalShown.Checked = true;
+                    TxtHospLocation.Enabled = true ;
+                    TxtHospPririoty.Enabled = true ;
+                    ChkHeadVisibleHosp.Enabled = true;
+                }
+                else
+                {
+                    ChkHospitalShown.Checked = false;
+                    ChkHospitalShown.Enabled = true;
+                }
+                if (strArr2[1] == "1")
+                {
+                    ChkHeadVisibleHosp.Checked = true;
+                }
+                else
+                {
+                    ChkHeadVisibleHosp.Checked = false;
+                }
+                TxtHospLocation.Text = zereToNull(strArr2[2].ToString());
+                TxtHospPririoty.Text= zereToNull(strArr2[3].ToString());
+
+                strValue = null;
+                strValue = dtTable.Rows[0]["MEMBERNAME"].ToString();
+                string[] strArr3 = strValue.Split('-');
+                if (strArr3[0] == "1")
+                {
+                    ChkMemberShown.Checked = true;
+                    TxtMemberLcation.Enabled = true;
+                    txtMembPriority.Enabled = true;
+                    ChkHeadVisibleMember.Enabled = true;
+                }
+                else
+                {
+                    ChkMemberShown.Checked = false;
+
+                }
+                if (strArr3[1] == "1")
+                {
+                    ChkHeadVisibleMember.Checked = true;
+                    ChkHeadVisibleMember.Enabled = true;
+                }
+                else
+                {
+                    ChkHeadVisibleMember.Checked = false;
+                }
+                TxtMemberLcation.Text = zereToNull(strArr3[2].ToString());
+                txtMembPriority.Text = zereToNull(strArr3[3].ToString());
+
+                strValue = null;
+                strValue = dtTable.Rows[0]["MEMBERDOB"].ToString();
+                string[] strArr4 = strValue.Split('-');
+                if (strArr4[0] == "1")
+                {
+                    ChkShownDob.Checked = true;
+                    TxtDobLocation.Enabled = true;
+                    TxtDobPriority.Enabled = true;
+                    ChkHeadVisiBleDob.Enabled = true;
+                }
+                else
+                {
+                    ChkShownDob.Checked = false;
+                }
+                if (strArr4[1] == "1")
+                {
+                    ChkHeadVisiBleDob.Checked = true;
+                    ChkHeadVisiBleDob.Enabled = true;
+                }
+                else
+                {
+                    ChkHeadVisiBleDob.Checked = false;
+                }
+                TxtDobLocation.Text = zereToNull(strArr4[2].ToString());
+                TxtDobPriority.Text=zereToNull(strArr4[3].ToString());
+
+                strValue = null;
+                strValue = dtTable.Rows[0]["MEMBERID"].ToString();
+                string[] strArr5 = strValue.Split('-');
+                if (strArr5[0] == "1")
+                {
+                    ChkShownMemberId.Checked = true;
+                    TxtMembIdLocation.Enabled = true;
+                    txtMembIdPriority.Enabled = true;
+                    ChkHeadVisibleMembId.Enabled = true;
+                }
+                else
+                {
+                    ChkShownMemberId.Checked = false;
+                }
+                if (strArr5[1] == "1")
+                {
+                    ChkHeadVisibleMembId.Checked = true;
+                    ChkHeadVisibleMembId.Enabled = true;
+                }
+                else
+                {
+                    ChkHeadVisiBleDob.Checked = false;
+                }
+                TxtMembIdLocation.Text = zereToNull( strArr5[2].ToString());
+                txtMembIdPriority.Text= zereToNull( strArr5[3].ToString());
+
+                strValue = null;
+                strValue = dtTable.Rows[0]["MEMBERBLOODGROUP"].ToString();
+                string[] strArr6 = strValue.Split('-');
+                if (strArr6[0] == "1")
+                {
+                    ChkShownMemmbBG.Checked = true;
+                    TxtMembBGLocation.Enabled = true;
+                    TxtMembBGPriority.Enabled = true;
+                    ChkHeadVisibleMembBG.Enabled = true;
+                }
+                else
+                {
+                    ChkShownMemmbBG.Checked = false;
+                }
+                if (strArr6[1] == "1")
+                {
+                    ChkHeadVisibleMembBG.Checked = true;
+                    ChkHeadVisibleMembBG.Enabled = true;
+                }
+                else
+                {
+                    ChkHeadVisibleMembBG.Checked = false;
+                }
+                TxtMembBGLocation.Text = zereToNull( strArr6[2].ToString());
+                TxtMembBGPriority.Text= zereToNull( strArr6[3].ToString() );
+
+                strValue = null;
+                strValue = dtTable.Rows[0]["INSURANCECO"].ToString();
+                string[] strArr7 = strValue.Split('-');
+                if (strArr7[0] == "1")
+                {
+                    ChkShownInsurCo.Checked = true;
+                    TxtInsuranceCoLocation.Enabled = true;
+                    txtInsurancePriority.Enabled = true;
+                    ChkHeadVisibleInsurCo.Enabled = true;
+                }
+                else
+                {
+                    ChkShownInsurCo.Checked = false;
+                }
+                if (strArr7[1] == "1")
+                {
+                    ChkHeadVisibleInsurCo.Checked = true;
+                    ChkHeadVisibleInsurCo.Enabled = true;
+                }
+                else
+                {
+                    ChkHeadVisibleInsurCo.Checked = false;
+                }
+                TxtInsuranceCoLocation.Text = zereToNull( strArr7[2].ToString());
+                txtInsurancePriority.Text= zereToNull( strArr7[3].ToString() );
+
+                strValue = null;
+                strValue = dtTable.Rows[0]["FATHER_HUSBAND"].ToString();
+                string[] strArr8 = strValue.Split('-');
+                if (strArr8[0] == "1")
+                {
+                    ChkShownFatHus.Checked = true;
+                    TxtFatHusLocation.Enabled = true;
+                    TxtFatHusPriority.Enabled = true;
+                    ChkHeadVisibleFatHus.Enabled = true;
+                }
+                else
+                {
+                    ChkShownFatHus.Checked = false;
+                }
+                if (strArr8[1] == "1")
+                {
+                    ChkHeadVisibleFatHus.Checked = true;
+                    ChkHeadVisibleFatHus.Enabled = true;
+                }
+                else
+                {
+                    ChkHeadVisibleFatHus.Checked = false;
+                }
+                TxtFatHusLocation.Text =zereToNull( strArr8[2].ToString());
+                TxtFatHusPriority.Text= zereToNull( strArr8[3].ToString() );
+
+                strValue = null;
+                strValue = dtTable.Rows[0]["MEMBERAGE"].ToString();
+                string[] strArr9 = strValue.Split('-');
+                if (strArr9[0] == "1")
+                {
+                    ChkShownMembAge.Checked = true;
+                    TxtMembAgeLocation.Enabled = true;
+                    txtMembAgePriority.Enabled = true;
+                    ChkHeadVisibleMembAge.Enabled = true;
+                }
+                else
+                {
+                    ChkShownMembAge.Checked = false;
+                }
+                if (strArr9[1] == "1")
+                {
+                    ChkHeadVisibleMembAge.Checked = true;
+                    ChkHeadVisibleMembAge.Enabled = true;
+                }
+                else
+                {
+                    ChkHeadVisibleMembAge.Checked = false;
+                }
+                TxtMembAgeLocation.Text = zereToNull( strArr9[2].ToString());
+                txtMembAgePriority.Text= zereToNull( strArr9[3].ToString());
+
+                strValue = null;
+                strValue = dtTable.Rows[0]["POLICY_FAMILYCARDNO"].ToString();
+                string[] strArr10 = strValue.Split('-');
+                if (strArr10[0] == "1")
+                {
+                    ChkShownPolicyNo.Checked = true;
+                    TxtPolicyLocation.Enabled = true;
+                    txtPolicyPriority.Enabled = true;
+                    ChkHeadVisiblePolicy.Enabled = true;
+                }
+                else
+                {
+                    ChkShownPolicyNo.Checked = false;
+                }
+                if (strArr10[1] == "1")
+                {
+                    ChkHeadVisiblePolicy.Checked = true;
+                    ChkHeadVisiblePolicy.Enabled = true;
+                }
+                else
+                {
+                    ChkHeadVisiblePolicy.Checked = false;
+                }
+                TxtPolicyLocation.Text = zereToNull( strArr10[2].ToString() );
+                txtPolicyPriority.Text= zereToNull( strArr10[3].ToString() );
+
+                strValue = null;
+                strValue = dtTable.Rows[0]["MEMBERADDRESS_CITY"].ToString();
+                string[] strArr11 = strValue.Split('-');
+                if (strArr11[0] == "1")
+                {
+                    ChkShownMemAddress.Checked = true;
+                    TxtMembAddressLocation.Enabled = true;
+                    TxtMembAddressPriority.Enabled = true;
+                    ChkHeadVisibleMembAddress.Enabled = true;
+                }
+                else
+                {
+                    ChkShownMemAddress.Checked = false;
+                }
+                if (strArr11[1] == "1")
+                {
+                    ChkHeadVisibleMembAddress.Checked = true;
+                    ChkHeadVisibleMembAddress.Enabled = true;
+                }
+                else
+                {
+                    ChkHeadVisibleMembAddress.Checked = false;
+                }
+                TxtMembAddressLocation.Text = zereToNull( strArr11[2].ToString() );
+                TxtMembAddressPriority.Text= zereToNull( strArr11[3].ToString() );
+
+                strValue = null;
+                strValue = dtTable.Rows[0]["MEMBERMOBILE"].ToString();
+                string[] strArr12 = strValue.Split('-');
+                if (strArr12[0] == "1")
+                {
+                    ChkShownMobileNo.Checked = true;
+                    TxtMobileNoLocation.Enabled = true;
+                    TxtMobileNoPriority.Enabled = true;
+                    ChkHeadVisibleMobileNo.Enabled = true;
+                }
+                else
+                {
+                    ChkShownMobileNo.Checked = false;
+                }
+                if (strArr12[1] == "1")
+                {
+                    ChkHeadVisibleMobileNo.Checked = true;
+                    ChkHeadVisibleMobileNo.Enabled = true;
+                }
+                else
+                {
+                    ChkHeadVisibleMobileNo.Checked = false;
+                }
+                TxtMobileNoLocation.Text = zereToNull( strArr12[2].ToString());
+                TxtMobileNoPriority.Text= zereToNull( strArr12[3].ToString() );
+
+                strValue = null;
+                strValue = dtTable.Rows[0]["MEMBEREMAIL"].ToString();
+                string[] strArr13 = strValue.Split('-');
+                if (strArr13[0] == "1")
+                {
+                    ChkShownEmail.Checked = true;
+                    TxtEmailLocation.Enabled = true;
+                    TxtEmailPriority.Enabled = true;
+                    ChkHeadVisibleEmail.Enabled = true;
+                }
+                else
+                {
+                    ChkShownEmail.Checked = false;
+                }
+                if (strArr13[1] == "1")
+                {
+                    ChkHeadVisibleEmail.Checked = true;
+                    ChkHeadVisibleEmail.Enabled = true;
+                }
+                else
+                {
+                    ChkHeadVisibleEmail.Checked = false;
+                }
+                TxtEmailLocation.Text = zereToNull( strArr13[2].ToString());
+                TxtEmailPriority.Text= zereToNull( strArr13[3].ToString() );
+
+                strValue = null;
+                strValue = dtTable.Rows[0]["MEMBEREMERCOCTGNO"].ToString();
+                string[] strArr14 = strValue.Split('-');
+                if (strArr14[0] == "1")
+                {
+                    ChkShownEmergencyNo.Checked = true;
+                    TxtEmergNoLocation.Enabled = true;
+                    TxtEmergNoPriority.Enabled = true;
+                    ChkheadVisibleEmergNo.Enabled = true;
+                }
+                else
+                {
+                    ChkShownEmergencyNo.Checked = false;
+                }
+                if (strArr14[1] == "1")
+                {
+                    ChkheadVisibleEmergNo.Checked = true;
+                    ChkheadVisibleEmergNo.Enabled = true;
+                }
+                else
+                {
+                    ChkheadVisibleEmergNo.Checked = false;
+                }
+                TxtEmergNoLocation.Text = zereToNull(strArr14[2].ToString());
+                TxtEmergNoPriority.Text=zereToNull( strArr14[3].ToString());
+
+
+                strValue = null;
+                strValue = dtTable.Rows[0]["MAIN_MEMB_NAME"].ToString();
+                string[] strArr15 = strValue.Split('-');
+                if (strArr15[0] == "1")
+                {
+                    chkShownMainMemb.Checked = true;
+                    txtMainMembLocation.Enabled = true;
+                    txtMainMembPriority.Enabled = true;
+                    chkHeadMainMemb.Enabled = true;
+                }
+                else
+                {
+                    chkShownMainMemb.Checked = false;
+                }
+                if (strArr15[1] == "1")
+                {
+                    chkHeadMainMemb.Checked = true;
+                    chkHeadMainMemb.Enabled = true;
+                }
+                else
+                {
+                    chkHeadMainMemb.Checked = false;
+                }
+                txtMainMembLocation.Text = zereToNull(strArr15[2].ToString()); 
+                txtMainMembPriority.Text =  zereToNull(strArr15[3].ToString()); 
+
+                strValue = null;
+                strValue = dtTable.Rows[0]["POLICITY_VAL"].ToString();
+                string[] strArr16 = strValue.Split('-');
+                if (strArr16[0] == "1")
+                {
+                    chkShownPolicyVal.Checked = true;
+                    txtPolicyValLocation.Enabled = true;
+                    txtPolicyValPriority.Enabled = true;
+                    chkHeadPolicyVal.Enabled = true;
+                }
+                else
+                {
+                    chkShownPolicyVal.Checked = false;
+                }
+                if (strArr16[1] == "1")
+                {
+                    chkHeadPolicyVal.Checked = true;
+                    chkHeadPolicyVal.Enabled = true;
+                }
+                else
+                {
+                    chkHeadPolicyVal.Checked = false;
+                }
+                txtPolicyValLocation.Text = zereToNull(strArr16[2].ToString());
+                txtPolicyValPriority.Text = zereToNull(strArr16[3].ToString());
+
+                strValue = null;
+                strValue = dtTable.Rows[0]["RELATN_MAIN_MEMB"].ToString();
+                string[] strArr17 = strValue.Split('-');
+                if (strArr17[0] == "1")
+                {
+                    chkShownMembRelatn.Checked = true;
+                    txtMembRerltnLocation.Enabled = true;
+                    txtMembReltnPriority.Enabled = true;
+                    chkHeadMembRelatn.Enabled = true;
+                }
+                else
+                {
+                    chkShownMembRelatn.Checked = false;
+                }
+                if (strArr17[1] == "1")
+                {
+                    chkHeadMembRelatn.Checked = true;
+                    chkHeadMembRelatn.Enabled = true;
+                }
+                else
+                {
+                    chkHeadMembRelatn.Checked = false;
+                }
+                txtMembRerltnLocation.Text = zereToNull(strArr17[2].ToString());
+                txtMembReltnPriority.Text = zereToNull(strArr17[3].ToString());
+
+                strValue = null;
+                strValue = dtTable.Rows[0]["NPS_NUMBER"].ToString();
+                string[] strArr18 = strValue.Split('-');
+                if (strArr18[0] == "1")
+                {
+                    chkShownNps.Checked = true;
+                    txtNpsLocation.Enabled = true;
+                    txtNpsPriority.Enabled = true;
+                    chkHeadNps.Enabled = true;
+                }
+                else
+                {
+                    chkShownNps.Checked = false;
+                }
+                if (strArr18[1] == "1")
+                {
+                    chkHeadNps.Checked = true;
+                    chkHeadNps.Enabled = true;
+                }
+                else
+                {
+                    chkHeadNps.Checked = false;
+                }
+                txtNpsLocation.Text = zereToNull(strArr18[2].ToString());
+                txtNpsPriority.Text = zereToNull(strArr18[3].ToString());
+
+                strValue = null;
+                strValue = dtTable.Rows[0]["EMP_GRADE"].ToString();
+                string[] strArr19 = strValue.Split('-');
+                if (strArr19[0] == "1")
+                {
+                    chkShownEmpGrade.Checked = true;
+                    txtEmpGradeLocation.Enabled = true;
+                    txtEmpGradePriority.Enabled = true;
+                    chkHeadEmpGrade.Enabled = true;
+                }
+                else
+                {
+                    chkShownEmpGrade.Checked = false;
+                }
+                if (strArr19[1] == "1")
+                {
+                    chkHeadEmpGrade.Checked = true;
+                    chkHeadEmpGrade.Enabled = true;
+                }
+                else
+                {
+                    chkHeadEmpGrade.Checked = false;
+                }
+                txtEmpGradeLocation.Text = zereToNull(strArr19[2].ToString());
+                txtEmpGradePriority.Text = zereToNull(strArr19[3].ToString());
+
+                strValue = null;
+                strValue = dtTable.Rows[0]["EMPLOYEE_ID"].ToString();
+                string[] strArr20 = strValue.Split('-');
+                if (strArr20[0] == "1")
+                {
+                    chkShownEmpId.Checked = true;
+                    txtEmployeeIdLocation.Enabled = true;
+                    txtEmployeeIdPriority.Enabled = true;
+                    chkHeadEmpId.Enabled = true;
+                }
+                else
+                {
+                    chkShownEmpId.Checked = false;
+                }
+                if (strArr20[1] == "1")
+                {
+                    chkHeadEmpId.Checked = true;
+                    chkHeadEmpId.Enabled = true;
+                }
+                else
+                {
+                    chkHeadEmpId.Checked = false;
+                }
+                txtEmployeeIdLocation.Text = zereToNull(strArr20[2].ToString());
+                txtEmployeeIdPriority.Text = zereToNull(strArr20[3].ToString());
+
+                TxtIdName.Focus();
+
+                DdlInsTPA.Enabled = false;
+                ddlpolicytype.Enabled = false;
+            }
+        }
+        catch (Exception Ex)
+        {
+            Lblmsg.Text = Ex.ToString();
+        }
+        finally
+        {
+            if (dtTable != null)
+            {
+                dtTable.Dispose();
+            }
+
+        }
+  
+    }
+    
+    private DataTable selectAllValuesToControls(String strIdCardNo)
+    {
+        IdCardTemplateBO objIdCardTempBO = new IdCardTemplateBO();
+        DataTable dtTable=new DataTable() ;
+        try
+        {
+            string strQry = "SELECT I.*,M.INSCOMPNAME,  P.POLICYNAME ,P.ENTITYCODE FROM IDCARD_TEMPLATE_FORMAT I ,PAYER_POLICY  P, MASTERINSURANCECOMPANY M  " +
+                            " WHERE I.INSURANCE_ID = M.INSCOMPCODE AND I.POLICYPRODUCT_ID = p.POLICYID AND P.ENTITYCODE=? AND  I.IDCTEMPLATEID=? " +
+                            " UNION (SELECT I.*, DECODE(INSURANCE_ID,'0','ALL',INSCOMPNAME )  INSCOMPNAME, DECODE(POLICYPRODUCT_ID,'0','ALL',POLICYNAME )  " +
+                            " POLICYNAME ,P.ENTITYCODE  FROM PAYER_POLICY P,IDCARD_TEMPLATE_FORMAT I,MASTERINSURANCECOMPANY M  " +
+                            " WHERE     I.POLICYPRODUCT_ID='0' AND I.INSURANCE_ID = M.INSCOMPCODE AND  P.ENTITYCODE=? AND  I.IDCTEMPLATEID=? ) UNION " +
+                            " (SELECT I.*, 'ALL'  INSCOMPNAME, 'ALL' POLICYNAME ,I.ENTITYCODE FROM IDCARD_TEMPLATE_FORMAT I , MASTERINSURANCECOMPANY M  " +
+                            " WHERE I.INSURANCE_ID = '0'  AND I.POLICYPRODUCT_ID = '0' AND I.ENTITYCODE = ? AND  I.IDCTEMPLATEID=? )";
+            objIdCardTempBO.strIdCardBOTempId = strIdCardNo;
+            objIdCardTempBO.strIdCardBOEntityCode = Convert.ToString(Session["entitycode"]);
+            dtTable = objIdTempDAL.selectIdCardData(objIdCardTempBO, strQry);
+           
+        }
+        catch (Exception Ex)
+        {
+            Lblmsg.Text = Ex.ToString();
+        }
+        finally
+        {
+            if (dtTable != null)
+            {
+                dtTable.Dispose();
+            }
+        }
+        return dtTable;
+    }
+
+    private int checkLocationIsNull(String strValue)
+    {
+    
+        int intValue = 0;
+        try
+        {
+
+            if (strValue.Trim().Length > 0)
+            {
+                intValue = int.Parse(strValue);
+            }
+            else
+            {
+                intValue = 0;
+            }
+        }
+        catch (Exception Ex)
+        {
+            Lblmsg.Text = Ex.ToString();
+        }
+        return intValue;
+    }
+
+    private double checkHeightIsNull(String strValue)
+    {
+       
+        double  dblValue = 0;
+        try
+        {
+            if (strValue.Trim().Length > 0)
+            {
+                dblValue = double.Parse(strValue);
+            }
+            else
+            {
+                dblValue = 0;
+            }
+        }
+        catch (Exception Ex)
+        {
+            Lblmsg.Text = Ex.ToString();
+        }
+        return dblValue;
+    }
+
+    private string zereToNull(String strValue)
+    {
+        if (strValue == "0")
+        {
+            strValue = "";
+        }
+        return strValue;
+    }
+
+    private ListItem[] cellMergeListItem(int intCellNo)
+    {
+        /************bind merge cell groups to list item******************/
+        ListItem[] listCell = new ListItem[5];
+        try
+        {
+            listCell[0] = new ListItem("Select Merge Group", "0");
+            switch (intCellNo)
+            {
+                case 1:
+                    listCell[1] = new ListItem("1,2", "1");
+                    listCell[2] = new ListItem("1,2,3", "2");
+                    listCell[3] = new ListItem("1,4", "3");
+                    listCell[4] = new ListItem("1,4,7", "4");
+                    break;
+                case 2:
+                    listCell[1] = new ListItem("2,3", "1");
+                    listCell[2] = new ListItem("2,5", "2");
+                    listCell[3] = new ListItem("2,5,8", "3");
+                    break;
+                case 3:
+                    listCell[1] = new ListItem("3,6", "1");
+                    listCell[2] = new ListItem("3,6,9", "2");
+                    break;
+                case 4:
+                    listCell[1] = new ListItem("4,5", "1");
+                    listCell[2] = new ListItem("4,5,6", "2");
+                    listCell[3] = new ListItem("4,7", "3");
+                    break;
+                case 5:
+                    listCell[1] = new ListItem("5,6", "1");
+                    listCell[2] = new ListItem("5,8", "2");
+                    break;
+                case 6:
+                    listCell[1] = new ListItem("6,9", "1");
+                    listCell[2] = new ListItem("7,8,9", "2");
+                    break;
+                case 7:
+                    listCell[1] = new ListItem("7,8", "1");
+                    listCell[2] = new ListItem("7,8,9", "2");
+                    break;
+                case 8:
+                    listCell[1] = new ListItem("8,9", "1");
+                    break;
+            }
+        }
+        catch (Exception Ex)
+        {
+            Lblmsg.Text = Ex.ToString();
+        }
+        return listCell;
+
+    }
+
+    private ListItem[] cellMergeListItem()
+    {
+        /************bind merge cell groups to list item******************/
+        ListItem[] listCell = new ListItem[19];
+        try
+        {
+            listCell[0] = new ListItem("Select Merge Group", "0");
+
+            listCell[1] = new ListItem("1,2", "1");
+            listCell[2] = new ListItem("2,3", "2");
+            listCell[3] = new ListItem("1,2,3", "3");
+            listCell[4] = new ListItem("1,4", "4");
+
+            listCell[5] = new ListItem("4,7", "5");
+            listCell[6] = new ListItem("1,4,7", "6");
+            listCell[7] = new ListItem("2,5", "7");
+            listCell[8] = new ListItem("5,8", "8");
+
+            listCell[9] = new ListItem("2,5,8", "9");
+            listCell[10] = new ListItem("3,6", "10");
+            listCell[11] = new ListItem("6,9", "11");
+            listCell[12] = new ListItem("3,6,9", "12");
+
+            listCell[13] = new ListItem("4,5", "13");
+            listCell[14] = new ListItem("5,6", "14");
+            listCell[15] = new ListItem("4,5,6", "15");
+            listCell[16] = new ListItem("7,8", "16");
+
+            listCell[17] = new ListItem("8,9", "17");
+            listCell[18] = new ListItem("7,8,9", "18");
+   
+        }
+        catch (Exception Ex)
+        {
+            Lblmsg.Text = Ex.ToString();
+        }
+        return listCell;
+
+    }
+
+    private ListItem[] cellFontWeight(DropDownList ddl)
+    {
+        /************bind merge cell groups to list item******************/
+        ListItem[] listCell = new ListItem[4];
+        try
+        {
+            listCell[0] = new ListItem("Regular", "Regular");
+            listCell[1] = new ListItem("Bold", "Bold");
+            listCell[2] = new ListItem("Italic", "Italic");
+            listCell[3] = new ListItem("Undeline", "Undeline");
+            foreach (ListItem item in listCell)
+            {
+                if (item != null)
+                    ddl.Items.Add(new ListItem(item.Text, item.Value));
+            }
+        }
+        catch (Exception Ex)
+        {
+            Lblmsg.Text = Ex.ToString();
+        }
+        return listCell;
+
+    }
+
+    private ListItem[] HeadFieldName()
+    {
+        //********************  Creating List Item for display label names in table  **********************
+        ListItem[] listCell = new ListItem[20];
+        listCell[0] = new ListItem("Member Name :");
+        listCell[1] = new ListItem("Member Age/Gender :");
+        listCell[2] = new ListItem("Relation With Main Member :");
+        listCell[3] = new ListItem("Member ID :");
+        listCell[4] = new ListItem("Policy No./Family Card No. :");
+        listCell[5] = new ListItem("Corporate Name :");
+        listCell[6] = new ListItem("Employee Id :");
+        listCell[7] = new ListItem("NPS Number :");
+        listCell[8] = new ListItem("Employee Grade :");
+        listCell[9] = new ListItem("Insurance Co. :");
+        listCell[10] = new ListItem("Member Date of Birth :");
+        listCell[11] = new ListItem("Member Blood Group :");
+        listCell[12] = new ListItem("Father/Husband :");
+        listCell[13] = new ListItem("Policy Validity :");
+        listCell[14] = new ListItem("Main Member Name :");
+        listCell[15] = new ListItem("Member Address/City :");
+        listCell[16] = new ListItem("Member Mobile/Telephone :");
+        listCell[17] = new ListItem("Member Email :");
+        listCell[18] = new ListItem("Member Emergency Contact No. :");
+        listCell[19] = new ListItem("TPA Name :");
+
+        return listCell;
+    }
+    
+    private void resetTable(Table table)
+    {
+        //********************  Reset the merged cell to 3x3  **********************
+        try
+        {
+
+            for (int intRow = 0; intRow < 3; intRow++)
+            {
+                for (int intColm = 0; intColm < 3; intColm++)
+                {
+                    table.Rows[intRow].Cells[intColm].ColumnSpan = 1;
+                    table.Rows[intRow].Cells[intColm].Visible = true;
+
+                    table.Rows[intColm].Cells[intRow].RowSpan = 1;
+                    table.Rows[intColm].Cells[intRow].Visible = true;
+                }
+            }
+        }
+        catch (Exception Ex)
+        {
+            Lblmsg.Text = Ex.ToString();
+        }
+    }
+
+    private void createTable(Table table, int intMaxRow,int intMaxColm, string strBtn)
+    {
+        //********************  Create table with 3x3 and it display design view and final view  **********************
+        table.Visible = true;
+        table.Rows.Clear();
+        try
+        {
+            for (int iRow = 0; iRow < intMaxRow; iRow++)
+            {
+                TableRow Row = new TableRow();
+                for (int iCol = 0; iCol < intMaxColm; iCol++)
+                {
+                    TableCell Cell = new TableCell();
+                    Cell.VerticalAlign = VerticalAlign.Top;
+                    if (strBtn == "Grid")
+                    {
+                        Cell.BorderColor = System.Drawing.Color.Black;
+                        Cell.BorderStyle = BorderStyle.Solid;
+                        Cell.BorderWidth = 1;
+                    }
+                    if ((iRow == 0) || (iCol == 1) || (iRow == 5) || (iRow == 2))
+                    {
+                        Row.Cells.Add(Cell);
+                    }
+                    if ((iRow == 1) && (iCol == 0) || ((iRow == 1) && (iCol == 2)))
+                    {
+                        Row.Cells.Add(Cell);
+                    }
+                }
+                table.Rows.Add(Row);
+            }
+        }
+        catch (Exception Ex)
+        {
+            Lblmsg.Text = Ex.ToString();
+        }
+    }
+
+    private void saveFileToDirectory(FileUpload[] File, HtmlInputHidden[] lblFileName)
+    {
+        //********************  Save selected images in to specified folder  **********************
+        try
+        {
+            IdcardTemplateDAL objIdTempDAL = new IdcardTemplateDAL();
+            Label[] FileName = new Label[5] { LblFile1, LblFile2, LblLogo1, LblLogo2, LblLogo3 };
+            String strFileName = "";
+            String strFileLoc="";
+
+            ListItem[] listCell = new ListItem[20];
+            listCell[0] = new ListItem("FrBgImage");
+            listCell[1] = new ListItem("BkBgImage");
+            listCell[2] = new ListItem("Logo1Image");
+            listCell[3] = new ListItem("Logo2Image");
+            listCell[4] = new ListItem("Logo3Image");
+
+
+            for (int i = 0; i < File.Length; i++)
+            {
+                if (File[i].HasFile )
+                {
+                    DataTable dtTable = objIdTempDAL.selectData("SELECT SEQ_PAYERPOLICY.NEXTVAL FROM DUAL ");
+                    strFileName = File[i].PostedFile.FileName;
+
+                    if (dtTable.Rows.Count > 0)
+                    {
+                        strFileName = dtTable.Rows[0][0] + "_" + listCell[i].Text +".jpg";
+                        lblFileName[i].Value = strFileName;
+                    }
+
+                    if (i == 0 || i == 1)
+                    {
+                        strFileLoc = strSaveLocationDir + "_1" + strFileName;
+                        String strFileLoc1 = strSaveLocationDir + strFileName;
+                        File[i].SaveAs(strFileLoc);
+                        Bitmap bmp = new Bitmap(strFileLoc);
+                        System.Drawing.Image image1 = resizeImage(bmp);
+                        image1.Save(strFileLoc1, ImageFormat.Jpeg);
+                    }
+                    else
+                    {
+                        strFileLoc = strSaveLocationDir + strFileName;
+                        File[i].SaveAs(strFileLoc);
+                    }
+                    FileName[i].Text = strFileName;
+                    lblFileName[i].Value = strFileName;
+                }
+            }
+            deleteButtonVisibleFtrue();
+        }
+        catch (Exception Ex)
+        {
+            Lblmsg.Text = Ex.ToString();
+        }
+    }
+
+    private void deleteButtonVisibleFtrue()
+    {
+        if (hidFile1.Value.Length > 4)
+        {
+            btnFrImage.Visible = true;
+        }
+        if (hidFile2.Value.Length > 4)
+        {
+            btnBkImage.Visible = true;
+        }
+        if (hidLogo1.Value.Length > 4)
+        {
+            BtnLogo1Delete.Visible = true;
+        }
+        if (hidLogo2.Value.Length > 4)
+        {
+            BtnLogo2Delete.Visible = true;
+        }
+        if (hidLogo3.Value.Length > 4)
+        {
+            BtnLogo3Delete.Visible = true;
+        }
+    }
+
+    private void BindFonts(DropDownList ddlFonts)
+    { 
+        //********************    Bind all fonts to dropdownlist control      **********************
+        System.Drawing.Text.InstalledFontCollection col = new System.Drawing.Text.InstalledFontCollection();
+        try
+        {
+            foreach (System.Drawing.FontFamily family in col.Families)
+            {
+                ddlFonts.Items.Add(new ListItem(family.Name, family.Name));
+            }
+            ddlFonts.Items.Insert(0, "Select Font");
+        }
+        catch (Exception Ex)
+        {
+            Lblmsg.Text = Ex.ToString();
+        }
+        finally
+        {
+            col.Dispose();
+        }
+    }
+
+    private int[] sortIntArray(string  strCellMergeValues)
+    {
+        //********************    sort cell merge values     **********************
+        string[] strCell1Arr = strCellMergeValues.Split(',');
+        int[] intCell1Arr = new int[strCell1Arr.Length];
+        try
+        {
+            if (strCellMergeValues == "Select Merge Group")
+            {}
+            else if ( strCellMergeValues.Trim().Length>0)
+            {
+                for (int i = 0; i < strCell1Arr.Length; i++)
+                {
+                    intCell1Arr[i] = int.Parse(strCell1Arr[i]);
+                }
+                Array.Sort(intCell1Arr);
+            }
+            
+        }
+        catch (Exception Ex)
+        {
+            Lblmsg.Text = Ex.ToString();
+        }
+        return intCell1Arr;
+    }
+
+    private string  checkRowOrColumnMerge(Table table,  string strCellMergeValues, int intRow, int intColm)
+    {
+        //********************    return selected value is row merge or column merge     **********************
+       int intCellDiff = 0;
+       string strMerge = null;
+       int[] intCell1Arr =sortIntArray(strCellMergeValues);
+       if (strCellMergeValues != "Select Merge Group" || strCellMergeValues == "0")
+       {
+           intCellDiff = intCell1Arr[1] - intCell1Arr[0];
+           if (intCellDiff == 1)
+           {
+               strMerge = "Row";
+           }
+           else if (intCellDiff == 3)
+           {
+               strMerge = "Column";
+           }
+       }
+        return  strMerge;
+    }
+
+    private void bindCellMergDdl(DropDownList ddlCellMerge, ListItem[] list)
+    {
+        //********************    bind merge item value to DropDownList control     **********************
+        foreach (ListItem item in list)
+        {
+            if(item != null )
+            ddlCellMerge.Items.Add(new ListItem(item.Text,item.Value));
+        }
+    }
+
+    private void bindFieldNamesToTable(Table table, string strFrontFontName, string strBackFontName, int intFrontFontSize, int intBackFontSize, string strFontWt)
+    {
+        //********************   bind FieldName label to specified location and Priority **********************
+        string[] strArrAllList = new string[20];
+        strArrAllList = getAllLabelFieldToArray();
+
+        int intCellNo = 0;
+        for (int intRow = 1; intRow <= 3; intRow++)
+        {
+            intCellNo = 0;
+            for (int intColm = 1; intColm <= 3; intColm++)
+            {
+                for (int intCount = 0; intCount < 20; intCount++)
+                {
+                    intCellNo = calculateCellNo(intRow, intColm);
+                    string[] strArr = new string[5];
+                    strArr = strArrAllList[intCount].Split('-');
+                    if (strArr[0] == "1")
+                    {
+                        if (strArr[1] == "1")
+                        {
+                            if (strArr[2] != "0" && Convert.ToInt32( strArr[2]) == intCellNo)
+                            {
+                                objIdTempBAL.bindTextToCell(table, intRow - 1, intColm - 1, objIdTempBAL.getLabelName(Convert.ToInt32( strArr[4])-1), strFrontFontName, Convert.ToInt32(intFrontFontSize), strFontWt);
+                            }
+                        }
+                    }
+
+                }
+            }
+ 
+        }  
+    }
+
+    private int calculateCellNo(int intRow, int intColm)
+    {
+        //********************   return cell no  **********************
+        int intCellNo = 0;
+        intCellNo = ((intRow - 1) * 3 )+ intColm;
+        return intCellNo;
+    }
+
+    private int convetToPixel(double doubleInch)
+    {
+        //********************   converting inches to pixel  **********************
+        // pixel = inches * dpi   (dpi-dots per inch)
+        // Computer Display	about 1/75th of an inch	75
+        
+        double  intPixel = doubleInch * 75;
+        return Convert.ToInt32( intPixel);
+    }
+
+    private void FillInsurance()
+    {
+        DataTable dt = null;
+        DataTable policytype = null;
+        DataTable familyPrm = null;
+        string entitycode = Convert.ToString(Session["entitycode"]);
+        ddlpolicytype.Items.Clear();
+        try
+        {
+            string entitytype = Convert.ToString(Session["entitytype"]);
+            string cachekey = "";
+            if (entitytype == "T")
+            {
+                cachekey = entitycode + "EnablePayerInsuranceAff";
+                if (Cache[cachekey] == null)
+                {
+                    Payer.GetPayerInsuranceAff(entitycode);
+                }
+                string iscompenable = Convert.ToString(Cache[cachekey]);
+                if (iscompenable == "Y")
+                {
+                    cachekey = entitycode + "_PayerInsuranceAff";
+                    if (Cache[cachekey] == null)
+                    {
+                        Payer.GetPayerInsuranceAff(entitycode);
+                    }
+                    familyPrm = (DataTable)Cache[cachekey];
+                    DdlInsTPA.DataSource = familyPrm;
+                    DdlInsTPA.DataTextField = Convert.ToString(familyPrm.Columns[1]);
+                    DdlInsTPA.DataValueField = Convert.ToString(familyPrm.Columns[0]);
+                    DdlInsTPA.DataBind();
+                }
+                DdlInsTPA.Items.Insert(0, "ALL");
+                DdlInsTPA.Items[0].Value = "0";
+            }
+            else if (entitytype == "I")
+            {
+                if (Application["AllInsuranceCompany"] == null)
+                {
+                    Application["AllInsuranceCompany"] = Helper.GetALLInsuranceCompany();
+                }
+
+                    familyPrm = (DataTable)Application["AllInsuranceCompany"];
+                    DdlInsTPA.DataSource = familyPrm;
+                    DdlInsTPA.DataTextField = familyPrm.Columns[1].ToString();
+                    DdlInsTPA.DataValueField = familyPrm.Columns[0].ToString();
+                    DdlInsTPA.DataBind();
+                    DdlInsTPA.SelectedValue = entitycode;
+                    DdlInsTPA.Enabled = false;
+
+                    FillPolicy("0");
+                   
+            }
+                ddlpolicytype.Items.Insert(0, "ALL");
+                ddlpolicytype.Items[0].Value = "0";
+            
+        }
+        finally
+        {
+            if (dt != null)
+                dt.Dispose();
+            if (familyPrm != null)
+                familyPrm.Dispose();
+            if (policytype != null)
+                policytype.Dispose();
+        }
+    }
+
+    private void FillPolicy( string strIns)
+    {
+        IdcardTemplateDAL objIdDal = new IdcardTemplateDAL();
+        IdCardTemplateBO objIdBo = new IdCardTemplateBO();
+        DataTable dt = null;
+        DataTable policytype = null;
+        string strQry = null;
+        try
+        {
+            string INS_Code = DdlInsTPA.SelectedItem.Value.ToString();
+            string entitycode = Convert.ToString(Session["entitycode"]);
+            string entitytype = Convert.ToString(Session["entitytype"]);
+            string cachekey = entitycode +"_"+ strIns + "_INSPayerPolicy";
+            if (Cache[cachekey] == null)
+            {
+                if (entitytype == "I")
+                {
+                    strQry = "SELECT POLICYID,POLICYNAME FROM PAYER_POLICY where entitycode=:ventitycode OR INSCOMP_CODE=:ventitycode ";
+                }
+                else if (entitytype == "T")
+                {
+                    strQry = "SELECT POLICYID,POLICYNAME  FROM PAYER_POLICY a left outer join MASTERINSURANCECOMPANY b on(a.INSCOMP_CODE=b.INSCOMPCODE) where (entitycode=:ventitycode OR INSCOMP_CODE IN(SELECT ENTITYCODE FROM ENTITY_TPA_AFFILIATION WHERE TPACODE=:ventitycode)) ";
+                }
+                objIdBo.strIdCardBOInsuranceCode = DdlInsTPA.SelectedValue.ToString();
+                objIdBo.strIdCardBOEntityCode = entitycode;
+                policytype = objIdDal.selectData(objIdBo, strQry);
+                Cache.Insert(cachekey, policytype, null, DateTime.MaxValue, TimeSpan.FromMinutes(25));
+            }
+            policytype = (DataTable)Cache[cachekey];
+            ddlpolicytype.DataSource = policytype;
+            ddlpolicytype.DataTextField = policytype.Columns[1].ToString();
+            ddlpolicytype.DataValueField = policytype.Columns[0].ToString();
+            ddlpolicytype.DataBind();
+            ddlpolicytype.Items.Insert(0, new ListItem("ALL ", "0"));
+        }
+        finally
+        {
+            if (dt != null)
+                dt.Dispose();
+            if (policytype != null)
+                policytype.Dispose();
+        }
+
+    }
+
+    private string[] labelPrioritySort(string[] strArrAllList)
+    {
+        //********************   Priority wise FieldName Sorting  **********************
+        string strTemp = null;
+        string[] labelPriority1 = new string[5];
+        string[] labelPriority2 = new string[5];
+        for (int intCount = 0; intCount < strArrAllList.Length-1; intCount++)
+        {
+            for (int intCount1 = 0; intCount1 < strArrAllList.Length - 1; intCount1++)
+            {
+                labelPriority1 = strArrAllList[intCount1].Split('-');
+                labelPriority2 = strArrAllList[intCount1+1].Split('-');
+                if (Convert.ToInt32(labelPriority1[3]) > Convert.ToInt32(labelPriority2[3]))
+                {
+                    strTemp = strArrAllList[intCount1].ToString();
+                    strArrAllList[intCount1] = strArrAllList[intCount1 + 1].ToString();
+                    strArrAllList[intCount1 + 1] = strTemp;
+                }
+            }
+        }
+        return strArrAllList;
+    }
+
+    private string[] getAllLabelFieldToArray()
+    {
+        //********************   store all LabelField values to  string array **********************
+        String strShown = null;
+        String[] strArrField = new string[20];
+        TextBox[] txtLoc = new System.Web.UI.WebControls.TextBox[] { TxtMemberLcation, TxtMembAgeLocation, txtMembRerltnLocation, TxtMembIdLocation, TxtPolicyLocation, TxtHospLocation, txtEmployeeIdLocation, txtNpsLocation, txtEmpGradeLocation, TxtInsuranceCoLocation, TxtDobLocation, TxtMembBGLocation, TxtFatHusLocation, txtPolicyValLocation, txtMainMembLocation, TxtMembAddressLocation, TxtMobileNoLocation, TxtEmailLocation, TxtEmergNoLocation, TxtTpaLocation };
+        TextBox[] txtPriority = new System.Web.UI.WebControls.TextBox[] { txtMembPriority, txtMembAgePriority, txtMembReltnPriority, txtMembIdPriority, txtPolicyPriority, TxtHospPririoty, txtEmployeeIdPriority, txtNpsPriority, txtEmpGradePriority, txtInsurancePriority, TxtDobPriority, TxtMembBGPriority, TxtFatHusPriority, txtPolicyValPriority, txtMainMembPriority, TxtMembAddressPriority, TxtMobileNoPriority, TxtEmailPriority, TxtEmergNoPriority, TxtTpaPririoty };
+
+        CheckBox[] rdbHead = new CheckBox[] { ChkHeadVisibleMember, ChkHeadVisibleMembAge, chkHeadMembRelatn, ChkHeadVisibleMembId, ChkHeadVisiblePolicy, ChkHeadVisibleHosp, chkHeadEmpId, chkHeadNps, chkHeadEmpGrade, ChkHeadVisibleInsurCo, ChkHeadVisiBleDob, ChkHeadVisibleMembBG, ChkHeadVisibleFatHus, chkHeadPolicyVal, chkHeadMainMemb, ChkHeadVisibleMembAddress, ChkHeadVisibleMobileNo, ChkHeadVisibleEmail, ChkheadVisibleEmergNo, ChkHeadVisibleTPA };
+        CheckBox[] rbtShown = new CheckBox[] { ChkMemberShown, ChkShownMembAge, chkShownMembRelatn, ChkShownMemberId, ChkShownPolicyNo, ChkHospitalShown, chkShownEmpId, chkShownNps, chkShownEmpGrade, ChkShownInsurCo, ChkShownDob, ChkShownMemmbBG, ChkShownFatHus, chkShownPolicyVal, chkShownMainMemb, ChkShownMemAddress, ChkShownMobileNo, ChkShownEmail, ChkShownEmergencyNo, ChkShownTpaName };
+
+        for (int intCount = 0; intCount < 20; intCount++)
+        {
+            strShown = "";
+            if (rbtShown[intCount].Checked == true)
+            {
+                strShown = "1";
+            }
+            else
+            {
+                strShown = "0";
+            }
+            if (rdbHead[intCount].Checked == true)
+            {
+                strShown += "-" + "1";
+            }
+            else
+            {
+                strShown += "-" + "0";
+            }
+            if (txtLoc[intCount].Text.Trim().Length > 0)
+            {
+                strShown += "-" + checkLocationIsNull(txtLoc[intCount].Text);
+            }
+            else
+            {
+                strShown += "-" + "0";
+            }
+            if (txtPriority[intCount].Text.Trim().Length > 0)
+            {
+                strShown += "-" + checkLocationIsNull(txtPriority[intCount].Text);
+            }
+            else
+            {
+                strShown += "-" + "0";
+            }
+
+
+          strArrField[intCount] = strShown + "-" + (intCount + 1);   
+
+        }
+        strArrField = labelPrioritySort(strArrField);
+        return strArrField;
+    }
+
+    private System.Drawing.Image resizeImage(System.Drawing.Image imgToResize)
+    {
+
+        int w2 = convetToPixel(Convert.ToDouble( TxtWidth.Text));
+        int h2 = convetToPixel(Convert.ToDouble( TxtHeight.Text));
+
+
+        double h0 = Convert.ToDouble(TxtHeight.Text);
+        double w0 = Convert.ToDouble(TxtWidth.Text);
+
+        double h1 = imgToResize.Height;
+        double w1 = imgToResize.Width;
+        //double ratio = h1 / w1;
+
+        double ratio = h0 / w0;
+
+
+        if (w1 > w2)
+        {
+            w1 = w2;
+            h1 = ratio * w2;
+        }
+        if (h1 > h2)
+        {
+            h1 = h2;
+            w1 = 1 / ratio * h2;
+        }
+
+        Bitmap result = new Bitmap((int)w1, (int)h1);
+        using (Graphics g = Graphics.FromImage((System.Drawing.Image)result))
+        g.DrawImage(imgToResize, 0, 0, (int)w1, (int)h1);
+        return result;
+
+
+        //Bitmap b = new Bitmap(intWidth, intHeight);
+        //Graphics g = Graphics.FromImage((System.Drawing.Image)b);
+        //g.InterpolationMode = InterpolationMode.HighQualityBicubic;
+
+        //g.DrawImage(imgToResize, 0, 0, intWidth, intHeight);
+        //g.Dispose();
+
+        //return (System.Drawing.Image)imgToResize;
+    }
+
+    private Boolean  validateForntMergeGroupValues()
+    {
+        //DropDownList[] ddlArray = new DropDownList[] { ddlCellMrgGrp1, ddlCellMrgGrp2, ddlCellMrgGrp3, ddlCellMrgGrp4, ddlCellMrgGrp5, ddlCellMrgGrp6 };
+        string strMerge = string.Empty;
+        string strBkMerge = string.Empty;
+        Boolean ddlNo = true;
+        int length = 0;
+        int[] arrMergeValues, arrMergeValues1, arrBkMergeValues, arrBkMergeValues1;
+        int[] arrDistinct;
+        if (ddlCellMrgGrp1.SelectedItem.Text != "Select Merge Group")
+        {
+            strMerge = strMerge + "," + ddlCellMrgGrp1.SelectedItem.Text;
+        }
+        if (ddlCellMrgGrp2.SelectedItem.Text != "Select Merge Group")
+        {
+            strMerge = strMerge + "," + ddlCellMrgGrp2.SelectedItem.Text;
+        }
+        if (ddlCellMrgGrp3.SelectedItem.Text != "Select Merge Group")
+        {
+            strMerge = strMerge + "," + ddlCellMrgGrp3.SelectedItem.Text;
+        }
+        if (ddlCellMrgGrp4.SelectedItem.Text != "Select Merge Group")
+        {
+            strMerge = strMerge + "," + ddlCellMrgGrp4.SelectedItem.Text;
+        }
+        if (ddlCellMrgGrp5.SelectedItem.Text != "Select Merge Group")
+        {
+            strMerge = strMerge + "," + ddlCellMrgGrp5.SelectedItem.Text;
+        }
+        if (ddlCellMrgGrp6.SelectedItem.Text != "Select Merge Group")
+        {
+            strMerge = strMerge + "," + ddlCellMrgGrp6.SelectedItem.Text;
+        }
+
+        if (strMerge.Length > 0)
+        {
+            strMerge = strMerge.Substring(1, strMerge.Length-1);
+        }
+
+        arrMergeValues = sortIntArray(strMerge);
+        for (int i = 0; i < arrMergeValues.Length-1; i++)
+        {
+            if (arrMergeValues[i] == arrMergeValues[i+1])
+            {
+                ddlNo = false;
+                break;
+            }
+        }
+        return ddlNo;
+    }
+
+    private Boolean validateBackMergeGroupValues()
+    {
+        string strBkMerge = string.Empty;
+        Boolean ddlNo = true;
+        int length = 0;
+        int[] arrBkMergeValues, arrBkMergeValues1;
+        int[] arrDistinct;
+        if (ddlBkCellMrgGrp1.SelectedItem.Text != "Select Merge Group")
+        {
+            strBkMerge = strBkMerge + "," + ddlBkCellMrgGrp1.SelectedItem.Text;
+        }
+        if (ddlBkCellMrgGrp2.SelectedItem.Text != "Select Merge Group")
+        {
+            strBkMerge = strBkMerge + "," + ddlBkCellMrgGrp2.SelectedItem.Text;
+        }
+
+        if (strBkMerge.Length > 0)
+        {
+            strBkMerge = strBkMerge.Substring(1, strBkMerge.Length - 1);
+        }
+
+        arrBkMergeValues = sortIntArray(strBkMerge);
+        for (int i = 0; i < arrBkMergeValues.Length - 1; i++)
+        {
+            if (arrBkMergeValues[i] == arrBkMergeValues[i + 1])
+            {
+                ddlNo = false;
+                break;
+            }
+        }
+        return ddlNo;
+    }
+    
+    private int[] getCellIndex(int cellNo, int diamension)
+    {
+        int[] cellIndex = new int[2];
+        Boolean flag = false;
+        int newCellNo = 0;
+        for (int row = 0; row < diamension; row++)
+        {
+            for (int column = 0; column < diamension; column++)
+            {
+                newCellNo = calculateCellNo(row+1, column+1);
+                newCellNo = newCellNo - 1;
+                if (newCellNo == cellNo)
+                {
+                    cellIndex[0] = row;
+                    cellIndex[1] = column;
+                    flag = true;
+                    break;
+                }
+            }
+            if (flag == true)
+            {
+                break;
+            }
+        }
+        return cellIndex;
+    }
+
+    private Table setCellWidthHeight(Table table, string tblWd, string tblHt, string cell1Wd, string cell2Wd, string cell1Ht, string cell2Ht)
+    {
+        int intHeight = 100, intWidth = 100;
+        double vcell1Wd, vcell2Wd, vcell3Wd, vCell1Ht, vCell2Ht, vCell3Ht;
+        double[] vcellWd =new double[3];
+        double[] vcellHt =new double[3];
+
+        intWidth = intWidth - (int.Parse(cell1Wd) + int.Parse(cell2Wd));
+        intHeight = intHeight - (int.Parse(cell1Ht) + int.Parse(cell2Ht));
+
+        vcellWd[0] = (double.Parse(tblWd) * double.Parse(cell1Wd)) / 100;
+        vcellWd[1]= (double.Parse(tblWd) * double.Parse(cell2Wd)) / 100;
+        vcellWd[2]= (double.Parse(tblWd) * Convert.ToDouble(intWidth)) / 100;
+
+        vcellHt[0] = (double.Parse(tblWd) * double.Parse(cell1Ht)) / 100;
+        vcellHt[1] = (double.Parse(tblWd) * double.Parse(cell2Ht)) / 100;
+        vcellHt[2] = (double.Parse(tblWd) * Convert.ToDouble(intHeight)) / 100;
+        
+        for (int i = 0; i < 3; i++)
+        {
+            for (int j = 0; j < 3; j++)
+            {
+                table.Rows[i].Cells[j].Style.Add(HtmlTextWriterStyle.Width, vcellWd[j] + "in");
+            }
+        }
+        for (int i = 0; i < 3; i++)
+        {
+            for (int j = 0; j < 3; j++)
+            {
+                table.Rows[j].Cells[i].Style.Add(HtmlTextWriterStyle.Height, vcellHt[j] + "in");
+            }
+        }
+
+        return table;
+    }
+
+    # endregion
+
+   
+}

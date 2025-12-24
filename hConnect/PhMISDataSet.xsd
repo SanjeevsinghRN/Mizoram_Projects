@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="MISDataSet" targetNamespace="http://tempuri.org/MISDataSet.xsd" elementFormDefault="qualified" xmlns="http://tempuri.org/MISDataSet.xsd" xmlns:mstns="http://tempuri.org/MISDataSet.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:element name="PhMISTable">
+    <xs:complexType>
+      <xs:sequence>
+        <!--ORDERID CUS_NAME CUS_PHARMAID ADDRESS MOBILE REQ_TIME EXP_TIME DELV_TIME STATUS SCHED_BY ENTITYNAME TOTALCOST-->
+        <xs:element name="ORDERID" type="xs:string" />
+        <xs:element name="CUS_NAME" type="xs:string" />
+        <xs:element name="CUS_PHARMAID" type="xs:string" />
+        <xs:element name="MOBILENO" type="xs:string" />
+        <xs:element name="ADDRESS" type="xs:string" />
+        <xs:element type="xs:string" name="REQTIME" />
+        <xs:element name="EXPTIME" type="xs:string" />
+        <xs:element name="DELVTIME" type="xs:string" />
+        <xs:element name="STATUS" type="xs:string" />
+        <xs:element name="SCHED_BY" type="xs:string" />
+        <xs:element name="ENTITYNAME" type="xs:string"/>
+          <xs:element name="TOTALCOST" type="xs:string"/> 
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

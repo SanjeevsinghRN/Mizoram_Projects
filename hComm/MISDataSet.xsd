@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="MISDataSet" targetNamespace="http://tempuri.org/MISDataSet.xsd" elementFormDefault="qualified" xmlns="http://tempuri.org/MISDataSet.xsd" xmlns:mstns="http://tempuri.org/MISDataSet.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:element name="LabMISData">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="PID" type="xs:string" />
+        <xs:element name="PNAME" type="xs:string" />
+        <xs:element name="SNAME" type="xs:string" />
+        <xs:element name="MDNAME" type="xs:string" />
+        <xs:element name="SDATE" type="xs:string" />
+        <xs:element name="STATUS" type="xs:string" />
+        <xs:element name="PTYPE" type="xs:string" />
+        <xs:element type="xs:integer" name="TOTALAMT" />
+        <xs:element name="PAIDAMT" type="xs:integer" />
+        <xs:element name="UNPAIDAMT" type="xs:integer">
+        </xs:element>
+        <xs:element name="PR_MOBILE" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

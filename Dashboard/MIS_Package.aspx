@@ -1,0 +1,174 @@
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/DashBoard/HS_Report_User.master" AutoEventWireup="true" CodeFile="MIS_Package.aspx.cs" Inherits="DashBoard_MIS_Package" %>
+<asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" Runat="Server">
+    
+
+
+<script type="text/javascript" language="javascript">
+    function onUpdating() {
+        var pnlPopup = $get('<%= this.pnlPopup.ClientID %>');
+        pnlPopup.style.display = '';
+        var x = 400;
+        var y = 140;
+        Sys.UI.DomElement.setLocation(pnlPopup, x, y);
+    }
+    function onUpdated() {
+        var pnlPopup = $get('<%= this.pnlPopup.ClientID %>');
+        pnlPopup.style.display = 'none';
+    }
+</script>
+<table style="width:100%" class="content" onmouseover="if(top.location!=document.location){parent.resizeCaller();}">
+
+
+<tr>
+    <td style="width:25%" class="contentbold">Zone</td>
+    <td style="width:25%"><asp:DropDownList ID="ddlDistrict" CssClass="content" runat="server"></asp:DropDownList></td>
+    <td class="contentbold">RefNo Prefix</td>
+    <td><asp:DropDownList ID="ddlRefNoPrefix" runat="server"  CssClass="content"></asp:DropDownList></td>   
+</tr>
+
+<tr >
+    <td class="contentbold">Hospital</td>
+    <td><asp:DropDownList ID="DdlProvider" runat="server" CssClass="content" Width="98%"></asp:DropDownList></td>
+    <td class="contentbold">Owner Type</td>
+    <td> <asp:DropDownList ID="ddlOwnerType" runat="server"  CssClass="content"></asp:DropDownList></td>
+</tr>
+
+<tr>
+    <td class="contentbold">Caste</td>
+    <td><asp:DropDownList ID="ddlCaste" runat="server" CssClass="content"></asp:DropDownList>  </td>
+    <td style="width:25%" class="contentbold">Gender</td>
+    <td style="width:25%"><asp:DropDownList ID="ddlGender" CssClass="content" runat="server"></asp:DropDownList></td>
+</tr>
+
+ <tr>
+    <td style="width:25%" class="contentbold">Package</td>
+    <td style="width:25%" ><asp:DropDownList ID="ddlPackage" runat="server" CssClass="content" Width="98%"></asp:DropDownList> </td>
+    <td style="width:25%" class="contentbold"></td>
+    <td style="width:25%"></td>
+</tr>
+
+<tr>
+    <td class="contentbold">Module</td>
+    <td><asp:DropDownList ID="ddlModule" runat="server" CssClass="content">
+        <asp:ListItem Value="preauth">Preauth</asp:ListItem>
+        <asp:ListItem Value="claims">Claims</asp:ListItem>
+        <asp:ListItem Value="dc_preauth">DC Preauth</asp:ListItem>
+        <asp:ListItem Value="dc_claims">DC Claims</asp:ListItem>
+        </asp:DropDownList></td>
+    <td style="width:25%" class="contentbold">Next Report</td>
+    <td style="width:25%"><asp:DropDownList ID="ddlNextReportType" runat="server" CssClass="content">
+        <asp:ListItem Value="zone">Zone Wise</asp:ListItem>
+        <asp:ListItem Value="hospital">Hospital Wise</asp:ListItem>        
+        <asp:ListItem Value="case">Case Wise</asp:ListItem>
+        </asp:DropDownList></td>
+</tr>
+
+<tr>
+    <td class="contentbold">From Date</td>
+    <td><asp:DropDownList ID="ddlDate" runat="server" CssClass="content">
+        <asp:ListItem Value="">Select</asp:ListItem>
+        <asp:ListItem Value="FT">First Submit Time</asp:ListItem>
+        <asp:ListItem Value="ST">Submit Time</asp:ListItem>
+        <asp:ListItem Value="AT">Authorzied Time</asp:ListItem>
+        </asp:DropDownList>        
+        <asp:TextBox id="txtFromDate" CssClass="date_format" runat="server" style="width: 121px" maxlength="10" /></td>
+    <td class="contentbold">To Date</td>
+    <td><asp:TextBox id="txtToDate" CssClass="date_format" runat="server" style="width: 121px" maxlength="10" /></td>
+</tr>
+
+<tr>
+    <td class="contentbold"></td>
+    <td></td>
+    <td></td>
+    <td><asp:Button ID="btnSearch" runat="server" Text="Search" OnClick="btnSearch_Click" OnClientClick="javascript:$('#divprogress').show();" />
+        <asp:Button ID="btnDownload" runat="server" Text="Download" OnClick="btnDownload_Click" /> 
+    </td>
+</tr>
+
+<tr>
+<td colspan="4">
+<asp:UpdatePanel id="UpdatePanel1" runat="server" UpdateMode="Conditional">
+<contenttemplate> 
+<asp:Label ID="LblMessage" runat="server" CssClass="bluecontentbold" ></asp:Label>
+</contenttemplate>
+</asp:UpdatePanel>
+<ajaxToolkit:UpdatePanelAnimationExtender ID="UpdatePanelAnimationExtender1" runat="server" TargetControlID="UpdatePanel1">
+<Animations>
+<OnUpdating>
+<Parallel duration="0">
+<ScriptAction Script="onUpdating();" /> 
+</Parallel>
+</OnUpdating>
+<OnUpdated>
+<Parallel duration="0">
+<ScriptAction Script="onUpdated();" /> 
+</Parallel> 
+</OnUpdated>
+</Animations>
+</ajaxToolkit:UpdatePanelAnimationExtender> 
+</td>
+
+</tr>
+
+<tr class="dashboard_header">
+    <td colspan="4" style="width:85%" align ="center"><strong style="font-size:larger">MIS Report </strong></td>
+</tr>
+
+<tr>
+    <td colspan="4">
+    <asp:UpdatePanel id="UpdatePanel2" runat="server" UpdateMode="Conditional">
+    <contenttemplate>
+        <div class="rounded_corners" style="width: 100%">
+        <asp:GridView CssClass="content" ID="gvReport" runat="server" Width="100%" 
+             ShowFooter="false" OnRowDataBound="gvReport_RowDataBound"
+        AutoGenerateColumns="False" HorizontalAlign="Left" CaptionAlign="Left" 
+            HeaderStyle-BackColor="#5badff" HeaderStyle-ForeColor="White" RowStyle-BackColor="#E1F5FE" 
+             AlternatingRowStyle-BackColor="White"  RowStyle-ForeColor="#3A3A3A" 
+             RowStyle-Height="35" HeaderStyle-Height="35">
+        <Columns>
+            <asp:TemplateField>
+                <HeaderTemplate>Sr.#</HeaderTemplate>
+                <ItemTemplate><%# Container.DataItemIndex + 1 %></ItemTemplate>
+            </asp:TemplateField>
+
+            <asp:BoundField HeaderText="Package" DataField="PACKAGE_PRO" ></asp:BoundField>
+            
+            <asp:HyperLinkField DataTextField="cnt" HeaderText="Count" SortExpression="PACKAGE_PRO" />
+
+        </Columns>
+        </asp:GridView>
+        </div>
+    </contenttemplate>
+    <Triggers>
+        <asp:PostBackTrigger ControlID="btnSearch" />
+    </Triggers>
+    </asp:UpdatePanel>
+     <ajaxToolkit:UpdatePanelAnimationExtender ID="UpdatePanelAnimationExtender2" runat="server" TargetControlID="UpdatePanel2">
+    <Animations>
+    <OnUpdating>
+    <Parallel duration="0">
+    <ScriptAction Script="onUpdating();" /> 
+    </Parallel>
+    </OnUpdating>
+    <OnUpdated>
+    <Parallel duration="0">
+    <ScriptAction Script="onUpdated();" /> 
+    </Parallel> 
+    </OnUpdated>
+    </Animations>
+    </ajaxToolkit:UpdatePanelAnimationExtender> 
+    </td>
+</tr>
+
+</table>
+ 
+<asp:Panel ID="pnlPopup" runat="server" CssClass="progress" style="display:none;">
+<div class="container">
+<div class="header">Loading...</div>
+<div class="body">
+<img src="../imagesNew/activity.gif" alt="" />
+</div>
+</div>
+</asp:Panel>
+
+</asp:Content>

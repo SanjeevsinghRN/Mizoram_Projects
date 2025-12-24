@@ -1,0 +1,996 @@
+﻿
+
+.Tpmn_Logo_LogoImag
+{
+	float: left;
+	height: 68px;
+	width: 234px;
+}
+.Atpmn_Logo_Downttottal_black
+{
+	float: left;
+	height: 2px;
+	width: 103px;
+	background-color: #333;
+}
+.Atopmnu_Menu
+{
+	float: left;
+	height: 70px;
+	width: 471px;
+}
+.Atompn_Munu_Preatrstn_SosafontIcon
+{
+	font-family: Sosa;
+	font-size: 24pt;
+}
+.Atpm_TextTottal
+{
+	float: left;
+	height: 70px;
+	width: 297px;
+}
+.Atpmn_TextTottal_Text
+{
+	float: left;
+	height: 53px;
+	width: 152px;
+	padding-top: 15px;
+	color: #FFF;
+	font-family: Arial, Helvetica, sans-serif;
+	border-bottom-style: solid;
+	border-bottom-width: 2px;
+	border-bottom-color: #ff9933;
+	font-size: 12px;
+	font-weight: normal;
+	text-align: left;
+	padding-left: 115px;
+}
+.Atmpn_LogginTottal
+{
+	float: left;
+	height: 70px;
+	width: 30px;
+}
+.BSidmenu
+{
+	float: left;
+	height: 571px;
+	width: 103px;
+}
+.BSidmenu_MenuTottal
+{
+	height: 177px;
+	width: 91px;
+	float: right;
+	margin-top: 20px;
+}
+.BSidmenu_MenuTottal_ProAuth_HTPAPre
+{
+	background-color: #FFF;
+	height: 59px;
+	width: 87px;
+	color: #000;
+	border-left-width: 4px;
+	border-left-style: solid;
+	border-left-color: #F93;
+	cursor: pointer;
+}
+.BSidmenu_MenuTottal_ProAuth:hover
+{
+	background-color: #FFF;
+	height: 59px;
+	width: 87px;
+	color: #000;
+	border-left-style: solid;
+	border-left-color: #ff9933;
+	border-left-width: 4px;
+}
+
+.Bsidmenu_menuTottal_PreAuth_Q
+{
+	float: left;
+	height: 20px;
+	width: 87px;
+	font-family: webdings;
+	font-size: 17px;
+	font-weight: normal;
+	text-align: center;
+	padding-top: 3px;
+}
+
+.Bsidmenu_menuTottal_PreAuth_Status
+{
+	float: left;
+	height: 18px;
+	width: 87px;
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 11px;
+	font-weight: bold;
+	text-align: center;
+	background-image: url(../Images_V2/HSTPAResp/dotstdown.jpg);
+	background-repeat: no-repeat;
+	background-position: center bottom;
+}
+
+.Bsidmenu_menuTottal_PreAuth_Goback
+{
+	float: left;
+	height: 16px;
+	width: 87px;
+	text-align: center;
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 10px;
+	font-weight: normal;
+	color: #FF3F00;
+}
+
+.Bsidmenu_menuTottal_PreAuth_Sosa
+{
+	font-family: Sosa;
+	font-size: 10px;
+}
+.Bsidmenu_MenuTottal_NewProAuth
+{
+	background-color: #333333;
+	height: 47px;
+	width: 87px;
+	color: #FFF;
+	text-align: center;
+	vertical-align: bottom;
+	font-family: Arial, Helvetica, sans-serif;
+	border-left-width: 4px;
+	border-left-style: solid;
+	border-left-color: #333333;
+	font-size: 11px;
+	padding-top: 12px;
+	font-weight: bold;
+	line-height: 14px;
+	cursor: pointer;
+	background-image: url(../Images_V2/HSTPAResp/bg-for-sid-menu.png);
+}
+.Bsidmenu_MenuTottal_NewProAuth:hover
+{
+	background-color: #FFF;
+	height: 47px;
+	width: 87px;
+	color: #000;
+	border-left-style: solid;
+	border-left-color: #ff9933;
+	border-left-width: 4px;
+	text-align: center;
+	vertical-align: middle;
+	padding-top: 12px;
+	background-image: none;
+}
+.Bsidmenu_MenuTottal_OfllinePro
+{
+	background-color: #333333;
+	height: 47px;
+	width: 87px;
+	color: #FFF;
+	text-align: center;
+	vertical-align: bottom;
+	font-family: Arial, Helvetica, sans-serif;
+	border-left-width: 4px;
+	border-left-style: solid;
+	border-left-color: #333333;
+	font-size: 11px;
+	padding-top: 12px;
+	font-weight: bold;
+	line-height: 14px;
+	cursor: pointer;
+	background-image: url(../Images_V2/HSTPAResp/bg-for-sid-menu.png);
+}
+.Bsidmenu_MenuTottal_OfllinePro:hover
+{
+	background-color: #FFF;
+	height: 47px;
+	width: 87px;
+	color: #000;
+	border-left-style: solid;
+	border-left-color: #ff9933;
+	border-left-width: 4px;
+	text-align: center;
+	vertical-align: middle;
+	padding-top: 12px;
+	background-image: none;
+}
+.Ccuntant
+{
+	height: 571px;
+	width: 887px;
+	float: left;
+	background-color: #FFF;
+}
+.Ccontnt_Welcom
+{
+	float: left;
+	height: 34px;
+	width: 887px;
+	background-color: #FFF;
+}
+.Ccontnt_Welcom_WlcomVivek
+{
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 15px;
+	float: left;
+	height: 24px;
+	width: 181px;
+	padding-left: 25px;
+	font-weight: normal;
+	padding-top: 10px;
+}
+.Ccontnt_Welcom_FortisHospital
+{
+	height: 24px;
+	width: 537px;
+	float: left;
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 15px;
+	padding-top: 10px;
+	padding-right: 25px;
+	text-align: right;
+	font-weight: normal;
+}
+.Ccont_Wlcom_Icon
+{
+	float: left;
+	height: 29px;
+	width: 37px;
+	font-size: 18px;
+	font-family: webdings;
+	padding-top: 5px;
+}
+
+.Contant_Status_Up
+{
+	height: 142px;
+	width: 851px;
+	float: right;
+}
+.Contant_Status_UP_1
+{
+	background-color: #EDEAE1;
+	float: left;
+	height: 137px;
+	width: 236px;
+	margin-top: 3px;
+	margin-left: 5px;
+	border-top-width: 1px;
+	border-right-width: 1px;
+	border-bottom-width: 1px;
+	border-left-width: 5px;
+	border-top-style: solid;
+	border-right-style: solid;
+	border-bottom-style: solid;
+	border-left-style: solid;
+	border-top-color: #D2CAA6;
+	border-right-color: #D2CAA6;
+	border-bottom-color: #D2CAA6;
+	border-left-color: #ff9933;
+}
+.Contant_Status_UP_1_Catherine
+{
+	background-image: url(../Images_V2/HSTPAResp/1_Donw_BarR.jpg);
+	background-repeat: no-repeat;
+	background-position: left bottom;
+	float: left;
+	height: 79px;
+	width: 237px;
+}
+.Contant_Status_UP_1_Catherine_Catherine
+{
+	float: left;
+	height: 50px;
+	width: 237px;
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 19px;
+	font-weight: normal;
+	color: #156548;
+	line-height: 50px;
+	text-align: center;
+}
+.Contant_Status_UP_1_Catherine_Female
+{
+	background-color: #FFF;
+	float: left;
+	height: 19px;
+	width: 56px;
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 11px;
+	line-height: 21px;
+	font-weight: normal;
+	color: #336600;
+	text-align: center;
+	margin-bottom: 6px;
+	margin-left: 17px;
+	cursor: pointer;
+	border: 1px solid #E1E1E1;
+	-webkit-border-radius: 8px;
+	-moz-border-radius: 8px;
+	border-radius: 8px;
+}
+.Contant_Status_UP_1_Catherine_40Year
+{
+	background-color: #FFF;
+	float: left;
+	height: 19px;
+	width: 56px;
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 11px;
+	line-height: 21px;
+	font-weight: normal;
+	color: #336600;
+	text-align: center;
+	margin-bottom: 6px;
+	margin-left: 10px;
+	cursor: pointer;
+	border: 1px solid #E1E1E1;
+	-webkit-border-radius: 8px;
+	-moz-border-radius: 8px;
+	border-radius: 8px;
+}
+.Contant_Status_UP_1_Catherine_UnMarried
+{
+	background-color: #FFF;
+	float: left;
+	height: 19px;
+	width: 65px;
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 11px;
+	line-height: 21px;
+	font-weight: normal;
+	color: #336600;
+	text-align: center;
+	margin-left: 10px;
+	border: 1px solid #E1E1E1;
+	margin-bottom: 6px;
+	margin-right: 16px;
+	cursor: pointer;
+	-webkit-border-radius: 8px;
+	-moz-border-radius: 8px;
+	border-radius: 8px;
+}
+.Contant_Status_UP_1_Aproved
+{
+	height: 58px;
+	width: 117px;
+	float: left;
+}
+.Contant_Status_UP_1_Aproved_ClimStatus
+{
+	background-color: #FFF;
+	float: left;
+	height: 21px;
+	width: 92px;
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 11px;
+	line-height: 21px;
+	font-weight: normal;
+	color: #336600;
+	text-align: center;
+	margin-bottom: 5px;
+	margin-left: 12px;
+	margin-right: 13;
+	cursor: pointer;
+	border: 1px solid #E1E1E1;
+	-webkit-border-radius: 8px;
+	-moz-border-radius: 8px;
+	border-radius: 8px;
+	cursor: pointer;
+}
+.Contant_Status_UP_1_Aproved_Aproved
+{
+	float: left;
+	height: 32px;
+	width: 117px;
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 13px;
+	line-height: 32px;
+	font-weight: bold;
+	color: #7FAC4F;
+	text-align: center;
+}
+.Contant_Status_UP_1_Rs12500
+{
+	float: left;
+	height: 58px;
+	width: 119px;
+	background-image: url(../Images_V2/HSTPAResp/1_Right_BaR.jpg);
+	background-repeat: no-repeat;
+	background-position: left center;
+}
+.Contant_Status_UP_1_Rs12500_Rs12500
+{
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 18px;
+	text-align: center;
+	float: left;
+	height: 32px;
+	width: 118px;
+	font-weight: normal;
+	line-height: 32px;
+}
+.Contant_Status_UP_1_Rs12500_Amount
+{
+	background-color: #FFF;
+	float: left;
+	height: 21px;
+	width: 92px;
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 11px;
+	line-height: 21px;
+	font-weight: normal;
+	color: #336600;
+	text-align: center;
+	margin-bottom: 5px;
+	margin-left: 13px;
+	margin-right: 13;
+	cursor: pointer;
+	border: 1px solid #E1E1E1;
+	-webkit-border-radius: 8px;
+	-moz-border-radius: 8px;
+	border-radius: 8px;
+	cursor: pointer;
+}
+.Contant_Status_UP_2
+{
+	background-color: #EDEAE1;
+	float: left;
+	height: 137px;
+	width: 134px;
+	margin-top: 3px;
+	margin-left: 9px;
+	border: 1px solid #D2CAA6;
+}
+.Contant_Status_UP_2_PayarTottal
+{
+	background-image: url(../Images_V2/HSTPAResp/2_Donw_BarR.jpg);
+	background-repeat: no-repeat;
+	background-position: left bottom;
+	float: left;
+	height: 69px;
+	width: 134px;
+}
+.Contant_Status_UP_2_PayarTottal_iconMen
+{
+	background-image: url(../Images_V2/HSTPAResp/Icon_Men.jpg);
+	float: left;
+	height: 16px;
+	width: 22px;
+}
+.Contant_Status_UP_2_PayarTottal_Payar
+{
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 10px;
+	color: #6d6c6a;
+	float: left;
+	height: 16px;
+	width: 105px;
+	line-height: 22px;
+	padding-left: 7px;
+}
+.Contant_Status_UP_2_PayarTottal_MaxBupa
+{
+	float: left;
+	height: 51px;
+	width: 134px;
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 14px;
+	color: #156548;
+	font-weight: bold;
+	line-height: 50px;
+	text-align: center;
+}
+.Contant_Status_UP_2_MemberIDTottal
+{
+	float: left;
+	height: 68px;
+	width: 134px;
+}
+.Contant_Status_UP_2_MemberIDTottal_54353338
+{
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 14px;
+	color: #166549;
+	float: left;
+	height: 52px;
+	width: 134px;
+	line-height: 52px;
+	font-weight: bold;
+	text-align: center;
+}
+.Contant_Status_UP_3
+{
+	background-color: #EDEAE1;
+	float: left;
+	height: 137px;
+	width: 137px;
+	margin-top: 3px;
+	margin-left: 9px;
+	border: 1px solid #D2CAA6;
+}
+.Contant_Status_UP_4
+{
+	background-color: #F5F5F5;
+	float: left;
+	height: 137px;
+	width: 293px;
+	margin-top: 3px;
+	margin-left: 9px;
+	border-top-width: 1px;
+	border-right-width: 1px;
+	border-left-width: 1px;
+	border-top-style: solid;
+	border-right-style: solid;
+	border-left-style: solid;
+	border-top-color: #E1E1E1;
+	border-right-color: #E1E1E1;
+	border-left-color: #E1E1E1;
+}
+.Contant_Status_UP_4_HistoryTottal
+{
+	background-image: url(../Images_V2/HSTPAResp/4_Donw_BarR.jpg);
+	background-repeat: repeat-x;
+	background-position: bottom;
+	float: left;
+	height: 69px;
+	width: 293px;
+}
+.Contant_Status_UP_4_HistoryTottal_Icon4
+{
+	background-image: url(../Images_V2/HSTPAResp/icon_men_4_green.jpg);
+	float: left;
+	height: 16px;
+	width: 23px;
+}
+.Contant_Status_UP_4_HistoryTottal_History
+{
+	font-family: Arial, Helvetica, sans-serif;
+	color: #376E00;
+	float: left;
+	height: 16px;
+	width: 262px;
+	padding-left: 8px;
+	font-size: 10px;
+	vertical-align: bottom;
+	line-height: 21px;
+}
+.Contant_Status_UP_4_HistoryTottal_1
+{
+	background-color: #373737;
+	float: left;
+	height: 13px;
+	width: 13px;
+	font-family: Arial, Helvetica, sans-serif;
+	line-height: 13px;
+	color: #FFF;
+	text-align: center;
+	margin-top: 8px;
+	margin-bottom: 1px;
+	margin-left: 8px;
+	font-size: 12px;
+	font-weight: normal;
+}
+.Contant_Status_UP_4_HistoryTottal_12Apri11l
+{
+	font-family: Arial, Helvetica, sans-serif;
+	float: left;
+	height: 22px;
+	width: 152px;
+	font-size: 13px;
+	padding-left: 6px;
+	line-height: 26px;
+}
+.Contant_Status_UP_4_HistoryTottal_Approved
+{
+	font-family: Arial, Helvetica, sans-serif;
+	float: left;
+	height: 22px;
+	width: 112px;
+	line-height: 26px;
+	color: #0086b3;
+	font-size: 10px;
+}
+.Contant_Status_UP_4_HistoryTottal_2
+{
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	color: #FFF;
+	background-color: #323232;
+	float: left;
+	height: 13px;
+	width: 13px;
+	margin-top: 7px;
+	margin-right: 2px;
+	margin-bottom: 2px;
+	margin-left: 8px;
+	text-align: center;
+}
+.Contant_Status_UP_4_HistoryTottal_NeedMorInfo
+{
+	float: left;
+	height: 22px;
+	width: 90px;
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 10px;
+	color: #0086b3;
+	line-height: 26px;
+}
+.Contant_Status_UP_4_HistoryTottal_Plus
+{
+	float: left;
+	height: 9px;
+	width: 9px;
+	margin-top: 4px;
+	margin-right: 13px;
+	margin-bottom: 9px;
+}
+.Contant_Status_UP_4_DownTottal
+{
+	float: left;
+	height: 69px;
+	width: 293px;
+}
+.Contant_Status_UP_4_DownTottal_Reqiest
+{
+	float: left;
+	height: 65px;
+	width: 97px;
+	border-bottom-width: 4px;
+	border-bottom-style: solid;
+	border-bottom-color: #7FAC4F;
+}
+.Contant_Status_UP_4_DownTottal_Cancel
+{
+	background-image: url(../Images_V2/HSTPAResp/4_4_Downbar_Cancel.jpg);
+	background-repeat: no-repeat;
+	background-position: center bottom;
+	float: left;
+	height: 69px;
+	width: 99px;
+}
+.Contant_Status_UP_4_DownTottal_Reqiest_Requist
+{
+	float: left;
+	height: 33px;
+	width: 97px;
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	font-weight: normal;
+	text-align: center;
+	padding-top: 9px;
+}
+.Contant_Status_UP_4_DownTottal_Reqiest_Icon
+{
+	float: left;
+	height: 23px;
+	width: 97px;
+}
+.Contant_Status_UP_4_DownTottal_cancelIcon
+{
+	float: left;
+	height: 23px;
+	width: 99px;
+	font-family: Sosa;
+	font-size: 19px;
+	font-weight: normal;
+	color: #8C0000;
+	text-align: center;
+}
+.Sosa_Icon4_Request
+{
+	font-family: Sosa;
+	font-size: 19px;
+	font-weight: normal;
+	text-align: center;
+	color: #1A6600;
+}
+.Sosa_Icon4_Print
+{
+	font-family: Sosa;
+	font-size: 19px;
+	font-weight: normal;
+	text-align: center;
+	color: #00698C;
+}
+.Conant_Status_Tab
+{
+	float: left;
+	height: 378px;
+	width: 838px;
+	margin-top: 6px;
+	margin-left: 5px;
+}
+.Dfooter_Copyright
+{
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	color: #FFF;
+	float: left;
+	height: 44px;
+	width: 104px;
+	padding-top: 15px;
+	font-weight: normal;
+	padding-left: 103px;
+}
+.Dfotter_Helthsprint
+{
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	color: #FFF;
+	float: left;
+	height: 44px;
+	width: 783px;
+	padding-top: 15px;
+	text-align: right;
+	font-weight: normal;
+	padding-right: 12px;
+}
+.Dfooter
+{
+	height: 59px;
+	width: 1002px;
+	float: left;
+	background-color: #333;
+	color: #FFF;
+}
+body
+{
+	margin-top: 0px;
+	background-color: #333;
+}
+vivek
+{
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 15px;
+	font-weight: bolder;
+	color: #FFF;
+}
+.vivek_text
+{
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 18px;
+	color: #FFF;
+	font-weight: bold;
+}
+.Logoff
+{
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	font-weight: bold;
+	color: #F60;
+	cursor: pointer;
+}
+.Sosa_Besid_preAuth
+{
+	font-family: Sosa;
+	font-size: 21px;
+}
+.Sosa_topmenuto_all
+{
+	font-family: Sosa;
+	font-size: 24px;
+	font-weight: bold;
+}
+.login_Dwonbarimage
+{
+	float: left;
+	height: 10px;
+	width: 30px;
+	background-color: #F00;
+}
+.Tabl2
+{
+	float: left;
+}
+
+.customTDCss
+{
+	border-right-width: 2px;
+	border-right-style: solid;
+}
+
+.customTDCss1
+{
+	border-bottom-width: 2px;
+	border-bottom-style: solid;
+}
+.lblval
+{
+	background-color: #D2CAA6;
+	border-top-width: 1px;
+	border-right-width: 1px;
+	border-bottom-width: 1px;
+	border-left-width: 1px;
+	border-top-style: solid;
+	border-right-style: solid;
+	border-bottom-style: solid;
+	border-left-style: solid;
+	border-top-color: #B0B0B0;
+	border-right-color: #B0B0B0;
+	border-bottom-color: #B0B0B0;
+	border-left-color: #B0B0B0;
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 14px;
+	font-weight: normal;
+	height: 25px;
+	width: 162px;
+	padding-left: 4px;
+}
+
+.vborderInbitween
+{
+	float: right;
+	height: auto;
+	width: 119px;
+	background-image: url(../Images_V2/HSTPAResp/1_Right_BaR.jpg);
+	background-repeat: no-repeat;
+	background-position: left center;
+}
+
+
+.Treat_Proc
+{
+	background-color: #D2CAA6;
+	float: left;
+	width: 653px;
+	margin-top: 3px;
+	margin-left: 5px;
+	border-top-width: 1px;
+	border-right-width: 1px;
+	border-bottom-width: 1px;
+	border-left-width: 5px;
+	border-top-style: solid;
+	border-right-style: solid;
+	border-bottom-style: solid;
+	border-left-style: solid;
+	border-top-color: #D2CAA6;
+	border-right-color: #D2CAA6;
+	border-bottom-color: #D2CAA6;
+	border-left-color: #D2CAA6;
+}
+.lbltreatproc
+{
+	background-color: #EDEAE1;
+	border-top-width: 1px;
+	border-right-width: 1px;
+	border-bottom-width: 1px;
+	border-left-width: 1px;
+	border-top-style: solid;
+	border-right-style: solid;
+	border-bottom-style: solid;
+	border-left-style: solid;
+	border-top-color: #B0B0B0;
+	border-right-color: #B0B0B0;
+	border-bottom-color: #B0B0B0;
+	border-left-color: #B0B0B0;
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 14px;
+	font-weight: normal;
+	width: 95%;
+	height: 25px;
+	text-align: left;
+	padding-left: 4px;
+}
+
+.modalBackground
+{
+	opacity: .8;
+	filter: alpha(opacity=80);
+	background-color: Gray;
+}
+.modalBackgrd
+{
+	opacity: .8;
+	filter: alpha(opacity=80);
+}
+.GridItemClass
+{
+	border-color: #EDE8E6;
+	border-width: thin;
+	font-family: Arial, Helvetica, sans-serif;
+	font-weight: normal;
+}
+.ImageGridItemClass
+{
+	background-color: #F5F5F5;
+	margin-top: 8px;
+	margin-right: 16px;
+	margin-bottom: 8px;
+	margin-left: 16px;
+	border-color: #EDE8E6;
+	border-width: thin;
+}
+.GridHeaderHistory
+{
+	background-color: #545152;
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 11px;
+	font-weight: bolder;
+	color: White;
+}
+
+.pnlhistroy
+{
+	background-color: #F5F5F5;
+	float: left;
+	width: 700px;
+	margin-top: 3px;
+	margin-left: 5px;
+	border-top-width: 1px;
+	border-right-width: 1px;
+	border-bottom-width: 1px;
+	border-left-width: 1px;
+	border-top-style: solid;
+	border-right-style: solid;
+	border-bottom-style: solid;
+	border-left-style: solid; /*border-top-color: #D2CAA6; 	border-right-color: #D2CAA6; 	border-bottom-color: #D2CAA6; 	border-left-color: #D2CAA6;*/
+}
+.hishead
+{
+	color: #156548;
+	font-family: Arial;
+	font-weight: bold;
+}
+
+.Contnt_Status_Tab_Paneltpa
+{
+	background-color: #FFFFFF;
+	height: 610px;
+	width: 715px;
+	overflow: visible !important;
+	clear: both !important;
+	border: 1px solid #D2CAA6;
+}
+.Contnt_Status_Tab_Tabletpa
+{
+	background-color: #EDEAE1;
+	float: left;
+	height: 508px;
+	width: 705px;
+	border: 1px solid #D2CAA6;
+}
+
+.Contentstyle_PopupHeadingtpa
+{
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 13px;
+	font-weight: bold;
+	line-height: 19px;
+	color: Maroon;
+}
+
+.Contentstyle_withColortpa
+{
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 11px;
+	color: #1B7E5A;
+	font-weight: bold;
+	line-height: 19px;
+}
+
+.lblvalR
+{
+	background-color: #D2CAA6;
+	border-top-width: 1px;
+	border-right-width: 1px;
+	border-bottom-width: 1px;
+	border-left-width: 1px;
+	border-top-style: solid;
+	border-right-style: solid;
+	border-bottom-style: solid;
+	border-left-style: solid;
+	border-top-color: #B0B0B0;
+	border-right-color: #B0B0B0;
+	border-bottom-color: #B0B0B0;
+	border-left-color: #B0B0B0;
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 14px;
+	font-weight: normal;
+	height: 25px;
+	width: 162px;
+	padding-left: 4px;
+	text-align: right;
+}

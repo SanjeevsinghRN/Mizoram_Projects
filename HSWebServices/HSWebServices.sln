@@ -1,0 +1,41 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 9.00
+# Visual Studio 2005
+Project("{E24C65DC-7377-472B-9ABA-BC803B73C61A}") = "F:\...\HSWebServices\", ".", "{B4BB4F60-C363-452C-982C-8238B18D4825}"
+	ProjectSection(WebsiteProperties) = preProject
+		Debug.AspNetCompiler.VirtualPath = "/HSWebServices"
+		Debug.AspNetCompiler.PhysicalPath = "F:\Prasad\HSInt\HSWebServices\"
+		Debug.AspNetCompiler.TargetPath = "PrecompiledWeb\HSWebServices\"
+		Debug.AspNetCompiler.Updateable = "true"
+		Debug.AspNetCompiler.ForceOverwrite = "true"
+		Debug.AspNetCompiler.FixedNames = "false"
+		Debug.AspNetCompiler.Debug = "True"
+		Release.AspNetCompiler.VirtualPath = "/HSWebServices"
+		Release.AspNetCompiler.PhysicalPath = "F:\Prasad\HSInt\HSWebServices\"
+		Release.AspNetCompiler.TargetPath = "PrecompiledWeb\HSWebServices\"
+		Release.AspNetCompiler.Updateable = "true"
+		Release.AspNetCompiler.ForceOverwrite = "true"
+		Release.AspNetCompiler.FixedNames = "false"
+		Release.AspNetCompiler.Debug = "False"
+		VWDPort = "1978"
+	EndProjectSection
+EndProject
+Project("{54435603-DBB4-11D2-8724-00A0C9A8B90C}") = "HSWebServicesSetup", "..\HSWebServicesSetup\HSWebServicesSetup.vdproj", "{12C26ACE-380F-4288-87A8-082FFC9667B3}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|.NET = Debug|.NET
+		Release|.NET = Release|.NET
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{B4BB4F60-C363-452C-982C-8238B18D4825}.Debug|.NET.ActiveCfg = Debug|.NET
+		{B4BB4F60-C363-452C-982C-8238B18D4825}.Debug|.NET.Build.0 = Debug|.NET
+		{B4BB4F60-C363-452C-982C-8238B18D4825}.Release|.NET.ActiveCfg = Debug|.NET
+		{B4BB4F60-C363-452C-982C-8238B18D4825}.Release|.NET.Build.0 = Debug|.NET
+		{12C26ACE-380F-4288-87A8-082FFC9667B3}.Debug|.NET.ActiveCfg = Debug
+		{12C26ACE-380F-4288-87A8-082FFC9667B3}.Release|.NET.ActiveCfg = Release
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

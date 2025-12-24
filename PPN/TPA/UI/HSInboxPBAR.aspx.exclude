@@ -1,0 +1,173 @@
+<%@OutputCache  VaryByParam="*" Duration="110" %>
+<%@ Page Language="C#" AutoEventWireup="true" EnableEventValidation="false" CodeFile="HSInbox.aspx.cs"
+    MasterPageFile="~/PPN/MasterPages/HS/HS_Admin_User.master" Inherits="UI_GenTPAinbox" Title="MSHCS" %>
+
+<asp:Content ContentPlaceHolderID="ContentPlaceHolder1" ID="tpainbox" runat="server">
+<%--<script type="text/javascript">
+        function onUpdating()
+        {
+            // get the update progress div
+            var pnlPopup = $get('<%= this.pnlPopup.ClientID %>'); 
+
+            //  get the gridview element        
+            var gridView = $get('<%= this.dgrdsearch.ClientID %>');
+            
+            // make it visible
+            pnlPopup.style.display = '';	    
+            
+            // get the bounds of both the gridview and the progress div
+            var gridViewBounds = Sys.UI.DomElement.getBounds(gridView);
+            var pnlPopupBounds = Sys.UI.DomElement.getBounds(pnlPopup);                
+            
+            var x =400;
+            var y =350;
+            //	set the progress element to this position
+            Sys.UI.DomElement.setLocation(pnlPopup, x, y);           
+        }
+
+        function onUpdated() 
+        {
+            // get the update progress div
+            var pnlPopup = $get('<%= this.pnlPopup.ClientID %>'); 
+            // make it invisible
+            pnlPopup.style.display = 'none';
+        }            
+            
+        </script>--%>
+<%--<link type="text/css" href="../../../Progress.css" rel="stylesheet" />--%>
+
+
+    <form id="form1" action="HSInbox.aspx" defaultfocus="txtname" defaultbutton="BtnSearch" >
+            <table bgcolor="ghostwhite" width="800" align="left">
+                <tr>
+                    <td style="width: 120px;" align="left" class="contentbold">
+                        Name</td>
+                    <td  class="content" width="150px">
+                        <input id="txtname" type="text" runat="server" tabindex="1" style="width: 100%" maxlength="30" /></td>
+                    <td   class="content" width="140">
+                        <asp:ImageButton ID="BtnSearch" OnClick="btnsearch_ServerClick" runat="server"
+                            ImageUrl="../../../images/search.gif"></asp:ImageButton></td>
+                    <td   width="150px">
+                        </td>
+                    <td   width="100">
+                         </td>
+                    <td  width="100">
+                        <asp:Label ID="lbltotal" runat="server"   Visible="False"></asp:Label></td>
+                </tr>
+                <tr>
+                    <td class="contentbold" >
+                        Hospital</td>
+                    <td >
+                        <asp:DropDownList ID="DDLhospital" runat="server" Width="100%" TabIndex="2"
+                            CssClass="content"  >
+                    </asp:DropDownList></td>
+                    <td class="contentbold" >
+                        TPA</td>
+                    <td >
+                        <asp:DropDownList ID="ddltpa" runat="server" Width="100%" TabIndex="2"
+                            CssClass="content"  >
+                        </asp:DropDownList></td>
+                    <td >
+                    </td>
+                    <td >
+                         </td>
+                </tr>
+                <tr>
+                    
+                    <td class="content"   width="140"  >
+                    <input id="BTNunprocessed" type="button" class="contentbold" value="Unprocessed"   runat="server" onserverclick="BTNunprocessed_ServerClick"  /></td>
+                    <td class="content" width="140"  >
+                    <input id="BTNprocessed" type="button" class="contentbold" value="Processed"   runat="server" onserverclick="BTNprocessed_ServerClick"  /></td>
+                    <td class="content" width="140"   align="left">
+                        <input id="btnall" type="button" value="All Transactions" class="contentbold" style="width: 105px;"
+                            runat="server" onserverclick="btnall_ServerClick" /></td>
+                    <td align="right" class="contentbold">
+                        Sort By:</td>
+                    <td class="content"   width="100">
+                        <asp:DropDownList ID="sortByOptionDDL" runat="server" Style="left: 4px; position: relative;
+                            top: 0px">
+                            <asp:ListItem Value="ASC">Ascending</asp:ListItem>
+                            <asp:ListItem Value="DESC">Descending</asp:ListItem>
+                        </asp:DropDownList></td>
+                    <td class="content"   width="100">
+                        <asp:DropDownList ID="SortbyDDL" runat="server"  
+                            AutoPostBack="True" >
+                            <asp:ListItem Value="pr_name">Name</asp:ListItem>
+                            <asp:ListItem Value="hospname">Hospital</asp:ListItem>
+                            <asp:ListItem Value="status">Status</asp:ListItem>
+                            
+                        </asp:DropDownList></td>
+                </tr>
+                <tr>
+                    <td colspan="7" class="content" align="left" width="800" >
+                    <asp:UpdatePanel id="UpdatePanel1" runat="server" UpdateMode="Conditional">
+        <contenttemplate>
+                        <asp:GridView ID="dgrdsearch" runat="server" Width="800px"  CssClass="content"  EnableViewState="false"
+                            AutoGenerateColumns="False" AllowSorting="True" HorizontalAlign="Left" AlternatingRowStyle-BackColor="GhostWhite"
+                            CaptionAlign="Left"  AllowPaging="True" OnPageIndexChanging="dgrdsearch_PageIndexChanging" OnRowDataBound="dgrdsearch_RowDataBound" PageSize="20">
+                            <Columns>
+                            <asp:TemplateField HeaderText="Mail Box">
+                            <ItemTemplate>
+                                 <asp:ImageButton runat="server" ID="ImageButton1" ImageUrl="" CommandName="" CommandArgument=""/>
+                            </ItemTemplate>
+                                <ItemStyle HorizontalAlign="Center" />
+                                <HeaderStyle HorizontalAlign="Center" />
+                            </asp:TemplateField>
+                                <asp:HyperLinkField DataTextField="refno" HeaderText="Ref ID" DataNavigateUrlFields="refno"
+                                    DataNavigateUrlFormatString="../UI/HShistoryView.aspx?refno={0}&amp;historyid=1" />
+                                <asp:BoundField HeaderText="Patient Name" DataField="pr_name" />
+                                <asp:BoundField HeaderText="Hospital" DataField="hospname" />
+                                <asp:BoundField DataField="pr_tpa" HeaderText="TPA" />
+                                <asp:BoundField HeaderText="Submission Date" DataField="Adate" />
+                                <asp:BoundField HeaderText="Preauth Status" DataField="status" />
+                                 <asp:BoundField HeaderText="App Amt(INR)" DataField="TOTALAPPAMOUNT" />
+                                  <asp:BoundField DataField="mailstatus" Visible="False" />
+                                <asp:BoundField DataField="lastpostedby" Visible="False" />
+                            </Columns>
+                            <HeaderStyle CssClass="gridheader1" HorizontalAlign="Left"   />
+                            <AlternatingRowStyle CssClass="evenrow" BorderStyle="None" HorizontalAlign="Left"
+                                BackColor="GhostWhite" />
+                            <RowStyle CssClass="evenrow" />
+                            <PagerSettings Mode="NumericFirstLast" />
+                        </asp:GridView>                        
+        </contenttemplate>
+        
+        <Triggers>
+        <asp:AsyncPostBackTrigger ControlID="BTNunprocessed" />
+        <asp:AsyncPostBackTrigger ControlID="BTNprocessed" />
+        <asp:AsyncPostBackTrigger ControlID="btnall" />
+        <asp:AsyncPostBackTrigger ControlID="BtnSearch" />
+        <asp:AsyncPostBackTrigger ControlID="SortbyDDL" />
+        </Triggers>
+                    </asp:UpdatePanel>
+                    
+    <%--<ajaxToolkit:UpdatePanelAnimationExtender ID="UpdatePanelAnimationExtender1" runat="server" TargetControlID="updatePanel1">
+                <Animations>
+                    <OnUpdating>
+                        <Parallel duration="0">                            
+                            <ScriptAction Script="onUpdating();" />  
+                         </Parallel>
+                    </OnUpdating>
+                    <OnUpdated>
+                        <Parallel duration="0">                            
+                            <ScriptAction Script="onUpdated();" /> 
+                        </Parallel> 
+                    </OnUpdated>
+                </Animations>
+            </ajaxToolkit:UpdatePanelAnimationExtender>            
+            <asp:Panel ID="pnlPopup" runat="server" CssClass="progress" style="display:none;">
+                <div class="container">
+                    <div class="header">Loading, please wait...</div>
+                    <div class="body">
+                        <img src="../../../images/activity.gif" alt="" />
+                    </div>
+                </div>
+            </asp:Panel>--%>
+                    
+                    </td>
+                </tr>
+            </table>
+       </form>
+   
+    
+</asp:Content>

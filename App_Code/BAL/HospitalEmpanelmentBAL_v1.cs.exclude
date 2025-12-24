@@ -1,0 +1,442 @@
+﻿using Newtonsoft.Json;
+using System;
+using System.Collections.Generic;
+using System.Configuration;
+using System.Data;
+using System.Linq;
+using System.Net.Http;
+using System.Text;
+using System.Web;
+
+/// <summary>
+/// Summary description for HospitalEmpanelmentBAL_v1
+/// </summary>
+public class HospitalEmpanelmentBAL_v1
+{
+    public string webapi_url = ConfigurationManager.AppSettings["webapi_url"].ToString();
+    private readonly HttpClient _httpClient;
+    public HospitalEmpanelmentBAL_v1()
+    {
+        _httpClient = new HttpClient();
+        _httpClient.BaseAddress = new Uri(webapi_url);
+    }
+
+
+    public string getEntityName(string entityCode)
+    {
+        string entityName = string.Empty;
+        try
+        {
+            string apiUrl = String.Format("api/HEMController/getEntityName?entityCode={0}", entityCode);
+            HttpResponseMessage response = _httpClient.GetAsync(apiUrl).Result;
+            response.EnsureSuccessStatusCode();
+            entityName = response.Content.ReadAsStringAsync().Result;
+           
+        }
+        catch (HttpRequestException httpEx)
+        {
+           
+        }
+        catch (Exception ex)
+        {
+            
+        }
+        return entityName;
+    }
+    public bool CheckAvailabePayerCode(string entityCode)
+    {
+        bool isAvailable = false;
+        try
+        {
+            string apiUrl = String.Format("api/HEMController/CheckAvailabePayerCode?entityCode={0}", entityCode);
+            HttpResponseMessage response = _httpClient.GetAsync(apiUrl).Result;
+            response.EnsureSuccessStatusCode();
+            string responseContent = response.Content.ReadAsStringAsync().Result;
+            isAvailable = bool.Parse(responseContent);
+        }
+        catch (HttpRequestException httpEx)
+        {
+        
+        }
+        catch (FormatException formatEx)
+        {
+           
+        }
+        catch (Exception ex)
+        {
+           
+        }
+        return isAvailable;
+    }
+
+    public DataTable getMasterTypeDate(string entitycode, string entityType, string MasterType)
+    {
+        DataTable dt = new DataTable();
+        try
+        {
+            string apiUrl = String.Format("api/HEMController/getMasterTypeDate?entitycode={0}&entityType={1}&MasterType={2}", entitycode, entityType, MasterType);
+            HttpResponseMessage response = _httpClient.GetAsync(apiUrl).Result;
+            response.EnsureSuccessStatusCode();
+            string responseContent = response.Content.ReadAsStringAsync().Result;
+            var jsonData = JsonConvert.DeserializeObject<dynamic>(responseContent);
+            if (jsonData != null && jsonData.Data != null)
+            {
+                dt = JsonConvert.DeserializeObject<DataTable>(jsonData.Data.ToString());
+            }
+            
+        }
+        catch (HttpRequestException httpEx)
+        {
+           
+        }
+        catch (JsonException jsonEx)
+        {
+            
+        }
+        catch (Exception ex)
+        {
+            
+        }
+        return dt;
+    }
+
+    public string GetCurrentStatus(string strRefId, string strHid)
+    {
+        string entityName = string.Empty;
+        try
+        {
+            string apiUrl = String.Format("api/HEMController/GetCurrentStatus?strRefId={0}&strHid={1}", strRefId, strHid);
+            HttpResponseMessage response = _httpClient.GetAsync(apiUrl).Result;
+            response.EnsureSuccessStatusCode();
+            entityName = response.Content.ReadAsStringAsync().Result;
+
+        }
+        catch (HttpRequestException httpEx)
+        {
+
+        }
+        catch (Exception ex)
+        {
+
+        }
+        return entityName;
+    }
+
+    public DataTable GetEmpanelmentData(string strRefId, string strHid)
+    {
+        DataTable dt = new DataTable();
+        try
+        {
+            string apiUrl = String.Format("api/HEMController/GetEmpanelmentData?strRefId={0}&strHid={1}", strRefId, strHid);
+            HttpResponseMessage response = _httpClient.GetAsync(apiUrl).Result;
+            response.EnsureSuccessStatusCode();
+            string responseContent = response.Content.ReadAsStringAsync().Result;
+            var jsonData = JsonConvert.DeserializeObject<dynamic>(responseContent);
+            if (jsonData != null && jsonData.Data != null)
+            {
+                dt = JsonConvert.DeserializeObject<DataTable>(jsonData.Data.ToString());
+            }
+        }
+        catch (HttpRequestException httpEx)
+        {
+           
+        }
+        catch (JsonException jsonEx)
+        {
+          
+        }
+        catch (Exception ex)
+        {
+         
+        }
+        return dt;
+    }
+
+
+    public DataTable GetEmpanelmentData_Employee(string strRefId, string strHid)
+    {
+        DataTable dt = new DataTable();
+        try
+        {
+            string apiUrl = String.Format("api/HEMController/GetEmpanelmentData_Employee?strRefId={0}&strHid={1}", strRefId, strHid);
+            HttpResponseMessage response = _httpClient.GetAsync(apiUrl).Result;
+            response.EnsureSuccessStatusCode();
+            string responseContent = response.Content.ReadAsStringAsync().Result;
+            var jsonData = JsonConvert.DeserializeObject<dynamic>(responseContent);
+            if (jsonData != null && jsonData.Data != null)
+            {
+                dt = JsonConvert.DeserializeObject<DataTable>(jsonData.Data.ToString());
+            }
+        }
+        catch (HttpRequestException httpEx)
+        {
+
+        }
+        catch (JsonException jsonEx)
+        {
+
+        }
+        catch (Exception ex)
+        {
+
+        }
+        return dt;
+    }
+
+    public DataTable isEmpanelmentExists(string PAYERCODE, string PROVIDER_TYPE, string PINCODE, string MD_MOBILE, string MD_EMAIL, string REFNO)
+    {
+        DataTable dt = new DataTable();
+        try
+        {
+            string apiUrl = String.Format("api/HEMController/isEmpanelmentExists?PAYERCODE={0}&PROVIDER_TYPE={1}&PINCODE={2}&MD_MOBILE={3}&MD_EMAIL={4}&REFNO={5}", PAYERCODE, PROVIDER_TYPE, PINCODE, MD_MOBILE, MD_EMAIL, REFNO);
+            HttpResponseMessage response = _httpClient.GetAsync(apiUrl).Result;
+            response.EnsureSuccessStatusCode();
+            string responseContent = response.Content.ReadAsStringAsync().Result;
+            var jsonData = JsonConvert.DeserializeObject<dynamic>(responseContent);
+            if (jsonData != null && jsonData.Data != null)
+            {
+                dt = JsonConvert.DeserializeObject<DataTable>(jsonData.Data.ToString());
+            }
+
+        }
+        catch (HttpRequestException httpEx)
+        {
+
+        }
+        catch (JsonException jsonEx)
+        {
+
+        }
+        catch (Exception ex)
+        {
+
+        }
+        return dt;
+    }
+
+    public string[] InsertHospitalEmpanelmentDemographic(HospitalEmpanelmentDataBO_v1 objHospitalEmpanelmentDataBO)
+    {
+        string[] strValue = new string[2];
+        try
+        {
+            string jsonContent = JsonConvert.SerializeObject(objHospitalEmpanelmentDataBO);
+            StringContent content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
+            HttpResponseMessage response = _httpClient.PostAsync("api/HEMController/InsertHospitalEmpanelmentDemographic", content).Result;
+            response.EnsureSuccessStatusCode();
+            string responseContent = response.Content.ReadAsStringAsync().Result;
+            strValue = JsonConvert.DeserializeObject<string[]>(responseContent);
+        }
+        catch (HttpRequestException httpEx)
+        {
+           
+        }
+        catch (JsonException jsonEx)
+        {
+            
+        }
+        catch (Exception ex)
+        {
+           
+        }
+        return strValue;
+    }
+
+    public void InsertHospitalEmpanelEmployee(DataTable dtEmp, string refno, string hid)
+    {
+        try
+        {
+            var request = new HospitalEmpanelEmployeeRequest
+            {
+                DtEmp = dtEmp,
+                RefNo = refno,
+                Hid = hid
+            };
+
+            string jsonContent = JsonConvert.SerializeObject(request);
+            StringContent content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
+            HttpResponseMessage response = _httpClient.PostAsync("api/HEMController/InsertHospitalEmpanelEmployee", content).Result;
+            response.EnsureSuccessStatusCode();
+            string responseContent = response.Content.ReadAsStringAsync().Result;
+            
+        }
+        catch (HttpRequestException httpEx)
+        {
+           
+        }
+        catch (JsonException jsonEx)
+        {
+            
+        }
+        catch (Exception ex)
+        {
+           
+        }
+    }
+
+    public void GetPayerDistrict(string entitycode)
+    {
+        DataTable dt = null;
+        DataTable dt1 = null;
+        string cachekey = "";
+        try
+        {
+            string apiUrl = String.Format("api/HEMController/GetPayerDistrict?entitycode={0}", entitycode);
+            HttpResponseMessage response = _httpClient.GetAsync(apiUrl).Result;
+            response.EnsureSuccessStatusCode();
+
+            string responseContent = response.Content.ReadAsStringAsync().Result;
+            var jsonResponse = JsonConvert.DeserializeObject<ApiResponse_dt>(responseContent);
+
+            if (jsonResponse != null && jsonResponse.Data != null)
+            {
+                dt = jsonResponse.Data;
+
+                //DAL = new EntityMemberDistrictDAL();
+                cachekey = entitycode + "EnablePayerDistrict";
+                if (dt.Rows.Count > 0)
+                {
+                    HttpRuntime.Cache.Insert(cachekey, "Y", null, DateTime.Now.AddDays(1), TimeSpan.Zero);
+                    //dt1 = DAL.GetEntityDistrict(entitycode);
+
+                    apiUrl = String.Format("api/HEMController/GetEntityDistrict?entitycode={0}", entitycode);
+                    response = _httpClient.GetAsync(apiUrl).Result;
+                    response.EnsureSuccessStatusCode();
+
+                    responseContent = response.Content.ReadAsStringAsync().Result;
+                    jsonResponse = JsonConvert.DeserializeObject<ApiResponse_dt>(responseContent);
+
+                    dt1 = jsonResponse.Data;
+                    cachekey = "EntityDistrict_" + entitycode;
+                    HttpRuntime.Cache.Insert(cachekey, dt1, null, DateTime.MaxValue, TimeSpan.FromMinutes(30));
+                }
+                else
+                {
+                    HttpRuntime.Cache.Insert(cachekey, "N", null, DateTime.Now.AddDays(1), TimeSpan.Zero);
+                }
+            }
+        }
+        catch (HttpRequestException httpEx)
+        {
+           
+        }
+        catch (JsonException jsonEx)
+        {
+           
+        }
+        catch (Exception ex)
+        {
+           
+        }
+        finally
+        {
+            if (dt != null) dt.Dispose();
+            if (dt1 != null) dt1.Dispose();
+        }
+    }
+
+    public int GetHidwithdraft(string reffno)
+    {
+        int MaxHid = 0;
+        try
+        {
+            string apiUrl = String.Format("api/HEMController/GetHidwithdraft?reffno={0}", reffno);
+            HttpResponseMessage response = _httpClient.GetAsync(apiUrl).Result;
+            response.EnsureSuccessStatusCode();
+            string result = response.Content.ReadAsStringAsync().Result;
+            result = result.Trim('\"');  // Remove the quotes
+            MaxHid = int.Parse(result);
+
+        }
+        catch (HttpRequestException httpEx)
+        {
+
+        }
+        catch (Exception ex)
+        {
+
+        }
+        return MaxHid;
+    }
+
+    public DataTable GetMasterTypeData(string MasterTypeCode, string entitycode)
+    {
+        DataTable dt = new DataTable();
+        try
+        {
+            string apiUrl = String.Format("api/HEMController/GetMasterTypeData?MasterTypeCode={0}&entitycode={1}", MasterTypeCode, entitycode);
+            HttpResponseMessage response = _httpClient.GetAsync(apiUrl).Result;
+            response.EnsureSuccessStatusCode();
+            string responseContent = response.Content.ReadAsStringAsync().Result;
+            var jsonData = JsonConvert.DeserializeObject<dynamic>(responseContent);
+            if (jsonData != null && jsonData.Data != null)
+            {
+                dt = JsonConvert.DeserializeObject<DataTable>(jsonData.Data.ToString());
+            }
+        }
+        catch (HttpRequestException httpEx)
+        {
+
+        }
+        catch (JsonException jsonEx)
+        {
+
+        }
+        catch (Exception ex)
+        {
+
+        }
+        return dt;
+    }
+
+    public void InsertUpdatePanTanDetail(HospitalEmpanelmentDataBO_v1 objHospitalEmpanelmentDataBO)
+    {
+        string responseContent = string.Empty;
+        try
+        {
+            string jsonContent = JsonConvert.SerializeObject(objHospitalEmpanelmentDataBO);
+            StringContent content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
+            HttpResponseMessage response = _httpClient.PostAsync("api/HEMController/InsertUpdatePanTanDetail", content).Result;
+            response.EnsureSuccessStatusCode();
+            responseContent = response.Content.ReadAsStringAsync().Result;
+            
+        }
+        catch (HttpRequestException httpEx)
+        {
+
+        }
+        catch (JsonException jsonEx)
+        {
+
+        }
+        catch (Exception ex)
+        {
+
+        }
+    }
+
+    public void InsertUpdateBankDetail(HospitalEmpanelmentDataBO_v1 objHospitalEmpanelmentDataBO)
+    {
+        string responseContent = string.Empty;
+        try
+        {
+            string jsonContent = JsonConvert.SerializeObject(objHospitalEmpanelmentDataBO);
+            StringContent content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
+            HttpResponseMessage response = _httpClient.PostAsync("api/HEMController/InsertUpdateBankDetail", content).Result;
+            response.EnsureSuccessStatusCode();
+            responseContent = response.Content.ReadAsStringAsync().Result;
+           
+        }
+        catch (HttpRequestException httpEx)
+        {
+
+        }
+        catch (JsonException jsonEx)
+        {
+
+        }
+        catch (Exception ex)
+        {
+
+        }
+    }
+}

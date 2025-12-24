@@ -1,0 +1,807 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" >
+<head runat="server">
+ <title>hComm: Hospital Management Platform Immunization Schedule </title>
+ <link rel="stylesheet" href="../styleHIS.css" type="text/css" />
+ <meta http-equiv="Expires" content="Tue, 20 Aug 2020 14:25:27 GMT" />
+</head>
+<body style="text-align:center">
+ <form id="form1" runat="server">
+ <div class="contents" style="text-align:center">
+ <a id="a_Immune_0_6" href="#Tab_Immune_0_6">Immunization Schedule for Persons Aged 0–6 Years</a> | 
+ <a href="#Tab_Immune_7_18">Immunization Schedule for Persons Aged 7–18 Years</a> <br />
+ <a href="#Tab_Immune_0_6_Catch">Catch-up Schedule for Persons Aged 4 Months–6 Years</a> | 
+ <a href="#TR_Immune_7_18_Catch">Catch-up Schedule for Persons Aged 7–18 Years</a> <br />
+ <span class="bgreen" style=" line-height:30px"> Range of Recommended Ages</span> | 
+ <span class="bgrey" >Catch-up Immunization </span> |
+ <span class="bred">Certain high-risk groups </span> 
+ 
+ <table style="width:100%" id="Tab_Immune_0_6" class="contents">
+ <tr >
+ <td colspan="12" class="headerContent" id="TD_Immune_0_6">
+ Recommended Immunization Schedule for Persons Aged 0–6 Years
+ </td>
+ </tr>
+ <tr class="headerContent2">
+ <td> Vaccine<img alt="" src="/images/tri-down1.gif" />
+ &nbsp;&nbsp; &nbsp;Age<img alt="" src="/images/tri-right1.gif" /></td>
+ <td>Birth</td>
+ <td>1 month</td>
+ <td>2 months</td>
+ <td> 4 months</td>
+ <td>6 months</td>
+ <td>12 months</td>
+ <td>15 months</td>
+ <td>18 months</td>
+ <td>19–23 months</td>
+ <td>2–3 years</td>
+ <td>4–6 years</td>
+ </tr>
+ <tr class="contentBack">
+ <td> Hepatitis B<sup>1</sup></td>
+ <td>HepB</td>
+ <td colspan="2" class="bgreen" > HepB</td>
+ <td>See footnote 1</td>
+ <td colspan="4" class="bgreen"> HepB</td>
+ <td colspan="3" class="bgrey"> HepB Series</td>
+ </tr>
+ <tr class="contentBack">
+ <td> BCG</td>
+ <td> BCG</td>
+ <td colspan="10"></td>
+ </tr>
+ <tr>
+ <td> Rotavirus<sup>2</sup></td>
+ <td></td>
+ <td></td>
+ <td>Rota</td>
+ <td>Rota</td>
+ <td>Rota</td>
+ <td></td>
+ <td></td>
+ <td></td>
+ <td></td>
+ <td></td>
+ <td></td>
+ </tr>
+ <tr class="contentBack">
+ <td>Diphtheria,Tetanus,Pertussis<sup>3</sup></td>
+ <td></td>
+ <td></td>
+ <td>DTaP</td>
+ <td>DTaP</td>
+ <td>DTaP</td>
+ <td></td>
+ <td colspan="2" class="bgreen">DTaP</td>
+ <td></td>
+ <td></td>
+ <td class="bgreen">DTaP</td>
+ </tr>
+ <tr>
+ <td>Haemophilus influenzae type b<sup>4</sup></td>
+ <td></td>
+ <td></td>
+ <td>Hib</td>
+ <td>Hib</td>
+ <td>Hib</td>
+ <td colspan="2" class="bgreen">Hib<sup>4</sup></td>
+ <td colspan="4" class="bgrey">Hib</td>
+ </tr>
+ <tr class="contentBack">
+ <td>Pneumococcal<sup>5</sup></td>
+ <td></td>
+ <td></td>
+ <td>PCV</td>
+ <td>PCV</td>
+ <td>PCV</td>
+ <td colspan="2" class="bgreen">PCV</td>
+ <td></td>
+ <td></td>
+ <td colspan="2" class="bred">PCV/PPV</td>
+ </tr>
+ <tr>
+ <td>Inactivated Poliovirus</td>
+ <td></td>
+ <td></td>
+ <td>IPV</td>
+ <td>IPV</td>
+ <td colspan="4" class="bgreen">IPV</td>
+ <td></td>
+ <td></td>
+ <td class="bgreen">IPV</td>
+ </tr>
+ <tr class="contentBack">
+ <td>Influenza<sup>6</sup></td>
+ <td></td>
+ <td></td>
+ <td></td>
+ <td></td>
+ <td colspan="7" class="bgreen">Influenza (Yearly)</td>
+ </tr>
+ <tr>
+ <td>Measles, Mumps, Rubella<sup>7</sup></td>
+ <td></td>
+ <td></td>
+ <td></td>
+ <td></td>
+ <td></td>
+ <td colspan="2" class="bgreen">MMR</td>
+ <td></td>
+ <td></td>
+ <td></td>
+ <td class="bgreen">MMR</td>
+ </tr>
+ <tr class="contentBack">
+ <td>Varicella<sup>8</sup></td>
+ <td></td>
+ <td></td>
+ <td></td>
+ <td></td>
+ <td></td>
+ <td colspan="2" class="bgreen">Varicella</td>
+ <td></td>
+ <td></td>
+ <td></td>
+ <td class="bgreen">Varicella</td>
+ </tr>
+ <tr>
+ <td>Hepatitis A<sup>9</sup></td>
+ <td></td>
+ <td></td>
+ <td></td>
+ <td></td>
+ <td></td>
+ <td colspan="4" class="bgreen">HepA (2 doses)</td>
+ <td colspan="2" class="bred">HepA Series</td>
+ </tr>
+ <tr class="contentBack">
+ <td> Meningococcal<sup>10</sup></td>
+ <td></td>
+ <td></td>
+ <td></td>
+ <td></td>
+ <td></td>
+ <td></td>
+ <td></td>
+ <td></td>
+ <td></td>
+ <td colspan="2" class="bred">MPSV4</td>
+ </tr>
+ </table>
+ <table style="width:100%; text-align:left; border:1.5px solid #7e9fff;">
+ <tr valign="top">
+ <td style="width:49%">
+ <span class="contentbold"> 1. Hepatitis B vaccine (HepB).</span> (Minimum age: birth)
+ <br />
+ <span class="contentbold"> At birth: </span>
+ <br />
+ • Administer monovalent HepB to all newborns before hospital discharge.
+ <br />
+ • If mother is hepatitis surface antigen (HBsAg)-positive, administer HepB and 0.5
+ mL of hepatitis B immune globulin (HBIG) within 12 hours of birth. 
+ <br />
+ • If mother’s
+ HBsAg status is unknown, administer HepB within 12 hours of birth. Determine the
+ HBsAg status as soon as possible and if HBsAg-positive, administer HBIG (no later
+ than age 1 week). 
+ <br />
+ • If mother is HBsAg-negative, the birth dose can only be delayed
+ with physician’s order and mother’s negative HBsAg laboratory report documented
+ in the infant’s medical record. <br />
+ <span class="contentbold"> After the birth dose: </span>
+ <br />
+ • The HepB series should be
+ completed with either monovalent HepB or a combination vaccine containing HepB.
+ The second dose should be administered at age 1–2 months. The final dose should
+ be administered at age &gt 24 weeks. Infants born to HBsAg-positive mothers should
+ be tested for HBsAg and antibody to HBsAg after completion of &gt 3 doses of a licensed
+ HepB series, at age 9–18 months (generally at the next well-child visit). 
+ <br />
+ <span class="contentbold"> 4-month dose: </span>
+ 
+ <br />
+ • It is permissible to administer 4 doses of HepB when combination vaccines
+ are administered after the birth dose. If monovalent HepB is used for doses after
+ the birth dose, a dose at age 4 months is not needed. 
+ <br />
+ <br />
+<span class="contentbold"> 2. Rotavirus vaccine (Rota).</span>
+ (Minimum age: 6 weeks) 
+ <br />
+ • Administer the first dose at age 6–12 weeks. Do not start
+ the series later than age 12 weeks. 
+ <br />
+ • Administer the final dose in the series by age 32 weeks. Do not administer a dose
+ later than age 32 weeks.
+ <br />
+ • Data on safety
+ and efficacy outside of these age ranges are insufficient. 
+ <br />
+ <br />
+ <span class="contentbold"> 3. Diphtheria and tetanus 
+ toxoids and acellular pertussis vaccine (DTaP). </span> (Minimum age: 6 weeks) 
+ <br />
+ • The fourth
+ dose of DTaP may be administered as early as age 12 months, provided 6 months have
+ elapsed since the third dose. 
+ <br />
+ • Administer the final dose in the series at age 4–6 years.
+ <br />
+ <br />
+<span class="contentbold"> 4. Haemophilus influenzae type b conjugate vaccine (Hib). </span> (Minimum age: 6 weeks) 
+<br />
+ • If PRP-OMP (PedvaxHIB® or ComVax® [Merck]) is administered at ages 2 and
+ 4 months, a dose at age 6 months is not required. 
+ <br />
+ • TriHiBit® (DTaP/Hib) combination
+ products should not be used for primary immunization but can be used as boosters
+ following any Hib vaccine in children aged &gt 12 months.</td>
+ <td style="width:50%" class="contentBack"> 
+ <span class="contentbold">5. Pneumococcal vaccine. </span> (Minimum age: 6 weeks for pneumococcal conjugate vaccine
+ [PCV]; 2 years for pneumococcal polysaccharide vaccine [PPV]) 
+ <br />
+ • Administer PCV at
+ ages 24–59 months in certain high-risk groups. Administer PPV to children aged &gt 2
+ years in certain high-risk groups. See MMWR 2000;49(No. RR-9):1–35. 
+ <br />
+ <br />
+ <span class="contentbold"> 6. Influenza vaccine. </span>
+ (Minimum age: 6 months for trivalent inactivated influenza vaccine [TIV];
+ 5 years for live, attenuated influenza vaccine [LAIV]) 
+ <br />
+ • All children aged 6–59
+ months and close contacts of all children aged 0–59 months are recommended to receive
+ influenza vaccine. 
+ <br />
+ • Influenza vaccine is recommended annually for children aged
+ &gt 59 months with certain risk factors, health-care workers, and other persons (including
+ household members) in close contact with persons in groups at high risk. See MMWR
+ 2006;55(No. RR-10):1–41. 
+ <br />
+ • For healthy persons aged 5–49 years, LAIV may be used
+ as an alternative to TIV. 
+ <br />
+ • Children receiving TIV should receive 0.25 mL if aged
+ 6–35 months or 0.5 mL if aged &gt 3 years. 
+ <br />
+ • Children aged &lt;9 years who are receiving
+ influenza vaccine for the first time should receive 2 doses (separated by &gt 4 weeks
+ for TIV and &gt 6 weeks for LAIV). 
+ <br />
+ <br />
+<span class="contentbold"> 7. Measles, mumps, and rubella vaccine (MMR).</span>
+ (Minimum age: 12 months) 
+ <br />
+ • Administer the second dose of MMR at age 4–6 years. MMR may be
+ administered before age 4–6 years, provided &gt 4 weeks have elapsed since the first
+ dose and both doses are administered at age &gt;12 months. 
+ <br />
+ <br />
+<span class="contentbold"> 8. Varicella vaccine. </span> (Minimum age: 12 months) 
+ <br />
+ • Administer the second dose of varicella vaccine at age 4–6 years.
+ Varicella vaccine may be administered before age 4–6 years, provided that &gt;3 months
+ have elapsed since the first dose and both doses are administered at age &gt;12 months.
+ If second dose was administered &gt;28 days following the first dose, the second dose
+ does not need to be repeated. 
+ <br />
+ <br />
+<span class="contentbold"> 9. Hepatitis A vaccine (HepA).</span> (Minimum age: 12 months)
+ <br />
+ • HepA is recommended for all children aged 1 year (i.e., aged 12–23 months). The
+ 2 doses in the series should be administered at least 6 months apart. 
+ <br />
+ • Children
+ not fully vaccinated by age 2 years can be vaccinated at subsequent visits. 
+ <br />
+ • HepA
+ is recommended for certain other groups of children, including in areas where vaccination
+ programs target older children. See MMWR 2006;55(No. RR-7):1–23. 
+ <br />
+ <br />
+<span class="contentbold"> 10. Meningococcal polysaccharide vaccine (MPSV4). </span> (Minimum age: 2 years) 
+ <br />
+ • Administer MPSV4 to children
+ aged 2–10 years with terminal complement deficiencies or anatomic or functional
+ asplenia and certain other highrisk groups. See MMWR 2005;54(No. RR-7):1–21.</td>
+ </tr>
+ </table>
+ <span class="bluecontent">The Recommended Immunization Schedules for Persons Aged 0–18 Years are approved by the Advisory Committee on Immunization Practices (http://www.cdc.gov/nip/acip), 
+the American Academy of Pediatrics (http://www.aap.org), and the American Academy of Family Physicians (http://www.aafp.org).</span>
+<hr />
+<br />
+ <table style="width:100%" id="Tab_Immune_7_18" class="contents">
+ <tr >
+ <td colspan="6" class="headerContent" >
+ Recommended Immunization Schedule for Persons Aged 7–18 Years
+ </td>
+ </tr>
+ <tr class="headerContent2">
+ <td> Vaccine<img alt="" src="/images/tri-down1.gif" />
+ &nbsp;&nbsp; &nbsp; &nbsp; Age<img alt="" src="/images/tri-right1.gif" /></td>
+ <td>
+ 7–10 Years</td>
+ <td>11–12 Years</td>
+ <td>13–14
+years</td>
+ <td>15
+years</td>
+ <td>16–18
+years</td>
+ </tr>
+ <tr class="contentBack">
+ <td>Tetanus, Diphtheria, Pertussis<sup>1</sup></td>
+ <td>See
+footnote
+1</td>
+ <td class="bgreen">TDaP</td>
+ <td colspan="3" class="bgrey">TDaP</td>
+ </tr>
+ <tr>
+ <td>Human Papillomavirus<sup>2</sup></td>
+ <td>See
+footnote
+2</td>
+ <td class="bgreen">HPV (3 doses)</td>
+ <td colspan="3" class="bgrey">HPV Series</td>
+ </tr>
+ <tr class="contentBack">
+ <td>Meningococcal<sup>3</sup></td>
+ <td class="bred">MPSV4</td>
+ <td class="bgreen">MCV4</td>
+ <td colspan="3">MCV4<sup>3</sup><br />
+ MCV4
+ </td> 
+ </tr>
+ <tr>
+ <td>Pneumococcal<sup>4</sup></td>
+ <td colspan="5" class="bred">PPV</td>
+ </tr>
+ <tr class="contentBack">
+ <td>Influenza<sup>5</sup></td>
+ <td colspan="5" class="bred">Influenza (Yearly)</td>
+ </tr>
+ <tr>
+ <td>Hepatitis A<sup>6</sup></td>
+ <td colspan="5" class="bred">HepA Series</td>
+ </tr>
+ <tr class="contentBack">
+ <td>Hepatitis B<sup>7</sup></td>
+ <td colspan="5" class="bgrey">HepB Series</td>
+ </tr>
+ <tr>
+ <td>Inactivated Poliovirus<sup>8</sup></td>
+ <td colspan="5" class="bgrey">IPV Series</td>
+ </tr>
+ <tr class="contentBack">
+ <td>Measles, Mumps, Rubella<sup>9</sup></td>
+ <td colspan="5" class="bgrey">MMR Series</td>
+ </tr>
+ <tr>
+ <td>Varicella<sup>10</sup></td>
+ <td colspan="5" class="bgrey">Varicella Series</td>
+ </tr>
+ <tr class="contentBack">
+ <td></td>
+ <td></td>
+ <td></td>
+ <td></td>
+ <td></td>
+ <td></td>
+ </tr>
+ </table>
+ <table style="width:100%; text-align:left; border:1.5px solid #7e9fff;" >
+ <tr valign="top">
+ <td style="width:49%">
+ <span class="contentbold"> 1.Tetanus and diphtheria toxoids and acellular pertussis vaccine (Tdap). </span>
+ <br />
+ (Minimum age: 10 years for BOOSTRIX® and 11 years for ADACEL™)
+ <br />
+ • Administer at age 11–12 years for those who have completed the recommended childhood
+ DTP/DTaP vaccination series and have not received a tetanus and diphtheria toxoids
+ vaccine (Td) booster dose.
+ <br />
+ • Adolescents aged 13–18 years who missed the 11–12 year Td/Tdap booster dose should
+ also receive a single dose of Tdap if they have completed the recommended childhood
+ DTP/DTaP vaccination series.
+ <br />
+ <br />
+<span class="contentbold"> 2. Human papillomavirus vaccine (HPV). </span> (Minimum age: 9 years)
+ <br />
+ • Administer the first dose of the HPV vaccine series to females at age 11–12 years.
+ <br />
+ • Administer the second dose 2 months after the first dose and the third dose 6
+ months after the first dose.
+ <br />
+ • Administer the HPV vaccine series to females at age 13–18 years if not previously
+ vaccinated.
+ <br />
+ <br />
+ <span class="contentbold"> 3. Meningococcal vaccine.</span> (Minimum age: 11 years for meningococcal conjugate vaccine
+ [MCV4]; 2 years for meningococcal polysaccharide vaccine [MPSV4])
+ <br />
+ • Administer MCV4 at age 11–12 years and to previously unvaccinated adolescents
+ at high school entry (at approximately age 15 years).
+ <br />
+ • Administer MCV4 to previously unvaccinated college freshmen living in dormitories;
+ MPSV4 is an acceptable alternative.
+ <br />
+ • Vaccination against invasive meningococcal disease is recommended for children
+ and adolescents aged &gt;2 years with terminal complement deficiencies or anatomic
+ or functional asplenia and certain other high-risk groups. 
+ <br /> See MMWR 2005;54(No.
+ RR-7):1–21. Use MPSV4 for children aged 2–10 years and MCV4 or MPSV4 for older children.
+ <br />
+ <br />
+<span class="contentbold"> 4. Pneumococcal polysaccharide vaccine (PPV).</span> (Minimum age: 2 years)
+ <br />
+ • Administer for certain high-risk groups. See MMWR 1997;46(No. RR-8):1–24, and
+ MMWR 2000;49(No. RR-9):1–35.</td>
+ <td style="width:51%" class="contentBack"> <span class="contentbold">5. Influenza vaccine</span> (Minimum age: 6 months for trivalent inactivated influenza
+ vaccine [TIV]; 5 years for live, attenuated influenza vaccine [LAIV])
+ <br />
+ • Influenza vaccine is recommended annually for persons with certain risk factors,
+ health-care workers, and other persons (including household members) in close contact
+ with persons in groups at high risk. See MMWR 2006;55 (No. RR-10):1–41.
+ <br />
+ • For healthy persons aged 5–49 years, LAIV may be used as an alternative to TIV.
+ <br />
+ • Children aged &lt;9 years who are receiving influenza vaccine for the first time
+ should receive 2 doses (separated by &gt;4 weeks for TIV and &gt;6 weeks for LAIV).
+ <br />
+ <br />
+ <span class="contentbold"> 6. Hepatitis A vaccine (HepA).</span> (Minimum age: 12 months)
+ <br />
+ • The 2 doses in the series should be administered at least 6 months apart.
+ <br />
+ • HepA is recommended for certain other groups of children, including in areas where
+ vaccination programs target older children. See MMWR 2006;55 (No. RR-7):1–23.
+ <br />
+ <br />
+ <span class="contentbold"> 7. Hepatitis B vaccine (HepB).</span> (Minimum age: birth)
+ <br />
+ • Administer the 3-dose series to those who were not previously vaccinated.
+ <br />
+ • A 2-dose series of Recombivax HB® is licensed for children aged 11–15 years.
+ <br />
+ <br />
+ <span class="contentbold"> 8. Inactivated poliovirus vaccine (IPV).</span> (Minimum age: 6 weeks)
+ <br />
+ • For children who received an all-IPV or all-oral poliovirus (OPV) series, a fourth
+ dose is not necessary if the third dose was administered at age &gt;4 years.
+ <br />
+ • If both OPV and IPV were administered as part of a series, a total of 4 doses
+ should be administered, regardless of the child’s current age.
+ <br />
+ <br />
+ <span class="contentbold"> 9. Measles,mumps,and rubella vaccine (MMR).</span> (Minimum age:12months)
+ <br />
+ • If not previously vaccinated, administer 2 doses of MMR during any visit, with
+ &gt;4 weeks between the doses.
+ <br />
+ <br />
+ <span class="contentbold"> 10.Varicella vaccine.</span> (Minimum age: 12 months)
+ <br />
+ • Administer 2 doses of varicella vaccine to persons without evidence of immunity.
+ <br />
+ • Administer 2 doses of varicella vaccine to persons aged &lt;13 years at least
+ 3 months apart. Do not repeat the second dose, if administered &gt;28 days after the
+ first dose.
+ <br />
+ • Administer 2 doses of varicella vaccine to persons aged &gt;13 years at least 4 weeks
+ apart.</td>
+ </tr>
+ </table>
+ <hr />
+<br />
+ <table style="width:100%" id="Tab_Immune_0_6_Catch" class="contents">
+ <tr >
+ <td colspan="6" class="headerContent" >
+ CATCH-UP SCHEDULE FOR PERSONS AGED 4 MONTHS–6 YEARS
+ </td>
+ </tr>
+ <tr class="headerContent2">
+ <td> Vaccine<img alt="" src="/images/tri-down1.gif" />
+ </td>
+ <td>Minimum Age
+for Dose 1</td>
+ <td>Dose 1 to Dose 2</td>
+ <td>Dose 2 to Dose 3</td>
+ <td>Dose 3 to Dose 4</td>
+ <td>Dose 4 to Dose 5</td>
+ </tr>
+ <tr class="contentBack"><td>
+ Hepatitis B<sup>1</sup></td>
+ <td>Birth</td>
+ <td>4 weeks</td>
+ <td>8 weeks <br />
+(and 16 weeks after first dose)</td>
+
+ <td></td>
+ <td></td>
+ </tr>
+ <tr><td>
+ Rotavirus<sup>2</sup></td>
+ <td>6 weeks</td>
+ <td>4 weeks</td>
+ <td>4 weeks</td>
+ <td></td>
+ <td></td>
+ </tr>
+ <tr class="contentBack"><td>
+ Diphtheria,Tetanus,Pertussis<sup>3</sup></td>
+ <td>6 weeks</td>
+ <td>4 weeks</td>
+ <td>4 weeks</td>
+ <td>6 months</td>
+ <td>6 months<sup>3</sup></td>
+ </tr>
+ <tr><td>
+ Haemophilus influenzae type b<sup>4</sup></td>
+ <td>6 weeks</td>
+ <td>4 weeks<br />
+if first dose administered at age &lt 12 months <br />
+8 weeks (as final dose) <br />
+if first dose administered at age 12-14 months <br />
+No further doses needed 
+if first dose administered at age &gt 15 months</td>
+ <td>4 weeks<sup>4</sup> <br />
+if current age &lt 12 months
+8 weeks (as final dose)<sup>4</sup> <br />
+if current age &gt 12 months and <br />
+second dose administered at age &lt 15 months <br />
+No further doses needed <br />
+if previous dose administered at age &gt 15months</td>
+ <td>8 weeks (as final dose) <br />
+This dose only necessary for
+children aged 12 months–5 years 
+who received 3 doses
+before age 12 months</td>
+ <td></td>
+ </tr>
+ <tr class="contentBack"><td>
+ Pneumococcal<sup>5</sup></td>
+ <td>6 weeks</td>
+ <td> 4 weeks <br />
+if first dose administered at age &lt 12 months
+and current age &lt 24 months
+8 weeks (as final dose) <br />
+if first dose administered at age &gt 12 months
+or current age 24–59 months <br />
+No further doses needed <br />
+for healthy children if first dose administered
+at age &gt 24 months</td>
+ <td>4 weeks <br />
+if current age &lt 12 months <br />
+8 weeks (as final dose) <br />
+if current age &gt 12 months <br />
+No further doses needed <br />
+for healthy children if previous dose
+administered at age &gt 24 months</td>
+ <td>8 weeks (as final dose)<br />
+This dose only necessary for
+children aged 12 months–5 years
+who received 3 doses
+before age 12 months</td>
+ <td></td>
+ </tr>
+ <tr><td>
+ Inactivated Poliovirus<sup>6</sup></td>
+ <td>6 weeks</td>
+ <td>4 weeks</td>
+ <td>4 weeks</td>
+ <td>4 weeks<sup>6</sup></td>
+ <td></td>
+ </tr>
+ <tr><td>
+ Measles, Mumps, Rubella<sup>7</sup></td>
+ <td>12 months</td>
+ <td>4 weeks</td>
+ <td></td>
+ <td></td>
+ <td></td>
+ </tr>
+ <tr class="contentBack"><td>
+ Varicella<sup>8</sup></td>
+ <td>12 months</td>
+ <td>3 months</td>
+ <td></td>
+ <td></td>
+ <td></td>
+ </tr>
+ 
+ <tr><td>
+ Hepatitis A<sup>9</sup></td>
+ <td>12 months</td>
+ <td>6 months</td>
+ <td></td>
+ <td></td>
+ <td></td>
+ </tr>
+ <tr class="headerContent" id="TR_Immune_7_18_Catch">
+ <td colspan="6">CATCH-UP SCHEDULE FOR PERSONS AGED 7–18 YEARS</td>
+ </tr>
+ <tr class="contentBack">
+ <td>Tetanus,Diphtheria/
+Tetanus,Diphtheria,
+Pertussis<sup>10</sup></td>
+ <td>7 yrs</td>
+ <td>4 weeks</td>
+ <td>8 weeks<br />
+if first dose administered at age &lt 12 months <br />
+6 months<br />
+if first dose administered at age &gt 12 months</td>
+ <td> 6 months<br />
+if first dose administered at
+age <12 months</td>
+ <td></td>
+ </tr>
+ <tr>
+ <td>Human Papillomavirus<sup>11</sup></td>
+ <td> 9 yrs</td>
+ <td>4 weeks</td>
+ <td>12 weeks</td>
+ <td></td>
+ <td></td>
+ </tr>
+ <tr class="contentBack">
+ <td>Hepatitis A<sup>9</sup></td>
+ <td>12 months</td>
+ <td>6 months</td>
+ <td></td>
+ <td></td>
+ <td></td>
+ </tr>
+ <tr>
+ <td>Hepatitis B<sup>1</sup></td>
+ <td>Birth</td>
+ <td>4 weeks</td>
+ <td>8 weeks <br />
+(and 16 weeks after first dose)</td>
+ <td></td>
+ <td></td>
+ </tr>
+ <tr class="contentBack">
+ <td>Inactivated Poliovirus<sup>6</sup></td>
+ <td>6 wks</td>
+ <td>4 weeks</td>
+ <td>4 weeks</td>
+ <td>4 weeks<sup>6</sup></td>
+ <td></td>
+ </tr>
+ <tr >
+ <td>Measles, Mumps, Rubella<sup>7</sup></td>
+ <td>12 months</td>
+ <td>4 weeks</td>
+ <td></td>
+ <td></td>
+ <td></td>
+ </tr>
+ <tr class="contentBack">
+ <td>Varicella<sup>8</sup></td>
+ <td>12 months</td>
+ <td>4 weeks<br />
+if first dose administered at age &gt 13 years
+3 months <br />
+if first dose administered at age &lt 13 years</td>
+ <td></td>
+ <td></td>
+ <td></td>
+ </tr>
+ <tr class="contentBack">
+ <td></td>
+ <td></td>
+ <td></td>
+ <td></td>
+ <td></td>
+ <td></td>
+ </tr>
+ </table>
+ <table style="width:100%; text-align:left; border:1.5px solid #7e9fff;" >
+ <tr valign="top">
+ <td style="width:49%">
+ <span class="contentbold"> 1. Hepatitis B vaccine (HepB).</span> (Minimum age: birth) 
+ <br />
+ • Administer the 3-dose series to those who were not previously vaccinated.
+ <br />
+ • A 2-dose series of Recombivax HB® is licensed for children aged 11–15 years.
+ <br />
+ <br />
+ <span class="contentbold"> 2. Rotavirus vaccine (Rota).</span> (Minimum age: 6 weeks)
+ <br />
+ • Do not start the series later than age 12 weeks.
+ <br />
+ • Administer the final dose in the series by age 32 weeks. Do not administer a dose
+ later than age 32 weeks.
+ <br />
+ • Data on safety and efficacy outside of these age ranges are insufficient.
+ <br />
+ <br />
+ <span class="contentbold"> 3. Diphtheria and tetanus toxoids and acellular pertussis vaccine (DTaP).</span>
+ (Minimum age: 6 weeks)
+ <br />
+ • The fifth dose is not necessary if the fourth dose was administered
+ at age &gt;4 years. 
+ <br />
+ • DTaP is not indicated for persons aged &gt;7 years. 
+ <br />
+ <br />
+<span class="contentbold"> 4. Haemophilus influenzae type b conjugate vaccine (Hib).</span> (Minimum age: 6 weeks)
+ • Vaccine is not generally recommended for children aged &gt;5 years.
+ <br />
+ • If current age &lt;12 months
+ and the first 2 doses were PRP-OMP (PedvaxHIB® or ComVax® [Merck]), the third (and
+ final) dose should be administered at age 12– 15 months and at least 8 weeks after
+ the second dose. 
+ <br />
+ • If first dose was administered at age 7–11 months, administer
+ 2 doses separated by 4 weeks plus a booster at age 12–15 months. 
+ <br />
+ <br />
+ <span class="contentbold"> 5. Pneumococcal conjugate vaccine (PCV).</span> (Minimum age: 6 weeks) 
+ <br />
+ • Vaccine is not generally recommended for children aged &gt;5 years. 
+ <br />
+ <span class="contentbold"> 6. Inactivated poliovirus vaccine (IPV).</span> (Minimum age: 6 weeks)
+ <br />
+ • For children who received an all-IPV or all-oral poliovirus (OPV) series, a fourth
+ dose is not necessary if third dose was administered at age &gt;4 years.
+ <br />
+ •
+ If both OPV and IPV were administered as part of a series, a total of 4 doses should
+ be administered, regardless of the child’s current age.</td>
+ <td style="width:51%" class="contentBack"> 
+ <span class="contentbold"> 7. Measles, mumps, and rubella vaccine (MMR).</span> (Minimum age: 12 months) 
+ <br />
+ • The second dose of MMR is recommended routinely at age 4–6 years but may be administered
+ earlier if desired.
+ <br />
+ • If not previously vaccinated, administer 2 doses of MMR during any
+ visit with &gt;4 weeks between the doses. 
+ <br />
+ <br />
+ <span class="contentbold"> 8. Varicella vaccine.</span> (Minimum age: 12 months)
+ <br />
+ • The second dose of varicella vaccine is recommended routinely at age 4–6 years
+ but may be administered earlier if desired.
+ <br />
+ • Do not repeat the second dose in persons aged &lt;13 years if administered &gt;28
+ days after the first dose.
+ <br />
+ <br />
+ <span class="contentbold"> 9. Hepatitis A vaccine (HepA).</span> (Minimum age: 12 months)
+ <br />
+ • HepA is recommended for certain groups of children, including in areas where vaccination
+ programs target older children.
+ <br />
+ See MMWR 2006;55(No. RR-7):1–23.
+ <br />
+ <br />
+ <span class="contentbold"> 10. Tetanus and diphtheria toxoids vaccine (Td)
+ and tetanus and diphtheria toxoids and acellular pertussis vaccine (Tdap).</span> (Minimum
+ ages: 7 years for Td, 10 years for BOOSTRIX®, and 11 years for ADACEL™) 
+ <br />
+ • Tdap should
+ be substituted for a single dose of Td in the primary catch-up series or as a booster
+ if age appropriate; use Td for other doses. 
+ <br />
+ • A 5-year interval from the last Td
+ dose is encouraged when Tdap is used as a booster dose. A booster (fourth) dose
+ is needed if any of the previous doses were administered at age &lt;12 months. Refer
+ to ACIP recommendations for further information. 
+ <br />
+ See MMWR 2006;55(No. RR-3). 
+ <br />
+ <br />
+ <span class="contentbold"> 11. Human papillomavirus vaccine (HPV).</span> (Minimum age: 9 years) 
+ <br />
+ • Administer the HPV
+ vaccine series to females at age 13–18 years if not previously vaccinated.</td>
+ </tr>
+ </table>
+ </div>
+ </form>
+</body>
+</html>

@@ -1,0 +1,194 @@
+/*.rounded_corners {
+    border: 1px solid #A1DCF2;
+    -webkit-border-radius: 8px;
+    -moz-border-radius: 8px;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.rounded_corners td, .rounded_corners th {
+        border: 1px solid #A1DCF2;
+        font-family: Arial;
+        font-size: 10pt;
+}
+
+   
+
+    .rounded_corners th {
+        text-align: center;
+    }
+
+    .rounded_corners table table td {
+        border-style: none;
+    }*/
+
+.dashboard_header {
+    padding: 40px;
+    text-align: center;
+    background: #4a7c59;
+    color: white;
+    font-size: 20px;
+    line-height:35px;
+}
+
+
+.dashboard_header {
+    padding: 40px;
+    text-align: center;
+    background: #4a7c59;
+    color: white;
+    font-size: 20px;
+    line-height:40px;
+}
+
+.chart_head {
+    padding: 40px;
+    text-align: center;
+    background: #1abc9c;
+    color: white;
+    font-size: 20px;
+    line-height: 35px;
+}
+
+.chart_subhead {
+    padding: 40px;
+    text-align: center;
+    background: #1abc9c;
+    color: white;
+    font-size: 12px;
+    line-height: 20px;
+}
+
+.chart_subhead_value {
+    padding: 40px;
+    text-align: center;
+    background: #1abc9c;
+    color: white;
+    font-size: 15px;
+    line-height: 20px;
+}
+/*.rounded_corners {
+    border: 1px solid #0ead69;
+    -webkit-border-radius: 8px;
+    -moz-border-radius: 8px;
+    border-radius: 8px;
+    overflow: hidden;
+}*/
+
+.rounded_corners {
+    border: 1px solid #0ead69;
+    -webkit-border-radius: 8px;
+    -moz-border-radius: 8px;
+    border-radius: 8px;
+    overflow: hidden;
+   width: 100%;
+}
+
+.rounded_corners.halfWidth {
+    width: 100% !important;
+    margin: 2rem auto !important;
+}
+    .rounded_corners.threequarter {
+        width: 75% !important;
+        margin: 2rem auto !important;
+    }
+    .rounded_corners.halfWidth td,
+    .rounded_corners.halfWidth th {
+        font-size: 14pt;
+        padding-left: 3rem;
+        padding-right: 3rem;
+        font-weight: 600;
+    }
+    .rounded_corners td, .rounded_corners th {
+        /* border: 1px solid #3bceac;
+        
+        font-size: 10pt;*/
+        font-family: Arial;
+        font-size: 14pt;
+       /* padding-left: 3rem;
+        padding-right: 3rem;*/
+        font-weight: 600;
+    }
+        .rounded_corners td a, .rounded_corners th a {
+            color: #15c !important;
+        }
+        .rounded_corners table table td {
+            border-style: none;
+        }
+
+.backcolorgreen {
+    background: #0ead69;
+}
+.textalign {
+    text-align: center;
+    background: #0a9396;
+}
+.forecolore {
+   color:white;
+}
+.dashboard_header1 {
+    padding: 40px;
+    text-align: center;
+    background: #368f8b; 
+    color: white;
+    font-size: 20px;
+    line-height:35px;
+}
+.dashboard_header2 {
+    padding: 40px;
+    text-align: center;
+    background: #368f8b;
+    color: white;
+    font-size: 20px;
+    line-height:35px;
+}
+
+
+.footercss {
+     background: #005f73;
+}
+.trbaccolor {
+    background-color:#c8d5b9;
+
+}
+.btnsmallstyle {
+    width: 35%;
+    float: right;
+    height: 20px;
+    margin-right: 5px;
+    background-color: #db601e !important;
+    border: none;
+    color: white;
+    border-radius: 3px;
+    font-weight: 700;
+}
+.textbox {
+    width: 100%;
+    padding: 5px 5px;
+    margin: 0px 0;
+    display: inline-block;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+    background-color: #eee;
+}
+.headertext {
+    color: #712;
+    font-size: 20px;
+    font-weight: bold;
+}
+.btnsmallstyle1 {
+    width: 16%;
+    float: right;
+    height: 20px;
+    margin-right: 5px;
+    background-color: #db601e !important;
+    border: none;
+    color: white;
+    border-radius: 3px;
+    font-weight: 700;
+}
+.gvreport_table tbody tr:first-child td:last-child {
+    text-align: center;
+    font-weight: 700;
+}

@@ -1,0 +1,3144 @@
+using System;
+using System.Data;
+using System.Configuration;
+using System.Collections;
+using System.Web;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+using System.Web.UI.HtmlControls;
+using System.Globalization;
+using System.Text;
+using System.Net;
+using System.IO;
+using System.Xml;
+using System.Collections.Generic;
+using System.Threading;
+using System.Data.OleDb;
+
+public partial class Payer_PayerNewMember_Mizoram : System.Web.UI.Page
+{
+    #region PRIVATE FIELDS
+    int w0 = 125;
+    HelperBAL objHelperBAL = null;
+    MemberBAL objMembBAL = null;
+    ZoneBAL objZoneBAL = null;
+    MasterVillageBAL objVillageBAL = null;
+    EntityMemberDistrictBAL objDistrictBAL = null;
+    NewEntityBAL objEntityBAL = null;
+    PolicyBAL objPolicyBAL = null;
+    PayerBranchBAL objBranchBAL = null;
+    PayerNewAgentBAL objAgentBAL = null;
+    //CorporateNewBAL objCorporateNewBAL = null;
+    entityMemberTalukBAL objTalukBAL = new entityMemberTalukBAL();
+    BoardBAL objBoardBAL = null;
+    int UploadFileMaxSize = Convert.ToInt32(ConfigurationManager.AppSettings["UploadFile_MaxSize"]);
+    int VideoUploadFileMaxSize = Convert.ToInt32(ConfigurationManager.AppSettings["VideoUploadFile_MaxSize"]); // Added by karthi 28/04/2014
+    int Uploadinmb = 0;
+    int VidUploadinmb = 0;
+    UnZipFile objUnZipFile = new UnZipFile();
+    DownloadBAL fBAL = new DownloadBAL(); //added by Karthick on 15-12-2014 - file upload download
+    //Added by Karthick Hiding error log from user on 16/03/2016
+    Err_Log appErr = new Err_Log();
+    string Err_Text = ConfigurationManager.AppSettings["ERRORMSG"].ToString();
+    int upload_filelength = Convert.ToInt32(ConfigurationManager.AppSettings["upload_filelength"]); // Added by karthi 04/05/2016
+    string logoutUrlSession = ConfigurationManager.AppSettings["logoutURLSession"].ToString();
+    string logoutUrl = ConfigurationManager.AppSettings["logoutURL"].ToString();
+    UserBAL objUserBAL = new UserBAL();
+    #endregion
+
+    #region EVENT METHODS
+    protected void Page_Load(object sender, EventArgs e)
+    {
+        DataTable dt = null;
+        try
+        {
+            if (Session["userid"] == null || Session["AuthToken"] == null || Request.Cookies["AuthToken"] == null)
+            {
+                Response.Redirect(logoutUrlSession);
+            }
+            else if (Session["AuthToken"] != null && Request.Cookies["AuthToken"] != null && !Session["AuthToken"].ToString().Equals(Request.Cookies["AuthToken"].Value))
+            {
+                Response.Redirect(logoutUrlSession);
+            }
+            else if (!objUserBAL.isPageExits(Session["entitytype"].ToString(), Session["userrole"].ToString(), System.IO.Path.GetFileName(Request.Path)))
+            {
+                Response.Redirect(logoutUrl);
+            }
+            else
+            {
+                divmessage.Attributes.Remove("class"); Lblmsg.Text =  Session["msg"].ToString();
+                ViewState["upload_size"] = UploadFileMaxSize.ToString();
+                ViewState["vid_upload_size"] = VideoUploadFileMaxSize.ToString();
+                ViewState["upload_filelength"] = upload_filelength.ToString();
+                Uploadinmb = ((UploadFileMaxSize / 1024) / 1024);
+                VidUploadinmb = ((VideoUploadFileMaxSize / 1024) / 1024);
+                lblupl_1.Text = "only in pdf, jpeg and jpg files, Size < " + Uploadinmb + " MB";
+
+                if (IsPostBack)
+                {
+                    if (!String.IsNullOrEmpty(Request.Form["txtAadharNo"]))
+                    {
+                        txtAadharNo.Attributes.Add("value", Request.Form["txtAadharNo"].ToString());
+                    }
+                }
+
+                if (!IsPostBack)
+                {
+                    objHelperBAL = new HelperBAL();
+
+                    txtAadharNo.Attributes.Add("OnKeyPress", "javascript:return DigitValidate(event);");
+                    txtAadharNo.Attributes.Add("onpaste", "JavaScript:return false;");
+                    txtNameTamil.Attributes.Add("OnKeyPress", "javascript:return CharacterValidate(event);");
+                    TxtMemName.Attributes.Add("OnKeyPress", "javascript:return CharacterValidate(event);");
+                    txtFatherName.Attributes.Add("OnKeyPress", "javascript:return CharacterValidate(event);");
+                    //TxtPhotoID.Attributes.Add("OnKeyUp", "javascript:return chkSpecialChars('TxtPhotoID');");
+                    //txtEid.Attributes.Add("OnKeyUp", "javascript:return chkSpecialChars('txtEid');");
+                    //txtOtherId.Attributes.Add("OnKeyUp", "javascript:return chkSpecialChars('txtOtherId');");
+                    //txtSpecifySppecial.Attributes.Add("OnKeyUp", "javascript:return chkSpecialChars('txtSpecifySppecial');");
+                    TxtDob.Attributes.Add("onchange", "javascript:Getdateofbirth();");
+                    TxtCity.Attributes.Add("OnKeyPress", "javascript:return CharacterValidate(event);");
+                    TxtState.Attributes.Add("OnKeyPress", "javascript:return CharacterValidate(event);");
+                    TxtCountry.Attributes.Add("OnKeyPress", "javascript:return CharacterValidate(event);");
+                    TxtPhone.Attributes.Add("OnKeyPress", "javascript:return DigitValidate(event);");
+                    TxtFax.Attributes.Add("OnKeyPress", "javascript:return DigitValidate(event);");
+                   
+                    TxtMemAge.Attributes.Add("OnKeyPress", "javascript:return DigitValidate(event);");
+                    TxtAgentMob.Attributes.Add("OnKeyPress", "javascript:return DigitValidate(event);");
+                    TxtMemMob.Attributes.Add("OnKeyPress", "javascript:return DigitValidate(event);");
+                    TxtPin.Attributes.Add("OnKeyPress", "javascript:return DigitValidate(event);");
+                    txtNoOfDependant.Attributes.Add("OnKeyPress", "javascript:return DigitValidate(event);");
+                    //TxtVillage.Attributes.Add("onfocus", "javascript:SetMasterContextKey();");
+                    
+                    TxtSumAssured.Attributes.Add("OnKeyPress", "javascript:return DigitValidate(event);");
+                    TxtPremium.Attributes.Add("OnKeyPress", "javascript:return DigitValidate(event);");
+                    BtnSave.Attributes.Add("OnClick", "javascript:return FormFieldValidate();");
+                    BtnUpdate.Attributes.Add("OnClick", "javascript:return FormFieldValidate();");
+                    RbHT.Attributes.Add("onclick", "javascript:RdoCliked('0');");
+
+                    RbDiabetic.Attributes.Add("onclick", "javascript:RdoCliked('1');");
+                    RbHeart.Attributes.Add("onclick", "javascript:RdoCliked('2');");
+                    RbCOPD.Attributes.Add("onclick", "javascript:RdoCliked('3');");
+                    RbSTD.Attributes.Add("onclick", "javascript:RdoCliked('4');");
+
+                    RbAsthama.Attributes.Add("onclick", "javascript:RdoCliked('5');");
+                    RadEpilepsy.Attributes.Add("onclick", "javascript:RdoCliked('6');");
+                    RadCancer.Attributes.Add("onclick", "javascript:RdoCliked('7');");
+                    RadArthritis.Attributes.Add("onclick", "javascript:RdoCliked('8');");
+
+                    RbDiseases.Attributes.Add("onclick", "javascript:RdoCliked('9');");
+                    RbDrugsIntox.Attributes.Add("onclick", "javascript:RdoCliked('10');");
+                    RdoSmoking.Attributes.Add("onclick", "javascript:RdoCliked('11');");
+
+
+                    TextBox[] TxtPEDS = new TextBox[] { txtHTYEAR, txtHTMONTH, txtDiabeticYEAR, txtDiabeticMONTH, txtHEARTYEAR, txtHEARTMONTH, txtCOPDYEAR, txtCOPDMONTH, txtHIVYEAR, txtHIVMONTH, txtASThYEAR, txtASThMONTH, txtEpiYEAR, txtEpiMONTH, txtCanYEAR, txtCanMONTH, txtArtYEAR, txtArtMONTH, txtothYEAR, txtothMONTH, txtalcYEAR, txtalcMONTH, txtsmoYEAR, txtsmoMONTH };
+                    for (int i = 0; i < TxtPEDS.Length; i++)
+                    {
+                        TxtPEDS[i].Attributes.Add("OnKeyPress", "javascript:return DigitValidate(event);");
+                        TxtPEDS[i].Attributes.Add("onpaste", "JavaScript:return false;");
+                    }
+                    FillBoard();
+                    FillZone();
+                    //FillCorporate();
+                    DdlMarital.Items.AddRange(objHelperBAL.GetMaritalStatus());
+                    DdlphotoID.Items.AddRange(objHelperBAL.GetCustomerIdcard());
+                    DdlDepIdCard.Items.AddRange(objHelperBAL.GetCustomerIdcard());
+                    DdlNomIdcard.Items.AddRange(objHelperBAL.GetCustomerIdcard());
+                    DdlDepRelation.Items.AddRange(objHelperBAL.GetRelation());
+                    DdlNomRelation.Items.AddRange(objHelperBAL.GetRelation());
+                    DdlRelationEmp.Items.AddRange(objHelperBAL.GetRelation());
+                    DDLBloodGroup.Items.AddRange(objHelperBAL.GetBloodGroup());
+
+                    dt = new DataTable();
+                    string entitycode = Convert.ToString(Session["entitycode"]);
+                    hidPayer.Value = entitycode;
+                    //objVillageBAL = new MasterVillageBAL();
+                    //string cachekey = entitycode + "EnablePayerVillage";
+                    //if (Cache[cachekey] == null)
+                    //{
+                    //    objVillageBAL.GetPayerVillage(entitycode);
+                    //}
+                    //string villageenable = Convert.ToString(Cache[cachekey]);
+                    //if (villageenable == "Y")
+                    //{
+                    //    lblVillage.Visible = true;
+                    //    DdlVillage.Visible = true;
+                    //    TR_DistVillage.Visible = true;
+                    //    cachekey = entitycode + "_PayerVillage";
+                    //    if (Cache[cachekey] == null)
+                    //    {
+                    //        objVillageBAL.GetPayerVillage(entitycode);
+                    //    }
+                    //    dt = (DataTable)Cache[cachekey];
+                    //    DdlVillage.DataSource = dt;
+                    //    DdlVillage.DataTextField = Convert.ToString(dt.Columns[1]);
+                    //    DdlVillage.DataValueField = Convert.ToString(dt.Columns[2]);
+                    //    DdlVillage.DataBind();
+                    //    DdlVillage.Items.Insert(0, "Select Village");
+                    //    DdlVillage.Items[0].Value = "0";
+                    //}
+
+                    string cachekey = entitycode + "EnablePayerDistrict";
+                    objDistrictBAL = new EntityMemberDistrictBAL();
+                    if (Cache[cachekey] == null)
+                    {
+                        objDistrictBAL.GetPayerDistrict(entitycode);
+                    }
+                    //villageenable = Convert.ToString(Cache[cachekey]);
+                    string villageenable = "Y";
+                    if (villageenable == "Y")
+                    {
+                        LblDistrict.Visible = true;
+                        DdlDistrict.Visible = true;
+                        TR_DistVillage.Visible = true;
+                        //cachekey = "EntityDistrict_" + entitycode;
+                        //if (Cache[cachekey] == null)
+                        //{
+                        //    objDistrictBAL.GetEntityDistrict(entitycode);
+                        //}
+                        //dt = (DataTable)Cache[cachekey];
+                        //DdlDistrict.DataSource = dt;
+                        //DdlDistrict.DataTextField = Convert.ToString(dt.Columns[0]);
+                        //DdlDistrict.DataValueField = Convert.ToString(dt.Columns[1]);
+                        //DdlDistrict.DataBind();
+                        //DdlDistrict.Items.Insert(0, "Select District");
+                        //DdlDistrict.Items[0].Value = "0";
+
+                        FillDistrict(entitycode);
+                    }
+
+                    //cachekey = entitycode + "_PayerTaluk";
+                    //if (Cache[cachekey] == null)
+                    //{
+                    //    objTalukBAL.GetEntityTaluk(entitycode);
+                    //}
+                    //dt = new DataTable();
+                    //dt = (DataTable)Cache[cachekey];
+                    //if (dt != null)
+                    //{
+                    //    if (dt.Rows.Count > 0)
+                    //    {
+                    //        ddlTaluk.DataSource = dt;
+                    //        ddlTaluk.DataTextField = Convert.ToString(dt.Columns[0]);
+                    //        ddlTaluk.DataValueField = Convert.ToString(dt.Columns[1]);
+                    //        ddlTaluk.DataBind();
+                    //        ddlTaluk.Items.Insert(0, "Select Taluk");
+                    //        ddlTaluk.Items[0].Value = "0";
+                    //    }
+                    //}
+
+                    string entitytype = Convert.ToString(Session["entitytype"]);
+                    string iscompenable = "";
+                    objEntityBAL = new NewEntityBAL();
+                    switch (entitytype)
+                    {
+                        case "T":
+                            cachekey = entitycode + "EnablePayerInsuranceAff";
+                            if (Cache[cachekey] == null)
+                            {
+                                objEntityBAL.GetPayerInsuranceAff(entitycode);
+                            }
+                            iscompenable = Convert.ToString(Cache[cachekey]);
+                            if (iscompenable == "Y")
+                            {
+                                cachekey = entitycode + "_PayerInsuranceAff";
+                                if (Cache[cachekey] == null)
+                                {
+                                    objEntityBAL.GetPayerInsuranceAff(entitycode);
+                                }
+                                dt = (DataTable)Cache[cachekey];
+                                DdlInscomp.DataSource = dt;
+                                DdlInscomp.DataTextField = Convert.ToString(dt.Columns[1]);
+                                DdlInscomp.DataValueField = Convert.ToString(dt.Columns[0]);
+                                DdlInscomp.DataBind();
+
+                                DdlInscomp.Items.Insert(0, "Select Insurance");
+                                DdlInscomp.Items[0].Value = "0";
+
+                            }
+                            break;
+
+                        case "I":
+                            lblInscomp.Text = "TPA";
+                            cachekey = entitycode + "EnablePayerTPAAff";
+                            if (Cache[cachekey] == null)
+                            {
+                                objEntityBAL.GetPayerTPAAff(entitycode);
+                            }
+                            iscompenable = Convert.ToString(Cache[cachekey]);
+                            if (iscompenable == "Y")
+                            {
+                                cachekey = entitycode + "_PayerTPAAff";
+                                if (Cache[cachekey] == null)
+                                {
+                                    objEntityBAL.GetPayerTPAAff(entitycode);
+                                }
+                                dt = (DataTable)Cache[cachekey];
+                                DdlInscomp.DataSource = dt;
+                                DdlInscomp.DataTextField = Convert.ToString(dt.Columns[1]);
+                                DdlInscomp.DataValueField = Convert.ToString(dt.Columns[0]);
+                                DdlInscomp.DataBind();
+
+                                DdlInscomp.Items.Insert(0, "Select TPA");
+                                DdlInscomp.Items[0].Value = "0";
+
+                            }
+                            break;
+                    }
+
+                    if (Request.QueryString["memberid"] != null && Request.QueryString["zone"] != null)
+                    {
+                        string memberid = QueryStringModule.DecryptParam("memberid", Convert.ToString(Request.QueryString["memberid"]));
+                        string zone = QueryStringModule.DecryptParam("zone", Convert.ToString(Request.QueryString["zone"]));
+                        if (objHelperBAL.CheckBlackList(memberid))
+                        {
+                            ScriptManager.RegisterStartupScript(this, this.GetType(), "myscript", "alert('Invalid MemberID.');", true);
+                        }
+                        else if (objHelperBAL.CheckBlackList(zone))
+                        {
+                            ScriptManager.RegisterStartupScript(this, this.GetType(), "myscript", "alert('Invalid Branch Zone.');", true);
+                        }
+                        else
+                        {
+                            FillMemberDeatails();
+                            FillGroupMemData(memberid, zone);
+
+                            string policyno = TxtPolNo.Text;
+                            ClaimsBAL objClaimsBAL = new ClaimsBAL();
+                            dt = objClaimsBAL.getSearchMemberDetails("MAIN_MEMBER_WITH_FAMILYMEMBER", policyno, "", entitycode, "", "", "", "", "", "", "", "");
+                            GridMember.DataSource = dt;
+                            GridMember.DataBind();
+
+                            clearDependentFields();
+
+                            Session["msg"] = "";
+                            divmessage.Attributes.Remove("class"); Lblmsg.Text =  "";
+                            BtnSave.Visible = true;
+                            BtnUpdate.Visible = false;                           
+                        }
+                    }
+                    else if (Request.QueryString["memberid"] != null)
+                    {
+                        string memberid = QueryStringModule.DecryptParam("memberid", Convert.ToString(Request.QueryString["memberid"]));
+                        if (objHelperBAL.CheckBlackList(memberid))
+                        {
+                            ScriptManager.RegisterStartupScript(this, this.GetType(), "myscript", "alert('Invalid MemberID.');", true);
+                        }
+                        else
+                        {
+                            FillMemberDeatails();
+                            string zone = DdlBranchZone.SelectedIndex > 0 ? DdlBranchZone.SelectedItem.Text.Trim() : string.Empty;
+                            FillGroupMemData(memberid, zone);
+
+                            string policyno = TxtPolNo.Text;
+
+                            ClaimsBAL objClaimsBAL = new ClaimsBAL();
+                            dt = objClaimsBAL.getSearchMemberDetails("MAIN_MEMBER_WITH_FAMILYMEMBER", policyno, "", entitycode, "", "", "", "", "", "", "", "");
+                            GridMember.DataSource = dt;
+                            GridMember.DataBind();
+
+                            if (DdlRelationEmp.SelectedItem.Text.Trim() == "Self/Employee")
+                            {
+                                DdlRelationEmp.Enabled = false;
+                                DdlphotoID.Enabled = true;
+                                TxtPhotoID.Enabled = true;
+                                BtnAdd.Visible = true;
+                                a_card.Visible = true;
+
+                                if (GridMember.Rows.Count - 1 >= Convert.ToInt32(txtNoOfDependant.Text))
+                                {
+                                    BtnAdd.Visible = false;
+                                }
+                            }
+                            else
+                            {
+                                DdlphotoID.Enabled = false;
+                                TxtPhotoID.Enabled = false;
+                                ListItem relation = new ListItem("Self/Employee", "M");
+                                DdlRelationEmp.Items.Remove(relation);
+                            }
+
+                            BtnSave.Visible = false;
+                            BtnUpdate.Visible = true;
+                        }
+                    }
+                    else
+                    {
+                        DdlRelationEmp.ClearSelection();
+                        DdlRelationEmp.Items.FindByText("Self/Employee").Selected = true;
+                        DdlRelationEmp.Enabled = false;
+
+                        ViewState["MEMBERID"] = "";
+
+                        Session["msg"] = "";
+                        divmessage.Attributes.Remove("class"); Lblmsg.Text =  "";
+                        BtnSave.Visible = true;
+                        BtnUpdate.Visible = false;
+                    }
+                    TxtAppDate.Value = DateTime.Today.ToString("dd/MM/yyyy");
+                    //FillBoard();
+
+                    PageControls_Decode();
+                }
+            }
+        }
+        catch (HttpException ex)
+        {
+            divmessage.Attributes.Add("class", "alert alert-danger"); Lblmsg.Text =  "There seems to be Network Exception. Please inform the IT Team.";
+        }
+        catch (Exception ex)
+        {
+            divmessage.Attributes.Add("class", "alert alert-danger"); Lblmsg.Text =  "There seems to be an Exception. ." + ex.Message;
+        }
+        finally
+        {
+            if (dt != null) dt.Dispose();
+            objHelperBAL = null;
+            objVillageBAL = null;
+            objDistrictBAL = null;
+            objEntityBAL = null;
+        }
+    }
+
+    private void clearDependentFields()
+    {
+        TxtMemName.Text = "";
+        txtNameTamil.Text = "";
+        TxtMemMob.Text = "";
+        txtFatherName.Text = "";
+        TxtMemAge.Text = "";
+        TxtDob.Value = "";
+        DdlSex.ClearSelection();
+        txtAadharNo.Text = "";
+        ViewState["AADHAR_CARD_NO"] = "";
+        txtEid.Text = "";
+        txtOtherId.Text = "";
+        DdlMarital.ClearSelection();
+
+        FileUpload1.Visible = false;
+        DdlphotoID.Enabled = false;
+        TxtPhotoID.Enabled = false;
+        ListItem relation = new ListItem("Self/Employee", "M");
+        DdlRelationEmp.Items.Remove(relation);
+
+        //TxtAddress.Enabled = false;
+        //TxtAddressTamil.Enabled = false;
+        //DdlDistrict.Enabled = false;
+        //ddlTaluk.Enabled = false;
+        //TxtVillage.Enabled = false;
+        //ddlBoardName.Enabled = false;
+        //TxtCity.Enabled = false;
+        //TxtPin.Enabled = false;
+        //TxtState.Enabled = false;
+        //TxtCountry.Enabled = false;
+        //TxtPhone.Enabled = false;
+        //TxtFax.Enabled = false;
+        //TxtEmail.Enabled = false;
+        //ddlIsSpecial.Enabled = false;
+        //txtSpecifySppecial.Enabled = false;
+        
+    }
+
+    protected void BtnSave_OnClick(object sender, EventArgs e)
+    {
+        Payer_MembdemographicBO objMembdemoBO = new Payer_MembdemographicBO();
+        PayerMembPolicyBO objMembPolBO = new PayerMembPolicyBO();
+        PayerMembDependantBO objMembDepBO = new PayerMembDependantBO();
+        PayerMembMedicalBO objMedicalBO = new PayerMembMedicalBO();
+        PayerMembNomineeBO objNomineeBO = new PayerMembNomineeBO();
+        PolicyMemberPremiumBO objPremiumBO = new PolicyMemberPremiumBO();
+        MemberDetailsBo objMemberDetailsBo = new MemberDetailsBo();
+
+        try
+        {
+            fillpolicyenddate();
+            string policycondition = Convert.ToString(ViewState["policystart"]);
+            if (policycondition.Equals("fail"))
+            {
+                ScriptManager.RegisterStartupScript(this, this.GetType(), "myscript", "alert('Policy Start Date Should be between the Policy Product Start Date and End Date.');", true);
+            }
+            else
+            {
+                objMembBAL = new MemberBAL();
+
+                int dependentCnt = objMembBAL.getDependentCountByCount(TxtPolNo.Text);
+                if (dependentCnt  >= Convert.ToInt32(txtNoOfDependant.Text))
+                {
+                    divmessage.Attributes.Add("class", "alert alert-danger"); Lblmsg.Text =  "You cannot add more then the dependent count";
+                    return;
+                }
+                else if (FinalValidation())
+                {
+                    PageControls_Encode();
+
+                    bool emailsend = false;
+                    bool isTrue = false;
+                    string msg = "";
+                    string memberid = "";
+
+                    if (ViewState["MEMBERID"] != null)
+                    {
+                        string memid = Convert.ToString(ViewState["MEMBERID"]);
+                        if (memid.Length > 2)
+                        {
+                            memberid = memid;
+                        }
+                        else
+                        {
+                            memberid = "";
+                        }
+                    }
+                    else
+                    {
+                        memberid = "";
+                    }
+                    objMembdemoBO.MEMBERID = memberid;
+                    string entitycode = Convert.ToString(Session["entitycode"]);
+                    string entitytype = Convert.ToString(Session["entitytype"]);
+                    string polremark = TxtPolRemark.Text.Trim();
+                    if (polremark.Length > 4000)
+                    {
+                        polremark = polremark.Substring(0, 4000);
+                    }
+
+                    objMembdemoBO.MemberName = TxtMemName.Text.Trim();
+
+                    string incompcode = "";
+                    string incompname = "";
+                    switch (entitytype)
+                    {
+                        case "T":
+                            incompcode = DdlInscomp.SelectedValue;
+                            incompname = DdlInscomp.SelectedItem.Text;
+
+                            break;
+
+                        case "I":
+                            entitycode = DdlInscomp.SelectedValue;
+                            incompcode = Convert.ToString(Session["entitycode"]);
+                            incompname = Convert.ToString(Session["entityname"]);
+                            break;
+                    }
+
+                    objMembdemoBO.entitycode = entitycode;
+                    objMembPolBO.INSCOMPCODE = incompcode;
+                    objMembPolBO.INSCOMPNAME = incompname;
+                    objMembPolBO.EMP_NO = TxtEmpNo.Text.Trim();
+
+                    string relationcode = DdlRelationEmp.SelectedValue.Trim();
+                    objMembdemoBO.RELATIONID_EMP = relationcode;
+                    objMembdemoBO.RELATION_EMP = DdlRelationEmp.SelectedItem.Text.Trim();
+
+                    if (relationcode == "M")
+                    {
+                        objMembdemoBO.ISPRIMARY = "Y";
+                    }
+                    else
+                    {
+                        objMembdemoBO.ISPRIMARY = "N";
+                    }
+
+                    //objMembdemoBO.BranchCode = DdlBranch.SelectedValue.Trim();
+                    //objMembdemoBO.BranchName = DdlBranch.SelectedItem.Text.Trim();
+                    //objMembdemoBO.BranchZone = DdlBranchZone.SelectedItem.Text.Trim();
+
+                    string agenid = Ddlagent.SelectedValue;
+                    string[] agentidArr = agenid.Split('|');
+                    string agentmob = "";
+                    if (agentidArr.Length > 2)
+                    {
+                        agentmob = agentidArr[1];
+                    }
+                    //objMembdemoBO.AgentCode = agentidArr[0];
+                    //objMembdemoBO.AgentName = Ddlagent.SelectedItem.Text.Trim();
+                    //if (IsDouble(agentmob))
+                    //{
+                    //    objMembdemoBO.AgentMob = Convert.ToDouble(agentmob);
+                    //}
+                    //else
+                    //{
+                    //    objMembdemoBO.AgentMob = 0;
+                    //}
+                    if (IsDouble(TxtMemMob.Text.Trim()))
+                    {
+                        objMembdemoBO.MembMob = Convert.ToDouble(TxtMemMob.Text.Trim());
+                    }
+                    else
+                    {
+                        objMembdemoBO.MembMob = 0;
+                    }
+
+                    //objMembdemoBO.Age = TxtMemAge.Text.Trim() + " " + DdlAge.SelectedItem.Text.Trim();
+                    objMembdemoBO.Age = TxtMemAge.Text.Trim() + " " + DdlAge.Text.Trim();
+                    objMembdemoBO.Dob = TxtDob.Value.Trim();
+                    objMembdemoBO.Gender = DdlSex.SelectedItem.Text.Trim();
+                    objMembdemoBO.IdCardType = DdlphotoID.SelectedItem.Text.Trim();
+
+                    objMembdemoBO.IdCardNo = TxtPhotoID.Text.Trim();
+                    objMembdemoBO.MaritalStatus = DdlMarital.SelectedItem.Text.Trim();
+                    objMembdemoBO.Address = TxtAddress.Text.Trim();
+                    objMembdemoBO.City = TxtCity.Text.Trim();
+
+                    if (IsDouble(TxtPin.Text.Trim()))
+                    {
+                        objMembdemoBO.Pincode = Convert.ToDouble(TxtPin.Text.Trim());
+                    }
+                    else
+                    {
+                        objMembdemoBO.Pincode = 0;
+                    }
+                    objMembdemoBO.State = TxtState.Text.Trim();
+                    objMembdemoBO.Country = TxtCountry.Text.Trim();
+                    objMembdemoBO.Phone = TxtPhone.Text.Trim();
+
+                    objMembdemoBO.Fax = TxtFax.Text.Trim();
+                    objMembdemoBO.Email = TxtEmail.Text.Trim();
+                    objMembdemoBO.WebSite = TxtWeb.Text.Trim();
+                    objMembdemoBO.CREATEBY = Convert.ToString(Session["userid"]);
+
+                    objMembPolBO.APPNO = TxtAppNo.Text.Trim();
+                    objMembPolBO.APPDATE = TxtAppDate.Value.Trim();
+                    objMembPolBO.POLICYNO = TxtPolNo.Text.Trim();
+                    if (IsDouble(TxtPremium.Text.Trim()))
+                    {
+                        objMembPolBO.POLICYPREMIUM = Convert.ToDouble(TxtPremium.Text.Trim());
+                    }
+                    else
+                    {
+                        objMembPolBO.POLICYPREMIUM = 0;
+                    }
+
+                    string poltype = "";
+                    if (DdlPolicyType.SelectedIndex > 0)
+                    {
+                        poltype = DdlPolicyType.SelectedValue.Trim();
+                    }
+                    objMembPolBO.POLICYTYPE = poltype;
+                    if (IsDouble(TxtSumAssured.Text.Trim()))
+                    {
+                        objMembPolBO.POLSUMASSURED = Convert.ToDouble(TxtSumAssured.Text.Trim());
+                    }
+                    else
+                    {
+                        objMembPolBO.POLSUMASSURED = 0;
+                    }
+                    objMembPolBO.MEMBTYPE = RblMemType.SelectedItem.Text.Trim();
+
+                    string corp = "";
+                    if (DdlCorporate.SelectedIndex > 0)
+                    {
+                        corp = DdlCorporate.SelectedValue.Trim();
+                    }
+                    objMembPolBO.CORPORATE = corp;
+                    objMembPolBO.POLICYSDATE = txtFromDate.Value.Trim();
+                    objMembPolBO.POLICYCLOSEDATE = txtToDate.Value.Trim();
+                    objMembPolBO.FIRSTPREMDATE = TxtPaidDate.Value.Trim();
+                    objMembPolBO.PREM_FREQUENCY = DdlFrequency.SelectedItem.Text.Trim();
+                    objMembPolBO.POLICY_REMARKS = polremark;
+
+                    string PedDATE = "";
+                    int PedYEAR = 0;
+                    int PedMONTH = 0;
+                    int PedYEAR1 = 0;
+                    if (RbHT.SelectedItem.Text.Trim() == "Yes")
+                    {
+                        if (txtHTYEAR.Text.Trim().Length > 0)
+                        {
+                            PedYEAR = Convert.ToInt32(txtHTYEAR.Text.Trim());
+                        }
+                        if (txtHTMONTH.Text.Trim().Length > 0)
+                        {
+                            PedMONTH = Convert.ToInt32(txtHTMONTH.Text.Trim());
+                        }
+                        PedYEAR1 = ((PedYEAR * 12) + PedMONTH);
+                        PedDATE = DateTime.Now.AddMonths(-PedYEAR1).ToString("dd/MM/yyyy");
+                    }
+                    else
+                    {
+                        PedDATE = "";
+                    }
+
+                    string ht = RbHT.SelectedItem.Text.Trim() + "-" + PedDATE + "-" + TxtHT.Text.Trim().Replace("-", " ");
+                    objMedicalBO.HT = ht;
+
+                    PedDATE = "";
+                    PedYEAR = 0;
+                    PedMONTH = 0;
+                    PedYEAR1 = 0;
+                    if (RbDiabetic.SelectedItem.Text.Trim() == "Yes")
+                    {
+                        if (txtDiabeticYEAR.Text.Trim().Length > 0)
+                        {
+                            PedYEAR = Convert.ToInt32(txtDiabeticYEAR.Text.Trim());
+                        }
+                        if (txtDiabeticMONTH.Text.Trim().Length > 0)
+                        {
+                            PedMONTH = Convert.ToInt32(txtDiabeticMONTH.Text.Trim());
+                        }
+                        PedYEAR1 = ((PedYEAR * 12) + PedMONTH);
+                        PedDATE = DateTime.Now.AddMonths(-PedYEAR1).ToString("dd/MM/yyyy");
+                    }
+                    else
+                    {
+                        PedDATE = "";
+                    }
+
+                    string diabetic = RbDiabetic.SelectedItem.Text.Trim() + "-" + PedDATE + "-" + TxtDiabetic.Text.Trim().Replace("-", " ");
+                    objMedicalBO.DIABETIC = diabetic;
+
+                    PedDATE = "";
+                    PedYEAR = 0;
+                    PedMONTH = 0;
+                    PedYEAR1 = 0;
+                    if (RbHeart.SelectedItem.Text.Trim() == "Yes")
+                    {
+                        if (txtHEARTYEAR.Text.Trim().Length > 0)
+                        {
+                            PedYEAR = Convert.ToInt32(txtHEARTYEAR.Text.Trim());
+                        }
+                        if (txtHEARTMONTH.Text.Trim().Length > 0)
+                        {
+                            PedMONTH = Convert.ToInt32(txtHEARTMONTH.Text.Trim());
+                        }
+                        PedYEAR1 = ((PedYEAR * 12) + PedMONTH);
+                        PedDATE = DateTime.Now.AddMonths(-PedYEAR1).ToString("dd/MM/yyyy");
+                    }
+                    else
+                    {
+                        PedDATE = "";
+                    }
+
+                    string heart = RbHeart.SelectedItem.Text.Trim() + "-" + PedDATE + "-" + TxtHeart.Text.Trim().Replace("-", " ");
+                    objMedicalBO.HEART = heart;
+
+                    PedYEAR = 0;
+                    PedMONTH = 0;
+                    PedYEAR1 = 0;
+                    if (RbCOPD.SelectedItem.Text.Trim() == "Yes")
+                    {
+                        if (txtCOPDYEAR.Text.Trim().Length > 0)
+                        {
+                            PedYEAR = Convert.ToInt32(txtCOPDYEAR.Text.Trim());
+                        }
+                        if (txtCOPDMONTH.Text.Trim().Length > 0)
+                        {
+                            PedMONTH = Convert.ToInt32(txtCOPDMONTH.Text.Trim());
+                        }
+                        PedYEAR1 = ((PedYEAR * 12) + PedMONTH);
+                        PedDATE = DateTime.Now.AddMonths(-PedYEAR1).ToString("dd/MM/yyyy");
+                    }
+                    else
+                    {
+                        PedDATE = "";
+                    }
+                    string copd = RbCOPD.SelectedItem.Text.Trim() + "-" + PedDATE + "-" + TxtCOPD.Text.Trim().Replace("-", " ");
+                    objMedicalBO.COPD = copd;
+
+                    PedYEAR = 0;
+                    PedMONTH = 0;
+                    PedYEAR1 = 0;
+                    if (RbSTD.SelectedItem.Text.Trim() == "Yes")
+                    {
+                        if (txtHIVYEAR.Text.Trim().Length > 0)
+                        {
+                            PedYEAR = Convert.ToInt32(txtHIVYEAR.Text.Trim());
+                        }
+                        if (txtHIVMONTH.Text.Trim().Length > 0)
+                        {
+                            PedMONTH = Convert.ToInt32(txtHIVMONTH.Text.Trim());
+                        }
+                        PedYEAR1 = ((PedYEAR * 12) + PedMONTH);
+                        PedDATE = DateTime.Now.AddMonths(-PedYEAR1).ToString("dd/MM/yyyy");
+                    }
+                    else
+                    {
+                        PedDATE = "";
+                    }
+
+                    string std = RbSTD.SelectedItem.Text.Trim() + "-" + PedDATE + "-" + TxtSTD.Text.Trim().Replace("-", " ");
+                    objMedicalBO.STD = std;
+
+                    PedYEAR = 0;
+                    PedMONTH = 0;
+                    PedYEAR1 = 0;
+                    if (RbAsthama.SelectedItem.Text.Trim() == "Yes")
+                    {
+                        if (txtASThYEAR.Text.Trim().Length > 0)
+                        {
+                            PedYEAR = Convert.ToInt32(txtASThYEAR.Text.Trim());
+                        }
+                        if (txtASThMONTH.Text.Trim().Length > 0)
+                        {
+                            PedMONTH = Convert.ToInt32(txtASThMONTH.Text.Trim());
+                        }
+                        PedYEAR1 = ((PedYEAR * 12) + PedMONTH);
+                        PedDATE = DateTime.Now.AddMonths(-PedYEAR1).ToString("dd/MM/yyyy");
+                    }
+                    else
+                    {
+                        PedDATE = "";
+                    }
+
+                    string asthma = RbAsthama.SelectedItem.Text.Trim() + "-" + PedDATE + "-" + TxtAsthama.Text.Trim().Replace("-", " ");
+                    objMedicalBO.ASTHMA = asthma;
+
+                    PedYEAR = 0;
+                    PedMONTH = 0;
+                    PedYEAR1 = 0;
+                    if (RbDiseases.SelectedItem.Text.Trim() == "Yes")
+                    {
+                        if (txtothYEAR.Text.Trim().Length > 0)
+                        {
+                            PedYEAR = Convert.ToInt32(txtothYEAR.Text.Trim());
+                        }
+                        if (txtothMONTH.Text.Trim().Length > 0)
+                        {
+                            PedMONTH = Convert.ToInt32(txtothMONTH.Text.Trim());
+                        }
+                        PedYEAR1 = ((PedYEAR * 12) + PedMONTH);
+                        PedDATE = DateTime.Now.AddMonths(-PedYEAR1).ToString("dd/MM/yyyy");
+                    }
+                    else
+                    {
+                        PedDATE = "";
+                    }
+
+                    string otherdis = RbDiseases.SelectedItem.Text.Trim() + "-" + PedDATE + "-" + TxtDiseases.Text.Trim().Replace("-", " ");
+                    objMedicalBO.OTHERDIS = otherdis;
+
+                    PedYEAR = 0;
+                    PedMONTH = 0;
+                    PedYEAR1 = 0;
+                    if (RbDrugsIntox.SelectedItem.Text.Trim() == "Yes")
+                    {
+                        if (txtalcYEAR.Text.Trim().Length > 0)
+                        {
+                            PedYEAR = Convert.ToInt32(txtalcYEAR.Text.Trim());
+                        }
+                        if (txtalcMONTH.Text.Trim().Length > 0)
+                        {
+                            PedMONTH = Convert.ToInt32(txtalcMONTH.Text.Trim());
+                        }
+                        PedYEAR1 = ((PedYEAR * 12) + PedMONTH);
+                        PedDATE = DateTime.Now.AddMonths(-PedYEAR1).ToString("dd/MM/yyyy");
+                    }
+                    else
+                    {
+                        PedDATE = "";
+                    }
+                    string alcoholdrug = RbDrugsIntox.SelectedItem.Text.Trim() + "-" + PedDATE + "-" + TxtAlcoholDrug.Text.Trim().Replace("-", " ");
+                    objMedicalBO.ALCOHOLDRUG = alcoholdrug;
+
+                    objNomineeBO.NOMINEE = TxtNomName.Text.Trim();
+
+                    string nomrelation = "";
+                    if (DdlNomRelation.SelectedIndex > 0)
+                    {
+                        nomrelation = DdlNomRelation.SelectedItem.Text.Trim();
+                    }
+                    objNomineeBO.NOM_RELATION = nomrelation;
+                    objNomineeBO.NOM_AGE = TxtNomAge.Text.Trim();
+                    objNomineeBO.NOM_IDCARD = DdlNomIdcard.SelectedItem.Text.Trim() + "-" + TxtNomIdCard.Text.Trim();
+                    objNomineeBO.NOM_PHONE = TxtNomPhone.Text.Trim();
+                    objNomineeBO.NOM_ADDRESS = TxtNomAddress.Text.Trim();
+                    objNomineeBO.NOM_GUARDIAN = TxtNomGuardian.Text.Trim();
+
+                    objMembDepBO.DEPENDANT = TxtDepName.Text.Trim();
+
+                    string deprelation = "";
+                    if (DdlDepRelation.SelectedIndex > 0)
+                    {
+                        deprelation = DdlDepRelation.SelectedItem.Text.Trim();
+                    }
+
+                    objMembDepBO.DEP_RELATION = deprelation;
+                    objMembDepBO.DEP_AGE = TxtDepAge.Text.Trim();
+                    objMembDepBO.DEP_IDCARD = DdlDepIdCard.SelectedItem.Text.Trim() + "-" + TxtDepIdCard.Text.Trim();
+                    objMembDepBO.DEP_PHONE = TxtDepPhone.Text.Trim();
+                    objMembDepBO.DEP_ADDRESS = TxtDepAddress.Text.Trim();
+                    objMembDepBO.DEP_GUARDIAN = TxtDepGuardian.Text.Trim();
+                    //objPremiumBO.PREM_DUEDATE = GetPremiumDueDates();
+
+                    //string village = "";
+                    //if (DdlVillage.SelectedIndex > 0)
+                    //{
+                    //    village = DdlVillage.SelectedItem.Text;
+                    //}
+                    string district = "";
+                    if (DdlDistrict.SelectedIndex > 0)
+                    {
+                        district = DdlDistrict.SelectedItem.Text;
+                    }
+                    objMembdemoBO.MEMB_VILLAGE = ddlVillage.SelectedItem.Text; //TxtVillage.Text;
+                    objMembdemoBO.MEMB_DISTRICT = district;
+
+                    PedYEAR = 0;
+                    PedMONTH = 0;
+                    PedYEAR1 = 0;
+                    if (RadEpilepsy.SelectedItem.Text.Trim() == "Yes")
+                    {
+                        if (txtEpiYEAR.Text.Trim().Length > 0)
+                        {
+                            PedYEAR = Convert.ToInt32(txtEpiYEAR.Text.Trim());
+                        }
+                        if (txtEpiMONTH.Text.Trim().Length > 0)
+                        {
+                            PedMONTH = Convert.ToInt32(txtEpiMONTH.Text.Trim());
+                        }
+                        PedYEAR1 = ((PedYEAR * 12) + PedMONTH);
+                        PedDATE = DateTime.Now.AddMonths(-PedYEAR1).ToString("dd/MM/yyyy");
+                    }
+                    else
+                    {
+                        PedDATE = "";
+                    }
+                    string epilepsy = RadEpilepsy.SelectedItem.Text.Trim() + "-" + PedDATE + "-" + TxtEpilepsy.Text.Trim().Replace("-", " ");
+                    objMedicalBO.EPILEPSY = epilepsy;
+
+                    PedYEAR = 0;
+                    PedMONTH = 0;
+                    PedYEAR1 = 0;
+                    if (RadCancer.SelectedItem.Text.Trim() == "Yes")
+                    {
+                        if (txtCanYEAR.Text.Trim().Length > 0)
+                        {
+                            PedYEAR = Convert.ToInt32(txtCanYEAR.Text.Trim());
+                        }
+                        if (txtCanMONTH.Text.Trim().Length > 0)
+                        {
+                            PedMONTH = Convert.ToInt32(txtCanMONTH.Text.Trim());
+                        }
+                        PedYEAR1 = ((PedYEAR * 12) + PedMONTH);
+                        PedDATE = DateTime.Now.AddMonths(-PedYEAR1).ToString("dd/MM/yyyy");
+                    }
+                    else
+                    {
+                        PedDATE = "";
+                    }
+                    string cancer = RadCancer.SelectedItem.Text.Trim() + "-" + PedDATE + "-" + TxtCancer.Text.Trim().Replace("-", " ");
+                    objMedicalBO.CANCER = cancer;
+
+                    PedYEAR = 0;
+                    PedMONTH = 0;
+                    PedYEAR1 = 0;
+                    if (RadArthritis.SelectedItem.Text.Trim() == "Yes")
+                    {
+                        if (txtArtYEAR.Text.Trim().Length > 0)
+                        {
+                            PedYEAR = Convert.ToInt32(txtArtYEAR.Text.Trim());
+                        }
+                        if (txtArtMONTH.Text.Trim().Length > 0)
+                        {
+                            PedMONTH = Convert.ToInt32(txtArtMONTH.Text.Trim());
+                        }
+                        PedYEAR1 = ((PedYEAR * 12) + PedMONTH);
+                        PedDATE = DateTime.Now.AddMonths(-PedYEAR1).ToString("dd/MM/yyyy");
+                    }
+                    else
+                    {
+                        PedDATE = "";
+                    }
+                    string arthritis = RadArthritis.SelectedItem.Text.Trim() + "-" + PedDATE + "-" + TxtArthritis.Text.Trim().Replace("-", " ");
+                    objMedicalBO.ARTHRITIS = arthritis;
+                    objMedicalBO.CONGDISEASE = RadCongDis.SelectedItem.Text.Trim();
+                    objMedicalBO.CONSANGMARRIAGE = RadConsangMarriage.SelectedItem.Text.Trim();
+
+                    PedYEAR = 0;
+                    PedMONTH = 0;
+                    PedYEAR1 = 0;
+                    if (RdoSmoking.SelectedItem.Text.Trim() == "Yes")
+                    {
+                        if (txtsmoYEAR.Text.Trim().Length > 0)
+                        {
+                            PedYEAR = Convert.ToInt32(txtsmoYEAR.Text.Trim());
+                        }
+                        if (txtsmoMONTH.Text.Trim().Length > 0)
+                        {
+                            PedMONTH = Convert.ToInt32(txtsmoMONTH.Text.Trim());
+                        }
+                        PedYEAR1 = ((PedYEAR * 12) + PedMONTH);
+                        PedDATE = DateTime.Now.AddMonths(-PedYEAR1).ToString("dd/MM/yyyy");
+                    }
+                    else
+                    {
+                        PedDATE = "";
+                    }
+                    string Smoking = RdoSmoking.SelectedItem.Text.Trim() + "-" + PedDATE + "-" + TxtSmoking.Text.Trim().Replace("-", " ");
+                    objMedicalBO.SMOKING = Smoking;
+
+                    if (DDLBloodGroup.SelectedIndex > 0)
+                    {
+                        objMedicalBO.BLOODGROUP = DDLBloodGroup.SelectedItem.Text;
+                    }
+                    else
+                    {
+                        objMedicalBO.BLOODGROUP = "";
+                    }
+
+                    string INDENTIFICATION = Iremarks.Text.Trim();
+                    if (INDENTIFICATION.Length > 500)
+                    {
+                        INDENTIFICATION = INDENTIFICATION.Substring(0, 500);
+                    }
+                    objMedicalBO.INDENTIFICATION_MARK = INDENTIFICATION;
+
+                    string Medication = TxtPersAllergyMed.Text.Trim();
+                    if (Medication.Length > 500)
+                    {
+                        Medication = Medication.Substring(0, 500);
+                    }
+                    objMedicalBO.ALERGIES_MED = Medication;
+
+                    string Environment = TxtPersAllergyEnv.Text.Trim();
+                    if (Environment.Length > 500)
+                    {
+                        Environment = Environment.Substring(0, 500);
+                    }
+                    objMedicalBO.ALERGIES_ENV = Environment;
+
+                    string Food = TxtPersAllergyFood.Text.Trim();
+                    if (Food.Length > 500)
+                    {
+                        Food = Food.Substring(0, 500);
+                    }
+                    objMedicalBO.ALERGIES_FOOD = Food;
+
+                    objMedicalBO.HTDATE = txtHTYEAR.Text.Trim() + "|" + txtHTMONTH.Text.Trim();
+                    objMedicalBO.DIABETICDATE = txtDiabeticYEAR.Text.Trim() + "|" + txtDiabeticMONTH.Text.Trim();
+                    objMedicalBO.HEARTDATE = txtHEARTYEAR.Text.Trim() + "|" + txtHEARTMONTH.Text.Trim();
+                    objMedicalBO.COPDDATE = txtCOPDYEAR.Text.Trim() + "|" + txtCOPDMONTH.Text.Trim();
+                    objMedicalBO.STDDATE = txtHIVYEAR.Text.Trim() + "|" + txtHIVMONTH.Text.Trim();
+                    objMedicalBO.ASTHMADATE = txtASThYEAR.Text.Trim() + "|" + txtASThMONTH.Text.Trim();
+                    objMedicalBO.OTHERDISDATE = txtothYEAR.Text.Trim() + "|" + txtothMONTH.Text.Trim();
+                    objMedicalBO.ALCOHOLDRUGDATE = txtalcYEAR.Text.Trim() + "|" + txtalcMONTH.Text.Trim();
+                    objMedicalBO.EPILEPSYDATE = txtEpiYEAR.Text.Trim() + "|" + txtEpiMONTH.Text.Trim();
+                    objMedicalBO.CANCERDATE = txtCanYEAR.Text.Trim() + "|" + txtCanMONTH.Text.Trim();
+                    objMedicalBO.ARTHRITISDATE = txtArtYEAR.Text.Trim() + "|" + txtArtMONTH.Text.Trim();
+                    objMedicalBO.SMOKINGDATE = txtsmoYEAR.Text.Trim() + "|" + txtsmoMONTH.Text.Trim();
+
+                    objMemberDetailsBo.APPLICANTNAME_V = txtNameTamil.Text;
+                    objMemberDetailsBo.FATHER = txtFatherName.Text;
+                    objMemberDetailsBo.No_Dependat = Convert.ToInt32(txtNoOfDependant.Text);
+                    objMemberDetailsBo.ADDRESS1_V = TxtAddressTamil.Text;
+                    //objMemberDetailsBo.AADHARNO = txtAadharNo.Text;
+                    if (!String.IsNullOrEmpty(Request.Form["txtAadharNo"]) && Request.Form["txtAadharNo"].ToString().Length == 12)
+                    {
+                        objMemberDetailsBo.AADHARNO = Request.Form["txtAadharNo"].ToString();
+                    }
+                    else
+                    {
+                        objMemberDetailsBo.AADHARNO = ViewState["AADHAR_CARD_NO"] != null ? ViewState["AADHAR_CARD_NO"].ToString() : string.Empty;
+                    }
+                    objMemberDetailsBo.EID = txtEid.Text;
+                    objMemberDetailsBo.OTHERS = txtOtherId.Text;
+                    objMemberDetailsBo.IS_SPECIAL = Convert.ToInt32(ddlIsSpecial.SelectedValue);
+                    objMemberDetailsBo.IS_VALIDATED_AADHAR = Convert.ToInt32(hidIsAadhaarValidated.Value);
+                    if (ddlBoardName.SelectedIndex > 0)
+                        objMemberDetailsBo.BOARDNAME = ddlBoardName.SelectedItem.Text;
+                    if (ddlTaluk.SelectedIndex > 0)
+                        objMemberDetailsBo.TALUK = ddlTaluk.SelectedItem.Text;
+                    objMemberDetailsBo.District_Code = DdlDistrict.SelectedItem.Value;
+                    objMemberDetailsBo.TALUK_Code = ddlTaluk.SelectedItem.Value;
+                    objMemberDetailsBo.Village_Code = ddlVillage.SelectedItem.Value; //TxtVillageCode.Value;
+                    objMemberDetailsBo.BOARD_CODE = ddlBoardName.SelectedIndex > 0 ? ddlBoardName.SelectedItem.Value : string.Empty;
+                    try
+                    {
+                        objMembBAL.NewMemberInsert(objMembdemoBO, objMembPolBO, objMembDepBO, objMedicalBO, objNomineeBO, objPremiumBO, objMemberDetailsBo);
+                        isTrue = true;
+
+                        memberid = Convert.ToString(objMembdemoBO.MEMBERID);
+                        int IS_CARD_EXIST = Convert.ToInt32(objMemberDetailsBo.IS_CARD_EXIST);
+                        if (IS_CARD_EXIST > 0)
+                        {
+                            string cachkey = entitycode + "_PayerAllMember";
+                            Cache.Remove(cachkey);
+                            ScriptManager.RegisterStartupScript(this, this.GetType(), "myscript", "alert('Primary Member is available with this ration card'); popup_window=window.open('PayerMemberInfo.aspx?memberid=" + memberid + "','_parent','menubar=1,scrollbars=1,resizable=1');", true);
+
+                            objMembBAL = null;
+                        }
+                        else
+                        {
+                            msg = "Member " + TxtMemName.Text.Trim() + " has been Added.";
+                        }
+
+                        string SaveLocation = fBAL.getUploadPath("ENROLLMENT");
+                        if (memberid.Length > 3 && IS_CARD_EXIST == 0)
+                        {
+                           
+                            bool isupload = false;
+                            string fext = String.Empty;
+                            try
+                            {
+                                if (FileUpload1.HasFile)
+                                {
+                                    string Photo_URL = "";
+                                    if (FileUpload1.PostedFile.ContentLength > 0 && FileUpload1.PostedFile.ContentLength < UploadFileMaxSize)
+                                    {
+                                        string strDate = DateTime.Now.ToString("dd-MM-yyyy HH:mm:ss");
+                                        strDate = strDate.Replace(":", "_");
+                                        strDate = strDate.Replace(" ", "_");
+                                        strDate = strDate.Replace("-", "_");
+                                        fext = System.IO.Path.GetExtension(FileUpload1.PostedFile.FileName); 
+                                        Photo_URL = memberid + "_" + strDate + "_Photo" + fext;
+                                        string SaveLocationPhoto = SaveLocation + Photo_URL;
+                                        FileUpload1.PostedFile.SaveAs(SaveLocationPhoto);
+                                        isupload = true;
+                                    }
+                                    else
+                                    {
+                                        isupload = false;
+                                        divmessage.Attributes.Add("class", "alert alert-danger"); Lblmsg.Text =  "File Size is too Large .";
+                                    }
+
+                                    if (isupload)
+                                    {
+                                        objMembBAL = new MemberBAL();
+                                        objMembBAL.updateMemberPhoto(memberid, Photo_URL);
+                                        //divmessage.Attributes.Add("class", "alert alert-danger"); Lblmsg.Text =  "Your Image has been Uploaded .";      
+                                    }
+                                }
+                                else
+                                {
+                                    divmessage.Attributes.Add("class", "alert alert-danger"); Lblmsg.Text =  "Please Select One Image File .";
+                                }
+
+                            }
+                            catch (HttpException ex)
+                            {
+                                divmessage.Attributes.Add("class", "alert alert-danger"); Lblmsg.Text =  "There seems to be Network Exception. Please inform the IT Team.";
+                            }
+                            catch (Exception ex)
+                            {
+                                divmessage.Attributes.Add("class", "alert alert-danger"); Lblmsg.Text =  "There seems to be an Exception. Please inform the IT Team." + ex.Message;
+                            }
+                        }
+
+
+                        if (memberid.Length > 3 && IS_CARD_EXIST == 0)
+                        {
+                            //int UploadFileMaxSize = Convert.ToInt32(ConfigurationManager.AppSettings["UploadFile_MaxSize"]);
+                            FileUpload[] FileCtrl = new FileUpload[4] { File1, File2, File3, File4 };
+                            TextBox[] RemarkCtrl = new TextBox[4] { TxtRemark1, TxtRemark2, TxtRemark3, TxtRemark4 };
+
+                            //string SaveLocationDir = ConfigurationManager.AppSettings["PayerMemberLocation"] + "\\";
+                            //string[] filename = new string[4];
+                            //string SaveLocation = "";
+
+                            string FileNameStr = "";
+                            string RemarkStr = "";
+                            string filenames = "";
+                            string ext = string.Empty;
+                            try
+                            {
+                                for (int i = 0; i < 4; i++)
+                                {
+                                    if (FileCtrl[i].HasFile)
+                                    {
+                                        //string SaveLocation = fBAL.getUploadPath("ENROLLMENT"); //added by Karthick on 15-12-2014 - file upload download
+                                        //filenames = "";
+                                        ext = System.IO.Path.GetExtension(FileCtrl[i].PostedFile.FileName);
+                                        filenames = System.IO.Path.GetFileName(FileCtrl[i].PostedFile.FileName);
+                                        filenames = objUnZipFile.ReplaceSpecialCharacters(filenames);
+                                        //if (reffno.Length < 3)
+                                        //{
+                                        //    reffno = hidRefno.Value;
+                                        //}
+
+                                        //hidRefno.Value
+                                        string strDate = DateTime.Now.ToString("dd-MM-yyyy HH:mm:ss");
+                                        strDate = strDate.Replace(":", "_");
+                                        strDate = strDate.Replace(" ", "_");
+                                        strDate = strDate.Replace("-", "_");
+                                        filenames = memberid + "_" +  strDate + "_" +  filenames;
+                                        if (filenames.Length > 200)
+                                        {
+                                            filenames = filenames.Substring(0, 196);
+                                            filenames = filenames + "...";
+                                        }
+                                        if ((FileCtrl[i].PostedFile.ContentLength > 0) && (FileCtrl[i].PostedFile.ContentLength < UploadFileMaxSize))
+                                        {
+                                            string SaveLocationFile = SaveLocation + filenames;
+                                            FileCtrl[i].PostedFile.SaveAs(SaveLocationFile);
+                                            FileNameStr = FileNameStr + "|" + filenames;
+                                            RemarkStr = RemarkStr + "|" + RemarkCtrl[i].Text.Trim();
+                                        }
+                                        else
+                                        {
+                                            msg = msg + " File " + FileCtrl[i].FileName + " At S.No. " + (i + 1) + " Cannot be Uploaded ... Size Should be Less Than " + UploadFileMaxSize + "MB .";
+                                        }
+                                    }
+                                    //if (FileCtrl[i].HasFile)
+                                    //{
+                                    //    filename[i] = System.IO.Path.GetFileName(FileCtrl[i].PostedFile.FileName);
+                                    //    if (filename[i].Contains("&"))
+                                    //    {
+                                    //        filename[i] = filename[i].Replace("&", "_");
+                                    //    }
+                                    //    if (filename[i].Contains("'"))
+                                    //    {
+                                    //        filename[i] = filename[i].Replace("'", "_");
+                                    //    }
+                                    //    filename[i] = memberid + filename[i];
+                                    //    if ((FileCtrl[i].PostedFile.ContentLength > 0) && (FileCtrl[i].PostedFile.ContentLength < UploadFileMaxSize))
+                                    //    {
+                                    //        SaveLocation = SaveLocationDir + filename[i];
+                                    //        FileCtrl[i].PostedFile.SaveAs(SaveLocation);
+
+                                    //        FileNameStr = FileNameStr + "|" + filename[i];
+                                    //        RemarkStr = RemarkStr + "|" + RemarkCtrl[i].Text.Trim();
+                                    //    }
+                                    //    else
+                                    //    {
+                                    //        msg = msg + " File " + FileCtrl[i].FileName + " At S.No. " + (i + 1) + " Cannot be Uploaded ... Size Should be Less Than 5MB .";
+                                    //    }
+                                    //}
+                                }
+
+                                if (FileNameStr.Length > 0)
+                                {
+                                    FileNameStr = FileNameStr.TrimStart('|');
+                                    RemarkStr = RemarkStr.Remove(0, 1);
+                                }
+
+                                if (FileNameStr.Length > 3)
+                                {
+
+                                    objMembBAL.PayerMembMedicalFile(FileNameStr, RemarkStr, memberid);
+
+                                }
+                                else
+                                {
+                                    emailsend = true;
+                                }
+                            }
+                            finally
+                            {
+                                if (!emailsend)
+                                {
+                                    msg = msg + " But File Upload Transaction is failed ... Please Check the File Type and Size try to Uploaded .";
+                                }
+                            }
+                        }
+                    }
+                    finally
+                    {
+                        if (isTrue)
+                        {
+                            divmessage.Attributes.Add("class", "alert alert-danger"); Lblmsg.Text =  "Member Demographic Information is Inserted .";
+                            Session["msg"] = Lblmsg.Text;        
+                            string cachkey = entitycode + "_PayerAllMember";
+                            Cache.Remove(cachkey);
+                            string url = QueryStringModule.Encrypt("PayerNewMember.aspx?memberid=" + memberid);
+                            Response.Redirect(url);                            
+                            //ScriptManager.RegisterStartupScript(this, this.GetType(), "myscript", "popup_window=window.open('PayerNewMember.aspx?memberid=" + memberid + "','_parent','menubar=1,scrollbars=1,resizable=1');", true);
+                            objMembBAL = null;
+                        }
+                    }
+                }
+            }
+        }
+        catch (HttpException ex)
+        {
+            divmessage.Attributes.Add("class", "alert alert-danger"); Lblmsg.Text =  "There seems to be Network Exception. Please inform the IT Team.";
+        }
+        catch (Exception ex)
+        {
+            divmessage.Attributes.Add("class", "alert alert-danger"); Lblmsg.Text =  "There seems to be an Exception. ." + ex.Message;
+        }
+    }
+
+    protected void DdlBranchZone_OnSelectedIndexChanged(object sender, EventArgs e)
+    {
+        try
+        {
+            FillBranch();
+            // FillPolicy();
+        }
+        catch (HttpException ex)
+        {
+            divmessage.Attributes.Add("class", "alert alert-danger"); Lblmsg.Text =  "There seems to be Network Exception. Please inform the IT Team.";
+        }
+        catch (Exception ex)
+        {
+            divmessage.Attributes.Add("class", "alert alert-danger"); Lblmsg.Text =  "There seems to be an Exception. ." + ex.Message;
+        }
+    }
+
+    protected void DdlBranch_OnSelectedIndexChanged(object sender, EventArgs e)
+    {
+        try
+        {
+            FillAgent();
+        }
+        catch (HttpException ex)
+        {
+            divmessage.Attributes.Add("class", "alert alert-danger"); Lblmsg.Text =  "There seems to be Network Exception. Please inform the IT Team.";
+        }
+        catch (Exception ex)
+        {
+            divmessage.Attributes.Add("class", "alert alert-danger"); Lblmsg.Text =  "There seems to be an Exception. ." + ex.Message;
+        }
+    }
+
+    protected void DdlInscomp_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        try
+        {
+            if (DdlInscomp.SelectedIndex != null)
+            {
+                FillPolicyProduct();
+            }
+        }
+        catch (Exception Ex)
+        {
+            divmessage.Attributes.Add("class", "alert alert-danger"); Lblmsg.Text =  "There seems to be an Exception. ." + Ex.Message;
+        }
+
+    }
+
+    protected void BtnValidateAadhaar_Click(object sender, EventArgs e)
+    {
+
+        if (txtAadharNo.Text.Trim().Length > 3)
+        {
+            AadhaarIntegrationBO objAadhaarIntegrationBO = new AadhaarIntegrationBO();
+            AadhaarIntegration objAadhaarIntegration = new AadhaarIntegration();
+
+            objAadhaarIntegrationBO.AadhaarId = txtAadharNo.Text;
+            objAadhaarIntegrationBO.Name = TxtMemName.Text;
+            objAadhaarIntegrationBO.DOB = TxtDob.Value;
+            objAadhaarIntegrationBO.MobileNo = TxtMemMob.Text;
+            objAadhaarIntegrationBO.Email = TxtEmail.Text;
+            objAadhaarIntegrationBO.BiomaticName = "Mantra";
+            objAadhaarIntegrationBO.Serial = "Mantra";
+            objAadhaarIntegrationBO.Model = "MFS100";
+            objAadhaarIntegrationBO.FingureDetail = ddlFingure.SelectedItem.Text;
+            objAadhaarIntegrationBO.FingureCode = txtIsoTemplate.Value;
+            objAadhaarIntegrationBO.Flag = "AUTH";
+            objAadhaarIntegrationBO.OTP = "";
+            objAadhaarIntegrationBO.PIN = "";
+            objAadhaarIntegrationBO.DEPT = "TNSRDH";
+            objAadhaarIntegrationBO.VendorId = "100";
+
+            StringBuilder xmlString = objAadhaarIntegration.GetXML(objAadhaarIntegrationBO);
+
+            string P_URL = Convert.ToString(ConfigurationManager.AppSettings["AadhaarWebService"]);
+            P_URL = P_URL + "?reqXml=" + xmlString.ToString();
+
+            byte[] data = Encoding.UTF8.GetBytes(xmlString.ToString());
+            HttpWebRequest request = (HttpWebRequest)WebRequest.Create(P_URL);
+            request.Method = "POST";
+            request.ContentType = "application/x-www-form-urlencoded";
+            // request.ContentLength = xmlString.ToString().Length;
+            request.ContentLength = xmlString.ToString().Length;
+            Stream dataStream = request.GetRequestStream();
+            dataStream.Write(data, 0, data.Length);
+            dataStream.Close();
+            WebResponse response = null;
+            try
+            {
+
+                response = request.GetResponse();
+                string responseData = new StreamReader(response.GetResponseStream()).ReadToEnd();
+
+                XmlReader xReader = XmlReader.Create(new StringReader(responseData));
+                while (xReader.Read())
+                {
+                    if (xReader.Name == "Status")
+                    {
+                        string Value = xReader.ReadString();
+                        if (Value.ToUpper().Equals("NO"))
+                            hidIsAadhaarValidated.Value = "0";
+                        else if (Value.ToUpper().Equals("YES"))
+                            hidIsAadhaarValidated.Value = "1";
+
+                        break;
+                    }
+                }
+                if (hidIsAadhaarValidated.Value == "0")
+                {
+                    ScriptManager.RegisterStartupScript(this, this.GetType(), "myscript", "alert('Aadhaar number verification is unsuccessful');", true);
+                }
+                else if (hidIsAadhaarValidated.Value == "1")
+                {
+                    ScriptManager.RegisterStartupScript(this, this.GetType(), "myscript", "alert('Aadhaar number is successfully verified');", true);
+                }
+            }
+            catch (Exception EX)
+            {
+                divmessage.Attributes.Add("class", "alert alert-danger"); Lblmsg.Text =  EX.ToString();
+            }
+        }
+        else
+        {
+            hidIsAadhaarValidated.Value = "0";
+        }
+    }
+
+    protected void btnEKyc_Click(object sender, EventArgs e)
+    {
+        try
+        {
+            if (txtAadharNo.Text.Trim().Length > 3)
+            {
+                AadhaarIntegrationBO objAadhaarIntegrationBO = new AadhaarIntegrationBO();
+                AadhaarIntegration objAadhaarIntegration = new AadhaarIntegration();
+
+                objAadhaarIntegrationBO.AadhaarId = txtAadharNo.Text;
+                objAadhaarIntegrationBO.BiomaticName = "Mantra";
+                objAadhaarIntegrationBO.Serial = "Mantra";
+                objAadhaarIntegrationBO.Model = "MFS100";
+                objAadhaarIntegrationBO.FingureDetail = ddlFingure.SelectedItem.Text;
+                objAadhaarIntegrationBO.FingureCode = txtIsoTemplate.Value;
+                objAadhaarIntegrationBO.DEPT = "CMCHIS";
+                objAadhaarIntegrationBO.VendorId = "101HD";
+
+                StringBuilder xmlString = objAadhaarIntegration.GetXML_EKYC(objAadhaarIntegrationBO);
+
+                //string P_URL = "http://10.236.247.165:9090/eKYC/EkycSrvc/ekycVal";
+                string P_URL = "http://test.aua.srdh.tn.gov.in/eKYC/EkycSrvc/ekycVal";
+                P_URL = P_URL + "?reqXml=" + xmlString.ToString();
+
+                byte[] data = Encoding.UTF8.GetBytes(xmlString.ToString());
+                HttpWebRequest request = (HttpWebRequest)WebRequest.Create(P_URL);
+                request.Method = "POST";
+                request.ContentType = "application/x-www-form-urlencoded";
+                request.ContentLength = xmlString.ToString().Length;
+                Stream dataStream = request.GetRequestStream();
+                dataStream.Write(data, 0, data.Length);
+                dataStream.Close();
+                WebResponse response = null;
+
+
+                response = request.GetResponse();
+                string responseData = new StreamReader(response.GetResponseStream()).ReadToEnd();
+
+                XmlReader xReader = XmlReader.Create(new StringReader(responseData));
+
+                //DisplayEkycValues(responseData);
+            }
+        }
+        catch (Exception EX)
+        {
+            divmessage.Attributes.Add("class", "alert alert-danger"); Lblmsg.Text =  EX.ToString();
+        }
+    }
+    #endregion
+
+    #region PRIVATE METHODS
+    private void FillInscompByPolicy()
+    {
+        DataTable branchdt = null;
+
+        try
+        {
+            objPolicyBAL = new PolicyBAL();
+            string policyid = DdlPolicyType.SelectedValue;
+            string inscompcode = "";
+            string entitycode = Convert.ToString(Session["entitycode"]);
+            string cachekey = entitycode + "_PayerPolicy";
+            if (Cache[cachekey] == null)
+            {
+                objPolicyBAL.GetPayerPolicy();
+            }
+
+            branchdt = new DataTable();
+            branchdt = (DataTable)Cache[cachekey];
+            if (branchdt != null)
+            {
+                foreach (DataRow row in branchdt.Rows)
+                {
+                    if (Convert.ToString(row["POLICYID"]).Equals(policyid))
+                    {
+                        inscompcode = Convert.ToString(row["INSCOMP_CODE"]);
+                        if (DdlInscomp.Items.FindByValue(inscompcode) != null)
+                        {
+                            DdlInscomp.ClearSelection();
+                            DdlInscomp.Items.FindByValue(inscompcode).Selected = true;
+                            DdlInscomp.Enabled = false;
+                        }
+                        break;
+                    }
+                }
+            }
+        }
+        finally
+        {
+            if (branchdt != null) branchdt.Dispose();
+            objPolicyBAL = null;
+        }
+    }
+
+    protected void FillGroupMemData(string memberid, string zone)
+    {
+        DataTable dt = null;
+
+
+        try
+        {
+
+            //if (memberid.Length > 2 && zone.Length > 2 && memberid.Length < 50 && zone.Length < 50)
+            if (memberid.Length > 2 && memberid.Length < 50)
+            {
+                if (DdlBranchZone.Items.FindByText(zone) != null)
+                {
+                    DdlBranchZone.ClearSelection();
+                    DdlBranchZone.Items.FindByText(zone).Selected = true;
+                    FillBranch();
+                }
+                objPolicyBAL = new PolicyBAL();
+                dt = new DataTable();
+                dt = objPolicyBAL.FillGroupMemberPolicyData(memberid);
+                if (dt.Rows.Count > 0)
+                {
+                    ViewState["MEMBERID"] = memberid;
+
+                    DataRow dr = dt.Rows[0];
+                    TxtAppNo.Text = Convert.ToString(dr["APPNO"]);
+                    TxtAppDate.Value = Convert.ToString(dr["APPDATE"]);
+                    TxtPolNo.Text = Convert.ToString(dr["POLICYNO"]);
+                    TxtPremium.Text = Convert.ToString(dr["POLICYPREMIUM"]);
+                    
+                    Int32 result=0;
+                    Int32.TryParse(dr["DEPENDANTS_NO"].ToString(), out result);
+                    txtNoOfDependant.Text = result.ToString();
+
+                    txtNoOfDependant.Enabled = false;
+                    string poltype = Convert.ToString(dr["POLICYTYPE"]);
+                    string corp = Convert.ToString(dr["CORPORATE"]);
+                    if (DdlCorporate.Items.FindByValue(corp) != null)
+                    {
+                        DdlCorporate.ClearSelection();
+                        DdlCorporate.Items.FindByValue(corp).Selected = true;
+                    }
+
+                    corp = Convert.ToString(dr["INSCOMPCODE"]);
+                    if (DdlInscomp.Items.FindByValue(corp) != null)
+                    {
+                        DdlInscomp.ClearSelection();
+                        DdlInscomp.Items.FindByValue(corp).Selected = true;
+                        DdlInscomp.Enabled = false;
+                    }
+                    else
+                    {
+                        FillInscompByPolicy();
+                    }
+                    FillPolicyProduct();
+                    if (DdlPolicyType.Items.FindByValue(poltype) != null)
+                    {
+                        DdlPolicyType.ClearSelection();
+                        DdlPolicyType.Items.FindByValue(poltype).Selected = true;
+                        DdlPolicyType.Enabled = false;
+                    }
+                    TxtSumAssured.Text = Convert.ToString(dr["POLSUM_ASSURED"]);
+
+                    string memtype = Convert.ToString(dr["MEMBTYPE"]);
+                    if (RblMemType.Items.FindByText(memtype) != null)
+                    {
+                        RblMemType.ClearSelection();
+                        RblMemType.Items.FindByText(memtype).Selected = true;
+                    }
+
+
+
+                    TxtEmpNo.Text = Convert.ToString(dr["EMP_NO"]);
+
+
+                    txtFromDate.Value = Convert.ToString(dr["POLICY_SDATE"]);
+                    txtToDate.Value = Convert.ToString(dr["POLICY_CLOSEDATE"]);
+                    TxtPaidDate.Value = Convert.ToString(dr["FIRST_PREMDATE"]);
+
+                    string frequency = Convert.ToString(dr["PREM_FREQUENCY"]);
+                    if (DdlFrequency.Items.FindByText(frequency) != null)
+                    {
+                        DdlFrequency.ClearSelection();
+                        DdlFrequency.Items.FindByText(frequency).Selected = true;
+                    }
+
+                    TxtPolRemark.Text = Convert.ToString(dr["POLICY_REMARKS"]);
+
+                    string branch = Convert.ToString(dr["BRANCHCODE"]);
+                    if (DdlBranch.Items.FindByValue(branch) != null)
+                    {
+                        DdlBranch.Items.FindByValue(branch).Selected = true;
+                        FillAgent();
+                    }
+
+                    string agent = Convert.ToString(dr["AGENTCODE"]);
+                    if (Ddlagent.Items.FindByValue(agent) != null)
+                    {
+                        Ddlagent.Items.FindByValue(agent).Selected = true;
+                    }
+                    if (Ddlagent.Items.Count > 0)
+                    {
+                        TxtAgentMob.Text = Convert.ToString(dr["AGENT_MOB"]);
+                    }
+
+                    txtFromDate.Disabled = true;
+                    txtToDate.Disabled = true;
+                    TxtPolNo.Enabled = false;
+                    TxtPremium.Enabled = false;
+                    TxtSumAssured.Enabled = false;
+                    TxtEmpNo.Enabled = false;
+                    TxtPaidDate.Disabled = true;
+                    DdlFrequency.Enabled = false;
+                    RblMemType.Enabled = false;
+                    DdlCorporate.Enabled = false;
+
+                    bool isPhoto = false;
+                    if (dr["MEMB_PHOTO"].ToString().Length > 3)
+                    {
+                        lblPhoto.Text = dr["MEMB_PHOTO"].ToString();
+
+                        byte[] returnFile = fBAL.downloadFiles("ENROLLMENT", dr["MEMB_PHOTO"].ToString());
+                        if (returnFile != null)
+                        {
+                            string base64 = Convert.ToBase64String(returnFile);
+                            string imgSrc = String.Format("data:image/gif;base64,{0}", base64);
+                            userimage.Src = imgSrc;
+                            isPhoto = true;
+                        }
+                    }
+                    if (isPhoto == false)
+                    {
+                        string isPhotoExist = getPhoto(TxtPolNo.Text);
+                        if (isPhotoExist.Length > 2)
+                            userimage.Src = QueryStringModule.Encrypt("MemberImage.ashx?URN=" + TxtPolNo.Text);
+                        else
+                            userimage.Visible = false;
+                    }
+                }
+            }
+        }
+        finally
+        {
+            if (dt != null) dt.Dispose();
+        }
+    }
+
+    private void FillZone()
+    {
+        DataTable zonedt = null;
+        try
+        {
+            objZoneBAL = new ZoneBAL();
+            string entitycode = Session["entitycode"].ToString();
+            if (Cache["AffZone"] == null)
+            {
+                objZoneBAL.GetAffZone();
+            }
+            zonedt = (DataTable)Cache["AffZone"];
+            bool flag = false;
+            int i = 0;
+            DdlBranchZone.Items.Insert(i, "Select Branch Zone");
+            DdlBranchZone.Items[i].Value = "0";
+
+            foreach (DataRow row in zonedt.Rows)
+            {
+                if (row["PAYERCODE"].ToString().Equals(entitycode))
+                {
+                    flag = true;
+                    string[] Zonename = row["ZONENAME"].ToString().Split('|');
+                    for (i = 0; i < Zonename.Length; i++)
+                    {
+                        DdlBranchZone.Items.Insert(i + 1, Zonename[i]);
+                        DdlBranchZone.Items[i + 1].Value = Zonename[i];
+                    }
+                    break;
+                }
+            }
+            if (!flag)
+            {
+                if (Application["TPAZONE"] == null)
+                {
+                    Application["TPAZONE"] = objZoneBAL.GetTPAZone();
+                }
+                zonedt = (DataTable)Application["TPAZONE"];
+                DdlBranchZone.DataSource = zonedt;
+                DdlBranchZone.DataTextField = Convert.ToString(zonedt.Columns[0]);
+                DdlBranchZone.DataValueField = Convert.ToString(zonedt.Columns[0]);
+                DdlBranchZone.DataBind();
+                DdlBranchZone.Items.Insert(0, "Select Branch Zone");
+                DdlBranchZone.Items[0].Value = "0";
+            }
+        }
+        finally
+        {
+            objZoneBAL = null;
+            if (zonedt != null) zonedt.Dispose();
+        }
+    }
+
+    private void FillBranch()
+    {
+        DataTable branchdt = null;
+        DataTable newdt = null;
+        try
+        {
+            objBranchBAL = new PayerBranchBAL();
+            DdlBranch.Items.Clear();
+            string branchzone = DdlBranchZone.SelectedItem.Text;
+            string entitycode = Convert.ToString(Session["entitycode"]);
+            string cachekey = entitycode + "_PayerBranches";
+            if (Cache[cachekey] == null)
+            {
+                objBranchBAL.GetPayerBranches(entitycode);
+            }
+            branchdt = (DataTable)Cache[cachekey];
+            if (branchdt != null)
+            {
+                DataRow[] newrow = branchdt.Select("BRANCH_ZONE='" + branchzone + "'");
+                newdt = branchdt.Clone();
+                foreach (DataRow row in newrow)
+                {
+                    newdt.ImportRow(row);
+                }
+                if (newdt.Rows.Count > 0)
+                {
+                    DdlBranch.DataSource = newdt;
+                    DdlBranch.DataTextField = Convert.ToString(newdt.Columns["BRANCHNAME"]);
+                    DdlBranch.DataValueField = Convert.ToString(newdt.Columns["BRANCHCODE"]);
+                    DdlBranch.DataBind();
+                }
+            }
+            DdlBranch.Items.Insert(0, "Select Branch");
+            DdlBranch.Items[0].Value = "0";
+        }
+        finally
+        {
+            objBranchBAL = null;
+            if (branchdt != null) branchdt.Dispose();
+            if (newdt != null) newdt.Dispose();
+        }
+    }
+
+    private void FillAgent()
+    {
+        objAgentBAL = new PayerNewAgentBAL();
+        DataTable dt = null;
+        try
+        {
+            string branchcode = DdlBranch.SelectedValue.Trim();
+            dt = new DataTable();
+            dt = objAgentBAL.FillAgent(branchcode);
+
+            Ddlagent.DataSource = dt;
+            Ddlagent.DataValueField = dt.Columns[0].ToString();
+            Ddlagent.DataTextField = dt.Columns[1].ToString();
+            Ddlagent.DataBind();
+
+            Ddlagent.Items.Insert(0, "DIRECT");
+            Ddlagent.Items[0].Value = "DIRECT";
+        }
+        finally
+        {
+            objAgentBAL = null;
+            if (dt != null) dt.Dispose();
+        }
+    }
+
+    private void FillPolicyProduct()
+    {
+        /* This Method is Used to Get Insurance Company Based Policy Product and Bind in to Policy Product DropDown List. */
+        objPolicyBAL = new PolicyBAL();
+        string entitycode = Convert.ToString(Session["entitycode"]);
+        string InsComp = "";
+        string condQuery = "";
+        DataTable poldt = null;
+        try
+        {
+            if (DdlInscomp.SelectedIndex > 0)
+            {
+                condQuery = " AND INSCOMP_CODE=? ";
+
+                InsComp = DdlInscomp.SelectedValue;
+                poldt = new DataTable();
+                poldt = objPolicyBAL.FillPolicyProduct(entitycode, InsComp, condQuery);
+                DdlPolicyType.Items.Clear();
+                DdlPolicyType.DataSource = poldt;
+                DdlPolicyType.DataTextField = poldt.Columns[1].ToString();
+                DdlPolicyType.DataValueField = poldt.Columns[0].ToString();
+                DdlPolicyType.DataBind();
+                DdlPolicyType.Items.Insert(0, "Select Policy");
+                DdlPolicyType.Items[0].Value = "0";
+            }
+            else
+            {
+                DdlPolicyType.Items.Clear();
+                DdlPolicyType.Items.Insert(0, new ListItem("Select Policy", "0"));
+            }
+        }
+        finally
+        {
+            objPolicyBAL = null;
+        }
+    }
+
+
+    private string GetPremiumDueDates()
+    {
+        string frequency = DdlFrequency.SelectedItem.Text.Trim();
+        string result = txtFromDate.Value.Trim();
+        CultureInfo culture = new CultureInfo("ru-RU");
+        int cnt = 0;
+
+        if (frequency.Equals("One Time"))
+        {
+            return result;
+        }
+        else if (frequency.Equals("Yearly"))
+        {
+            cnt = 12;
+        }
+        else if (frequency.Equals("Half Yearly"))
+        {
+            cnt = 6;
+        }
+        else if (frequency.Equals("Quarterly"))
+        {
+            cnt = 3;
+        }
+        else if (frequency.Equals("Monthly"))
+        {
+            cnt = 1;
+        }
+        string startdate = txtFromDate.Value.Trim();
+        string enddate = txtToDate.Value.Trim();
+
+        DateTime sdate = Convert.ToDateTime(startdate, culture);
+        DateTime edate = Convert.ToDateTime(enddate, culture);
+        DateTime duedate;
+
+        for (int i = 0; i < 400; i++)
+        {
+            duedate = sdate.AddMonths(cnt);
+            sdate = duedate;
+
+            if (DateTime.Compare(duedate, edate) <= 0)
+            {
+                result = result + "|" + duedate.ToString("dd/MM/yyyy");
+            }
+            else
+            {
+                break;
+            }
+        }
+
+        if (result.Length > 4000)
+        {
+            result = result.Substring(0, 4000);
+        }
+        return result;
+    }
+
+    private bool FinalValidation()
+    {
+        long result = 0;
+        DateTime dt;
+        CultureInfo culture = new CultureInfo("ru-RU");
+        objHelperBAL = new HelperBAL();
+        string specialCharError = objHelperBAL.SpecialCharacterErrorMsg();
+        if (txtNameTamil.Text.Trim().Length < 3)
+        {
+            divmessage.Attributes.Add("class", "alert alert-danger"); Lblmsg.Text =  "Please Enter Member Name in Tamil .";
+            return false;
+        }
+        if (TxtMemName.Text.Trim().Length < 3)
+        {
+            divmessage.Attributes.Add("class", "alert alert-danger"); Lblmsg.Text =  "Please Enter Member Name .";
+            return false;
+        }
+
+        if (DdlRelationEmp.SelectedItem.Text.Trim() == "Self/Employee")
+        {
+            if (TxtMemMob.Text.Trim().Length < 10)
+            {
+                divmessage.Attributes.Add("class", "alert alert-danger"); Lblmsg.Text =  "Please Enter Valid Member Mobile Number .";
+                return false;
+            }
+
+            if (!Int64.TryParse(TxtMemMob.Text.Trim(), out result))
+            {
+                divmessage.Attributes.Add("class", "alert alert-danger"); Lblmsg.Text =  "Please Enter Valid Member Mobile No [ in Numbers ] .";
+                return false;
+            }
+        }
+
+        if (TxtDob.Value.Trim().Length != 10 && TxtMemAge.Text.Trim().Length < 1)
+        {
+            divmessage.Attributes.Add("class", "alert alert-danger"); Lblmsg.Text =  "Please Enter Date Of Birth(DD/MM/YYYY) or Age(in num).";
+            return false;
+        }
+        if (TxtDob.Value.Length == 10 && !objHelperBAL.checkDate(TxtDob.Value.Trim()))
+        {
+            divmessage.Attributes.Add("class", "alert alert-danger"); Lblmsg.Text =  "DOB format is wrong.";
+            return false;
+        }
+        long num = 0;
+        //if (TxtMemAge.Text.Trim().Length > 0 && !Int64.TryParse(TxtMemAge.Text.Trim(), out num))
+        if (TxtMemAge.Text.Trim().Length == 0)
+         {
+            divmessage.Attributes.Add("class", "alert alert-danger"); Lblmsg.Text =  "Please Enter Age In Number.";
+            return false;
+        }
+        //if (TxtMemAge.Text.Length > 0 && DdlAge.SelectedIndex == 0)
+        if (TxtMemAge.Text.Length == 0 )
+        {
+            divmessage.Attributes.Add("class", "alert alert-danger"); Lblmsg.Text =  "Please Select Age (years/months/days).";
+            return false;
+        }
+        if (TxtPhotoID.Text.Trim().Length < 1)
+        {
+            divmessage.Attributes.Add("class", "alert alert-danger"); Lblmsg.Text =  "Please Enter Member Photo ID Card Number .";
+            return false;
+        }
+        if (!String.IsNullOrEmpty(Request.Form["txtAadharCardNo"]) && IsNumeric(Request.Form["txtAadharCardNo"].ToString()) == false)
+        {
+            divmessage.Attributes.Add("class", "alert alert-danger"); Lblmsg.Text =  "Please Enter Aadhar CardNo in Numbers .";
+            return false;
+        }
+        if (!String.IsNullOrEmpty(Request.Form["txtAadharCardNo"]) && Request.Form["txtAadharCardNo"].ToString().Length != 12)
+        {
+            divmessage.Attributes.Add("class", "alert alert-danger"); Lblmsg.Text =  "Please Enter 12 digit Aadhar CardNo .";
+            return false;
+        }
+        if (TxtAddress.Text.Trim().Length < 3)
+        {
+            divmessage.Attributes.Add("class", "alert alert-danger"); Lblmsg.Text =  "Please Enter Member Address .";
+            return false;
+        }
+        if (!objHelperBAL.checkSpecialChar(TxtAddress.Text))
+        {
+            divmessage.Attributes.Add("class", "alert alert-danger"); Lblmsg.Text =  specialCharError + " in Address.";
+            return false;
+        }
+        if (TxtCity.Text.Trim().Length < 1)
+        {
+            divmessage.Attributes.Add("class", "alert alert-danger"); Lblmsg.Text =  "Please Enter Member City .";
+            return false;
+        }
+        if (!objHelperBAL.checkSpecialChar(TxtCity.Text))
+        {
+            divmessage.Attributes.Add("class", "alert alert-danger"); Lblmsg.Text =  specialCharError + " in City.";
+            return false;
+        }
+        if (TxtCountry.Text.Trim().Length > 0 && !objHelperBAL.checkSpecialChar(TxtCountry.Text))
+        {
+            divmessage.Attributes.Add("class", "alert alert-danger"); Lblmsg.Text =  specialCharError + " in Country.";
+            return false;
+        }
+        if (TxtAppDate.Value.Trim().Length < 10)
+        {
+            divmessage.Attributes.Add("class", "alert alert-danger"); Lblmsg.Text =  "Please Select Valid Application Date .";
+            return false;
+        }
+        if (DdlRelationEmp.Enabled == false)
+        {
+            if (txtNoOfDependant.Text.Trim().Length < 1)
+            {
+                divmessage.Attributes.Add("class", "alert alert-danger"); Lblmsg.Text =  "Please Enter Dependant Member Count .";
+                return false;
+            }
+        }
+
+        if (txtNoOfDependant.Text.Trim().Length > 0 && !Int64.TryParse(txtNoOfDependant.Text.Trim(), out result))
+        {
+            divmessage.Attributes.Add("class", "alert alert-danger"); Lblmsg.Text =  "Please Enter Valid  Dependant Member Count [ in Numbers ] .";
+            return false;
+        }
+        
+        if (TxtPhone.Text.Trim().Length > 0 && !Int64.TryParse(TxtPhone.Text.Trim(), out result))
+        {
+            divmessage.Attributes.Add("class", "alert alert-danger"); Lblmsg.Text =  "Please Enter Valid Phone No [ in Numbers ] .";
+            return false;
+        }
+
+        if (TxtFax.Text.Trim().Length > 0 && !Int64.TryParse(TxtFax.Text.Trim(), out result))
+        {
+            divmessage.Attributes.Add("class", "alert alert-danger"); Lblmsg.Text =  "Please Enter Valid Fax No [ in Numbers ] .";
+            return false;
+        }
+
+        if (TxtRemark1.Text.Trim().Length > 0 && !objHelperBAL.checkSpecialChar(TxtRemark1.Text))
+        {
+            divmessage.Attributes.Add("class", "alert alert-danger"); Lblmsg.Text =  specialCharError + " in Remarks1.";
+            return false;
+        }
+        if (TxtRemark2.Text.Trim().Length > 0 && !objHelperBAL.checkSpecialChar(TxtRemark2.Text))
+        {
+            divmessage.Attributes.Add("class", "alert alert-danger"); Lblmsg.Text =  specialCharError + " in Remarks2.";
+            return false;
+        }
+        if (TxtRemark3.Text.Trim().Length > 0 && !objHelperBAL.checkSpecialChar(TxtRemark3.Text))
+        {
+            divmessage.Attributes.Add("class", "alert alert-danger"); Lblmsg.Text =  specialCharError + " in Remarks3.";
+            return false;
+        }
+        if (TxtRemark4.Text.Trim().Length > 0 && !objHelperBAL.checkSpecialChar(TxtRemark4.Text))
+        {
+            divmessage.Attributes.Add("class", "alert alert-danger"); Lblmsg.Text =  specialCharError + " in Remarks4.";
+            return false;
+        }
+
+        TextBox[] TxtPEDSYear = new TextBox[] { txtHTYEAR, txtDiabeticYEAR, txtHEARTYEAR, txtCOPDYEAR, txtHIVYEAR, txtASThYEAR, txtEpiYEAR, txtCanYEAR, txtArtYEAR, txtothYEAR, txtalcYEAR, txtsmoYEAR };
+        TextBox[] TxtPEDSMonths = new TextBox[] { txtHTMONTH, txtDiabeticMONTH, txtHEARTMONTH, txtCOPDMONTH, txtHIVMONTH, txtASThMONTH, txtEpiMONTH, txtCanMONTH, txtArtMONTH, txtothMONTH, txtalcMONTH, txtsmoMONTH };
+        RadioButtonList[] RdoList = new RadioButtonList[] { RbHT, RbDiabetic, RbHeart, RbCOPD, RbSTD, RbAsthama, RadEpilepsy, RadCancer, RadArthritis, RbDiseases, RbDrugsIntox, RdoSmoking };
+
+        for (int i = 0; i < RdoList.Length; i++)
+        {
+            if (RdoList[i].SelectedValue == "Yes")
+            {
+                if (TxtPEDSYear[i].Text.Trim().Length < 1 && TxtPEDSMonths[i].Text.Trim().Length < 1)
+                {
+                    divmessage.Attributes.Add("class", "alert alert-danger"); Lblmsg.Text =  "Please Enter Since When [Years/Months] .";
+                    return false;
+                }
+                else if (TxtPEDSYear[i].Text.Trim().Length > 0)
+                {
+                    if (!Int64.TryParse(TxtPEDSYear[i].Text.Trim(), out result))
+                    {
+                        divmessage.Attributes.Add("class", "alert alert-danger"); Lblmsg.Text =  "Please Enter Since When [Years] in Numbers .";
+                        return false;
+                    }
+                }
+                else if (TxtPEDSMonths[i].Text.Trim().Length > 0)
+                {
+                    if (!Int64.TryParse(TxtPEDSMonths[i].Text.Trim(), out result))
+                    {
+                        divmessage.Attributes.Add("class", "alert alert-danger"); Lblmsg.Text =  "Please Enter Since When [Months] in Numbers .";
+                        return false;
+                    }
+                }
+            }
+        }
+        FileUpload[] upfileControls = { FileUpload1,File1, File2, File3, File4 };
+        string chkname = "";
+        for (int i = 0; i < 5; i++)
+        {
+            bool uploadflag = false;
+            if ((upfileControls[i].PostedFile != null) && (upfileControls[i].PostedFile.ContentLength > 3))
+            {
+                // Upload make compulsory
+                uploadflag = true;
+            }
+
+            if (upfileControls[i].PostedFile != null)
+            {
+                chkname = System.IO.Path.GetFileName(upfileControls[i].PostedFile.FileName);
+                if (chkname != "")
+                {
+                    //added by Karthick on 25-06-2015 - file upload validation same file name
+                    for (int k = 0; k < 5; k++)
+                    {
+                        if (i != k && upfileControls[k].PostedFile != null)
+                        {
+                            if (upfileControls[i].PostedFile.FileName.ToLower().Equals(upfileControls[k].PostedFile.FileName.ToLower()))
+                            {
+                                ScriptManager.RegisterStartupScript(this, this.GetType(), "myscript", "alert('The fileName " + upfileControls[k].PostedFile.FileName + " contains dupliacte...');", true);
+                                return false;
+                            }
+                        }
+                    }
+                    if (upfileControls[i].PostedFile.FileName.Length > upload_filelength)
+                    {
+                        ScriptManager.RegisterStartupScript(this, this.GetType(), "myscript", "alert('The fileName " + upfileControls[i].PostedFile.FileName + " length should be less than or equal to " + upload_filelength + ". Please rename and upload...');", true);
+                        return false;
+                    }                   
+                    if ((upfileControls[i].PostedFile.ContentLength > 0) && (upfileControls[i].PostedFile.ContentLength < UploadFileMaxSize))
+                    {
+                        //string fileExt = System.IO.Path.GetExtension(upfileControls[i].PostedFile.FileName);
+                        if (objUnZipFile.CheckFileExtension(upfileControls[i]) == false)
+                        {
+                            ScriptManager.RegisterStartupScript(this, this.GetType(), "myscript", "alert('Only pdf, jpg and jpeg File Format is Allowed. Please check file " + upfileControls[i].PostedFile.FileName + ".');", true);
+                            return false;
+                        }
+                    }
+                    else
+                    {
+                        ScriptManager.RegisterStartupScript(this, this.GetType(), "myscript", "alert('File cannot be uploaded...Size should be less than " + Uploadinmb + " MB.');", true);
+                        return false;
+                    }
+                }
+            }
+
+        }
+        // Upload make compulsory
+        //if (uploadflag == false)
+        //{
+        //    ScriptManager.RegisterStartupScript(this, this.GetType(), "myscript", "alert('please upload the file...');", true);
+        //    return false;
+        //}
+        
+
+        return true;
+    }
+
+    private bool IsDouble(String text)
+    {
+        double result;
+        return (Double.TryParse(text, out result));
+    }
+
+    private void fillpolicyenddate()
+    {
+        string entitycode = Convert.ToString(Session["entitycode"]);
+        string policy_enddate = "";
+        string policy_startdateval = "";
+        string policy_enddateval = "";
+        ViewState["policystart"] = "";
+        string mempol_sdate = txtFromDate.Value.ToString();
+        string mempol_edate = txtToDate.Value.ToString();
+        DateTime startdate = new DateTime();
+        DateTime enddateval = new DateTime();
+        DataTable dt = null;
+        try
+        {
+            objPolicyBAL = new PolicyBAL();
+
+            if (mempol_sdate != "")
+            {
+                startdate = DateTime.ParseExact(mempol_sdate, "dd/MM/yyyy", null);
+            }
+            if (mempol_edate != "")
+            {
+                enddateval = DateTime.ParseExact(mempol_edate, "dd/MM/yyyy", null);
+            }
+
+
+            string policy_no = DdlPolicyType.SelectedValue.ToString();
+
+            dt = new DataTable();
+            dt = objPolicyBAL.fillpolicyenddate(entitycode, policy_no);
+
+            if (dt.Rows.Count > 0)
+            {
+                DataRow dr = dt.Rows[0];
+                policy_enddateval = dr["POLICY_EDATE"].ToString();
+                policy_startdateval = dr["POLICY_SDATE"].ToString();
+                txtexpired.Value = policy_enddateval;
+
+
+
+                DateTime policy_startdate = DateTime.ParseExact(policy_startdateval, "dd/MM/yyyy", null);
+                DateTime policy_enddate1 = DateTime.ParseExact(policy_enddateval, "dd/MM/yyyy", null);
+
+
+                if (startdate < policy_startdate || startdate > policy_enddate1)
+                {
+                    ViewState["policystart"] = "fail";
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            divmessage.Attributes.Add("class", "alert alert-danger"); Lblmsg.Text =  "There seems to be an Exception ." + ex.ToString();
+        }
+        finally
+        {
+            if (dt != null) dt.Dispose();
+        }
+    }
+
+    private void mainmemberpolicydate(string mempol_sdate, string mempol_edate)
+    {
+        string entitycode = Convert.ToString(Session["entitycode"]);
+        string policy_startdateval = "";
+        string policy_enddateval = "";
+        ViewState["mainmemb_policydate"] = "";
+        DateTime startdate = new DateTime();
+        DateTime enddateval = new DateTime();
+        DataTable dt = null;
+
+        if (mempol_sdate != "")
+        {
+            startdate = DateTime.ParseExact(mempol_sdate, "dd/MM/yyyy", null);
+        }
+        if (mempol_edate != "")
+        {
+            enddateval = DateTime.ParseExact(mempol_edate, "dd/MM/yyyy", null);
+        }
+        string policy_no = TxtPolNo.Text.ToString();
+
+        dt = new DataTable();
+        dt = objPolicyBAL.mainmemberpolicydate(entitycode, policy_no);
+        if (dt.Rows.Count > 0)
+        {
+            DataRow dr = dt.Rows[0];
+            policy_enddateval = dr["POLICY_CLOSEDATE1"].ToString();
+            policy_startdateval = dr["POLICY_SDATE1"].ToString();
+            txtexpired.Value = policy_enddateval;
+
+
+
+            DateTime policy_startdate = DateTime.ParseExact(policy_startdateval, "dd/MM/yyyy", null);
+            DateTime policy_enddate1 = DateTime.ParseExact(policy_enddateval, "dd/MM/yyyy", null);
+
+
+            if (startdate < policy_startdate || startdate > policy_enddate1 || enddateval > policy_enddate1)
+            {
+                ViewState["mainmemb_policydate"] = "fail";
+            }
+        }
+    }
+
+    private void FillBoard()
+    {
+        DataTable dt = null;
+        try
+        {
+            dt = new DataTable();
+            objBoardBAL = new BoardBAL();
+            dt = objBoardBAL.GetAllBoard();
+            if (dt.Rows.Count > 0)
+            {
+                ddlBoardName.DataSource = dt;
+                ddlBoardName.DataValueField = dt.Columns["BOARDID"].ToString();
+                ddlBoardName.DataTextField = dt.Columns["BOARDNAME"].ToString();
+                ddlBoardName.DataBind();
+            }
+            ddlBoardName.Items.Insert(0, "Select Board");
+            ddlBoardName.Items[0].Value = "0";
+        }
+        catch (Exception ex)
+        {
+            divmessage.Attributes.Add("class", "alert alert-danger"); Lblmsg.Text =  "There seems to be an Exception ." + ex.ToString();
+        }
+        finally
+        {
+            if (dt != null) dt.Dispose();
+        }
+    }
+
+    private void DisplayEkycValues(string XmlData)
+    {
+        XmlDocument doc = new XmlDocument();
+        doc.LoadXml(XmlData);
+
+        XmlElement root = doc.DocumentElement;
+        string name = root.Attributes["Name"].InnerText;
+        string DOB = root.Attributes["DOB"].InnerText;
+        string Gender = root.Attributes["Gender"].InnerText;
+        string Phone = root.Attributes["Phone"].InnerText;
+        string Email = root.Attributes["Email"].InnerText;
+        string CO = root.Attributes["CO"].InnerText;
+        string Houseno = root.Attributes["Houseno"].InnerText;
+        string Street = root.Attributes["Street"].InnerText;
+        string Landmark = root.Attributes["Landmark"].InnerText;
+        string Locality = root.Attributes["Locality"].InnerText;
+        string Village = root.Attributes["Village"].InnerText;
+        string Post = root.Attributes["Post"].InnerText;
+        string Distict = root.Attributes["Distict"].InnerText;
+        string Subdistict = root.Attributes["Subdistict"].InnerText;
+        string State = root.Attributes["State"].InnerText;
+        string PinCode = root.Attributes["PinCode"].InnerText;
+        //string Photo = root.Attributes["Photo"].InnerText;
+        //string Pdf = root.Attributes["Pdf"].InnerText;
+
+        TxtMemName.Text = name;
+        TxtDob.Value = DOB;
+        TxtMemMob.Text = Phone;
+        TxtEmail.Text = Email;
+
+        TxtPin.Text = PinCode;
+    }
+#endregion
+
+    private void FillDistrict(string entitycode)
+    {
+        DataTable dt = null;
+        EntityMemberDistrictBAL objDistrictBAL = null;
+        try
+        {
+            string cachekey = "EntityDistrict_" + entitycode;
+            objDistrictBAL = new EntityMemberDistrictBAL();
+            if (Cache[cachekey] == null)
+            {
+                objDistrictBAL.GetPayerDistrict(entitycode);
+            }
+            dt = (DataTable)Cache[cachekey];
+            DdlDistrict.Items.Clear();
+            DdlDistrict.DataSource = dt;
+
+            if (dt != null)
+            {
+                DdlDistrict.DataTextField = Convert.ToString(dt.Columns[0]);
+                DdlDistrict.DataValueField = Convert.ToString(dt.Columns[1]);
+                DdlDistrict.DataBind();
+            }
+            DdlDistrict.Items.Insert(0, "Select District");
+            DdlDistrict.Items[0].Value = "0";
+
+            FillTaluk(entitycode, "0");
+        }
+        catch (Exception Ex)
+        {
+            throw Ex;
+        }
+        finally
+        {
+            if (objDistrictBAL != null)
+                objDistrictBAL = null;
+            if (dt != null)
+                dt.Dispose();
+        }
+    }
+
+    private void FillTaluk(string entitycode, string DistrictCode)
+    {
+        entityMemberTalukBAL objTalukBAL = null;
+        DataTable dt = null;
+        try
+        {
+            objTalukBAL = new entityMemberTalukBAL();
+            string cachekey = entitycode + "_PayerTaluk_" + DistrictCode;
+            if (Cache[cachekey] == null)
+            {
+                objTalukBAL.GetEntityTalukByDistrict(entitycode, DistrictCode);
+            }
+            dt = new DataTable();
+            dt = (DataTable)Cache[cachekey];
+
+            ddlTaluk.Items.Clear();
+            if (dt != null)
+            {
+                if (dt.Rows.Count > 0)
+                {
+                    ddlTaluk.DataSource = dt;
+                    ddlTaluk.DataTextField = Convert.ToString(dt.Columns[0]);
+                    ddlTaluk.DataValueField = Convert.ToString(dt.Columns[1]);
+                    ddlTaluk.DataBind();
+                }
+            }
+            ddlTaluk.Items.Insert(0, "Select Taluk");
+            ddlTaluk.Items[0].Value = "0";
+
+            FillVillage(entitycode, "0", "0");
+        }
+        catch (Exception Ex)
+        {
+            throw Ex;
+        }
+        finally
+        {
+            if (objTalukBAL != null)
+                objTalukBAL = null;
+            if (dt != null)
+                dt.Dispose();
+        }
+    }
+
+    protected void ddlDistrict_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        try
+        {
+            string entitycode = Session["entitycode"].ToString();
+            string DistrictCode = DdlDistrict.SelectedItem.Value;
+            FillTaluk(entitycode, DistrictCode);
+        }
+        catch (HttpException ex)
+        {
+            divmessage.Attributes.Add("class", "alert alert-danger"); Lblmsg.Text =  "There seems to be problem in Network Connectivity. Please try again.";
+        }
+        catch (Exception ex)
+        {
+            divmessage.Attributes.Add("class", "alert alert-danger"); Lblmsg.Text =  "There seems to be an Exception. Please inform the IT Team." + ex.Message;
+        }
+    }
+
+    public Dictionary<string, string> PageControls_Encode()
+    {
+        Dictionary<string, string> allTextEnteredOnPage = new Dictionary<string, string>();
+        foreach (Control c in this.Page.Form.Controls)
+        {
+            foreach (Control childc in c.Controls)
+            {
+                if (childc is TextBox)
+                {
+                    TextBox ctrl = (TextBox)childc;
+                    allTextEnteredOnPage.Add(ctrl.ID, Server.HtmlEncode(ctrl.Text));
+                    ctrl.Text = Server.HtmlEncode(ctrl.Text);
+                }
+                //HtmlInputFile[] fileControls
+                if (childc is HtmlTextArea)
+                {
+                    HtmlTextArea ctrl = (HtmlTextArea)childc;
+                    allTextEnteredOnPage.Add(ctrl.ID, Server.HtmlEncode(ctrl.Value));
+                    ctrl.Value = Server.HtmlEncode(ctrl.Value);
+                }
+                if (childc is HtmlInputText)
+                {
+                    HtmlInputText ctrl = (HtmlInputText)childc;
+                    allTextEnteredOnPage.Add(ctrl.ID, Server.HtmlEncode(ctrl.Value));
+                    ctrl.Value = Server.HtmlEncode(ctrl.Value);
+                }
+                //if (childc is Label)
+                //{
+                //    Label ctrl = (Label)childc;
+                //    allTextEnteredOnPage.Add(ctrl.ID, Server.HtmlEncode(ctrl.Text));
+                //    ctrl.Text = Server.HtmlEncode(ctrl.Text);
+                //}
+            }
+        }
+        return allTextEnteredOnPage;
+    }
+
+    public Dictionary<string, string> PageControls_Decode()
+    {
+        Dictionary<string, string> allTextEnteredOnPage = new Dictionary<string, string>();
+        foreach (Control c in this.Page.Form.Controls)
+        {
+            foreach (Control childc in c.Controls)
+            {
+                if (childc is TextBox)
+                {
+                    TextBox ctrl = (TextBox)childc;
+                    allTextEnteredOnPage.Add(ctrl.ID, Server.HtmlDecode(ctrl.Text));
+                    ctrl.Text = Server.HtmlDecode(ctrl.Text);
+                    ctrl.Attributes.Add("onpaste", "JavaScript:return false;");
+                }
+                //HtmlInputFile[] fileControls
+                if (childc is HtmlTextArea)
+                {
+                    HtmlTextArea ctrl = (HtmlTextArea)childc;
+                    allTextEnteredOnPage.Add(ctrl.ID, Server.HtmlDecode(ctrl.Value));
+                    ctrl.Value = Server.HtmlDecode(ctrl.Value);
+                    ctrl.Attributes.Add("onpaste", "JavaScript:return false;");
+                }
+                if (childc is HtmlInputText)
+                {
+                    HtmlInputText ctrl = (HtmlInputText)childc;
+                    allTextEnteredOnPage.Add(ctrl.ID, Server.HtmlDecode(ctrl.Value));
+                    ctrl.Value = Server.HtmlDecode(ctrl.Value);
+                    ctrl.Attributes.Add("onpaste", "JavaScript:return false;");
+                }
+                //if (childc is Label)
+                //{
+                //    Label ctrl = (Label)childc;
+                //    allTextEnteredOnPage.Add(ctrl.ID, Server.HtmlDecode(ctrl.Text));
+                //    ctrl.Text = Server.HtmlDecode(ctrl.Text);
+                //}
+            }
+        }
+        return allTextEnteredOnPage;
+    }
+
+    private void FillMemberDeatails()
+    {
+
+        DataTable MembDt = null;
+        try
+        {
+            MembDt = new DataTable();
+            string memberid = QueryStringModule.DecryptParam("memberid", Convert.ToString(Request.QueryString["memberid"]));
+            objMembBAL = new MemberBAL();
+            MembDt = objMembBAL.FillMemberDeatails(memberid);
+
+            if (MembDt.Rows.Count > 0)
+            {
+                DataRow membrow = MembDt.Rows[0];
+
+                string payercard = "Payercard_" + membrow["ENTITYCODE"].ToString() + ".aspx";
+                string policyno = membrow["URN"].ToString();
+                string cardUrl = string.Empty;
+                if (File.Exists(Server.MapPath(payercard).ToString()))
+                {
+                    cardUrl = payercard + "?memberid=" + memberid;
+                }
+                else
+                {
+                    cardUrl = "PayerCard.aspx?memberid=" + memberid + "&urnno=" + policyno + "&entitycode=" + membrow["ENTITYCODE"].ToString();
+                }
+                a_card.HRef = QueryStringModule.Encrypt(cardUrl);
+
+                txtNameTamil.Text = membrow["APPLICANTNAME_V"].ToString();
+                TxtMemName.Text = membrow["MEMBERNAME"].ToString();
+                TxtMemMob.Text = membrow["MEMB_MOB"].ToString();
+                TxtAgentMob.Text = membrow["AGENT_MOB"].ToString();
+                if (DdlBranchZone.Items.FindByText(membrow["BRANCHZONE"].ToString()) != null)
+                {
+                    DdlBranchZone.ClearSelection();
+                    DdlBranchZone.Items.FindByText(membrow["BRANCHZONE"].ToString()).Selected = true;
+                }
+
+                //FillBranch();
+                if (DdlBranch.Items.FindByValue(membrow["BRANCHCODE"].ToString()) != null)
+                {
+                    DdlBranch.ClearSelection();
+                    DdlBranch.Items.FindByValue(membrow["BRANCHCODE"].ToString()).Selected = true;
+                }
+                FillAgent();
+                if (Ddlagent.Items.FindByValue(membrow["AGENTCODE"].ToString()) != null)
+                {
+                    Ddlagent.ClearSelection();
+                    Ddlagent.Items.FindByValue(membrow["AGENTCODE"].ToString()).Selected = true;
+                }
+
+                //TxtVillage.Text = membrow["MEMB_VILLAGE"].ToString();
+                //TxtVillageCode.Value = membrow["VILLAGE_CODE"].ToString();
+
+                if (DdlDistrict.Items.FindByValue(membrow["DISTRICT_CODE"].ToString()) != null)
+                {
+                    DdlDistrict.ClearSelection();
+                    DdlDistrict.Items.FindByValue(membrow["DISTRICT_CODE"].ToString()).Selected = true;
+                }
+                LblDistrict_V.Text = membrow["DISTRICT_V"].ToString();
+
+                TxtDob.Value = membrow["DOB1"].ToString() != "01/01/1900" ? membrow["DOB1"].ToString() : string.Empty;
+                if (DdlSex.Items.FindByText(membrow["GENDER"].ToString()) != null)
+                {
+                    DdlSex.Items.FindByText(membrow["GENDER"].ToString()).Selected = true;
+                }
+
+                if (DdlRelationEmp.Items.FindByText(membrow["RELATION_EMP"].ToString()) != null)
+                {
+                    DdlRelationEmp.ClearSelection();
+                    DdlRelationEmp.Items.FindByText(membrow["RELATION_EMP"].ToString()).Selected = true;
+                }
+
+
+                string age = membrow["AGE"].ToString();
+                string[] agearr = age.Split(' ');
+                if (agearr.Length == 2)
+                {
+                    TxtMemAge.Text = agearr[0].Trim();
+                  //  if (DdlAge.Items.FindByText(agearr[1].Trim()) != null)
+                    //{
+                      //  DdlAge.Items.FindByText(agearr[1].Trim()).Selected = true;
+                    DdlAge.Text = agearr[1].Trim();
+                    //}
+                }
+                else if (agearr.Length == 1)
+                {
+                    TxtMemAge.Text = agearr[0].Trim();
+                }
+
+                if (DdlphotoID.Items.FindByText(membrow["IDCARD_TYPE"].ToString()) != null)
+                {
+                    DdlphotoID.Items.FindByText(membrow["IDCARD_TYPE"].ToString()).Selected = true;
+                }
+                if (DdlMarital.Items.FindByText(membrow["MARITALSTATAUS"].ToString()) != null)
+                {
+                    DdlMarital.Items.FindByText(membrow["MARITALSTATAUS"].ToString()).Selected = true;
+                }
+                TxtPhotoID.Text = membrow["IDCARD_NO"].ToString();
+                TxtAddress.Text = membrow["ADDRESS"].ToString();
+
+                TxtAddressTamil.Text = membrow["ADDRESS1_V"].ToString();
+                if (TxtAddressTamil.Text.Trim().Length < 3)
+                {
+                    TxtAddressTamil.Text = membrow["ADDRESS1_V"].ToString();
+                    TxtAddressTamil.Font.Name = "LT-ET-Ramya";
+                    //TxtaddressTamil.Enabled = false;
+                }
+
+                //Txtaddress.Text = membrow["ADDRESS"].ToString();
+                TxtCity.Text = membrow["CITY"].ToString();
+                TxtPin.Text = membrow["PINCODE"].ToString();
+                TxtState.Text = membrow["STATE"].ToString();
+                TxtCountry.Text = membrow["COUNTRY"].ToString();
+                TxtPhone.Text = membrow["PHONE"].ToString();
+                TxtFax.Text = membrow["FAX"].ToString();
+                TxtEmail.Text = membrow["EMAIL"].ToString();
+                TxtWeb.Text = membrow["WEBSITE"].ToString();
+
+
+                txtFatherName.Text = membrow["FATHER"].ToString();
+                //TxtMother.Text = membrow["MOTHER"].ToString();
+                //Txthusband.Text = membrow["HUSBAND"].ToString();
+
+                FillTaluk(membrow["entitycode"].ToString(), DdlDistrict.SelectedItem.Value);
+                if (ddlTaluk.Items.FindByValue(membrow["TALUK_CODE"].ToString()) != null)
+                {
+                    ddlTaluk.ClearSelection();
+                    ddlTaluk.Items.FindByValue(membrow["TALUK_CODE"].ToString()).Selected = true;
+                }
+
+                FillVillage(membrow["entitycode"].ToString(), DdlDistrict.SelectedItem.Value, ddlTaluk.SelectedItem.Value);
+                if (ddlVillage.Items.FindByValue(membrow["VILLAGE_CODE"].ToString()) != null)
+                {
+                    ddlVillage.ClearSelection();
+                    ddlVillage.Items.FindByValue(membrow["VILLAGE_CODE"].ToString()).Selected = true;
+                }
+
+                if (ddlBoardName.Items.FindByValue(membrow["BOARD_CODE"].ToString()) != null)
+                {
+                    ddlBoardName.ClearSelection();
+                    ddlBoardName.Items.FindByValue(membrow["BOARD_CODE"].ToString()).Selected = true;
+                }
+                //txtAadharNo.Text = membrow["AADHARNO"].ToString();
+                ViewState["AADHAR_CARD_NO"] = membrow["AADHARNO"].ToString();
+
+
+                txtEid.Text = membrow["EID"].ToString();
+                txtOtherId.Text = membrow["OTHERS"].ToString();
+                if (ddlIsSpecial.Items.FindByValue(membrow["IS_SPECAIL_ENROLMENT"].ToString()) != null)
+                {
+                    ddlIsSpecial.ClearSelection();
+                    ddlIsSpecial.Items.FindByValue(membrow["IS_SPECAIL_ENROLMENT"].ToString()).Selected = true;
+                }
+
+                //bool isPhoto = false;
+                //if (membrow["MEMB_PHOTO"].ToString().Length > 3)
+                //{
+                //    lblPhoto.Text = membrow["MEMB_PHOTO"].ToString();
+
+                //    byte[] returnFile = fBAL.downloadFiles("ENROLLMENT", membrow["MEMB_PHOTO"].ToString());
+                //    if (returnFile != null)
+                //    {
+                //        string base64 = Convert.ToBase64String(returnFile);
+                //        string imgSrc = String.Format("data:image/gif;base64,{0}", base64);
+                //        userimage.Src = imgSrc;
+                //        isPhoto = true;
+                //    }
+                //}
+                //if (isPhoto == false)
+                //{
+                //    string isPhotoExist = getPhoto(policyno);
+                //    if (isPhotoExist.Length > 2)
+                //        userimage.Src = QueryStringModule.Encrypt("MemberImage.ashx?URN=" + policyno);
+                //    else
+                //        userimage.Visible = false;
+                //}
+
+                //Fill Files
+                //string member = Convert.ToString(Request.QueryString["memberid"]);
+                string entitycode = Convert.ToString(Session["entitycode"]);
+                DataTable dtFile = null;
+
+                MembDt = new DataTable();
+                DocsBAL objDocsBAL = new DocsBAL();
+                objMembBAL = new MemberBAL();
+                dtFile = objMembBAL.FillMemberDemographicMedicalDeatails(memberid);
+                if (dtFile.Rows.Count > 0)
+                {
+                    DataRow fileRow = dtFile.Rows[0];
+                    string uploadedfiles = fileRow["REPORTFILE"].ToString().Trim();
+                    string fileremarks = fileRow["FILEREM"].ToString().Trim();
+                    if (uploadedfiles.Length > 3)
+                    {
+                        string[] upfiles = uploadedfiles.Split('|');
+                        string[] remarks = fileremarks.Split('|');
+
+                        LinkButton[] lnkCtrl = new LinkButton[4] { lbFile1, lbFile2, lbFile3, lbFile4 };
+                        TextBox[] RemarkCtrl = new TextBox[4] { TxtRemark1, TxtRemark2, TxtRemark3, TxtRemark4 };
+
+                        for (int i = 0; i < upfiles.Length; i++)
+                        {
+                            lnkCtrl[i].Text = upfiles[i];
+                            RemarkCtrl[i].Text = remarks[i];
+                        }
+                    }
+                }
+            }
+        }
+        finally
+        {
+            if (MembDt != null) MembDt.Dispose();
+        }
+    }
+
+    protected void BtnUpload_Click(object sender, EventArgs e)
+    {
+        bool isupload = false;
+        string fext = String.Empty;
+        try
+        {
+            if (FileUpload1.HasFile)
+            {
+                string Photo_URL = "";
+                string memberid = QueryStringModule.DecryptParam("memberid", Convert.ToString(Request.QueryString["memberid"]));
+                if (FileUpload1.PostedFile.ContentLength > 0 && FileUpload1.PostedFile.ContentLength < 100000)
+                {
+                    string strDate = DateTime.Now.ToString("dd-MM-yyyy HH:mm:ss");
+                    strDate = strDate.Replace(":", "_");
+                    strDate = strDate.Replace(" ", "_");
+                    fext = System.IO.Path.GetExtension(this.FileUpload1.PostedFile.FileName);
+                    Photo_URL = memberid + "_" + strDate + "_Photo" + fext;
+                    string SaveLocation = ConfigurationManager.AppSettings["PayerMemberLocation"] + "\\";
+                    SaveLocation = SaveLocation + Photo_URL;
+                    FileUpload1.PostedFile.SaveAs(SaveLocation);
+                    isupload = true;
+                }
+                else
+                {
+                    isupload = false;
+                    divmessage.Attributes.Add("class", "alert alert-danger"); Lblmsg.Text =  "File Size is too Large .";
+                }
+
+                if (isupload)
+                {
+                    objMembBAL = new MemberBAL();
+                    objMembBAL.updateMemberPhoto(memberid, Photo_URL);
+                    divmessage.Attributes.Add("class", "alert alert-danger"); Lblmsg.Text =  "Your Image has been Uploaded .";
+                    FillMemberDeatails();
+                }
+            }
+            else
+            {
+                divmessage.Attributes.Add("class", "alert alert-danger"); Lblmsg.Text =  "Please Select One Image File .";
+            }
+
+        }
+        catch (HttpException ex)
+        {
+            divmessage.Attributes.Add("class", "alert alert-danger"); Lblmsg.Text =  "There seems to be Network Exception. Please inform the IT Team.";
+        }
+        catch (Exception ex)
+        {
+            divmessage.Attributes.Add("class", "alert alert-danger"); Lblmsg.Text =  "There seems to be an Exception. Please inform the IT Team." + ex.Message;
+        }
+    }
+
+    protected void GridMember_RowDataBound(object sender, GridViewRowEventArgs e)
+    {
+        if (!IsCallback)
+        {
+            try
+            {
+                if (e.Row.RowType == DataControlRowType.DataRow)
+                {
+                    HyperLink hyper = (HyperLink)e.Row.Cells[1].Controls[0];
+                    string url = hyper.NavigateUrl.ToString();
+                    hyper.NavigateUrl = QueryStringModule.Encrypt(url);
+                }
+            }
+            catch (HttpException ex)
+            {
+                divmessage.Attributes.Add("class", "alert alert-danger"); Lblmsg.Text =  Err_Text;
+                appErr.Err_Log_Write("GridMember_RowDataBound ->  " + ex.ToString() + " There seems to be an HttpException. Please inform the IT Team.");
+            }
+            catch (Exception ex)
+            {
+                divmessage.Attributes.Add("class", "alert alert-danger"); Lblmsg.Text =  Err_Text;
+                appErr.Err_Log_Write("GridMember_RowDataBound ->  " + ex.ToString() + " There seems to be an Exception. Please inform the IT Team.");
+            }
+            finally
+            {
+            }
+        }
+    }
+
+    protected void BtnAdd_Click(object sender, EventArgs e)
+    {
+        string memberid = QueryStringModule.DecryptParam("memberid", Convert.ToString(Request.QueryString["memberid"]));
+        string zone =  DdlBranchZone.SelectedIndex > 0 ? DdlBranchZone.SelectedItem.Text.Trim() : string.Empty;
+        try
+        {
+            string url = QueryStringModule.Encrypt("PayerNewMember.aspx?memberid=" + memberid + "&zone=" + zone);
+            Response.Redirect(url);
+        }
+        catch (HttpException ex)
+        {
+            divmessage.Attributes.Add("class", "alert alert-danger"); Lblmsg.Text =  "There seems to be Network Exception. Please inform the IT Team.";
+        }
+        catch (Exception ex)
+        {
+            divmessage.Attributes.Add("class", "alert alert-danger"); Lblmsg.Text =  "There seems to be an Exception. Please inform the IT Team." + ex.Message;
+        }
+    }
+
+    protected void BtnUpdate_Click(object sender, EventArgs e)
+    {
+        Payer_MembdemographicBO objPmBO = null;
+        MemberDetailsBo objMemberDetailsBo = new MemberDetailsBo();
+        string memberid = QueryStringModule.DecryptParam("memberid", Convert.ToString(Request.QueryString["memberid"]));
+        string village = "";
+        string district = "";
+        string entitycode = Convert.ToString(Session["entitycode"]);
+        bool isSave = false;
+        try
+        {
+            objPmBO = new Payer_MembdemographicBO();
+            if (FinalValidation())
+            {
+                
+
+                objPmBO.MEMBERID = memberid;                
+                objPmBO.MemberName = TxtMemName.Text.Trim();
+                objPmBO.entitycode = entitycode;
+                //objPmBO.BranchCode = DdlBranch.SelectedValue.Trim();
+
+                //objPmBO.BranchName = DdlBranch.SelectedItem.Text.Trim();
+                //objPmBO.BranchZone = DDLtpaZone.SelectedItem.Text.Trim();
+
+                objPmBO.AgentCode = Ddlagent.SelectedValue.Trim();
+                if (objPmBO.AgentCode.Length > 20)
+                {
+                    objPmBO.AgentCode = objPmBO.AgentCode.Substring(0, 19).ToString();
+                }
+                objPmBO.AgentName = Ddlagent.SelectedItem.Text.Trim();
+                objPmBO.AgentMob = (TxtAgentMob.Text.Trim() == "" ? 0 : Convert.ToInt64(TxtAgentMob.Text.Trim()));
+                objPmBO.MembMob = (TxtMemMob.Text.Trim() == "" ? 0 : Convert.ToInt64(TxtMemMob.Text.Trim()));
+                //objPmBO.Age = TxtMemAge.Text.Trim() + " " + DdlAge.SelectedItem.Text.Trim();
+                objPmBO.Age = TxtMemAge.Text.Trim() + " " + DdlAge.Text.Trim();
+
+                objPmBO.Dob = TxtDob.Value.Trim();
+
+                objPmBO.Gender = DdlSex.SelectedItem.Text.Trim();
+                objPmBO.IdCardType = DdlphotoID.SelectedItem.Text.Trim();
+                objPmBO.IdCardNo = TxtPhotoID.Text.Trim();
+                objPmBO.MaritalStatus = DdlMarital.SelectedItem.Text.Trim();
+
+                objPmBO.Address = TxtAddress.Text.Trim();
+                objPmBO.City = TxtCity.Text.Trim();
+                if (IsInteger(TxtPin.Text.Trim()))
+                {
+                    objPmBO.Pincode = Convert.ToInt64(TxtPin.Text.Trim());
+                }
+                else
+                {
+                    objPmBO.Pincode = 0;
+                }
+                objPmBO.State = TxtState.Text.Trim();
+
+                objPmBO.Country = TxtCountry.Text.Trim();
+                objPmBO.Phone = TxtPhone.Text.Trim();
+                objPmBO.Fax = TxtFax.Text.Trim();
+                objPmBO.Email = TxtEmail.Text.Trim();
+
+                objPmBO.WebSite = TxtWeb.Text.Trim();
+                objPmBO.CreatedBy = Convert.ToString(Session["userid"]);         
+                objPmBO.Father = txtFatherName.Text.Trim();
+
+                village = ddlVillage.SelectedItem.Text;
+                if (DdlDistrict.SelectedIndex > 0)
+                {
+                    district = DdlDistrict.SelectedItem.Text;
+                }
+                objPmBO.Village = village;
+                objPmBO.District = district;
+               
+                if (!String.IsNullOrEmpty(Request.Form["txtAadharNo"]) && Request.Form["txtAadharNo"].ToString().Length == 12)
+                {
+                    objMemberDetailsBo.AADHARNO = Request.Form["txtAadharNo"].ToString();
+                }
+                else
+                {
+                    objMemberDetailsBo.AADHARNO = ViewState["AADHAR_CARD_NO"] != null ? ViewState["AADHAR_CARD_NO"].ToString() : string.Empty;
+                }
+
+                objMemberDetailsBo.BOARDNAME = ddlBoardName.SelectedIndex > 0 ? ddlBoardName.SelectedItem.Text : string.Empty;
+                objMemberDetailsBo.TALUK = ddlTaluk.SelectedItem.Text;
+                objMemberDetailsBo.IS_VALIDATED_AADHAR = Convert.ToInt32(hidIsAadhaarValidated.Value);
+
+                objMemberDetailsBo.APPLICANTNAME_V = txtNameTamil.Text.Trim();
+                objMemberDetailsBo.ADDRESS1_V = TxtAddressTamil.Text;
+                objMemberDetailsBo.EID = txtEid.Text;
+                objMemberDetailsBo.OTHERS = txtOtherId.Text;
+                objMemberDetailsBo.IS_SPECIAL = Convert.ToInt32(ddlIsSpecial.SelectedValue);
+
+                string relationcode = DdlRelationEmp.SelectedValue.Trim();
+                objPmBO.RELATIONID_EMP = relationcode;
+                objPmBO.RELATION_EMP = DdlRelationEmp.SelectedItem.Text.Trim();
+                objPmBO.ISPRIMARY = relationcode == "M" ? "Y" : "N";
+
+                objMemberDetailsBo.District_Code = DdlDistrict.SelectedItem.Value;
+                objMemberDetailsBo.TALUK_Code = ddlTaluk.SelectedItem.Value;
+                objMemberDetailsBo.Village_Code = ddlVillage.SelectedItem.Value;
+                objMemberDetailsBo.BOARD_CODE = ddlBoardName.SelectedIndex > 0 ? ddlBoardName.SelectedItem.Value : string.Empty;
+
+                objMembBAL = new MemberBAL();
+                objMembBAL.memberDemogrphicUpdate(objPmBO, objMemberDetailsBo);
+
+
+                string SaveLocation = fBAL.getUploadPath("ENROLLMENT");
+                if (memberid.Length > 3)
+                {
+
+                    bool isupload = false;
+                    string fext = String.Empty;
+                    try
+                    {
+                        if (FileUpload1.HasFile)
+                        {
+                            string Photo_URL = "";
+                            if (FileUpload1.PostedFile.ContentLength > 0 && FileUpload1.PostedFile.ContentLength < UploadFileMaxSize)
+                            {
+                                string strDate = DateTime.Now.ToString("dd-MM-yyyy HH:mm:ss");
+                                strDate = strDate.Replace(":", "_");
+                                strDate = strDate.Replace(" ", "_");
+                                strDate = strDate.Replace("-", "_");
+                                fext = System.IO.Path.GetExtension(FileUpload1.PostedFile.FileName);
+                                Photo_URL = memberid + "_" + strDate + "_Photo" + fext;
+                                string SaveLocationPhoto = SaveLocation + Photo_URL;
+                                FileUpload1.PostedFile.SaveAs(SaveLocationPhoto);
+                                isupload = true;
+                            }
+                            else
+                            {
+                                isupload = false;
+                                divmessage.Attributes.Add("class", "alert alert-danger"); Lblmsg.Text =  "File Size is too Large .";
+                            }
+
+                            if (isupload)
+                            {
+                                objMembBAL = new MemberBAL();
+                                objMembBAL.updateMemberPhoto(memberid, Photo_URL);
+                                //divmessage.Attributes.Add("class", "alert alert-danger"); Lblmsg.Text =  "Your Image has been Uploaded .";
+                            }
+                        }
+                        else
+                        {
+                            divmessage.Attributes.Add("class", "alert alert-danger"); Lblmsg.Text =  "Please Select One Image File .";
+                        }
+
+                    }
+                    catch (HttpException ex)
+                    {
+                        divmessage.Attributes.Add("class", "alert alert-danger"); Lblmsg.Text =  "There seems to be Network Exception. Please inform the IT Team.";
+                    }
+                    catch (Exception ex)
+                    {
+                        divmessage.Attributes.Add("class", "alert alert-danger"); Lblmsg.Text =  "There seems to be an Exception. Please inform the IT Team." + ex.Message;
+                    }
+                }
+
+
+                if (memberid.Length > 3)
+                {
+                    FileUpload[] FileCtrl = new FileUpload[4] { File1, File2, File3, File4 };
+                    TextBox[] RemarkCtrl = new TextBox[4] { TxtRemark1, TxtRemark2, TxtRemark3, TxtRemark4 };
+                    LinkButton[] lnkCtrl = new LinkButton[4] { lbFile1, lbFile2, lbFile3, lbFile4 };
+                        //TextBox[] RemarkCtrl = new TextBox[4] { TxtRemark1, TxtRemark2, TxtRemark3, TxtRemark4 };
+                    string FileNameStr = "";
+                    string RemarkStr = "";
+                    string filenames = "";
+                    string ext = string.Empty;
+                    try
+                    {
+                        for (int i = 0; i < 4; i++)
+                        {
+                            if (FileCtrl[i].HasFile)
+                            {
+                                ext = System.IO.Path.GetExtension(FileCtrl[i].PostedFile.FileName);
+                                filenames = System.IO.Path.GetFileName(FileCtrl[i].PostedFile.FileName);
+                                filenames = objUnZipFile.ReplaceSpecialCharacters(filenames);
+
+                                string strDate = DateTime.Now.ToString("dd-MM-yyyy HH:mm:ss");
+                                strDate = strDate.Replace(":", "_");
+                                strDate = strDate.Replace(" ", "_");
+                                strDate = strDate.Replace("-", "_");
+                                filenames = memberid + "_" + strDate + "_" + filenames;
+                                if (filenames.Length > 200)
+                                {
+                                    filenames = filenames.Substring(0, 196);
+                                    filenames = filenames + "...";
+                                }
+                                if ((FileCtrl[i].PostedFile.ContentLength > 0) && (FileCtrl[i].PostedFile.ContentLength < UploadFileMaxSize))
+                                {
+                                    string SaveLocationFile = SaveLocation + filenames;
+                                    FileCtrl[i].PostedFile.SaveAs(SaveLocationFile);
+                                    FileNameStr = FileNameStr + "|" + filenames;
+                                    RemarkStr = RemarkStr + "|" + RemarkCtrl[i].Text.Trim();
+                                }
+                                else
+                                {
+                                    divmessage.Attributes.Add("class", "alert alert-danger"); Lblmsg.Text =  " File " + FileCtrl[i].FileName + " At S.No. " + (i + 1) + " Cannot be Uploaded ... Size Should be Less Than " + UploadFileMaxSize + "MB .";
+                                }
+                            }
+                            else
+                            {
+                                if (lnkCtrl[i].Text.Length > 3)
+                                {
+                                    FileNameStr = FileNameStr + "|" + lnkCtrl[i].Text.Trim();
+                                    RemarkStr = RemarkStr + "|" + RemarkCtrl[i].Text.Trim();
+                                }                               
+                            }                            
+                        }
+
+                        if (FileNameStr.Length > 0)
+                        {
+                            FileNameStr = FileNameStr.TrimStart('|');
+                            RemarkStr = RemarkStr.Remove(0, 1);
+                        }                      
+
+                        if (FileNameStr.Length > 3)
+                        {
+                            PayerMembMedicalBO objMedicalBO = new PayerMembMedicalBO();
+                            objMedicalBO.MEMBERID = memberid;
+                            objMedicalBO.REPORTFILE = FileNameStr;
+                            objMedicalBO.FILEREM = RemarkStr;
+                            objMembBAL.PayerMemberMedicalUpdates(objMedicalBO);
+                        }                       
+                    }
+                    finally
+                    {
+
+                    }
+                }
+
+                string cachkey = entitycode + "_PayerAllMember";
+                Cache.Remove(cachkey);
+                divmessage.Attributes.Add("class", "alert alert-danger"); Lblmsg.Text =  "Member Demographic Information is Updated .";
+                isSave = true;
+            }
+        }
+        catch (Exception Ex)
+        {
+            divmessage.Attributes.Add("class", "alert alert-danger"); Lblmsg.Text =  "There seems to be an Exception. Please inform the IT Team. " + Ex.ToString();
+        }
+        finally
+        {
+            objPmBO = null;
+            if (isSave == true)
+            {
+                divmessage.Attributes.Add("class", "alert alert-success");
+                Session["msg"] = Lblmsg.Text; 
+                //ScriptManager.RegisterStartupScript(this, this.GetType(), "myscript", "alert('" + Lblmsg.Text + "');", true);
+                string url = QueryStringModule.Encrypt("PayerNewMember.aspx?memberid=" + memberid);
+                Response.Redirect(url);
+
+                //ScriptManager.RegisterStartupScript(this, this.GetType(), "myscript", "popup_window=window.open('PayerNewMember.aspx?memberid=" + memberid + "','_parent','menubar=1,scrollbars=1,resizable=1');", true);
+            }            
+        }
+    }
+
+    private bool IsInteger(String text)
+    {
+        Int32 result;
+        return (Int32.TryParse(text, out result));
+    }
+
+    public static bool IsNumeric(string checkvalue)
+    {
+        foreach (char c in checkvalue)
+        {
+            if (!char.IsDigit(c) && c != '.')
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    protected void lbFile1_Click(object sender, EventArgs e)
+    {
+        try
+        {
+            LinkButton b = (LinkButton)sender;
+            string filename = b.Text.Trim();
+            Download_Click(filename);
+        }
+        catch (ThreadAbortException ex)
+        {
+        }
+        catch (HttpException ex)
+        {
+            divmessage.Attributes.Add("class", "alert alert-danger"); Lblmsg.Text =  Err_Text;
+            appErr.Err_Log_Write("lbFile1_Click ->  " + ex.ToString() + " There seems to be an HttpException. Please inform the IT Team.");
+        }
+        catch (Exception ex)
+        {
+            divmessage.Attributes.Add("class", "alert alert-danger"); Lblmsg.Text =  Err_Text;
+            appErr.Err_Log_Write("lbFile1_Click ->  " + ex.ToString() + " There seems to be an Exception. Please inform the IT Team.");
+        }
+    }
+
+    private void Download_Click(string filename)
+    {
+        byte[] returnFile = fBAL.downloadFiles("ENROLLMENT", filename); 
+        if (returnFile != null)
+        {
+            string result = System.Text.Encoding.ASCII.GetString(returnFile);
+            if (result.Equals("FileServerDown"))
+            {
+                ScriptManager.RegisterStartupScript(this, this.GetType(), "myscript", "alert('The server is busy. Please download the file after sometime.');", true);
+                divmessage.Attributes.Add("class", "alert alert-danger"); Lblmsg.Text =  "The server is busy. Please download the file after sometime.";
+            }
+            else
+            {
+                Response.Clear();
+                Response.AddHeader("Content-Disposition", "attachment; filename=" + filename);
+                Response.AddHeader("Content-Length", returnFile.Length.ToString());
+                Response.ContentType = "application/octet-stream";
+                Response.BinaryWrite(returnFile);
+                Response.End();
+            }
+        }
+        else
+        {
+            divmessage.Attributes.Add("class", "alert alert-danger"); Lblmsg.Text =  "This file does not exist.";
+        }
+    }
+
+    private string getPhoto(string urn)
+    {
+        OleDbConnection conn = new OleDbConnection(ConfigurationManager.ConnectionStrings["SQLConn"].ConnectionString);
+        string ImageData = null;
+        OleDbCommand cmd = new OleDbCommand("USP_memberPhotograph", conn);
+        cmd.CommandType = System.Data.CommandType.StoredProcedure;
+        cmd.Parameters.AddWithValue("@urn", urn);
+        conn.Open();
+        OleDbDataReader odr = cmd.ExecuteReader();
+        if (odr.Read())
+        {
+            ImageData = Convert.ToString(odr["familyphotograph"]);
+        }
+        odr.Close();
+        cmd.Dispose();
+        conn.Close();
+        conn.Dispose();
+        return ImageData;
+    }
+
+    protected void ddlTaluk_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        try
+        {
+            string entitycode = Session["entitycode"].ToString();
+            string DistrictCode = DdlDistrict.SelectedItem.Value;
+            string talukCode = ddlTaluk.SelectedItem.Value;
+            FillVillage(entitycode, DistrictCode, talukCode);
+        }
+        catch (HttpException ex)
+        {
+            divmessage.Attributes.Add("class", "alert alert-danger"); Lblmsg.Text =  "There seems to be problem in Network Connectivity. Please try again.";
+        }
+        catch (Exception ex)
+        {
+            divmessage.Attributes.Add("class", "alert alert-danger"); Lblmsg.Text =  "There seems to be an Exception. Please inform the IT Team." + ex.Message;
+        }
+    }
+
+    private void FillVillage(string entitycode, string DistrictCode, string talukCode)
+    {
+        MasterVillageBAL objVillageBAL = null;
+        DataTable dt = null;
+        try
+        {
+            objVillageBAL = new MasterVillageBAL();
+            string cachekey = entitycode + "_PayerVillage_" + DistrictCode + "_" + talukCode;
+            if (Cache[cachekey] == null)
+            {
+                objVillageBAL.GetPayerVillageByTaluk(entitycode, DistrictCode, talukCode);
+            }
+            dt = new DataTable();
+            dt = (DataTable)Cache[cachekey];
+
+            ddlVillage.Items.Clear();
+            if (dt != null)
+            {
+                if (dt.Rows.Count > 0)
+                {
+                    ddlVillage.DataSource = dt;
+                    ddlVillage.DataTextField = Convert.ToString(dt.Columns[0]);
+                    ddlVillage.DataValueField = Convert.ToString(dt.Columns[1]);
+                    ddlVillage.DataBind();
+                }
+            }
+            ddlVillage.Items.Insert(0, "Select Village");
+            ddlVillage.Items[0].Value = "0";
+        }
+        catch (Exception Ex)
+        {
+            throw Ex;
+        }
+        finally
+        {
+            if (objVillageBAL != null)
+                objVillageBAL = null;
+            if (dt != null)
+                dt.Dispose();
+        }
+    }
+}

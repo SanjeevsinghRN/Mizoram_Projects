@@ -1,0 +1,3972 @@
+<%@ Page Language="C#" AutoEventWireup="true" CodeFile="HospitalEmpanelmentReq.aspx.cs"
+ Inherits="LabSync_HospitalEmpanelmentReq" MaintainScrollPositionOnPostback="true" EnableEventValidation="false" ValidateRequest="false" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head id="Head1" runat="server">
+ <title>Entity Empanellment Management </title>
+ <link rel="stylesheet" href="../stylesync.css" type="text/css" />
+ <link type="text/css" href="../Progress.css" rel="stylesheet" />
+
+ <script type="text/javascript" language="javascript" src="../LoginValidate.js"></script>
+
+ <script type="text/javascript" language="javascript" src="../DateValidation1.js"></script>
+
+ <script type="text/javascript" language="JavaScript" src="../CalendarPopup.js"></script>
+
+ <script type="text/javascript" language="javascript" src="../HISClientValidate1.js"></script>
+
+ <link type="text/css" href="../jquery-ui-1.8.16.custom.css" rel="stylesheet" />
+
+ <script src="../jquery-1.6.2.min.js" type="text/javascript"></script>
+
+ <script src="../jquery-ui-1.8.16.custom.min.js" type="text/javascript"></script>
+
+
+ <script type="text/javascript" language="javascript">
+ $(document).ready(function () { 
+ Sys.WebForms.PageRequestManager.getInstance().add_endRequest(datepicker); 
+ datepicker(); 
+ }); 
+ function datepicker() { 
+ $("input[type=text][id*=TxtEffectiveDate]").datepicker({ dateFormat: 'dd/mm/yy' }); 
+ } 
+ </script>
+
+ <script type="text/javascript" language="javascript">
+ function BankAutoSelected(source, eventArgs ) 
+ {
+ var txtid=source.get_element().id;
+ var bank=eventArgs.get_value();
+ var bankArray=bank.split('|');
+ if(bankArray.length>1)
+ { 
+ document.getElementById(txtid).value=bankArray[0];
+ document.getElementById('<%=hidBank.ClientID %>').value=bankArray[1];
+ }
+ else
+ { 
+ document.getElementById(txtid).value='';
+ document.getElementById('<%=hidBank.ClientID %>').value='';
+ }
+ }
+ </script>
+
+ <script type="text/javascript" language="javascript">
+ function SetMasterContextKey()
+ { 
+ a=document.getElementById('<%=HidPayerCode.ClientID %>').value;
+ if($find('ACBTaluk'))
+ {
+ $find('ACBTaluk').set_contextKey(document.getElementById('<%=HidPayerCode.ClientID%>').value); 
+ }
+ if($find('ACBDistrict'))
+ {
+ $find('ACBDistrict').set_contextKey(document.getElementById('<%=HidPayerCode.ClientID%>').value); 
+ }
+ }
+
+ function TalukAutoSelected(source, eventArgs ) 
+ {
+ var txtid=source.get_element().id;
+ var talukname=eventArgs.get_value();
+ if(talukname.length>3)
+ { 
+ document.getElementById(txtid).value=talukname; 
+ }
+ else
+ { 
+ document.getElementById(txtid).value=talukname;
+ }
+ }
+
+ function DistrictAutoSelected(source, eventArgs ) 
+ {
+ var txtid=source.get_element().id;
+ var districtname=eventArgs.get_value();
+ if(districtname.length>3)
+ { 
+ document.getElementById(txtid).value=districtname; 
+ }
+ else
+ { 
+ document.getElementById(txtid).value=districtname;
+ }
+ }
+
+ </script>
+
+ <script type="text/javascript" language="javascript">
+ document.write(getCalendarStyles());
+ </script>
+
+ <script type="text/javascript" language="javascript" id="Script1">
+ var cal1x = new CalendarPopup("testdiv1");
+ </script>
+
+ <script type="text/javascript" language="javascript">
+ function onUpdating(){ 
+ var pnlPopup = $get('<%= this.pnlPopup.ClientID %>'); 
+ pnlPopup.style.display = '';	 
+ var x=450;
+ var y=500; 
+ Sys.UI.DomElement.setLocation(pnlPopup, x, y); 
+ }
+ function onUpdated() { 
+ var pnlPopup = $get('<%= this.pnlPopup.ClientID %>'); 
+ pnlPopup.style.display = 'none';
+ } 
+ </script>
+
+ <script type="text/javascript" language="javascript">
+ function EmailIdValidCheck(emailid)
+ {
+ var emailfilter=/^\w+[\+\.\w-]*@([\w-]+\.)*\w+[\w-]*\.([a-z]{2,4}|\d+)$/i; 
+ if(emailid.length>0)
+ {
+ if (!emailfilter.test(emailid)){ return false; }
+ else { return true; } 
+ }
+ else
+ {
+ return true;
+ } 
+ } 
+ </script>
+
+ <script type="text/javascript">
+ function filterOnDragDrop(event) {
+ if (navigator.appName != "Netscape")
+ {
+ event.returnValue = false;
+ }
+
+ else 
+ {
+ event.dataTransfer.dropEffect = 'none';
+ event.stopPropagation();
+ event.preventDefault();
+ }
+
+ }
+
+ </script>
+
+ <script language="javascript" type="text/javascript">
+ function popupcal(i)
+ {
+ var ca = new CalendarPopup("testdiv1");
+ ca.select(txt,a,'dd/MM/yyyy');
+ }
+ 
+ </script>
+
+ <script type="text/javascript" language="javascript">
+ document.write(getCalendarStyles());
+ </script>
+
+ <script type="text/javascript" language="javascript" id="jscal1x">
+ var cal1x = new CalendarPopup("testdiv1");
+ </script>
+
+ <script language="javascript" type="text/javascript">
+ 
+// function GetDataforcheckEmp()
+// {
+// var entitycode=document.getElementById('<%=txtPayerName.ClientID%>').value;
+// var e1=document.getElementById('DdlHospitaltype');
+// var providertype =e1.options[e1.selectedIndex].text.trim();
+// var scheme = document.getElementById('<%=TxtPayerScheme.ClientID%>').value;
+// var Entityname = document.getElementById('<%=TxtEntityname.ClientID%>').value;
+// var pincode = document.getElementById('<%=Txtpincode.ClientID%>').value;
+// var MobileMD = document.getElementById('<%=TxtMobileMD.ClientID%>').value;
+// Sys.Net.WebServiceProxy.invoke("CheckEmpanelment.asmx","CheckAvailabeEmpanelment",true,{"PAYERCODE":entitycode,"PAYERSCHEME":scheme,"PROVIDERENTITYNAME":Entityname,"PROVIDERTYPE":providertype,"PINCODE":pincode,"MOBILE":MobileMD}, OnSucceeded,OnFailed,"User Context",100000);
+// 
+// }
+// function OnSucceeded(result, eventArgs)
+// { if(result)
+// {
+// document.getElementById('<%=HidEtityCheck.ClientID%>').value='Exist';
+// }
+// else
+// {
+// document.getElementById('<%=HidEtityCheck.ClientID%>').value='';
+// }
+
+// }
+// function OnFailed(error)
+// {
+// alert("There seems to be an Exception !!");
+// }
+
+ function checkscheme()
+ {
+ var hidscheme=document.getElementById('<%=hidpayerscheme.ClientID%>').value;
+ if(hidscheme=='')
+ {
+ alert('Not Matching Payer Scheme!! ');
+ document.getElementById('<%=TxtPayerScheme.ClientID %>').focus();
+ return false;
+ }
+ else
+ return true;
+ 
+ }
+ function checkpayer()
+ {
+ var hidpayer=document.getElementById('<%=HidPayer.ClientID %>').value;
+ var hidpayerQurystr=document.getElementById('<%=HidPayerCode.ClientID %>').value;
+ if(document.getElementById('<%=txtPayerName.ClientID %>').value!=hidpayer && hidpayerQurystr=='')
+ {
+ alert('Not Matching Payer/TPA!! ');
+ document.getElementById('<%=txtPayerName.ClientID %>').focus();
+ return false;
+ }
+ else
+ return true;
+ 
+ }
+ function CheckForDataSaving() 
+ {
+ var result = window.confirm("Are You Sure You Want to Create?");
+ if (!result) 
+ {
+ return false;
+ }
+ else
+ {
+ return true;
+ }
+ 
+ }
+ </script>
+ 
+ <script language="javascript" type="text/javascript">
+  function validateSection(sectionNo){ 
+  var flag=false;
+    if(sectionNo >=1){
+        flag=ValidateDemographicFields();
+        if(flag == false){
+            return flag;
+        }
+    }
+    if(sectionNo >=2){       
+        flag=ValidatePanTanFields();
+        if(flag == false){
+            return flag;
+        }
+    }
+    if(sectionNo >=3){     
+        flag=Validatebankinfo();
+        if(flag == false){
+            return flag;
+        }
+    }
+    if(sectionNo >=4){
+        flag=ValidateFunctionaryInfoFields();
+        if(flag == false){
+            return flag;
+        }
+    }    
+    if(sectionNo>=5){
+        flag=ValidateHospSpeciality();
+        if(flag == false){
+            return flag;
+        }
+    }    
+    if(sectionNo>=6){
+        flag=ValidateInfraFacilities();
+        if(flag == false){
+            return flag;
+        }
+    }
+    if(sectionNo==7){ //if 8 & 9, dont validate the Specialist ddl and textbox
+        flag=validateSpecialistInfo();
+        if(flag == false){
+            return flag;
+        }
+    }   
+    if(sectionNo>=8){
+        flag=ValidateAuthoApplicantInfo();
+        if(flag == false){
+            return flag;
+        }
+    }
+    if(sectionNo>=9){
+        flag=ValidateEmpanelment();
+        if(flag == false){
+            return flag;
+        }
+    }
+    return flag;
+ }
+ </script>
+ 
+ <script language="javascript" type="text/javascript">
+ function ValidateDemographicFields()
+ { 
+ 
+ if(document.getElementById('<%=txtPayerName.ClientID%>').value.length < 3)
+ {
+ alert("Please Enter Payer Name !!");
+ document.getElementById("<%=txtPayerName.ClientID%>").focus();
+ return false;
+ }
+ if(document.getElementById('<%=TxtPayerScheme.ClientID%>').value.length < 3 || document.getElementById('<%=TxtPayerScheme.ClientID%>').value=="Enter Payer Scheme Name")
+ {
+ alert("Please Enter Payer Entity Scheme !!");
+ document.getElementById("<%=TxtPayerScheme.ClientID%>").focus();
+ return false;
+ }
+ if(document.getElementById('<%=TxtEntityname.ClientID%>').value.length < 3)
+ {
+ alert("Please Enter Provider Entity Name !!");
+ document.getElementById("<%=TxtEntityname.ClientID%>").focus();
+ return false;
+ }
+ if(document.getElementById('<%=TxtAddress.ClientID%>').value.length < 3)
+ {
+ alert("Please Enter Address !!");
+ document.getElementById("<%=TxtAddress.ClientID%>").focus();
+ return false;
+ }
+ if(document.getElementById('<%=TxtCity.ClientID%>').value.length < 3 || document.getElementById('<%=TxtCity.ClientID%>').value=="Enter City Name")
+ {
+ alert("Please Enter City/Location !!!");
+ document.getElementById("<%=TxtCity.ClientID%>").focus();
+ return false;
+ }
+ if(document.getElementById('<%=Txtpincode.ClientID%>').value.length < 6)
+ {
+ alert("Please Enter Pincode !!!");
+ document.getElementById("<%=Txtpincode.ClientID%>").focus();
+ return false;
+ }
+ if(document.getElementById('<%=TxtDistrict.ClientID%>').value.length < 3 || document.getElementById('<%=TxtDistrict.ClientID%>').value=="Enter District Name")
+ {
+ alert("Please Enter District !!!");
+ document.getElementById("<%=TxtDistrict.ClientID%>").focus();
+ return false;
+ } 
+ if(document.getElementById('<%=TxtEntityphone.ClientID%>').value.length < 8)
+ {
+ alert("Please Enter Telephone !!!");
+ document.getElementById("<%=TxtEntityphone.ClientID%>").focus();
+ return false;
+ }
+ if(document.getElementById('<%=TxtEntityemail.ClientID%>').value.length < 5)
+ {
+ alert("Please Enter Email !!!");
+ document.getElementById("<%=TxtEntityemail.ClientID%>").focus();
+ return false;
+ }
+ if(EmailIdValidCheck(document.getElementById('<%=TxtEntityemail.ClientID%>').value)==false)
+ {
+ alert("Please Enter a Valid Email Id !!");
+ document.getElementById("<%=TxtEntityemail.ClientID%>").focus();
+ return false;
+ }
+ if(document.getElementById('<%=TxtAltEmail.ClientID%>').value.length > 0)
+ {
+ if(EmailIdValidCheck(document.getElementById('<%=TxtAltEmail.ClientID%>').value)==false)
+ {
+ alert("Please Enter a Valid Alternate Email Id !!");
+ document.getElementById("<%=TxtAltEmail.ClientID%>").focus();
+ return false;
+ }
+ }
+ if(document.getElementById('<%=TxtMDName.ClientID%>').value.length < 3)
+ {
+ alert("Please Enter MD/CEO Name !!!");
+ document.getElementById("<%=TxtMDName.ClientID%>").focus();
+ return false;
+ }
+ if(document.getElementById('<%=TxtMobileMD.ClientID%>').value.length <10)
+ {
+ alert("Please Enter MD/CEO Mobile !!!");
+ document.getElementById("<%=TxtMobileMD.ClientID%>").focus();
+ return false;
+ }
+ if((document.getElementById('<%=TxtMobileMD.ClientID%>').value.length>0)&& (isNaN(parseInt(document.getElementById('<%=TxtMobileMD.ClientID%>').value))))
+ {
+ alert("Please Enter MD/CEO Mobile No.in Number !!");
+ document.getElementById("<%=TxtMobileMD.ClientID%>").focus();
+ return false;
+ }
+ if(document.getElementById('<%=TxtMDEmail.ClientID%>').value.length < 6)
+ {
+ alert("Please Enter MD/CEO Email !!!");
+ document.getElementById("<%=TxtMDEmail.ClientID%>").focus();
+ return false;
+ }
+ if(EmailIdValidCheck(document.getElementById('<%=TxtMDEmail.ClientID%>').value)==false)
+ {
+ alert("Please Enter a Valid MD/CEO Email Id !!");
+ document.getElementById("<%=TxtMDEmail.ClientID%>").focus();
+ return false;
+ } 
+ 			var theurl=document.getElementById('<%=TxtWeb.ClientID%>').value;
+ var tomatch= /[A-Za-z0-9\.-]{3,}\.[A-Za-z]{3}/
+ if(theurl.length>0)
+ {
+ if (!tomatch.test(theurl))
+ {
+ alert("Please Enter Valid URL!!");
+ document.getElementById('<%=TxtWeb.ClientID%>').focus();
+ return false; 
+ }
+ }
+ if(!checkpayer())
+ {
+ return false;
+ }
+ if(!checkscheme())
+ {
+ return false;
+ }
+
+ document.getElementById('<%=Lbldemographic.ClientID%>').style.display='none';
+ document.getElementById('<%=BtnSaveDemographic.ClientID%>').style.display='none';
+ setTimeout("document.getElementById('<%=Lbldemographic.ClientID%>').style.display=''",10000);
+ setTimeout("document.getElementById('<%=BtnSaveDemographic.ClientID%>').style.display=''",10000);
+ return true;
+ }
+ </script>
+
+ <script language="javascript" type="text/javascript">
+ 
+//2.----------------------MedicalCare-------------------
+ function validateMedicalCare()
+ { 
+ 
+ var entityname = document.getElementById('<%=TxtEntityname.ClientID%>').value;
+ if(entityname.length <2 )
+ {
+ alert("Please Insert Hospital Empanelment Request First !!");
+ document.getElementById('<%=TxtEntityname.ClientID%>').focus();
+ return false;
+ }
+ if(document.getElementById('<%=TxtHospRegNo.ClientID%>').value.length == 0)
+ {
+ alert("Please Enter Registration Number !!");
+ document.getElementById("<%=TxtHospRegNo.ClientID%>").focus();
+ return false;
+ }
+ if(document.getElementById('<%=TxtRegDate.ClientID%>').value.length>0)
+ {
+ if (isDate1(document.getElementById('<%=TxtRegDate.ClientID%>').value)==false) 
+ {
+ document.getElementById('<%=TxtRegDate.ClientID%>').focus();
+ return false;
+ }
+ }
+ if(document.getElementById('<%=TxtRegExpiryDate.ClientID%>').value.length>0)
+ {
+ if (isDate1(document.getElementById('<%=TxtRegExpiryDate.ClientID%>').value)==false) 
+ {
+ document.getElementById('<%=TxtRegExpiryDate.ClientID%>').focus();
+ return false;
+ }
+ } 
+ 
+ var dt1=document.getElementById('<%=TxtRegDate.ClientID %>'); 
+ var dt2=document.getElementById('<%=TxtRegExpiryDate.ClientID %>');
+ var d = new Date();
+ var currentdate=d.getDate()+ "/" + (d.getMonth()+1) + "/" + d.getFullYear();
+ 
+ var date1=document.getElementById('<%=TxtRegDate.ClientID%>').value;
+ var date2=document.getElementById('<%=TxtRegExpiryDate.ClientID%>').value;
+ var date3=currentdate;
+ var array1=date1.split("/");
+ var array2=date2.split("/");
+ var array3=date3.split("/");
+ var month1=array1[1];
+ var day1=array1[0];
+ var year1=array1[2];
+ var month2=array2[1];
+ var day2=array2[0];
+ var year2=array2[2];
+ var month3=array3[1];
+ var day3=array3[0];
+ var year3=array3[2];
+ var regdate =new Date(parseInt(year1,10),parseInt(month1,10),parseInt(day1,10));
+ var expregdate =new Date(parseInt(year2,10),parseInt(month2,10),parseInt(day2,10));
+ var today =new Date(parseInt(year3,10),parseInt(month3,10),parseInt(day3,10));
+ var difference = expregdate.getTime() - regdate.getTime();
+ var difference1 = regdate.getTime()-today.getTime();
+ var difference2 = expregdate.getTime()-today.getTime();
+ if(difference1>0)
+ {
+ alert(" Registration Date should be less or equal to Current Date!!");
+ dt1.focus();
+ return false;
+ } 
+ if(difference<0)
+ {
+ alert("Expiry Date should be greater then Registration Date!!");
+ dt2.focus();
+ return false;
+ }
+ if(difference2<0)
+ {
+ alert("Expiry Date should be greater  or equal to Current Date!!");
+ dt2.focus();
+ return false;
+ }  
+ 
+ var regexpr=/(.JPG|.JPEG|.PDF|.DOC|.jpeg|.jpg|.pdf|.doc)$/;
+ var control=new Array("<%=FileRegDoc.ClientID%>","<%=FileDeclarationForm.ClientID%>","<%=FileHospitalPhoto.ClientID%>");
+ var flag=true; 
+
+ for(i=0;i<3;i++)
+ { 
+ if(document.getElementById(control[i]))
+ {
+ if(document.getElementById(control[i]).value.length>3)
+ {
+ if (document.getElementById(control[i]).value.search(regexpr)==-1) 
+ {
+ flag=false;
+ break;
+ }
+ }
+ } 
+ } 
+ if(!flag)
+ {
+ alert("Only PDF,DOC and JPG File Format is Allowed !!");
+ return false;
+ }
+
+ var GridView = document.getElementById("<%= GV_Accreditation.ClientID %>"); 
+ var rowCount = GridView.rows.length;
+ var EffectiveDateTxt; 
+ 
+ for (var i = 1; i < rowCount ; i++) 
+ {
+ EffectiveDateTxt = GridView.rows[i].cells[1].children[0]; 
+ var date1=EffectiveDateTxt.value;
+ var date2=currentdate;
+ var array1=date1.split("/");
+ var array2=date2.split("/");
+ var month1=array1[1];
+ var day1=array1[0];
+ var year1=array1[2];
+ var month2=array2[1];
+ var day2=array2[0];
+ var year2=array2[2];
+ var effdate =new Date(parseInt(year1,10),parseInt(month1,10),parseInt(day1,10));
+ var today =new Date(parseInt(year2,10),parseInt(month2,10),parseInt(day2,10));
+ 
+ var date3=document.getElementById('<%=TxtRegExpiryDate.ClientID%>').value;
+ var array3=date3.split("/");
+ var month3=array3[1];
+ var day3=array3[0];
+ var year3=array3[2];
+ var expdate=new Date(parseInt(year3,10),parseInt(month3,10),parseInt(day3,10));
+ var date4=document.getElementById('<%=TxtRegDate.ClientID%>').value;
+ var array4=date4.split("/");
+ var month4=array4[1];
+ var day4=array4[0];
+ var year4=array4[2];
+ var regdate =new Date(parseInt(year4,10),parseInt(month4,10),parseInt(day4,10));
+ 
+ var difference = effdate.getTime() - today.getTime();
+ var difference1 = regdate.getTime()-effdate.getTime();
+ var difference2 = expdate.getTime()-effdate.getTime();
+ 
+ if(EffectiveDateTxt.value.length>0)
+ {
+ if (isDate1(EffectiveDateTxt.value)==false) 
+ {
+ EffectiveDateTxt.focus();
+ return false;
+ }
+ 
+ if(difference1 > 0)
+ {
+ alert("Effective Date should be greater or equal to Registration Date !!");
+ EffectiveDateTxt.focus();
+ return false;
+ }
+ if(difference>0)
+ {
+ alert("Effective Date should be less or equal to Current Date !!");
+ EffectiveDateTxt.focus();
+ return false;
+ }
+ 
+ if(difference2<0)
+ {
+ alert("Effective Date should be less or equal to Expiary Date !!");
+ EffectiveDateTxt.focus();
+ return false;
+ }
+ 
+ }
+ }
+ document.getElementById('<%=LblHospRegCertificate.ClientID%>').style.display='none';
+ document.getElementById('<%=BtnHospRegCertificate.ClientID%>').style.display='none';
+ setTimeout("document.getElementById('<%=LblHospRegCertificate.ClientID%>').style.display=''",10000);
+ setTimeout("document.getElementById('<%=BtnHospRegCertificate.ClientID%>').style.display=''",10000);
+ return true;
+ 
+ }
+ </script>
+
+ <script language="javascript" type="text/javascript">
+//---------------------------------------------------------------
+//3.--------------------TAX & PAN Card Details-------------------
+ function ValidatePanTanFields()
+ { 
+ var entityname = document.getElementById('<%=hidBasicInfo.ClientID%>').value; //document.getElementById('<%=TxtEntityname.ClientID%>').value;
+ if(entityname.length <2 )
+ {
+ alert("Please Insert Hospital Empanelment Request First !!");
+ document.getElementById('<%=TxtEntityname.ClientID%>').focus();
+ return false;
+ }
+ if(document.getElementById('<%=TxtPan.ClientID%>').value.length <9)
+ {
+ alert("Please Enter Proper PAN Number(min 9 digit) !!!");
+ document.getElementById("<%=TxtPan.ClientID%>").focus();
+ return false;
+ }
+ if(document.getElementById('<%=TxtNamePAN.ClientID%>').value.length <3)
+ {
+ alert("Please Enter PAN Card Holder Name !!");
+ document.getElementById("<%=TxtNamePAN.ClientID%>").focus();
+ return false;
+ }
+ 
+ if(document.getElementById('<%=FileScanned.ClientID%>').value.length==0)
+ {
+     if(document.getElementById('<%=LblFileScanned.ClientID%>').innerHTML=="")
+     {    
+             alert("Please Browse PanCard !!!");
+             document.getElementById("<%=FileScanned.ClientID%>").focus();
+             return false; 
+     } 
+ }
+ 
+ if(ValidateFileFormate())
+ {
+        return false;
+ }
+ 
+ document.getElementById('<%=LblSaveTax.ClientID%>').style.display='none';
+ document.getElementById('<%=BtnSaveTax.ClientID%>').style.display='none';
+ setTimeout("document.getElementById('<%=LblSaveTax.ClientID%>').style.display=''",10000);
+ setTimeout("document.getElementById('<%=BtnSaveTax.ClientID%>').style.display=''",10000);
+ return true;
+ }
+ </script>
+
+ <script language="javascript" type="text/javascript">
+//-----------------------------------------------------------
+
+//4.----------------------Provider Bank A/C Details----------
+ function Validatebankinfo()
+ {
+
+ var entityname = document.getElementById('<%=hidBasicInfo.ClientID%>').value; //document.getElementById('<%=TxtEntityname.ClientID%>').value;
+ if(entityname.length <2 )
+ {
+ alert("Please Insert Hospital Empanelment Request First !!");
+ document.getElementById('<%=TxtEntityname.ClientID%>').focus();
+ return false;
+ }
+  
+ var PanNo=document.getElementById('<%=hidPanInfo.ClientID%>').value; //document.getElementById('<%=TxtPan.ClientID %>').value; //'<%=ViewState["PanNo"]%>'; 
+ if(PanNo.length < 5)
+ {
+ alert("Please Insert TAX & PAN Card Details !!");
+ document.getElementById('<%=TxtPan.ClientID %>').focus();
+ return false;
+ }
+ 
+ if(document.getElementById('<%=TxtBank.ClientID%>').value =="Enter Bank" || document.getElementById('<%=TxtBank.ClientID%>').value<3)
+ {
+ alert("Please Select Bank Name!!");
+ document.getElementById('<%=TxtBank.ClientID %>').focus();
+ return false;
+ }
+ if(document.getElementById('<%=TxtBankBranch.ClientID%>').value.length<5)
+ {
+ alert("Please Enter Bank Branch !!");
+ document.getElementById('<%=TxtBankBranch.ClientID%>').focus();
+ return false;
+ }
+ if(document.getElementById('<%=TxtIFSC1.ClientID%>').value.length<3)
+ {
+ alert("Please Enter IFSC Code !!");
+ document.getElementById('<%=TxtIFSC1.ClientID%>').focus();
+ return false;
+ }
+ if(document.getElementById('<%=DdlAccType1.ClientID%>').value=="0")
+ {
+ alert("Please Select Account Type !!");
+ document.getElementById('<%=DdlAccType1.ClientID%>').focus();
+ return false;
+ } 
+ if(document.getElementById('<%=TxtAccNo.ClientID%>').value.length<3)
+ {
+ alert("Please Enter Account No.!!");
+ document.getElementById('<%=TxtAccNo.ClientID%>').focus();
+ return false;
+ }
+ if(document.getElementById('<%=TxtBeneHospital.ClientID%>').value.length<3)
+ {
+ alert("Please Enter Beneficiary Name !!");
+ document.getElementById('<%=TxtBeneHospital.ClientID%>').focus();
+ return false;
+ }
+ document.getElementById('<%=lblmsgbank.ClientID%>').style.display='none';
+ document.getElementById('<%=BtnSaveBank.ClientID%>').style.display='none';
+ setTimeout("document.getElementById('<%=lblmsgbank.ClientID%>').style.display=''",10000);
+ setTimeout("document.getElementById('<%=BtnSaveBank.ClientID%>').style.display=''",10000);
+ return true;
+ }
+ //----------------------------------------------------------
+ </script>
+
+ <script language="javascript" type="text/javascript">
+//5.----------------------Provider Functionaries/Users Details -------------------
+ function ValidateFunctionaryInfoFields()
+ { 
+ var entityname = document.getElementById('<%=hidBasicInfo.ClientID%>').value; //document.getElementById('<%=TxtEntityname.ClientID%>').value;
+ if(entityname.length <2 )
+ {
+ alert("Please Insert Hospital Empanelment Request First !!");
+ document.getElementById('<%=TxtEntityname.ClientID%>').focus();
+ return false;
+ }
+  
+ var PanNo=document.getElementById('<%=hidPanInfo.ClientID%>').value;//document.getElementById('<%=TxtPan.ClientID %>').value; //'<%=ViewState["PanNo"]%>';
+ if(PanNo.length < 5)
+ {
+ alert("Please Insert TAX & PAN Card Details !!");
+ document.getElementById('<%=TxtPan.ClientID %>').focus();
+ return false;
+ } 
+ 
+ var bankname= document.getElementById('<%=hidBankInfo.ClientID%>').value;//document.getElementById('<%=TxtBankBranch.ClientID %>').value;
+ if(bankname.length < 5)
+ {
+ alert("Please Insert Provider Bank A/C Details !!");
+ document.getElementById('<%=TxtBank.ClientID %>').focus();
+ return false;
+ } 
+
+ var GridView = document.getElementById("<%= GV_Functionary.ClientID %>"); 
+ var rowCount = GridView.rows.length;
+ var EffectiveDateTxt; 
+ 
+ for (var i = 1; i < rowCount ; i++) 
+ {
+     EffectiveDateTxt = GridView.rows[i].cells[4].children[0]; 
+     if(EffectiveDateTxt.value.length>0)
+     { 
+         if(EmailIdValidCheck(EffectiveDateTxt.value)==false)
+         {
+         alert("Please Enter a Valid Alternate Email Id !!");
+         EffectiveDateTxt.focus();
+         return false;
+         }
+     
+     }
+ }
+ 
+ var GridView = document.getElementById("<%= GV_Functionary.ClientID %>"); 
+ var rowCount = GridView.rows.length;
+ var FunctionaryDetails; 
+ var providertype= document.getElementById('<%=DdlHospitaltype.ClientID%>').value;
+ var Functionarycount=0;
+     for (var i = 1; i < rowCount ; i++) 
+     {
+        FunctionaryDetails = GridView.rows[i].cells[1].children[0]; 
+         if(FunctionaryDetails.value!="")
+         {
+         Functionarycount++;
+         }
+     } 
+     if(Functionarycount==0)
+     {
+         alert("Please Fill Minimum One Functionary Details For Hospital!!" );
+         document.getElementById('GV_Functionary').rows[1].cells[1].children[0].focus();
+         return false;
+     }
+
+ 
+ document.getElementById('<%=lblfunctionary.ClientID%>').style.display='none';
+ document.getElementById('<%=BtnFunctionaryInfo.ClientID%>').style.display='none';
+ setTimeout("document.getElementById('<%=lblfunctionary.ClientID%>').style.display=''",10000);
+ setTimeout("document.getElementById('<%=BtnFunctionaryInfo.ClientID%>').style.display=''",10000);
+ return true;
+ 
+ } 
+//------------------------------------------------------------------- 
+ </script>
+
+ <script language="javascript" type="text/javascript">
+
+//6.-------------Provider Speciality wise Infrastructure------------- 
+ function ValidateHospSpeciality()
+ {
+ var entityname = document.getElementById('<%=hidBasicInfo.ClientID%>').value; //document.getElementById('<%=TxtEntityname.ClientID%>').value;
+ if(entityname.length <2 )
+ {
+ alert("Please Insert Hospital Empanelment Request First !!");
+ document.getElementById('<%=TxtEntityname.ClientID%>').focus();
+ return false;
+ }
+  
+ var PanNo=document.getElementById('<%=hidPanInfo.ClientID%>').value;//document.getElementById('<%=TxtPan.ClientID %>').value; //'<%=ViewState["PanNo"]%>';
+ if(PanNo.length < 5)
+ {
+ alert("Please Insert TAX & PAN Card Details !!");
+ document.getElementById('<%=TxtPan.ClientID %>').focus();
+ return false;
+ } 
+ 
+ var bankname= document.getElementById('<%=hidBankInfo.ClientID%>').value;//document.getElementById('<%=TxtBankBranch.ClientID %>').value;
+ if(bankname.length < 5)
+ {
+ alert("Please Insert Provider Bank A/C Details !!");
+ document.getElementById('<%=TxtBank.ClientID %>').focus();
+ return false;
+ } 
+ 
+ var Functionary= document.getElementById('<%=hidFunctionaries.ClientID%>').value;
+ if(Functionary.length < 5)
+ {
+ alert("Please Insert Provider Functionaries/Users Details !!");
+ document.getElementById('GV_Functionary').rows[1].cells[1].children[0].focus();
+ return false;
+ } 
+ 
+ 
+ var GridView = document.getElementById("<%=GridAff.ClientID %>"); 
+ var rowCount = GridView.rows.length;
+ var speciality; 
+ var providertype= document.getElementById('<%=DdlHospitaltype.ClientID%>').value;
+ var specialitycount=0;
+ if(providertype=="H")
+ { 
+     for (var i = 1; i < rowCount ; i++) 
+     {
+         if(GridView.rows[i].cells[1].children[0].tagName == "SPAN"){
+            speciality = GridView.rows[i].cells[1].children[0].children[0]; 
+         }
+         else{
+            speciality = GridView.rows[i].cells[1].children[0]; 
+         }
+         
+         if(speciality.checked!=false && speciality.checked!='false')
+         { 
+         specialitycount++;
+         }
+     }
+         if(specialitycount==0)
+         {
+         alert("Please Select Minimum One Speciality For Hospital!!" );
+         document.getElementById("<%=GridAff.ClientID %>").rows[1].cells[1].children[0].focus();
+         return false;
+         }  
+ } 
+ 
+ document.getElementById('<%=lblspecialityinfo.ClientID%>').style.display='none';
+ document.getElementById('<%=BtnHospSpeciality.ClientID%>').style.display='none';
+ setTimeout("document.getElementById('<%=lblspecialityinfo.ClientID%>').style.display=''",10000);
+ setTimeout("document.getElementById('<%=BtnHospSpeciality.ClientID%>').style.display=''",10000);
+ return true;
+ 
+ }
+//----------------------------------------------------------------------- 
+ </script>
+
+ <script language="javascript" type="text/javascript">
+//7.----------------------General Infrastructure -------------------------- 
+ function ValidateInfraFacilities()
+ { 
+ var entityname = document.getElementById('<%=hidBasicInfo.ClientID%>').value; //document.getElementById('<%=TxtEntityname.ClientID%>').value;
+ if(entityname.length <2 )
+ {
+ alert("Please Insert Hospital Empanelment Request First !!");
+ document.getElementById('<%=TxtEntityname.ClientID%>').focus();
+ return false;
+ }
+  
+ var PanNo=document.getElementById('<%=hidPanInfo.ClientID%>').value;//document.getElementById('<%=TxtPan.ClientID %>').value; //'<%=ViewState["PanNo"]%>';
+ if(PanNo.length < 5)
+ {
+ alert("Please Insert TAX & PAN Card Details !!");
+ document.getElementById('<%=TxtPan.ClientID %>').focus();
+ return false;
+ } 
+ 
+ var bankname= document.getElementById('<%=hidBankInfo.ClientID%>').value;//document.getElementById('<%=TxtBankBranch.ClientID %>').value;
+ if(bankname.length < 5)
+ {
+ alert("Please Insert Provider Bank A/C Details !!");
+ document.getElementById('<%=TxtBank.ClientID %>').focus();
+ return false;
+ } 
+ 
+ var Functionary= document.getElementById('<%=hidFunctionaries.ClientID %>').value;
+     if(Functionary.length < 5)
+     {
+         alert("Please Insert Provider Functionaries/Users Details !!");
+         document.getElementById('GV_Functionary').rows[1].cells[1].children[0].focus();
+         return false;
+     } 
+ 
+ var Speciality= document.getElementById('<%=hidSpeciality.ClientID %>').value; 
+ if(document.getElementById('<%=DdlHospitaltype.ClientID%>').value=="H")
+ {
+     if(Speciality.length < 5)
+     {
+     alert("Please Insert Provider Speciality Details !!");
+     document.getElementById('<%=GridAff.ClientID%>').rows[1].cells[1].children[0].focus();
+     return false;
+    }
+ }
+ if(document.getElementById('<%=TxtBasicDiag.ClientID %>').value.length < 5)
+ {
+ alert("Please Enter Basic Diagnostic Details !!");
+ document.getElementById('<%=TxtBasicDiag.ClientID %>').focus();
+ return false;
+ }
+ if(document.getElementById('<%=TxtAnesthEmail.ClientID %>').value.length>0)
+ {
+     if(EmailIdValidCheck(document.getElementById('<%=TxtAnesthEmail.ClientID%>').value)==false)
+     {
+     alert("Please Enter a Valid Email Id !!");
+     document.getElementById("<%=TxtAnesthEmail.ClientID%>").focus();
+     return false;
+     }
+ }
+
+ document.getElementById('<%=LblInfrafacilities.ClientID%>').style.display='none';
+ document.getElementById('<%=BtnInfraFacilities.ClientID%>').style.display='none';
+ setTimeout("document.getElementById('<%=LblInfrafacilities.ClientID%>').style.display=''",10000);
+ setTimeout("document.getElementById('<%=BtnInfraFacilities.ClientID%>').style.display=''",10000);
+ return true;
+ }
+//-----------------------------------------------------------------------
+ </script>
+
+ <script language="javascript" type="text/javascript">
+ 
+//8.----------------------Provider Past Performance-------------------------------- 
+ function ValidatePastPerformance()
+ {
+ var entityname = document.getElementById('<%=hidBasicInfo.ClientID%>').value; //document.getElementById('<%=TxtEntityname.ClientID%>').value;
+ if(entityname.length <2 )
+ {
+ alert("Please Insert Hospital Empanelment Request First !!");
+ document.getElementById('<%=TxtEntityname.ClientID%>').focus();
+ return false;
+ }
+  
+ var PanNo=document.getElementById('<%=hidPanInfo.ClientID%>').value;//document.getElementById('<%=TxtPan.ClientID %>').value; //'<%=ViewState["PanNo"]%>';
+ if(PanNo.length < 5)
+ {
+ alert("Please Insert TAX & PAN Card Details !!");
+ document.getElementById('<%=TxtPan.ClientID %>').focus();
+ return false;
+ } 
+ 
+ var bankname= document.getElementById('<%=hidBankInfo.ClientID%>').value;//document.getElementById('<%=TxtBankBranch.ClientID %>').value;
+ if(bankname.length < 5)
+ {
+ alert("Please Insert Provider Bank A/C Details !!");
+ document.getElementById('<%=TxtBank.ClientID %>').focus();
+ return false;
+ }  
+ 
+ var Functionary= document.getElementById('<%=hidFunctionaries.ClientID %>').value;
+     if(Functionary.length < 5)
+     {
+     alert("Please Insert Provider Functionaries/Users Details !!");
+     document.getElementById('GV_Functionary').rows[1].cells[1].children[0].focus();
+     return false;
+     } 
+ 
+ var Speciality= document.getElementById('<%=hidSpeciality.ClientID %>').value; 
+ if(document.getElementById('<%=DdlHospitaltype.ClientID%>').value=="H")
+ {
+     if(Speciality.length < 5)
+     {
+     alert("Please Insert Provider Speciality Details !!");
+     document.getElementById('<%=GridAff.ClientID%>').rows[1].cells[1].children[0].focus();
+     return false;
+     } 
+ }
+ var GeneralInfra=document.getElementById('<%=TxtBasicDiag.ClientID%>').value; 
+ if(GeneralInfra.length < 1)
+ {
+ alert("Please Insert General Infrastructure Details !!");
+ document.getElementById('<%=TxtBasicDiag.ClientID%>').focus();
+ return false;
+ } 
+ var GridView1 = document.getElementById("<%= GVSpecialityPerformance.ClientID %>"); 
+ var rowCount1 = GridView1.rows.length;
+ for (var i = 1; i < rowCount1 ; i++) 
+ {
+ var OverallPer = GridView1.rows[i].cells[4].children[0]; 
+ var count=0; 
+ if(OverallPer.value!="")
+ { 
+ for( var i=0;i<(OverallPer.value.length);i++)
+ { 
+ if(OverallPer.value[i]=='.')
+ {
+ count++;
+ }
+ 
+ }
+ if(count>1)
+ { alert("Please Enter Valid Overall % of Bed occupancy Specialty wise!!");
+ return false;
+ }
+ if(OverallPer.value>=100)
+ {
+ alert("Overall % of Bed occupancy Specialty wise should be less than 100%!!");
+ OverallPer.focus();
+ return false;
+ }
+ }
+ }
+ 
+ document.getElementById('<%=lblPastPerformance.ClientID%>').style.display='none';
+ document.getElementById('<%=BtnPastPerformance.ClientID%>').style.display='none';
+ setTimeout("document.getElementById('<%=lblPastPerformance.ClientID%>').style.display=''",10000);
+ setTimeout("document.getElementById('<%=BtnPastPerformance.ClientID%>').style.display=''",10000);
+ return true;
+}
+//-------------------------------------------------------------------------
+ </script>
+
+ <script language="javascript" type="text/javascript">
+//9.-------------------------Specialists Details---------------------------- 
+ 
+ function validateSpecialistInfo()
+ { 
+ var entityname = document.getElementById('<%=hidBasicInfo.ClientID%>').value; //document.getElementById('<%=TxtEntityname.ClientID%>').value;
+ if(entityname.length <2 )
+ {
+ alert("Please Insert Hospital Empanelment Request First !!");
+ document.getElementById('<%=TxtEntityname.ClientID%>').focus();
+ return false;
+ }
+  
+ var PanNo=document.getElementById('<%=hidPanInfo.ClientID%>').value;//document.getElementById('<%=TxtPan.ClientID %>').value; //'<%=ViewState["PanNo"]%>';
+ if(PanNo.length < 5)
+ {
+ alert("Please Insert TAX & PAN Card Details !!");
+ document.getElementById('<%=TxtPan.ClientID %>').focus();
+ return false;
+ } 
+ 
+ var bankname= document.getElementById('<%=hidBankInfo.ClientID%>').value;//document.getElementById('<%=TxtBankBranch.ClientID %>').value;
+ if(bankname.length < 5)
+ {
+ alert("Please Insert Provider Bank A/C Details !!");
+ document.getElementById('<%=TxtBank.ClientID %>').focus();
+ return false;
+ } 
+ 
+ var Functionary= document.getElementById('<%=hidFunctionaries.ClientID %>').value;
+     if(Functionary.length < 5)
+     {
+     alert("Please Insert Provider Functionaries/Users Details !!");
+     document.getElementById('GV_Functionary').rows[1].cells[1].children[0].focus();
+     return false;
+     } 
+ 
+ var Speciality= document.getElementById('<%=hidSpeciality.ClientID %>').value; 
+ if(document.getElementById('<%=DdlHospitaltype.ClientID%>').value=="H")
+ {
+     if(Speciality.length < 5)
+     {
+     alert("Please Insert Provider Speciality Details !!");
+     document.getElementById('<%=GridAff.ClientID%>').rows[1].cells[1].children[0].focus();
+     return false;
+     } 
+ }
+ 
+ var GeneralInfra= document.getElementById('<%=hidGeneralInfo.ClientID%>').value; //document.getElementById('<%=TxtBasicDiag.ClientID%>').value;//'<%=ViewState["GeneralInfra"]%>'; 
+ if(GeneralInfra.length < 2)
+ {
+ alert("Please Insert General Infrastructure Details !!");
+ document.getElementById('<%=TxtBasicDiag.ClientID%>').focus();
+ return false;
+ } 
+  
+ if(document.getElementById('<%=DdlSpeciality.ClientID%>').value<1)
+ {
+ alert("Please Select Speciality !!");
+ document.getElementById('<%=DdlSpeciality.ClientID%>').focus();
+ return false;
+ }
+ 
+ if(document.getElementById('<%=TxtSpecialistName.ClientID%>').value.length<3)
+ {
+ alert("Please Enter Specialist Name!!");
+ document.getElementById("<%=TxtSpecialistName.ClientID%>").focus();
+ return false;
+ }
+ 
+ if((document.getElementById('<%=TxtSpecialistYears.ClientID%>').value.length>0)&& (isNaN(parseInt(document.getElementById('<%=TxtSpecialistYears.ClientID%>').value))))
+ {
+ alert("Please Enter Speciality Exp.(in Number) !!");
+ document.getElementById("<%=TxtSpecialistYears.ClientID%>").focus();
+ return false;
+ }
+ 
+ if ((document.getElementById('<%=TxtSpecialistMobile.ClientID%>').value.length >= 0) && (document.getElementById('<%=TxtSpecialistMobile.ClientID%>').value.length< 10))
+ {
+ alert("Please Enter Specialist Mobile No.!!");
+ document.getElementById("<%=TxtSpecialistMobile.ClientID%>").focus();
+ return false;
+ }
+ 
+ if((document.getElementById('<%=TxtSpecialistMobile.ClientID%>').value.length >0)&& (isNaN(parseInt(document.getElementById('<%=TxtSpecialistMobile.ClientID%>').value))))
+ {
+ alert("Please Enter Specialist Mobile No.In Number !!");
+ document.getElementById("<%=TxtSpecialistMobile.ClientID%>").focus();
+ return false;
+ }
+ 
+ if((document.getElementById('<%=TxtSpecialistNoCases.ClientID%>').value.length>0)&& (isNaN(parseInt(document.getElementById('<%=TxtSpecialistNoCases.ClientID%>').value))))
+ {
+ alert("Please Enter Specialist No Cases.(in Number) !!");
+ document.getElementById("<%=TxtSpecialistNoCases.ClientID%>").focus();
+ return false;
+ }
+ 
+ var gridview= document.getElementById('<%=GridView3.ClientID%>');
+ var rowcount=gridview.rows.length;
+ var txtmobile;
+ for(i=1;i<rowcount;i++)
+ {
+     txtmobile=gridview.rows[i].cells[7].innerText;
+     if(document.getElementById('<%=TxtSpecialistMobile.ClientID%>').value==txtmobile && document.getElementById('<%=BtnSaveSpecialist.ClientID%>').value!="Update Specialist Info")
+     {
+         alert("This Specialist is already exist!!");
+         document.getElementById("<%=TxtSpecialistMobile.ClientID%>").focus();
+         return false;
+     }
+ }
+ document.getElementById('<%=LblSpecialityDetails.ClientID%>').style.display='none';
+ document.getElementById('<%=BtnSaveSpecialist.ClientID%>').style.display='none';
+ setTimeout("document.getElementById('<%=LblSpecialityDetails.ClientID%>').style.display=''",10000);
+ setTimeout("document.getElementById('<%=BtnSaveSpecialist.ClientID%>').style.display=''",10000);
+ return true;
+ }
+ 
+ //-------------------------------------------------------------------------- 
+ </script>
+
+ <script language="javascript" type="text/javascript">
+ //10.------------------------Other Staff Details------------------------------ 
+ 
+ function validateStaffInfo()
+ { 
+ var entityname = document.getElementById('<%=TxtEntityname.ClientID%>').value;
+ if(entityname.length <2 )
+ {
+ alert("Please Insert Hospital Empanelment Request First !!");
+		 document.getElementById('<%=TxtEntityname.ClientID%>').focus();
+ return false;
+ }
+ 
+ if(document.getElementById('<%=TxtHospRegNo.ClientID%>').value.length < 2)
+ {
+ alert("Please Insert Medical Care Establishment Registration Details!!");
+ document.getElementById('<%=TxtHospRegNo.ClientID %>').focus();
+ return false;
+ }
+ 
+ var PanNo= document.getElementById('<%=TxtPan.ClientID %>').value; //'<%=ViewState["PanNo"]%>';
+ if(PanNo.length < 5)
+ {
+ alert("Please Insert TAX & PAN Card Details !!");
+ document.getElementById('<%=TxtPan.ClientID %>').focus();
+ return false;
+ } 
+ 
+ var bankname= document.getElementById('<%=TxtBankBranch.ClientID %>').value;
+ if(bankname.length < 5)
+ {
+ alert("Please Insert Provider Bank A/C Details !!");
+ document.getElementById('<%=TxtBank.ClientID %>').focus();
+ return false;
+ } 
+ 
+ var Functionary= document.getElementById('<%=hidFunctionaries.ClientID %>').value;
+ if(Functionary.length < 5)
+ {
+ alert("Please Insert Provider Functionaries/Users Details !!");
+ document.getElementById('GV_Functionary').rows[1].cells[1].children[0].focus();
+ return false;
+ } 
+ 
+ var Speciality= document.getElementById('<%=hidSpeciality.ClientID %>').value; 
+ if(Speciality.length < 5)
+ {
+ alert("Please Insert Provider Speciality Details !!");
+ document.getElementById('<%=GridAff.ClientID%>').rows[1].cells[1].children[0].focus();
+ return false;
+ } 
+ 
+ var GeneralInfra=document.getElementById('<%=TxtBasicDiag.ClientID%>').value;// '<%=ViewState["GeneralInfra"]%>'; 
+ if(GeneralInfra.length < 1)
+ {
+ alert("Please Insert General Infrastructure Details !!");
+ document.getElementById('<%=TxtBasicDiag.ClientID%>').focus();
+ return false;
+ } 
+ 
+ var PastPerf= document.getElementById('<%=hidPastPerf.ClientID %>').value;
+ if(PastPerf.length < 5)
+ {
+ alert("Please Insert Provider Past Performance Details !!");
+ document.getElementById('<%=TxtCasesOP1.ClientID%>').focus();
+ return false;
+ } 
+ 
+ if(document.getElementById('<%=DdlDepartment.ClientID%>').value<1)
+ {
+ alert("Please Select Department Name !!");
+ document.getElementById('<%=DdlDepartment.ClientID%>').focus();
+ return false;
+ }
+ if(document.getElementById('<%=TxtStaffName.ClientID%>').value.length< 3)
+ {
+ alert("Please Enter Staff Name!!");
+ document.getElementById("<%=TxtStaffName.ClientID%>").focus();
+ return false;
+ }
+ if((document.getElementById('<%=TxtStaffYears.ClientID%>').value.length>0)&& (isNaN(parseInt(document.getElementById('<%=TxtStaffYears.ClientID%>').value))))
+ {
+ alert("Please Enter Staff Exp.(in Number) !!");
+ document.getElementById("<%=TxtStaffYears.ClientID%>").focus();
+ return false;
+ }
+ if ((document.getElementById('<%=TxtStaffMobile.ClientID%>').value.length >= 0) && (document.getElementById('<%=TxtStaffMobile.ClientID%>').value.length< 10))
+ {
+ alert("Please Enter Staff Mobile No.!!");
+ document.getElementById("<%=TxtStaffMobile.ClientID%>").focus();
+ return false;
+ }
+ if((document.getElementById('<%=TxtStaffMobile.ClientID%>').value.length >0)&& (isNaN(parseInt(document.getElementById('<%=TxtStaffMobile.ClientID%>').value))))
+ {
+ alert("Please Enter Staff Mobile No.In Number !!");
+ document.getElementById("<%=TxtStaffMobile.ClientID%>").focus();
+ return false;
+ }
+	 var gridview= document.getElementById('<%=GridView4.ClientID%>');
+ var rowcount=gridview.rows.length;
+ for(var i=1;i<rowcount;i++)
+ {
+ txtmobile=gridview.rows[i].cells[6].innerText;
+ if(document.getElementById('<%=TxtStaffMobile.ClientID%>').value==txtmobile && document.getElementById('<%=BtnSaveSpecialist.ClientID%>').value!="Update Specialist Info")
+ {
+ alert("This Staff is already exist!!");
+ document.getElementById("<%=TxtStaffMobile.ClientID%>").focus();
+ return false;
+ }
+ }
+ document.getElementById('<%=LblStaffDetails.ClientID%>').style.display='none';
+ document.getElementById('<%=BtnStaffInfo.ClientID%>').style.display='none';
+ setTimeout("document.getElementById('<%=LblStaffDetails.ClientID%>').style.display=''",10000);
+ setTimeout("document.getElementById('<%=BtnStaffInfo.ClientID%>').style.display=''",10000);
+ return true;
+ }
+ </script>
+
+ <script type="text/javascript" language="javascript">
+//10.---------------------------Authorized Applicant Information-----------------------------
+
+ function ValidateAuthoApplicantInfo()
+ {
+var entityname = document.getElementById('<%=hidBasicInfo.ClientID%>').value; //document.getElementById('<%=TxtEntityname.ClientID%>').value;
+ if(entityname.length <2 )
+ {
+ alert("Please Insert Hospital Empanelment Request First !!");
+ document.getElementById('<%=TxtEntityname.ClientID%>').focus();
+ return false;
+ }
+  
+ var PanNo=document.getElementById('<%=hidPanInfo.ClientID%>').value;//document.getElementById('<%=TxtPan.ClientID %>').value; //'<%=ViewState["PanNo"]%>';
+ if(PanNo.length < 5)
+ {
+ alert("Please Insert TAX & PAN Card Details !!");
+ document.getElementById('<%=TxtPan.ClientID %>').focus();
+ return false;
+ } 
+ 
+ var bankname= document.getElementById('<%=hidBankInfo.ClientID%>').value;//document.getElementById('<%=TxtBankBranch.ClientID %>').value;
+ if(bankname.length < 5)
+ {
+ alert("Please Insert Provider Bank A/C Details !!");
+ document.getElementById('<%=TxtBank.ClientID %>').focus();
+ return false;
+ } 
+ 
+ var Functionary= document.getElementById('<%=hidFunctionaries.ClientID %>').value;
+
+     if(Functionary.length < 5)
+     {
+     alert("Please Insert Provider Functionaries/Users Details !!");
+     document.getElementById('GV_Functionary').rows[1].cells[1].children[0].focus();
+     return false;
+     } 
+ 
+ var Speciality= document.getElementById('<%=hidSpeciality.ClientID %>').value; 
+ if(document.getElementById('<%=DdlHospitaltype.ClientID%>').value=="H")
+ {
+     if(Speciality.length < 5)
+     {
+     alert("Please Insert Provider Speciality Details !!");
+     document.getElementById('<%=GridAff.ClientID%>').rows[1].cells[1].children[0].focus();
+     return false;
+     } 
+ }
+ 
+ var GeneralInfra=document.getElementById('<%=hidGeneralInfo.ClientID %>').value; //document.getElementById('<%=TxtBasicDiag.ClientID %>').value; //'<%=ViewState["GeneralInfra"]%>'; 
+ if(GeneralInfra.length < 2)
+ {
+ alert("Please Insert General Infrastructure Details !!");
+ document.getElementById('<%=TxtBasicDiag.ClientID%>').focus();
+ return false;
+ } 
+
+ var SpecialistName= document.getElementById('<%=hidSecDetail.ClientID %>').value;
+ if(SpecialistName.length < 3)
+ {
+ alert("Please Insert Specialists Details !!");
+ document.getElementById('<%=DdlSpeciality.ClientID%>').focus();
+ return false;
+ } 
+ 
+ if(document.getElementById('<%=DdlApplicantDepartment.ClientID%>').value<1)
+ {
+ alert("Please Select Department !!");
+ document.getElementById('<%=DdlApplicantDepartment.ClientID%>').focus();
+ return false;
+ }
+ 
+ if(document.getElementById('<%=TxtApplicantName.ClientID%>').value.length == 0)
+ {
+ alert("Please Enter Applicant Name !!");
+ document.getElementById("<%=TxtApplicantName.ClientID%>").focus();
+ return false;
+ }
+ if(document.getElementById('<%=TxtApplicantEmail.ClientID%>').value.length == 0)
+ {
+ alert("Please Enter Applicant EmailId !!");
+ document.getElementById("<%=TxtApplicantEmail.ClientID%>").focus();
+ return false;
+ }
+ if(document.getElementById('<%=TxtApplicantEmail.ClientID %>').value.length>0)
+ {
+ if(EmailIdValidCheck(document.getElementById('<%=TxtApplicantEmail.ClientID%>').value)==false)
+ {
+ alert("Please Enter a Valid Email Id !!");
+ document.getElementById("<%=TxtApplicantEmail.ClientID%>").focus();
+ return false;
+ }
+ }
+ if(document.getElementById('<%=TxtApplicantTelephone.ClientID%>').value.length <10)
+ {
+ alert("Please Enter Applicant Telephone Number !!");
+ document.getElementById("<%=TxtApplicantTelephone.ClientID%>").focus();
+ return false;
+ }
+ if(document.getElementById('<%=TxtApplicantTelephone.ClientID%>').value.length >0 && isNaN(parseInt(document.getElementById('<%=TxtApplicantTelephone.ClientID%>').value)))
+ {
+ alert("Please Enter Applicant Telephone No. In Number !!");
+ document.getElementById("<%=TxtApplicantTelephone.ClientID%>").focus();
+ return false;
+ }
+ if(document.getElementById('<%=TxtApplicantFax.ClientID%>').value.length > 0 && document.getElementById('<%=TxtApplicantFax.ClientID%>').value.length <10 )
+ {
+ alert("Please Enter Applicant Fax Number !!");
+ document.getElementById("<%=TxtApplicantFax.ClientID%>").focus();
+ return false;
+ }
+ if((document.getElementById('<%=TxtApplicantFax.ClientID%>').value.length >9)&& (isNaN(parseInt(document.getElementById('<%=TxtApplicantFax.ClientID%>').value))))
+ {
+ alert("Please Enter Applicant Fax No. In Number !!");
+ document.getElementById("<%=TxtApplicantFax.ClientID%>").focus();
+ return false;
+ }
+ 
+ if(document.getElementById('<%=TxtApplicantMobile.ClientID%>').value.length == 0 || document.getElementById('<%=TxtApplicantMobile.ClientID%>').value.length<10)
+ {
+ alert("Please Enter Applicant Mobile Number !!");
+ document.getElementById("<%=TxtApplicantMobile.ClientID%>").focus();
+ return false;
+ }
+ if((document.getElementById('<%=TxtApplicantMobile.ClientID%>').value.length>0)&& (isNaN(parseInt(document.getElementById('<%=TxtApplicantMobile.ClientID%>').value))))
+ {
+ alert("Please Enter Applicant Mobile No. In Number !!");
+ document.getElementById("<%=TxtApplicantMobile.ClientID%>").focus();
+ return false;
+ }
+  
+ document.getElementById('<%=lblAuthApplicant.ClientID%>').style.display='none';
+ document.getElementById('<%=btnAuthApplicant.ClientID%>').style.display='none';
+ setTimeout("document.getElementById('<%=lblAuthApplicant.ClientID%>').style.display=''",10000);
+ setTimeout("document.getElementById('<%=btnAuthApplicant.ClientID%>').style.display=''",10000);
+ return true;
+ }
+ </script>
+
+ <script type="text/javascript" language="javascript">
+//11.---------------------------ValidateEmpanelment-----------------------------
+ function ValidateEmpanelment()
+ { 
+ var entityname = document.getElementById('<%=hidBasicInfo.ClientID%>').value; //document.getElementById('<%=TxtEntityname.ClientID%>').value;
+ if(entityname.length <2 )
+ {
+ alert("Please Insert Hospital Empanelment Request First !!");
+ document.getElementById('<%=TxtEntityname.ClientID%>').focus();
+ return false;
+ }
+  
+ var PanNo=document.getElementById('<%=hidPanInfo.ClientID%>').value;//document.getElementById('<%=TxtPan.ClientID %>').value; //'<%=ViewState["PanNo"]%>';
+ if(PanNo.length < 5)
+ {
+ alert("Please Insert TAX & PAN Card Details !!");
+ document.getElementById('<%=TxtPan.ClientID %>').focus();
+ return false;
+ } 
+ 
+ var bankname= document.getElementById('<%=hidBankInfo.ClientID%>').value;//document.getElementById('<%=TxtBankBranch.ClientID %>').value;
+ if(bankname.length < 5)
+ {
+ alert("Please Insert Provider Bank A/C Details !!");
+ document.getElementById('<%=TxtBank.ClientID %>').focus();
+ return false;
+ } 
+ 
+ var Functionary= document.getElementById('<%=hidFunctionaries.ClientID %>').value;
+ if(Functionary.length < 5)
+ {
+ alert("Please Insert Provider Functionaries/Users Details !!");
+ document.getElementById('GV_Functionary').rows[1].cells[1].children[0].focus();
+ return false;
+ } 
+ 
+ var Speciality= document.getElementById('<%=hidSpeciality.ClientID %>').value; 
+ if(document.getElementById('<%=DdlHospitaltype.ClientID%>').value=="H")
+ {
+     if(Speciality.length < 5)
+     {
+     alert("Please Insert Provider Speciality Details !!");
+     document.getElementById('<%=GridAff.ClientID%>').rows[1].cells[1].children[0].focus();
+     return false;
+     } 
+ }
+ 
+ var GeneralInfra=document.getElementById('<%=hidGeneralInfo.ClientID %>').value; //document.getElementById('<%=TxtBasicDiag.ClientID %>').value; 
+ if(GeneralInfra.length < 2)
+ {
+ alert("Please Insert General Infrastructure Details !!");
+ document.getElementById('<%=TxtBasicDiag.ClientID%>').focus();
+ return false;
+ } 
+
+ var SpecialistName= document.getElementById('<%=hidSecDetail.ClientID %>').value;
+ if(SpecialistName.length < 3)
+ {
+ alert("Please Insert Specialists Details !!");
+ document.getElementById('<%=DdlSpeciality.ClientID%>').focus();
+ return false;
+ } 
+ 
+ //if(document.getElementById('<%=TxtApplicantName.ClientID%>').value.length==0)
+ if(document.getElementById('<%=hidApplicantInfo.ClientID%>').value.length==0)
+ {
+ alert("Please Enter Authorized Applicant Information !!");
+ document.getElementById("<%=TxtApplicantName.ClientID%>").focus();
+ return false;
+ }
+ 
+ if(document.getElementById('<%=FileApplicationForm.ClientID%>').value.length==0)
+ {
+     if(document.getElementById('<%=lblApplicationForm.ClientID%>').innerHTML=="")
+     {
+     alert("Please Browse Signed and Sealed Application Form !!!");
+     document.getElementById("<%=FileApplicationForm.ClientID%>").focus();
+     return false; 
+     }
+ } 
+
+ if(!(document.getElementById('<%=CBDeclaration.ClientID%>').checked))
+ {
+ alert("Please Accept Terms & Conditions !!");
+ document.getElementById('<%=CBDeclaration.ClientID%>').focus();
+ return false;
+ }
+ 
+ var regexpr=/(.JPG|.JPEG|.PDF|.DOC|.jpeg|.jpg|.pdf|.doc|.XLS|.xls|.XLSX|.xlsx)$/;
+ var control=new Array("<%=FileApplicationForm.ClientID%>","<%=FilePackageList.ClientID%>");
+ var flag=true; 
+ 
+ for(i=0;i<3;i++)
+ { 
+     if(document.getElementById(control[i]))
+     {
+         if(document.getElementById(control[i]).value.length>3)
+         {
+             if (document.getElementById(control[i]).value.search(regexpr)==-1) 
+             {
+             flag=false;
+             break;
+             }
+         }
+         else
+         {
+             if(document.getElementById('<%=lblApplicationForm.ClientID%>').innerHTML == "")
+             {
+                 if(document.getElementById("<%=FileApplicationForm.ClientID%>").value.length==0)
+                 {
+                 alert("Please Browse Signed and Sealed Application Form ");
+                 document.getElementById("<%=FileApplicationForm.ClientID%>").focus();
+                 return false;
+                 }
+            }
+        }
+    } 
+ } 
+ if(!flag)
+ {
+ alert("Only PDF,DOC,XLS and JPG File Format is Allowed !!");
+ return false;
+ } 
+ 
+ if(document.getElementById('<%=trStatus.ClientID %>')!=null)
+ {
+ var satsus= document.getElementById('<%=Hiddenstatus.ClientID %>').value;
+ if(satsus)
+ {
+ if(document.getElementById('<%=Ddlproviderstatus.ClientID%>').value == "0")
+ {
+ alert("Please Select Provider Status !!");
+ document.getElementById('<%=Ddlproviderstatus.ClientID%>').focus();
+ return false;
+ }
+ }
+ }
+ var GridView1 = document.getElementById("<%= GVSpecialityPerformance.ClientID %>"); 
+ var rowCount1 = GridView1.rows.length;
+ for (var i = 1; i < rowCount1 ; i++) 
+ {
+ var OverallPer = GridView1.rows[i].cells[4].children[0]; 
+ var count=0; 
+ if(OverallPer.value!="")
+ { 
+ for( var i=0;i<(OverallPer.value.length);i++)
+ { 
+ if(OverallPer.value[i]=='.')
+ {
+ count++;
+ }
+ }
+ if(count>1)
+ { alert("Please Enter Valid Overall % of Bed occupancy Specialty wise %!!");
+ return false;
+ }
+ }
+ }
+ document.getElementById('<%=BtnSaveEdit.ClientID%>').style.display='none';
+ document.getElementById('<%=lblMsgEmpanellment.ClientID%>').style.display='none';
+ setTimeout("document.getElementById('<%=lblMsgEmpanellment.ClientID%>').style.display=''",10000);
+ setTimeout("document.getElementById('<%=BtnSaveEdit.ClientID%>').style.display=''",10000);
+ return true;
+ 
+ 
+ }
+
+ function validateCardDetails()
+ {
+ var dt=document.getElementById('<%=txtFromDate.ClientID %>');
+ var dt1=document.getElementById('<%=txtToDate.ClientID %>'); 
+ var dt2=document.getElementById('<%=TxtSTFrom.ClientID %>');
+ var dt3=document.getElementById('<%=TxtSTTo.ClientID %>'); 
+
+ if(document.getElementById('<%=TxtPan.ClientID%>').value.length <9)
+ {
+ alert("Please Enter Proper PAN Number !!");
+ document.getElementById("<%=TxtPan.ClientID%>").focus();
+ return false;
+ }
+ if(document.getElementById('<%=TxtServiceNo.ClientID%>').value.length >1)
+ {
+ if((dt2.value.length < 1) || (dt3.value.length < 1))
+ {
+ alert("Please Enter Service Tax Reg. Validity Date !!");
+ document.getElementById("<%=TxtSTFrom.ClientID%>").focus();
+ return false;
+ }
+ }
+ if(window.document.forms[0].RdTaxExempt[0].checked==true)
+ { 
+ if(document.getElementById("<%=TxtTDS.ClientID%>").value.length < 1)
+ {
+ alert("Please Enter TDS % !!!");
+ document.getElementById("<%=TxtTDS.ClientID%>").focus();
+ return false;
+ } 
+ if((dt.value.length < 1) || (dt1.value.length < 1))
+ {
+ alert("Please Enter Tax Exempt Date !!!");
+ document.getElementById("<%=txtFromDate.ClientID%>").focus();
+ return false;
+ } 
+ }
+ else
+ {
+ if(((dt2.value.length == 10) && (dt3.value.length < 1)) || ((dt2.value.length <1) && (dt3.value.length == 10)))
+ {
+ alert("Please Enter valid Service Tax Reg. Validity From-To Date !!!");
+ document.getElementById("<%=TxtSTFrom.ClientID%>").focus();
+ return false;
+ }
+ if(((dt.value.length == 10) && (dt1.value.length < 1)) || ((dt.value.length <1) && (dt1.value.length == 10)))
+ {
+ alert("Please Enter Valid Tax Exempt From-To Date !!!");
+ document.getElementById("<%=txtFromDate.ClientID%>").focus();
+ return false;
+ }
+ }
+ if((dt2.value.length == 10) && (dt3.value.length== 10))
+ {
+ if(document.getElementById("<%=TxtServiceNo.ClientID%>").value.length < 1)
+ {
+ alert("Please Enter Service Tax Reg. No. !!!");
+ document.getElementById("<%=TxtServiceNo.ClientID%>").focus();
+ return false;
+ }
+ }
+ if(dt.value.length>0)
+ {
+ if (isDate1(dt.value)==false)
+ {
+ dt.focus();
+ return false;
+ }
+ if (isDate1(dt1.value)==false) 
+ {
+ dt1.focus();
+ return false;
+ } 
+ if(!date1())
+ {
+ return false;
+ }
+ }
+ if(dt2.value.length>0)
+ {
+ var spdate1=document.getElementById('<%=TxtSTFrom.ClientID%>').value;
+ var spdate2=document.getElementById('<%=TxtSTTo.ClientID%>').value;
+ if(isDate1(dt2.value)==false)
+ {
+ dt2.focus();
+ return false;
+ }
+ if (isDate1(dt3.value)==false) 
+ {
+ dt3.focus();
+ return false;
+ } 
+ if(compareDate(spdate1,spdate2)==false)
+ {
+ document.getElementById('<%=TxtSTTo.ClientID%>').value="";
+ return false;
+ }
+ else
+ {
+ return true;
+ }
+ }
+ }
+
+
+ function txtvalidate(eventRef)
+ {
+
+ var keyCode = (eventRef.which) ? eventRef.which : (window.event) ? window.event.keyCode : -1; 		
+
+ if(keyCode >= 97 && keyCode <= 122)
+ {
+ return true;
+ }
+ else if(keyCode >= 48 && keyCode <= 57)
+ {
+ return true;
+ }
+ else if(keyCode >= 65 && keyCode <= 90)
+ {
+ return true;
+ } 
+ else if((keyCode ==95)||(keyCode ==-1)||(keyCode ==8) ||(keyCode ==47) ||(keyCode ==45) ||(keyCode == 32))
+ {
+ return true;
+ } 	
+ else
+ {
+	 return false;
+ }
+ }
+
+
+ function FloatValidate(eventRef)
+ {
+ if(DigitValidate(eventRef)==false)
+ {
+ var keyCode = (eventRef.which) ? eventRef.which : (window.event) ? window.event.keyCode : -1; 
+ if(keyCode == 46)
+ { return true; }
+ else
+ { return false; }
+ }
+ else
+ { return true; }
+ }
+
+
+ function NumValidate(eventRef)
+ {
+ var keyCode = (eventRef.which) ? eventRef.which : (window.event) ? window.event.keyCode : -1;
+ var returnValue = false;
+ if((keyCode >= 48 && keyCode <= 57)||(keyCode == 8))
+ returnValue = true;
+ if ( navigator.appName.indexOf('Microsoft') != -1 )
+ window.event.returnValue = returnValue;
+ return returnValue;
+ }
+
+ </script>
+
+ <script language="javascript" type="text/javascript">
+ function disableCriticalFacilities()
+ {
+ var gridview1 = document.getElementById("<%= GV_CriticalFacilities.ClientID %>"); 
+ var rowCount = gridview1.rows.length;
+ var chkSelFac; 
+ var rbt; 
+ var ddlhours; 
+ var ddlmints; 
+ var ddlFacampm; 
+ var ddlFacTohour;
+ var ddlFacToMin; 
+ var ddlFacToAmPm; 
+ var rbtHouseOut; 
+ var File_Equipment;
+ var i=1;
+ for(i=1;i<rowCount;i++)
+ {
+ chkSelFac = gridview1.rows[i].cells[1].children[0]; 
+ rbt = gridview1.rows[i].cells[2].children[0];
+ ddlhours = gridview1.rows[i].cells[3].children[0];
+ ddlmints = gridview1.rows[i].cells[3].children[1];
+ ddlFacampm = gridview1.rows[i].cells[3].children[2];
+ ddlFacTohour = gridview1.rows[i].cells[3].children[3];
+ ddlFacToMin = gridview1.rows[i].cells[3].children[4];
+ ddlFacToAmPm = gridview1.rows[i].cells[3].children[5];
+ rbtHouseOut = gridview1.rows[i].cells[4].children[0]; 
+ var inputs1 = gridview1.rows[i].getElementsByTagName('input')[1];
+ var inputs2 = gridview1.rows[i].getElementsByTagName('input')[2];
+ var inputs3 = gridview1.rows[i].getElementsByTagName('input')[3];
+ var inputs4 = gridview1.rows[i].getElementsByTagName('input')[4];
+
+ File_Equipment = gridview1.rows[i].cells[5].children[0]; 
+ 
+ if(chkSelFac.checked)
+ { 
+ inputs1.disabled=''; 
+ inputs2.disabled='';
+ 
+ ddlhours.disabled=false;
+ ddlmints.disabled=false; 
+ ddlFacampm.disabled=false;
+ ddlFacTohour.disabled=false;
+ ddlFacToMin.disabled=false; 
+ ddlFacToMin.disabled=false;
+ ddlFacToAmPm.disabled=false; 
+ rbtHouseOut.disabled=false;
+ inputs3.disabled=false; 
+ inputs4.disabled=false; 
+ File_Equipment.disabled=false; 
+ }
+ else
+ {
+ // rbt.disabled=true;
+ inputs1.disabled='disabled'; 
+ inputs2.disabled='disabled';
+ ddlhours.disabled=true;
+ ddlmints.disabled=true; 
+ ddlFacampm.disabled=true;
+ ddlFacTohour.disabled=true;
+ ddlFacToMin.disabled=true; 
+ ddlFacToMin.disabled=true;
+ ddlFacToAmPm.disabled=true; 
+ rbtHouseOut.disabled=true;
+ inputs3.disabled=true; 
+ inputs4.disabled=true; 
+ File_Equipment.disabled=true; 
+ }
+ }
+
+ }
+
+ function enableCriticalFacilities(i)
+ {
+ var gridview1 = document.getElementById("<%= GV_CriticalFacilities.ClientID %>"); 
+ var rowCount = gridview1.rows.length;
+ var chkSelFac; 
+ var rbt; 
+ var ddlhours; 
+ var ddlmints; 
+ var ddlFacampm; 
+ var ddlFacTohour;
+ var ddlFacToMin; 
+ var ddlFacToAmPm; 
+ var rbtHouseOut; 
+ var File_Equipment;
+ i=i+1;
+ chkSelFac = gridview1.rows[i].cells[1].children[0]; 
+ rbt = gridview1.rows[i].cells[2].children[0];
+ ddlhours = gridview1.rows[i].cells[3].children[0];
+ ddlmints = gridview1.rows[i].cells[3].children[1];
+ ddlFacampm = gridview1.rows[i].cells[3].children[2];
+ ddlFacTohour = gridview1.rows[i].cells[3].children[3];
+ ddlFacToMin = gridview1.rows[i].cells[3].children[4];
+ ddlFacToAmPm = gridview1.rows[i].cells[3].children[5];
+ rbtHouseOut = gridview1.rows[i].cells[4].children[0]; 
+ var inputs1 = gridview1.rows[i].getElementsByTagName('input')[1];
+ var inputs2 = gridview1.rows[i].getElementsByTagName('input')[2];
+ var inputs3 = gridview1.rows[i].getElementsByTagName('input')[3];
+ var inputs4 = gridview1.rows[i].getElementsByTagName('input')[4];
+
+ File_Equipment = gridview1.rows[i].cells[5].children[0]; 
+ 
+ if(chkSelFac.checked)
+ { 
+ inputs1.disabled=''; 
+ inputs2.disabled='';
+ ddlhours.disabled=false;
+ ddlmints.disabled=false; 
+ ddlFacampm.disabled=false;
+ ddlFacTohour.disabled=false;
+ ddlFacToMin.disabled=false; 
+ ddlFacToMin.disabled=false;
+ ddlFacToAmPm.disabled=false; 
+ inputs3.disabled=false; 
+ inputs4.disabled=false; 
+ File_Equipment.disabled=false; 
+ }
+ else
+ {
+ inputs1.disabled='disabled'; 
+ inputs2.disabled='disabled';
+ ddlhours.disabled=true;
+ ddlmints.disabled=true; 
+ ddlFacampm.disabled=true;
+ ddlFacTohour.disabled=true;
+ ddlFacToMin.disabled=true; 
+ ddlFacToMin.disabled=true;
+ ddlFacToAmPm.disabled=true; 
+ inputs3.disabled=true; 
+ inputs4.disabled=true; 
+ File_Equipment.disabled=true; 
+ }
+
+ }
+
+ function enableCategoryBed( chkSel,TotBeds,TxtBedsFe,TxtBedsMa,TxtEqui,File_Categ)
+ {
+ var strNull='';
+ if(chkSel.checked)
+ {
+ TotBeds.disabled=false;
+ TxtBedsFe.disabled=false;
+ TxtBedsMa.disabled=false; 
+ TxtEqui.disabled=false;
+ File_Categ.disabled=false; 
+ }
+ else
+ {
+ TotBeds.disabled=true;
+ TxtBedsFe.disabled=true;
+ TxtBedsMa.disabled=true; 
+ TxtEqui.disabled=true;
+ File_Categ.disabled=true; 
+ txtTotBed.value=strNull;
+ TxtBedsFe.value=strNull;
+ TxtBedsMa.value=strNull;
+ TxtEqui.value=strNull; 
+ File_Categ.value=strNull; 
+ }
+ }
+ function disableTPATextbox()
+ {
+ var gridview1 = document.getElementById("<%= GridAff.ClientID %>"); 
+ var rowCount = gridview1.rows.length;
+ var strNull='';
+ var chkSelFac;
+ 
+ var i=1;
+ for(i=1;i<rowCount;i++)
+ {
+ var chkSelFac = gridview1.rows[i].cells[2].children[0]; 
+ var inputs1 = gridview1.rows[i].getElementsByTagName('input')[1];
+ var inputs2 = gridview1.rows[i].getElementsByTagName('input')[2];
+ var inputs3 = gridview1.rows[i].getElementsByTagName('input')[3];
+ var inputs4= gridview1.rows[i].getElementsByTagName('input')[4];
+ //var inputs2 = gridview1.rows[i].getElementsByTagName('input')[0];
+
+ 
+ if(chkSelFac.checked)
+ {
+
+ inputs1.disabled='';
+ inputs2.disabled=''; 
+ inputs3.disabled='';
+ inputs4.disabled='';
+ 
+ }
+ else
+ {
+ inputs1.disabled='disabled'; 
+ inputs2.disabled='disabled';
+ inputs3.disabled='disabled';
+ inputs4.disabled='disabled';
+ }
+ }
+ } 
+
+ function enableTPATextbox(chkSh,chkCAMP,chkas24,chkSt,chkOT,txtTotBed,txtICUBed,txtOpFac,txtDownFac,txtEqui)
+ {
+ 
+ var strNull='';
+ if(chkSh.checked)
+ {
+ chkCAMP.disabled=false;
+ chkas24.disabled=false; 
+ chkSt.disabled=false;
+ chkOT.disabled=false;
+
+ txtTotBed.disabled=false;
+ txtICUBed.disabled=false;
+ txtOpFac.disabled=false;
+ txtDownFac.disabled=false;
+ txtEqui.disabled=false;
+ }
+ else
+ {
+ chkCAMP.disabled=true;
+ chkas24.disabled=true;
+ chkSt.disabled=true;
+ chkOT.disabled=true;
+
+ txtTotBed.disabled=true;
+ txtICUBed.disabled=true;
+ txtOpFac.disabled=true;
+ txtDownFac.disabled=true;
+ txtEqui.disabled=true;
+ 
+ chkCAMP.checked=false;
+ chkas24.checked=false;
+ chkOT.checked=false;
+ chkSt.checked=false;
+ txtTotBed.value=strNull;
+ txtICUBed.value=strNull;
+ txtOpFac.value=strNull;
+ txtDownFac.value=strNull;
+ txtEqui.value=strNull;
+ }
+ } 
+ </script>
+
+ <script language="javascript" type="text/javascript">
+ 
+//pan or Tan section velidaton methods ----------
+		
+ function showHideContent(id, show)
+ { 
+ if (document.getElementById(id)) 
+ {
+ var elem = document.getElementById(id);
+ if (show) 
+ {
+ elem.style.display = 'block';
+ elem.style.visibility = 'visible';
+ } 
+ else
+ {
+ elem.style.display = 'none';
+ elem.style.visibility = 'hidden';
+ } 
+ document.getElementById('Lblmsg').innerText=""; 
+ }
+ } 	
+ 
+ function ShowHideTds()
+ {
+ if(window.document.forms[0].RdTaxExempt[0].checked==true)
+ {
+ document.getElementById("<%=TxtTDS.ClientID%>").style.visibility='visible';
+ document.getElementById("<%=TxtTDS.ClientID%>").style.display = '';
+ }
+ else
+ {
+ document.getElementById("<%=TxtTDS.ClientID%>").style.visibility = 'hidden';
+ document.getElementById("<%=TxtTDS.ClientID%>").style.display = 'none';
+ }
+ }
+ 
+ function date1()
+ {
+ if(document.getElementById('<%=txtToDate.ClientID%>').value)
+ { 
+ var date1=document.getElementById('<%=txtFromDate.ClientID%>').value;
+ var date2=document.getElementById('<%=txtToDate.ClientID%>').value;
+ if(compareDate(date1,date2)==false)
+ {
+ document.getElementById('<%=txtToDate.ClientID%>').value="";
+ return false;
+ }
+ else
+ {
+ if(!maxdate(366))
+ {
+ return false;
+ }
+ else
+ {
+ return true;
+ }
+ }
+ }
+ }
+
+ function maxdate(maxval)
+ {
+ if(document.getElementById('<%=txtToDate.ClientID%>').value)
+ { 
+ var date1=document.getElementById('<%=txtFromDate.ClientID%>').value;
+ var date2=document.getElementById('<%=txtToDate.ClientID%>').value;
+ var array1=date1.split("/");
+ var array2=date2.split("/");
+ var month1=array1[1];
+ var day1=array1[0];
+ var year1=array1[2];
+ var month2=array2[1];
+ var day2=array2[0];
+ var year2=array2[2];
+ var from =new Date(parseInt(year1,10),parseInt(month1,10),parseInt(day1,10));
+ var to =new Date(parseInt(year2,10),parseInt(month2,10),parseInt(day2,10));
+ var difference = to.getTime() - from.getTime();
+ var daysDifference = Math.floor(difference/1000/60/60/24);
+ difference -= daysDifference*1000*60*60*24;
+ if(daysDifference >= parseInt(maxval,10))
+ {
+ alert("Difference between From Date and To Date should be less than "+maxval+" Days ");
+ document.getElementById('<%=txtToDate.ClientID%>').value="";
+ return false;
+ }
+ else
+ {
+ return true;
+ }
+ }
+ }
+
+
+ function ValidateFileFormate()
+ {
+ var regexpr=/(.JPG|.DOC|.PDF|.jpg|.doc|.pdf)$/;
+ var flag=true; 
+ var control=new Array("<%=FileScanned.ClientID%>","<%=FileTaxExempt.ClientID%>","<%=FileTAN.ClientID%>","<%=FileServiceTax.ClientID%>");
+
+ for(i=0;i<4;i++)
+ { 
+ if(document.getElementById(control[i]))
+ {
+ if(document.getElementById(control[i]).value.length>3)
+ {
+ if (document.getElementById(control[i]).value.search(regexpr)==-1) 
+ {
+ flag=false;
+ break;
+ }
+ }
+ } 
+ } 
+ if(flag==false)
+ {
+ alert("Only jpg|pdf|doc File Format is Allowed !!");
+ return false;
+ }
+ }
+//-----------------------------
+
+ function enableTextbox(cb,btnSave) 
+ {
+ if(cb.checked == 0)
+ {
+ alert('1');
+ btnSave.disabled = true;
+ }
+ else
+ {
+ alert('2');
+ btnSave.disabled = false;
+ }
+ }
+
+
+ function TpaSelected( source, eventArgs ) 
+ {
+ //document.getElementById('<%=HidPayerCode.ClientID%>').value=eventArgs.get_value();
+ var txtid=source.get_element().id;
+ var payer=eventArgs.get_value();
+ var payerArray=payer.split('|');
+ if(payerArray.length>1)
+ { 
+ document.getElementById(txtid).value=payerArray[0];
+ document.getElementById('<%=HidPayer.ClientID %>').value=payerArray[0];
+ document.getElementById('<%=HidPayerCode.ClientID %>').value=payerArray[1];
+ }
+ else
+ { 
+ document.getElementById(txtid).value='';
+ document.getElementById('<%=HidPayer.ClientID %>').value='';
+ document.getElementById('<%=HidPayerCode.ClientID %>').value='';
+ }
+ 
+ }
+
+ function PayerSchemeCode( source, eventArgs ) 
+ { 
+ var payerscheme=eventArgs.get_value();
+ if(payerscheme!='')
+ document.getElementById('<%=hidpayerscheme.ClientID%>').value=payerscheme;
+ else
+ document.getElementById('<%=hidpayerscheme.ClientID%>').value='';
+ 
+ }
+
+ function SetContextKey()
+ { 
+ var a=document.getElementById('<%=HidPayerCode.ClientID %>').value; 
+ if($find('PackageBehavior1'))
+ {
+ $find('PackageBehavior1').set_contextKey(a); 
+ }
+
+ }
+
+ </script>
+
+ <script language="javascript" type="text/javascript">
+ function validateEmpanelAppForm()
+ {
+ document.getElementById('<%=BtnEmpanelAppForm.ClientID%>').style.display='none';
+ setTimeout("document.getElementById('<%=BtnEmpanelAppForm.ClientID%>').style.display=''",10000);
+ return true;
+ }
+ 
+ function validateEmpanelPackageRate()
+ {
+ document.getElementById('<%=BtnPackageRateList.ClientID%>').style.display='none';
+ setTimeout("document.getElementById('<%=BtnPackageRateList.ClientID%>').style.display=''",10000);
+ return true;
+ }
+ window.history.forward(1);
+ </script>
+</head>
+ 
+<body ondragstart="return false" draggable="false" onload="if(top.location!=document.location){parent.resizeCaller();}" onunload="window.history.forward(1);">
+ <form id="form1" runat="server">
+ <ajaxToolkit:ToolkitScriptManager ID="ScriptManager1" runat="server">
+ </ajaxToolkit:ToolkitScriptManager>
+ <div  style="width: 100%;text-align:center;" >
+  <img alt="" src="http://cmchistn.com/img/logo.jpg" id="hconlogo1" />
+ </div>
+ <div class="bluecontent" style=" width:100%; background-image:url('../hConnect/ajaxtabs/shade.gif'); text-align:right">
+ 
+ Powered By <a href="http://www.remedinet.com" target="remedinet"> Remedinet Technologies <img alt="Remedinet" src="../images/logo.png" style="border:0;" /></a>
+ </div>
+ <div style="width: 100%" class="gridheader">
+ Hospital/Provider Empanelment Request</div>
+ <div id="testdiv1" style="visibility: hidden; position: absolute; background-color: #f8f8ff" ondeactivate='date1()'>
+ </div>
+ <table style="width: 100%">
+ <tr>
+ <td class="contentbold">
+ Payer<sup>*</sup></td>
+ <td>
+ <asp:TextBox ID="txtPayerName" runat="server" Width="98%"></asp:TextBox>
+ <ajaxToolkit:TextBoxWatermarkExtender ID="TextBoxWatermarkExtender3" runat="server"
+ TargetControlID="txtPayerName" WatermarkText="Enter Payer Name" WatermarkCssClass="watermarked" />
+ <ajaxToolkit:AutoCompleteExtender ID="AutoCompleteExtender3" runat="server" MinimumPrefixLength="3"
+ ServiceMethod="GetCompletionListTPA" ServicePath="~/PPN/TPA/UI/TPAAutoComplete.asmx"
+ OnClientItemSelected="TpaSelected" TargetControlID="txtPayerName">
+ </ajaxToolkit:AutoCompleteExtender>
+ <input type="hidden" runat="server" id="HidPayerCode" />
+ <input type="hidden" runat="server" id="HidPayer" />
+ <input type="hidden" runat="server" id="HidEtityCheck" />
+ 
+ </td>
+ <td class="contentbold">
+ Payer Scheme<sup>*</sup></td>
+ <td>
+ <asp:TextBox ID="TxtPayerScheme" runat="server" Width="98%" onkeyup="SetContextKey();"></asp:TextBox>
+<ajaxToolkit:TextBoxWatermarkExtender ID="TextBoxWatermarkExtender1" runat="server"
+ TargetControlID="TxtPayerScheme" WatermarkText="Enter Payer Scheme Name" WatermarkCssClass="watermarked" />
+ <ajaxToolkit:AutoCompleteExtender ID="AutoCompleteExtender1" runat="server" MinimumPrefixLength="3"
+ ServiceMethod="GetPayerSchemeCode" ServicePath="AutoPayerSchemeCode.asmx" OnClientItemSelected="PayerSchemeCode" OnClientItemOver="PayerSchemeCode"
+ UseContextKey="true" TargetControlID="TxtPayerScheme" BehaviorID="PackageBehavior1"
+ EnableCaching="false">
+ </ajaxToolkit:AutoCompleteExtender>
+ <input type="hidden" runat="server" id="hidpayerscheme" />
+ </td>
+ </tr>
+ <tr class="contentBack">
+ <td class="contentbold" style="width: 25%">
+ Hospital/Provider Entity Name<sup>*</sup></td>
+ <td>
+ <asp:TextBox ID="TxtEntityname" runat="server" MaxLength="50" Width="98%"></asp:TextBox>
+ </td>
+ <td class="contentbold">
+ Hospital/Provider Ownership
+ </td>
+ <td>
+ <asp:DropDownList ID="DdlProvOwnership" runat="server" CssClass="content" Width="98%">
+ <asp:ListItem Value="00">Corporate</asp:ListItem>
+ <asp:ListItem Value="01">Government</asp:ListItem>
+ <asp:ListItem Value="02">Semi-Government</asp:ListItem>
+ <asp:ListItem Value="03">Trust</asp:ListItem>
+ <asp:ListItem Value="04">Proprietary</asp:ListItem>
+ <asp:ListItem Value="05">Charitable Trust</asp:ListItem>
+ <asp:ListItem Value="06">Private Limited</asp:ListItem>
+ <asp:ListItem Value="07">Public Limited</asp:ListItem>
+ <asp:ListItem Value="08">Leased</asp:ListItem>
+ <asp:ListItem Value="09">Partnership</asp:ListItem>
+ <asp:ListItem Value="10">Others</asp:ListItem>
+ 
+ </asp:DropDownList>
+ </td>
+ </tr>
+ <tr>
+ <td class="contentbold">
+ Hospital/Provider New?
+ </td>
+ <td>
+ <asp:DropDownList ID="DdlHospitalNew" runat="server" CssClass="content" Width="98%">
+ <asp:ListItem Value="00">Existing</asp:ListItem>
+ <asp:ListItem Value="01">New</asp:ListItem>
+ </asp:DropDownList>
+ </td>
+ <td class="contentbold">
+ Hospital/Provider Type<sup>*</sup>
+ </td>
+ <td>
+ <asp:UpdatePanel ID="HospitaltypePanel" runat="server" UpdateMode="Conditional">
+<ContentTemplate>
+ <asp:DropDownList ID="DdlHospitaltype" runat="server" CssClass="content" Width="98%"  
+ OnSelectedIndexChanged="DdlHospitaltype_SelectedIndexChanged" AutoPostBack="true">
+ </asp:DropDownList>
+</ContentTemplate>
+<Triggers>
+<asp:AsyncPostBackTrigger ControlID="BtnSaveDemographic" />
+</Triggers>
+</asp:UpdatePanel>
+ </td>
+ </tr>
+ <tr>
+ <td class="contentbold">
+ Address (Site, Street, Area)<sup>*</sup></td>
+ <td colspan="3">
+ <asp:TextBox ID="TxtAddress" runat="server" Width="98%" MaxLength="100"></asp:TextBox></td>
+ </tr>
+ <tr class="contentBack">
+ <td class="contentbold">
+ City/Location<sup>*</sup></td>
+ <td>
+ <asp:TextBox ID="TxtCity" runat="server" MaxLength="50" Width="98%" onkeyup="SetMasterContextKey();"></asp:TextBox>
+ <ajaxToolkit:AutoCompleteExtender ID="ACBTaluk" BehaviorID="ACBTaluk" UseContextKey="true"
+ runat="server" MinimumPrefixLength="3" ServiceMethod="GetTaluk" ServicePath="~/CGHS/TalukAuto.asmx"
+ TargetControlID="TxtCity" OnClientItemSelected="TalukAutoSelected">
+ </ajaxToolkit:AutoCompleteExtender>
+ <ajaxToolkit:TextBoxWatermarkExtender ID="TBWETaluk" runat="server" TargetControlID="TxtCity"
+ WatermarkText="Enter City Name" WatermarkCssClass="watermarked" />
+ </td>
+ <td class="contentbold">
+ Pincode<sup>*</sup></td>
+ <td>
+ <asp:TextBox ID="Txtpincode" runat="server" MaxLength="6" Width="98%"></asp:TextBox></td>
+ </tr>
+ <tr>
+ <td class="contentbold">
+ District<sup>*</sup></td>
+ <td>
+ <asp:TextBox ID="TxtDistrict" runat="server" MaxLength="50" Width="98%" onkeyup="SetMasterContextKey();"></asp:TextBox>
+ <ajaxToolkit:AutoCompleteExtender ID="ACEDistrict" BehaviorID="ACBDistrict" runat="server"
+ UseContextKey="true" MinimumPrefixLength="3" ServiceMethod="GetDistrict" ServicePath="~/CGHS/DistrictAuto.asmx"
+ TargetControlID="TxtDistrict" OnClientItemSelected="DistrictAutoSelected">
+ </ajaxToolkit:AutoCompleteExtender>
+ <ajaxToolkit:TextBoxWatermarkExtender ID="TBWEDistrict" runat="server" TargetControlID="TxtDistrict"
+ WatermarkText="Enter District Name" WatermarkCssClass="watermarked" />
+ </td>
+ <td class="contentbold">
+ Landmark</td>
+ <td>
+ <asp:TextBox ID="TxtLandmark" runat="server" MaxLength="200" Width="98%"></asp:TextBox>
+ </td>
+ </tr>
+ <tr class="contentBack">
+ <td class="contentbold">
+ State</td>
+ <td>
+ <asp:TextBox ID="Txtstate" runat="server" MaxLength="50" Width="98%"></asp:TextBox></td>
+ <td class="contentbold">
+ Country</td>
+ <td>
+ <asp:TextBox ID="Txtcountry" runat="server" MaxLength="50" Width="98%"></asp:TextBox></td>
+ </tr>
+ <tr>
+ <td class="contentbold">
+ Telephone<sup>*</sup></td>
+ <td>
+ <asp:TextBox ID="TxtEntityphone" runat="server" MaxLength="15" Width="98%"></asp:TextBox></td>
+ <td class="contentbold">
+ Mobile</td>
+ <td>
+ <asp:TextBox ID="TxtEntitymobile" runat="server" MaxLength="15" Width="98%"></asp:TextBox></td>
+ </tr>
+ <tr class="contentBack">
+ <td class="contentbold">
+ Fax</td>
+ <td>
+ <asp:TextBox ID="TxtEntityfax" runat="server" MaxLength="15" Width="98%"></asp:TextBox></td>
+ <td class="contentbold">
+ Email<sup>*</sup></td>
+ <td>
+ <asp:TextBox ID="TxtEntityemail" runat="server" MaxLength="50" Width="98%"></asp:TextBox></td>
+ </tr>
+ <tr>
+ <td class="contentbold">
+ Alternate Contact No.</td>
+ <td>
+ <asp:TextBox ID="TxtAltContactno" runat="server" MaxLength="15" Width="98%"></asp:TextBox></td>
+ <td class="contentbold">
+ Alternate Email Id</td>
+ <td>
+ <asp:TextBox ID="TxtAltEmail" runat="server" MaxLength="50" Width="98%"></asp:TextBox></td>
+ </tr>
+ <tr class="contentBack">
+ <td class="contentbold">
+ Alternate Communication Address</td>
+ <td colspan="3">
+ <asp:TextBox ID="TxtAltAddress" runat="server" MaxLength="100" Width="98%"></asp:TextBox></td>
+ </tr>
+ <tr>
+ <td class="contentbold">
+ Web Address</td>
+ <td colspan="3">
+ <asp:TextBox ID="TxtWeb" runat="server" Width="98%" MaxLength="100"></asp:TextBox></td>
+ </tr>
+ <tr>
+ <td class="contentbold">
+ MD/CEO Name<sup>*</sup>
+ </td>
+ <td>
+ <asp:TextBox ID="TxtMDName" runat="server" MaxLength="100" Width="98%"></asp:TextBox>
+ </td>
+ <td class="contentbold">
+ Mobile<sup>*</sup></td>
+ <td>
+ <asp:TextBox ID="TxtMobileMD" runat="server" MaxLength="15" Width="98%"></asp:TextBox></td>
+ </tr>
+ <tr class="contentBack">
+ <td class="contentbold">
+ MD/CEO Email<sup>*</sup>
+ </td>
+ <td>
+ <asp:TextBox ID="TxtMDEmail" runat="server" MaxLength="100" Width="98%"></asp:TextBox>
+ </td>
+ <td class="contentbold">
+ Fax</td>
+ <td>
+ <asp:TextBox ID="TxtMDFax" runat="server" MaxLength="15" Width="98%"></asp:TextBox></td>
+ </tr>
+ <tr>
+ <td colspan="4">
+ <asp:Button ID="BtnSaveDemographic" runat="server" Text="Save Basic Info" CssClass="formbutton"
+ OnClientClick="return validateSection(1);" OnClick="BtnSaveDemographic_Click" />
+ &nbsp;
+ <asp:UpdatePanel ID="UpdatePanel2" runat="server" UpdateMode="Conditional">
+ <ContentTemplate>
+ <asp:Label ID="Lbldemographic" runat="server" CssClass="bluecontentbold"></asp:Label>
+ <asp:HiddenField ID="hidBasicInfo" runat="server"></asp:HiddenField>
+ </ContentTemplate>
+ <Triggers>
+ <asp:AsyncPostBackTrigger ControlID="BtnSaveDemographic" />
+ </Triggers>
+ </asp:UpdatePanel>
+ </td>
+ </tr>
+ <tr class="headerContent" style="display:none;">
+ <td colspan="4">
+ Medical Care Establishment Registration Details <sup>*</sup></td>
+ </tr>
+ <tr class="headerContent2" style="display:none;">
+ <td>
+ Registration Number<sup>*</sup>
+ </td>
+ <td>
+ Registration Date (dd/MM/yyyy)</td>
+ <td>
+ Expiry Date (dd/MM/yyyy)</td>
+ <td>
+ Registration Doc (PDF/DOC/JPG)</td>
+ </tr>
+ <tr style="display:none;">
+ <td>
+ <asp:TextBox ID="TxtHospRegNo" runat="server" MaxLength="100" Width="98%"></asp:TextBox>
+ </td>
+ <td>
+ <input id="TxtRegDate" runat="server" style="width: 80px" type="text" enableviewstate="true"
+ maxlength="10" />
+ <a id="a4" onclick="cal1x.select(document.getElementById('<%=TxtRegDate.ClientID%>'),'a4','dd/MM/yyyy'); return false;">
+ <img alt="" src="../images/calendar.jpg" /></a>
+ </td>
+ <td>
+ <input id="TxtRegExpiryDate" runat="server" style="width: 80px" type="text" enableviewstate="true"
+ maxlength="10" />
+ <a id="a5" onclick="cal1x.select(document.getElementById('<%=TxtRegExpiryDate.ClientID%>'),'a5','dd/MM/yyyy'); return false;">
+ <img alt="" src="../images/calendar.jpg" /></a>
+ </td>
+ <td>
+ <asp:FileUpload ID="FileRegDoc" runat="server" /><br />
+ <asp:Label ID="LblFileRegDoc" runat="server" CssClass="bluecontentbold" />
+ </td>
+ </tr>
+ <tr class="headerContent2" style="display:none;">
+ <td>
+ Declaration form (PDF/DOC/JPG)</td>
+ <td>
+ Hospital Photo (PDF/DOC/JPG)</td>
+ <td>
+ </td>
+ <td>
+ </td>
+ </tr>
+ <tr style="display:none;">
+ <td>
+ <asp:FileUpload ID="FileDeclarationForm" runat="server" /><br />
+ <asp:Label ID="LblDeclarationForm" runat="server" CssClass="bluecontentbold" />
+ </td>
+ <td>
+ <asp:FileUpload ID="FileHospitalPhoto" runat="server" /><br />
+ <asp:Label ID="LblHospitalPhoto" runat="server" CssClass="bluecontentbold" />
+ </td>
+ <td>
+ </td>
+ <td>
+ </td>
+ </tr>
+ <tr class="headerContent" id="trAccreditation" runat="server" style="display: none">
+ <td colspan="4">
+ OTHER INFO or ACCREDITATIONS AND CERTIFICATIONS
+ </td>
+ </tr>
+ <tr style="display:none;">
+ <td colspan="4">
+ <asp:UpdatePanel ID="UpdatePanel8" runat="server" UpdateMode="Conditional">
+ <ContentTemplate>
+ <asp:HiddenField ID="calCount" runat="server"></asp:HiddenField>
+ <asp:GridView CssClass="content" ID="GV_Accreditation" runat="server" Width="100%"
+ AutoGenerateColumns="False" AllowSorting="True" HorizontalAlign="Left" CaptionAlign="Left"
+ DataKeyNames="MASTER_TYPE_DATA_ID" OnRowDataBound="GV_Accreditation_RowDataBound">
+ <Columns>
+ <asp:BoundField DataField="MASTER_TYPE_DATA" HeaderText="OTHER INFO or Accreditation or Certification" HeaderStyle-Width="29%" HeaderStyle-HorizontalAlign="Left" >
+ </asp:BoundField>
+ <asp:TemplateField HeaderText="Effective Date (dd/MM/yyyy)" HeaderStyle-Width="24%" HeaderStyle-HorizontalAlign="Left">
+ <ItemTemplate>
+ <asp:TextBox ID="TxtEffectiveDate" runat="server" Width="100px" MaxLength="10" Text='<%# Eval("EFFECTIVE_DATE") %>' ></asp:TextBox>
+ <%--<a id="a6" onclick="cal1x.select(document.getElementById('<%=GV_Accreditation.ClientID %>').rows[<%# ((GridViewRow) Container).RowIndex %>+1].getElementsByTagName('input')[0],'a6','dd/MM/yyyy'); return false;">
+ <img id="img_Cal" alt="" src="../images/calendar.jpg" /></a>--%>
+ </ItemTemplate>
+ </asp:TemplateField>
+ <asp:TemplateField HeaderText="Upload File" HeaderStyle-HorizontalAlign="Left">
+ <ItemTemplate>
+ <asp:FileUpload ID="File_GVAccreditation" runat="server" />
+ <asp:Label ID="LblAccreditation" Text='<%# Eval("UPLOAD_FILE") %>' runat="server" 
+ CssClass="bluecontentbold" />
+ </ItemTemplate>
+ </asp:TemplateField>
+ </Columns>
+ <HeaderStyle CssClass="headerContent2" HorizontalAlign="Left" />
+ <AlternatingRowStyle BackColor="GhostWhite" />
+ </asp:GridView>
+ </ContentTemplate>
+ <Triggers>
+ <asp:AsyncPostBackTrigger ControlID="DdlHospitaltype" />
+ <asp:AsyncPostBackTrigger ControlID="BtnSaveDemographic" />
+ </Triggers>
+ </asp:UpdatePanel>
+ </td>
+ </tr>
+ <tr style="display:none;">
+ <td colspan="4">
+ <asp:Button ID="BtnHospRegCertificate" runat="server" Text="Save Provider Registration Info"
+ CssClass="formbutton" OnClientClick="return validateMedicalCare();" OnClick="BtnHospRegCertificate_Click" />
+ &nbsp;
+ <asp:Label ID="LblHospRegCertificate" runat="server" CssClass="bluecontentbold"></asp:Label>
+ <asp:HiddenField ID="HidRegCertificate" runat="server"></asp:HiddenField>
+ </td>
+ </tr>
+ <tr>
+ <td colspan="4" class="headerContent">
+ TAX & PAN Card Details</td>
+ </tr>
+ <tr class="headerContent2">
+ <td>
+ PAN Type</td>
+ <td>
+ PAN<sup>*</sup></td>
+ <td style="width: 25%">
+ TAN</td>
+ <td>
+ Service Tax Reg. No.</td>
+ </tr>
+ <tr>
+ <td>
+ <asp:DropDownList ID="DdlPanType" runat="server" CssClass="content">
+ </asp:DropDownList></td>
+ <td>
+ <asp:TextBox ID="TxtPan" runat="server" MaxLength="30" Width="98%" onblur="return chkSpecialChars('TxtPan')"></asp:TextBox></td>
+ <td>
+ <asp:TextBox ID="TxtTan" runat="server" MaxLength="30" Width="98%" onblur="return chkSpecialChars('TxtTan')"></asp:TextBox></td>
+ <td>
+ <asp:TextBox ID="TxtServiceNo" runat="server" MaxLength="30" Width="98%" onblur="return chkSpecialChars('TxtServiceNo')"></asp:TextBox></td>
+ </tr>
+ <tr class="headerContent2">
+ <td>Name on PAN Card<sup>*</sup></td>
+ <td>Scanned PanCard (PDF/JPG/DOC)<sup>*</sup></td>
+ <td><span  style="display:none;">Father/Promoter Name</span></td>
+ <td><span  style="display:none;">Date of Incorporation/ Date of Birth (dd/MM/yyyy)</span></td>
+ </tr>
+ <tr>
+ <td>
+ <asp:TextBox ID="TxtNamePAN" runat="server" MaxLength="200" Width="98%" onblur="return chkSpecialChars('TxtNamePAN')"></asp:TextBox>
+ </td>
+  <td>
+ <asp:FileUpload ID="FileScanned" runat="server" /><br />
+ <asp:Label ID="LblFileScanned" runat="server" CssClass="bluecontentbold" />
+ </td>
+ <td>
+ <asp:TextBox ID="TxtFather" runat="server" MaxLength="200" Width="98%" onblur="return chkSpecialChars('TxtFather')" Visible="False"></asp:TextBox></td>
+ <td>
+ <input id="TxtDob1" runat="server" style="width: 80px;display:none;" type="text" enableviewstate="true"
+ maxlength="10" />
+ <a id="a1" Visible="false" onclick="cal1x.select(document.getElementById('<%=TxtDob1.ClientID%>'),'a1','dd/MM/yyyy'); return false;">
+ <img alt="" src="../images/calendar.jpg" style="display:none" /></a>
+ </td>
+ </tr>
+ <tr class="headerContent2" style="display:none">
+ <td>
+ Tax Exempt - TDS%</td>
+ <td>
+ Exempt : From Date - To Date [DD/MM/YYYY]</td>
+ <td>
+ Tax Exempt Reason</td>
+ <td>
+ Service Tax Reg. Validity From-To [DD/MM/YYYY]</td>
+ </tr>
+ <tr style="display:none">
+ <td>
+ <asp:UpdatePanel ID="UpdatePanelTxtTds" runat="server" UpdateMode="Conditional">
+ <ContentTemplate>
+ <asp:RadioButtonList ID="RdTaxExempt" runat="server" RepeatDirection="Horizontal"
+ AutoPostBack="True" RepeatLayout="Flow" OnSelectedIndexChanged="RdTaxExempt_SelectedIndexChanged">
+ <asp:ListItem Value="Y">Yes</asp:ListItem>
+ <asp:ListItem Value="N" Selected="True" >No</asp:ListItem>
+ </asp:RadioButtonList>
+ <label id="Lbltds" runat="server" visible="false">
+ -</label>
+ <asp:TextBox ID="TxtTDS" runat="server" MaxLength="5" Width="50px" ondragstart="return false"
+ draggable="false" ondrop="filterOnDragDrop(event);" ondragenter="filterOnDragDrop(event);"
+ ondragover="filterOnDragDrop(event);"></asp:TextBox>
+ </ContentTemplate>
+ <Triggers>
+ <asp:AsyncPostBackTrigger ControlID="RdTaxExempt" />
+ </Triggers>
+ </asp:UpdatePanel>
+ </td>
+ <td>
+ <input id="txtFromDate" runat="server" style="width: 80px" type="text" enableviewstate="true"
+ maxlength="10" /><a id="anchor1x" onclick="cal1x.select(document.getElementById('<%=txtFromDate.ClientID%>'),'anchor1x','dd/MM/yyyy'); return false;"><img
+ alt="" src="../images/calendar.jpg" /></a> -
+ <input id="txtToDate" runat="server" style="width: 80px" type="text" enableviewstate="true"
+ maxlength="10" /><a id="anchor2x" onclick="cal1x.select(document.getElementById('<%=txtToDate.ClientID%>'),'anchor2x','dd/MM/yyyy'); return false;"><img
+ alt="" src="../images/calendar.jpg" /></a>
+ </td>
+ <td>
+ <asp:TextBox ID="TxtRemExempt" runat="server" MaxLength="500" Width="98%"></asp:TextBox>
+ </td>
+ <td>
+ <input id="TxtSTFrom" runat="server" style="width: 80px" type="text" maxlength="10" /><a
+ id="anchor3x" onclick="cal1x.select(document.getElementById('<%=TxtSTFrom.ClientID%>'),'anchor3x','dd/MM/yyyy'); return false;"><img
+ alt="" src="../images/calendar.jpg" /></a> -
+ <input id="TxtSTTo" runat="server" style="width: 80px" type="text" maxlength="10" /><a
+ id="anchor4x" onclick="cal1x.select(document.getElementById('<%=TxtSTTo.ClientID%>'),'anchor4x','dd/MM/yyyy'); return false;"><img
+ alt="" src="../images/calendar.jpg" /></a>
+ </td>
+ </tr>
+ <tr class="headerContent2" style="display:none">
+ <td>
+ Tax Exempt Certificate (PDF/JPG/DOC)</td>
+ <td>
+ TAN Certificate (PDF/JPG/DOC)
+ </td>
+ <td>
+ Service Tax Certificate (PDF/JPG/DOC)
+ </td>
+ <td>
+ </td>
+ </tr>
+ <tr style="display:none">
+ <td>
+ <asp:FileUpload ID="FileTaxExempt" runat="server" /><br />
+ <asp:Label ID="LblTaxExempt" runat="server" CssClass="bluecontentbold" />
+ </td>
+ <td>
+ <asp:FileUpload ID="FileTAN" runat="server" /><br />
+ <asp:Label ID="LblTANCerti" runat="server" CssClass="bluecontentbold" />
+ </td>
+ <td>
+ <asp:FileUpload ID="FileServiceTax" runat="server" /><br />
+ <asp:Label ID="LblFileServiceTax" runat="server" CssClass="bluecontentbold" />
+ </td>
+ <td>
+ </td>
+ </tr>
+ <tr>
+ <td colspan="4">
+ <asp:Button ID="BtnSaveTax" runat="server" Text="Save Tax Info" CssClass="formbutton"
+ OnClick="BtnPanTanDetail_Click" OnClientClick="return validateSection(2);" />
+ <asp:UpdatePanel ID="UpdatePanel17" runat="server" UpdateMode="Conditional">
+ <ContentTemplate>
+ <asp:Label ID="LblSaveTax" runat="server" CssClass="bluecontentbold"></asp:Label>
+ <asp:HiddenField ID="hidPanInfo" runat="server"></asp:HiddenField>
+ </ContentTemplate>
+ <Triggers>
+ <asp:AsyncPostBackTrigger ControlID="BtnSaveBank" />
+ <asp:AsyncPostBackTrigger ControlID="GridView4" />
+ <asp:AsyncPostBackTrigger ControlID="BtnStaffInfo" />
+ <asp:AsyncPostBackTrigger ControlID="GridView3" />
+ <asp:AsyncPostBackTrigger ControlID="BtnSaveSpecialist" />
+ <asp:AsyncPostBackTrigger ControlID="BtnHospSpeciality" />
+ <asp:AsyncPostBackTrigger ControlID="BtnSaveDemographic" />
+ <asp:AsyncPostBackTrigger ControlID="BtnFunctionaryInfo" />
+ <asp:AsyncPostBackTrigger ControlID="BtnEmpanelAppForm" />
+ <asp:AsyncPostBackTrigger ControlID="BtnPastPerformance" />
+ <asp:AsyncPostBackTrigger ControlID="DdlHospitaltype" />
+ <asp:AsyncPostBackTrigger ControlID="DdlApplicantDepartment" />
+ <asp:AsyncPostBackTrigger ControlID="DdlDepartment" />
+ <asp:AsyncPostBackTrigger ControlID="RdTaxExempt" />
+ </Triggers>
+ </asp:UpdatePanel>
+ </td>
+ </tr>
+ <tr>
+ <td colspan="4" class="headerContent">
+ Provider Bank A/C Details
+ </td>
+ </tr>
+ <tr class="headerContent2">
+ <td>
+ Bank<sup>*</sup>
+ </td>
+ <td>
+ Bank Branch<sup>*</sup>
+ </td>
+ <td>
+ IFSC Code<sup>*</sup>
+ </td>
+ <td>
+ </td>
+ </tr>
+ <tr>
+ <td>
+ <%-- <asp:DropDownList ID="DdlBank1" runat="server" CssClass="content" Width="98%">--%>
+ <asp:TextBox ID="TxtBank" runat="server" MaxLength="50" Width="98%"></asp:TextBox>
+ <ajaxToolkit:AutoCompleteExtender ID="ACEBank" BehaviorID="ACBBank" runat="server"
+ MinimumPrefixLength="3" ServiceMethod="GetBank" ServicePath="../Payer/BankIDAuto.asmx"
+ TargetControlID="TxtBank" OnClientItemSelected="BankAutoSelected">
+ </ajaxToolkit:AutoCompleteExtender>
+ <ajaxToolkit:TextBoxWatermarkExtender ID="TBWEACEBank" runat="server" TargetControlID="TxtBank"
+ WatermarkText="Enter Bank" WatermarkCssClass="watermarked" />
+ <input type="hidden" runat="server" id="hidBank" />
+ </td>
+ <td>
+ <asp:TextBox ID="TxtBankBranch" runat="server" MaxLength="100" Width="98%" onblur="return chkSpecialChars('TxtBankBranch');"></asp:TextBox>
+ </td>
+ <td>
+ <asp:TextBox ID="TxtIFSC1" runat="server" MaxLength="30" Width="98%"></asp:TextBox>
+ </td>
+ <td>
+ </td>
+ </tr>
+ <tr class="headerContent2">
+ <td>
+ Account Type<sup>*</sup>
+ </td>
+ <td>
+ Account No.<sup>*</sup>
+ </td>
+ <td>
+ Beneficiary Name of the Account <sup>*</sup>
+ </td>
+ <td>
+ </td>
+ </tr>
+ <tr>
+ <td>
+ <asp:DropDownList ID="DdlAccType1" runat="server" CssClass="content" Width="98%">
+ </asp:DropDownList>
+ </td>
+ <td>
+ <asp:TextBox ID="TxtAccNo" runat="server" MaxLength="30" Width="98%"></asp:TextBox>
+ </td>
+ <td>
+ <asp:TextBox ID="TxtBeneHospital" runat="server" MaxLength="100" Width="98%" onblur="return chkSpecialChars('TxtBeneHospital');"></asp:TextBox>
+ </td>
+ <td>
+ </td>
+ </tr>
+ <tr>
+ <td colspan="4">
+ <asp:Button ID="BtnSaveBank" runat="server" Text="Save Bank Info" CssClass="formbutton"
+ OnClick="BtnSaveUpdateBankIno_Click" OnClientClick="return validateSection(3);" />
+ <asp:UpdatePanel ID="UpdatePanel1" runat="server" UpdateMode="Conditional">
+ <ContentTemplate>
+ <asp:Label ID="lblmsgbank" runat="server" CssClass="bluecontentbold"></asp:Label>
+ <asp:HiddenField ID="hidBankInfo" runat="server"></asp:HiddenField>
+ </ContentTemplate>
+ <Triggers>
+ <asp:AsyncPostBackTrigger ControlID="BtnSaveBank" />
+ <asp:AsyncPostBackTrigger ControlID="GridView4" />
+ <asp:AsyncPostBackTrigger ControlID="BtnStaffInfo" />
+ <asp:AsyncPostBackTrigger ControlID="GridView3" />
+ <asp:AsyncPostBackTrigger ControlID="BtnSaveSpecialist" />
+ <asp:AsyncPostBackTrigger ControlID="BtnHospSpeciality" />
+ <asp:AsyncPostBackTrigger ControlID="BtnSaveDemographic" />
+ <asp:AsyncPostBackTrigger ControlID="BtnFunctionaryInfo" />
+ <asp:AsyncPostBackTrigger ControlID="BtnEmpanelAppForm" />
+ <asp:AsyncPostBackTrigger ControlID="BtnPastPerformance" />
+ <asp:AsyncPostBackTrigger ControlID="DdlHospitaltype" />
+ <asp:AsyncPostBackTrigger ControlID="DdlApplicantDepartment" />
+ <asp:AsyncPostBackTrigger ControlID="DdlDepartment" />
+ <asp:AsyncPostBackTrigger ControlID="RdTaxExempt" />
+ </Triggers>
+ </asp:UpdatePanel>
+ </td>
+ </tr>
+ <tr id="trFunctionaries" runat="server" >
+ <td colspan="4" class="headerContent">
+ Provider DMO/Health Camp Coordinator/Functionaries/Users Details<sup>*</sup>
+ </td>
+ </tr>
+ <tr>
+ <td colspan="4">
+ <asp:UpdatePanel ID="UpdatePanel9" runat="server" UpdateMode="Conditional">
+ <ContentTemplate>
+ <asp:GridView CssClass="content" ID="GV_Functionary" runat="server" Width="100%"
+ AutoGenerateColumns="False" AllowSorting="True" HorizontalAlign="Left" AlternatingRowStyle-BackColor="GhostWhite"
+ CaptionAlign="Left" DataKeyNames="MASTER_TYPE_DATA_ID" AllowPaging="false" OnRowDataBound="GV_Functionary_RowDataBound">
+ <Columns>
+ <asp:BoundField DataField="MASTER_TYPE_DATA" HeaderText="Functionary Type" HeaderStyle-Width="18%">
+ </asp:BoundField>
+ <asp:BoundField DataField="MASTER_TYPE_ID" HeaderText="Fucntionary Code" Visible="false">
+ </asp:BoundField>
+ <asp:TemplateField HeaderText="Functionary" HeaderStyle-Width="20%">
+ <ItemTemplate>
+ <asp:TextBox ID="TxtFunctionary" runat="server" Text='<%# Eval("FUNCTIONARY") %>'
+ Width="96%" MaxLength="50" />
+ </ItemTemplate>
+ </asp:TemplateField>
+ <asp:TemplateField HeaderText="Mobile" HeaderStyle-Width="18%">
+ <ItemTemplate>
+ <asp:TextBox ID="TxtFunctionaryMobile" runat="server" Text='<%# Eval("MOBILE") %>'
+ ondragstart="return false" draggable="false" ondrop="filterOnDragDrop(event);"
+ ondragenter="filterOnDragDrop(event);" ondragover="filterOnDragDrop(event);"
+ Width="96%" MaxLength="15" />
+ </ItemTemplate>
+ </asp:TemplateField>
+ <asp:TemplateField HeaderText="Fax" HeaderStyle-Width="18%">
+ <ItemTemplate>
+ <asp:TextBox ID="TxtFunctionaryFax" runat="server" Text='<%# Eval("FAX") %>' Width="96%"
+ MaxLength="15" />
+ </ItemTemplate>
+ </asp:TemplateField>
+ <asp:TemplateField HeaderText="Email" HeaderStyle-Width="25%">
+ <ItemTemplate>
+ <asp:TextBox ID="TxtFunctionaryEmail" runat="server" Text='<%# Eval("EMAIL") %>'
+ Width="96%" MaxLength="50" />
+ </ItemTemplate>
+ </asp:TemplateField>
+ </Columns>
+ <HeaderStyle CssClass="headerContent" HorizontalAlign="Left" />
+ </asp:GridView>
+ </ContentTemplate>
+ <Triggers>
+ <asp:AsyncPostBackTrigger ControlID="DdlHospitaltype" />
+  <asp:AsyncPostBackTrigger ControlID="BtnSaveDemographic" />
+ </Triggers>
+ </asp:UpdatePanel>
+ </td>
+ </tr>
+ <tr id="trBtnFunc" runat="server">
+ <td colspan="4">
+ <asp:Button ID="BtnFunctionaryInfo" runat="server" Text="Save Functionaries Info"
+ CssClass="formbutton" OnClientClick="return validateSection(4);"
+ OnClick="BtnFunctionaryInfo_Click" />
+ <asp:UpdatePanel ID="UpdatePanel4" runat="server" UpdateMode="Conditional">
+ <ContentTemplate>
+ <asp:HiddenField runat="server" ID="hidFunctionaries" />
+ <asp:Label ID="lblfunctionary" runat="server" CssClass="bluecontentbold"></asp:Label>
+ </ContentTemplate>
+ <Triggers>
+ <asp:AsyncPostBackTrigger ControlID="BtnFunctionaryInfo" />
+ </Triggers>
+ </asp:UpdatePanel>
+ </td>
+ </tr>
+ <tr>
+ <td colspan="4" class="headerContent">
+ Speciality Details
+ </td>
+ </tr>
+ <tr>
+ <td colspan="4">
+ <asp:UpdatePanel ID="UpdatePanel10" runat="server" UpdateMode="Conditional">
+ <ContentTemplate>
+ <asp:GridView CssClass="content" ID="GridAff" runat="server" Width="100%" AutoGenerateColumns="False"
+ AllowSorting="True" HorizontalAlign="Left" AlternatingRowStyle-BackColor="GhostWhite"
+ CaptionAlign="Left" AllowPaging="false" DataKeyNames="SPECIALITYID" OnRowDataBound="GridAff_RowDataBound">
+ <Columns>
+ <asp:BoundField DataField="SPECIALITYNAME" HeaderText="Speciality"></asp:BoundField>
+ <asp:BoundField DataField="SPECIALITYID" HeaderText="Speciality Code" Visible="false">
+ </asp:BoundField>
+ <asp:TemplateField HeaderText="Available">
+ <ItemTemplate>
+ <asp:CheckBox ID="chkAvailablity" runat="server" EnableViewState="true" ToolTip='<%# Eval("AVAILABLE")%>' />
+ </ItemTemplate>
+ </asp:TemplateField>
+ <asp:TemplateField HeaderText="Available CAMP" Visible="false">
+ <ItemTemplate>
+ <asp:CheckBox ID="chkAvailableCAMP" runat="server" EnableViewState="true" ToolTip='<%# Eval("AVAILABE_CAMP")%>' />
+ </ItemTemplate>
+ </asp:TemplateField>
+ <asp:TemplateField HeaderText="Anesthetist 24x7" Visible="false">
+ <ItemTemplate>
+ <asp:CheckBox ID="chkAnesthetist" runat="server" EnableViewState="true" ToolTip='<%# Eval("ANESTHETIST_24BY7")%>' />
+ </ItemTemplate>
+ </asp:TemplateField>
+ <asp:TemplateField HeaderText="OT" Visible="false">
+ <ItemTemplate>
+ <asp:CheckBox ID="chkOT" runat="server" EnableViewState="true" ToolTip='<%# Eval("OT")%>' />
+ </ItemTemplate>
+ </asp:TemplateField>
+ <asp:TemplateField HeaderText="Sterillity" Visible="false">
+ <ItemTemplate>
+ <asp:CheckBox ID="chkSterillity" runat="server" EnableViewState="true" ToolTip='<%# Eval("STERILLITY")%>' />
+ </ItemTemplate>
+ </asp:TemplateField>
+ <asp:TemplateField HeaderText="Total Beds" Visible="false">
+ <ItemTemplate>
+ <asp:TextBox ID="TxtTotalBeds" runat="server" Text='<%# Eval("TOTAL_BEDS") %>' Width="80"
+ ondragstart="return false" draggable="false" ondrop="filterOnDragDrop(event);"
+ ondragenter="filterOnDragDrop(event);" ondragover="filterOnDragDrop(event);"
+ MaxLength="5" />
+ </ItemTemplate>
+ </asp:TemplateField>
+ <asp:TemplateField HeaderText="ICU Beds" Visible="false">
+ <ItemTemplate>
+ <asp:TextBox ID="TxtICUBeds" runat="server" Text='<%# Eval("ICU_BEDS") %>' Width="80"
+ ondragstart="return false" draggable="false" ondrop="filterOnDragDrop(event);"
+ ondragenter="filterOnDragDrop(event);" ondragover="filterOnDragDrop(event);"
+ MaxLength="5" />
+ </ItemTemplate>
+ </asp:TemplateField>
+ <asp:TemplateField HeaderText="#Beds for Post-op facility" Visible="false">
+ <ItemTemplate>
+ <asp:TextBox ID="TxtBedsPostop" runat="server" Text='<%# Eval("NO_BEDS_POST_OP_FACILITY") %>'
+ ondragstart="return false" draggable="false" ondrop="filterOnDragDrop(event);"
+ ondragenter="filterOnDragDrop(event);" ondragover="filterOnDragDrop(event);"
+ Width="80" MaxLength="5" />
+ </ItemTemplate>
+ </asp:TemplateField>
+ <asp:TemplateField HeaderText="#Beds for Step-down facility" Visible="false">
+ <ItemTemplate>
+ <asp:TextBox ID="TxtBedsStepdown" runat="server" Text='<%# Eval("NO_BEDS_STEP_DOWN_FACILITY") %>'
+ ondragstart="return false" draggable="false" ondrop="filterOnDragDrop(event);"
+ ondragenter="filterOnDragDrop(event);" ondragover="filterOnDragDrop(event);"
+ Width="80" MaxLength="5" />
+ </ItemTemplate>
+ </asp:TemplateField>
+ <asp:TemplateField HeaderText="Equipment in theatres" HeaderStyle-Width="30%" Visible="false">
+ <ItemTemplate>
+ <asp:TextBox ID="TxtEquipmenttheatres" runat="server" Text='<%# Eval("EQUIPMENT_IN_THEATRES") %>'
+ Width="98%" MaxLength="1000" TextMode="MultiLine" />
+ </ItemTemplate>
+ </asp:TemplateField>
+ </Columns>
+ <HeaderStyle CssClass="headerContent" HorizontalAlign="Left" />
+ </asp:GridView>
+ </ContentTemplate>
+ <Triggers>
+ <asp:AsyncPostBackTrigger ControlID="BtnHospSpeciality" />
+ </Triggers>
+ </asp:UpdatePanel>
+ </td>
+ </tr>
+ <tr>
+ <td colspan="4">
+ <asp:Button ID="BtnHospSpeciality" runat="server" Text="Save Speciality Info" CssClass="formbutton"
+ OnClick="BtnHospSpeciality_Click" OnClientClick="return validateSection(5)" />
+ <asp:UpdatePanel ID="UpdatePanel3" runat="server" UpdateMode="Conditional">
+ <ContentTemplate>
+ <asp:Label ID="lblspecialityinfo" runat="server" CssClass="bluecontentbold"></asp:Label>
+ <input type="hidden" runat="server" id="hidSpeciality" />
+ </ContentTemplate>
+ <Triggers>
+ <asp:AsyncPostBackTrigger ControlID="BtnHospSpeciality" />
+ </Triggers>
+ </asp:UpdatePanel>
+ </td>
+ </tr>
+ <tr>
+ <td colspan="4" class="headerContent">
+ General Infrastructure
+ </td>
+ </tr>
+ <tr class="headerContent2">
+ <td class="contentbold">
+ Provider/Hospital Bed Strength
+ </td>
+ <td>
+ General Ward Beds (Total)</td>
+ <td>
+ No. of Beds (Male)</td>
+ <td>
+ No. of Beds (Female)</td>
+ </tr>
+ <tr>
+ <td>
+ <asp:TextBox ID="TxtTotalBedNo" runat="server" MaxLength="5" Width="98%" ondragstart="return false"
+ draggable="false" ondrop="filterOnDragDrop(event);" ondragenter="filterOnDragDrop(event);"
+ ondragover="filterOnDragDrop(event);"></asp:TextBox>
+ </td>
+ <td>
+ <asp:TextBox ID="txtGenbedstotal" runat="server" MaxLength="5" Width="98%" ondragstart="return false"
+ draggable="false" ondrop="filterOnDragDrop(event);" ondragenter="filterOnDragDrop(event);"
+ ondragover="filterOnDragDrop(event);"></asp:TextBox>
+ </td>
+ <td>
+ <asp:TextBox ID="txtbedsmale" runat="server" MaxLength="5" Width="98%" ondragstart="return false"
+ draggable="false" ondrop="filterOnDragDrop(event);" ondragenter="filterOnDragDrop(event);"
+ ondragover="filterOnDragDrop(event);"></asp:TextBox>
+ </td>
+ <td>
+ <asp:TextBox ID="txtbedsfemale" runat="server" MaxLength="5" Width="98%" ondragstart="return false"
+ draggable="false" ondrop="filterOnDragDrop(event);" ondragenter="filterOnDragDrop(event);"
+ ondragover="filterOnDragDrop(event);"></asp:TextBox>
+ </td>
+ </tr>
+ <tr>
+ <td colspan="4" class="headerContent">
+ THEATRES Infrastructure
+ </td>
+ </tr>
+ <tr class="headerContent2">
+ <td>
+ General Ward Theatres No.</td>
+ <td>
+ ICU facility (No. of beds)</td>
+ <td>
+ Post-op facility(No. of beds)</td>
+ <td>
+ Step-down facility(No. of beds)</td>
+ </tr>
+ <tr>
+ <td>
+ <asp:TextBox ID="TxtGenOTNo" runat="server" MaxLength="5" Width="98%" ondragstart="return false"
+ draggable="false" ondrop="filterOnDragDrop(event);" ondragenter="filterOnDragDrop(event);"
+ ondragover="filterOnDragDrop(event);"></asp:TextBox>
+ </td>
+ <td>
+ <asp:TextBox ID="TxtICUbeds" runat="server" MaxLength="5" Width="98%" ondragstart="return false"
+ draggable="false" ondrop="filterOnDragDrop(event);" ondragenter="filterOnDragDrop(event);"
+ ondragover="filterOnDragDrop(event);"></asp:TextBox>
+ </td>
+ <td>
+ <asp:TextBox ID="TxtPostOpBeds" runat="server" MaxLength="5" Width="98%" ondragstart="return false"
+ draggable="false" ondrop="filterOnDragDrop(event);" ondragenter="filterOnDragDrop(event);"
+ ondragover="filterOnDragDrop(event);"></asp:TextBox>
+ </td>
+ <td>
+ <asp:TextBox ID="TxtStepDownBeds" runat="server" MaxLength="5" Width="98%" ondragstart="return false"
+ draggable="false" ondrop="filterOnDragDrop(event);" ondragenter="filterOnDragDrop(event);"
+ ondragover="filterOnDragDrop(event);"></asp:TextBox></td>
+ </tr>
+ <tr style="display:none">
+ <td colspan="4" class="headerContent" id="trCategoriesWise" runat="server">
+ Categories wise Bed Infrastructure
+ </td>
+ </tr>
+ <tr  style="display:none">
+ <td colspan="4">
+ <asp:UpdatePanel ID="UpdatePanel11" runat="server" UpdateMode="Conditional">
+ <ContentTemplate>
+ <asp:GridView CssClass="content" ID="GVcategoryDetails" runat="server" Width="100%"
+ AutoGenerateColumns="False" AllowSorting="True" HorizontalAlign="Left" AlternatingRowStyle-BackColor="GhostWhite"
+ CaptionAlign="Left" AllowPaging="false" DataKeyNames="MASTER_TYPE_DATA_ID" OnRowDataBound="GVcategoryDetails_RowDataBound">
+ <Columns>
+ <asp:BoundField DataField="MASTER_TYPE_DATA" HeaderText="Category"></asp:BoundField>
+ <asp:TemplateField HeaderText="Available">
+ <ItemTemplate>
+ <asp:CheckBox ID="chkSelect" runat="server" EnableViewState="true" ToolTip='<%# Eval("AVAILABLE") %>' />
+ </ItemTemplate>
+ </asp:TemplateField>
+ <asp:TemplateField HeaderText="Total Beds">
+ <ItemTemplate>
+ <asp:TextBox ID="TxtTotalBeds" runat="server" Text='<%# Eval("TOTAL_BEDS") %>' Width="80"
+ MaxLength="5" Enabled="false" ondragstart="return false" draggable="false" ondrop="filterOnDragDrop(event);"
+ ondragenter="filterOnDragDrop(event);" ondragover="filterOnDragDrop(event);" />
+ </ItemTemplate>
+ </asp:TemplateField>
+ <asp:TemplateField HeaderText="#Beds for Female">
+ <ItemTemplate>
+ <asp:TextBox ID="TxtBedsFemale" runat="server" Text='<%# Eval("NO_BEDS_FEMALE") %>'
+ Width="80" MaxLength="5" Enabled="false" ondragstart="return false" draggable="false"
+ ondrop="filterOnDragDrop(event);" ondragenter="filterOnDragDrop(event);" ondragover="filterOnDragDrop(event);" />
+ </ItemTemplate>
+ </asp:TemplateField>
+ <asp:TemplateField HeaderText="#Beds for Male">
+ <ItemTemplate>
+ <asp:TextBox ID="TxtBedsMale" runat="server" Text='<%# Eval("NO_BEDS_MALE") %>' Width="80"
+ MaxLength="5" Enabled="false" ondragstart="return false" draggable="false" ondrop="filterOnDragDrop(event);"
+ ondragenter="filterOnDragDrop(event);" ondragover="filterOnDragDrop(event);" />
+ </ItemTemplate>
+ </asp:TemplateField>
+ <asp:TemplateField HeaderText="Equipments" HeaderStyle-Width="35%">
+ <ItemTemplate>
+ <asp:TextBox ID="TxtEquipments" runat="server" Text='<%# Eval("EQUIPMENTS") %>' Width="98%"
+ MaxLength="2000" Enabled="false" ondragstart="return false" draggable="false"
+ ondrop="filterOnDragDrop(event);" ondragenter="filterOnDragDrop(event);" ondragover="filterOnDragDrop(event);" />
+ </ItemTemplate>
+ </asp:TemplateField>
+ <asp:TemplateField HeaderText="Equipment Photo File" HeaderStyle-Width="20%">
+ <ItemTemplate>
+ <asp:FileUpload ID="File_GVCategory" runat="server" Enabled="false" /><br />
+ <asp:Label ID="LblGVCategory" runat="server" Text='<%# Eval("EQUPMENT_PHOTO_FILE") %>'
+ CssClass="bluecontentbold" />
+ </ItemTemplate>
+ </asp:TemplateField>
+ </Columns>
+ <HeaderStyle CssClass="headerContent" HorizontalAlign="Left" />
+ </asp:GridView>
+ </ContentTemplate>
+ <Triggers>
+ <asp:AsyncPostBackTrigger ControlID="DdlHospitaltype" />
+  <asp:AsyncPostBackTrigger ControlID="BtnSaveDemographic" />
+ </Triggers>
+ </asp:UpdatePanel>
+ </td>
+ </tr>
+ <tr class="headerContent">
+ <td colspan="4">
+ Diagnostic facilities available: (in house)<sup>*</sup>
+ </td>
+ </tr>
+ <tr>
+ <td class="contentbold">
+ Basic Diagnostic Details<sup>*</sup>
+ </td>
+ <td colspan="3">
+ <asp:TextBox ID="TxtBasicDiag" runat="server" TextMode="MultiLine" MaxLength="2000"
+ Width="98%"></asp:TextBox>
+ </td>
+ </tr>
+ <tr class="headerContent2" style="display:none">
+ <td>
+ Pathology and Biochemistry (PDF/JPG/DOC)</td>
+ <td>
+ ECG</td>
+ <td>
+ X-Ray/Radiology</td>
+ <td>
+ </td>
+ </tr>
+ <tr style="display:none">
+ <td>
+ <asp:FileUpload ID="FilePathology" runat="server" /><br />
+ <asp:Label ID="LblFilePathology" runat="server" CssClass="bluecontentbold" />
+ </td>
+ <td>
+ <asp:FileUpload ID="FileECG" runat="server" /><br />
+ <asp:Label ID="LblFileECG" runat="server" CssClass="bluecontentbold" />
+ </td>
+ <td>
+ <asp:FileUpload ID="FileXRay" runat="server" /><br />
+ <asp:Label ID="LblFileXRay" runat="server" CssClass="bluecontentbold" />
+ </td>
+ <td>
+ </td>
+ </tr>
+ <tr class="headerContent2" style="display:none">
+ <td>
+ Advanced Diagnostic Facilities Available</td>
+ <td colspan="2">
+ Details</td>
+ <td>
+ Document (PDF/JPG/DOC)</td>
+ </tr>
+ <tr style="display:none">
+ <td>
+ <asp:RadioButtonList ID="rbadvdiag" runat="server" RepeatDirection="Horizontal">
+ <asp:ListItem Value="Y">Yes</asp:ListItem>
+ <asp:ListItem Value="N" Selected="True">No</asp:ListItem>
+ </asp:RadioButtonList>
+ </td>
+ <td colspan="2">
+ <asp:TextBox ID="TxtAdvancedDiagnosticDetails" runat="server" TextMode="MultiLine"
+ MaxLength="2000" Width="98%"></asp:TextBox>
+ </td>
+ <td>
+ <asp:FileUpload ID="FileAdvanceDiagDoc" runat="server" /><br />
+ <asp:Label ID="LblFileAdvDiagDoc" runat="server" CssClass="bluecontentbold" />
+ </td>
+ </tr>
+ <tr class="headerContent2" style="display:none">
+ <td>
+ If No Advanced Diagnostic, Then TieUp Facility
+ </td>
+ <td>
+ Distance of TieUp Facility (KM)</td>
+ <td colspan="2">
+ MoU Document (PDF/JPG/DOC)</td>
+ </tr>
+ <tr style="display:none">
+ <td>
+ <asp:TextBox ID="TxtTieUpFacilityName" runat="server" MaxLength="200" Width="98%"></asp:TextBox>
+ </td>
+ <td>
+ <asp:TextBox ID="TxtTieUpFacilityDistance" runat="server" MaxLength="5" Width="98%"
+ ondragstart="return false" draggable="false" ondrop="filterOnDragDrop(event);"
+ ondragenter="filterOnDragDrop(event);" ondragover="filterOnDragDrop(event);"></asp:TextBox>
+ </td>
+ <td colspan="2">
+ <asp:FileUpload ID="FileTieUpMoU" runat="server" /><br />
+ <asp:Label ID="lblTieUpMoU" runat="server" Text='<%# Eval("UPLOAD_AFFIDAVIT_FILE") %>'
+ CssClass="bluecontentbold" />
+ </td>
+ </tr>
+ <tr class="headerContent" id="trCriticalFacilities" runat="server" style="display: none">
+ <td colspan="4">
+ Diagnostics/ Critical Facilities Details
+ </td>
+ </tr>
+ <tr style="display:none">
+ <td colspan="4">
+ <asp:UpdatePanel ID="UpdatePanel12" runat="server" UpdateMode="Conditional">
+ <ContentTemplate>
+ <asp:GridView CssClass="content" ID="GV_CriticalFacilities" runat="server" Width="100%"
+ AutoGenerateColumns="False" AllowSorting="True" HorizontalAlign="Left" CaptionAlign="Left"
+ DataKeyNames="MASTER_TYPE_DATA_ID,WORKING_HOURS_FROM,WORKING_HOURS_TO" OnRowDataBound="GV_CriticalFacilities_RowDataBound">
+ <Columns>
+ <asp:BoundField DataField="MASTER_TYPE_DATA" HeaderText="Diagnostics/ Critical facilities"></asp:BoundField>
+ <asp:TemplateField HeaderText="Available">
+ <ItemTemplate>
+ <asp:CheckBox ID="chkSelect" runat="server" EnableViewState="true" ToolTip='<%# Eval("AVAILABLE") %>' />
+ </ItemTemplate>
+ </asp:TemplateField>
+ <asp:TemplateField HeaderText="24x7" HeaderStyle-Width="10%">
+ <ItemTemplate>
+ <asp:RadioButtonList ID="rb24X7" runat="server" RepeatDirection="Horizontal" ToolTip='<%# Eval("TWENTY4BY7") %>'>
+ <asp:ListItem Value="Y">Yes</asp:ListItem>
+ <asp:ListItem Selected="True" Value="N">No</asp:ListItem>
+ </asp:RadioButtonList>
+ </ItemTemplate>
+ </asp:TemplateField>
+ <asp:TemplateField HeaderText="If No, Working Hours" HeaderStyle-Width="40%">
+ <ItemTemplate>
+ From
+ <asp:DropDownList ID="ddlhour" ToolTip='<%# Eval("WORKING_HOURS_FROM") %>' runat="server"
+ CssClass="content">
+ <asp:ListItem>1</asp:ListItem>
+ <asp:ListItem>2</asp:ListItem>
+ <asp:ListItem>3</asp:ListItem>
+ <asp:ListItem>4</asp:ListItem>
+ <asp:ListItem>5</asp:ListItem>
+ <asp:ListItem>6</asp:ListItem>
+ <asp:ListItem>7</asp:ListItem>
+ <asp:ListItem>8</asp:ListItem>
+ <asp:ListItem>9</asp:ListItem>
+ <asp:ListItem>10</asp:ListItem>
+ <asp:ListItem>11</asp:ListItem>
+ <asp:ListItem>12</asp:ListItem>
+ </asp:DropDownList>
+ <asp:DropDownList ID="ddlmin" runat="server" CssClass="content">
+ <asp:ListItem>00</asp:ListItem>
+ <asp:ListItem>15</asp:ListItem>
+ <asp:ListItem>30</asp:ListItem>
+ <asp:ListItem>45</asp:ListItem>
+ </asp:DropDownList>
+ <asp:DropDownList ID="ddlampm" runat="server" CssClass="content">
+ <asp:ListItem>AM</asp:ListItem>
+ <asp:ListItem>PM</asp:ListItem>
+ </asp:DropDownList>
+ To
+ <asp:DropDownList ID="ddlTohour" ToolTip='<%# Eval("WORKING_HOURS_TO") %>' runat="server"
+ CssClass="content">
+ <asp:ListItem>1</asp:ListItem>
+ <asp:ListItem>2</asp:ListItem>
+ <asp:ListItem>3</asp:ListItem>
+ <asp:ListItem>4</asp:ListItem>
+ <asp:ListItem>5</asp:ListItem>
+ <asp:ListItem>6</asp:ListItem>
+ <asp:ListItem>7</asp:ListItem>
+ <asp:ListItem>8</asp:ListItem>
+ <asp:ListItem>9</asp:ListItem>
+ <asp:ListItem>10</asp:ListItem>
+ <asp:ListItem>11</asp:ListItem>
+ <asp:ListItem>12</asp:ListItem>
+ </asp:DropDownList>
+ <asp:DropDownList ID="ddlToMin" runat="server" CssClass="content">
+ <asp:ListItem>00</asp:ListItem>
+ <asp:ListItem>15</asp:ListItem>
+ <asp:ListItem>30</asp:ListItem>
+ <asp:ListItem>45</asp:ListItem>
+ </asp:DropDownList>
+ <asp:DropDownList ID="ddlToAmPm" runat="server" CssClass="content">
+ <asp:ListItem>AM</asp:ListItem>
+ <asp:ListItem>PM</asp:ListItem>
+ </asp:DropDownList>
+ </ItemTemplate>
+ </asp:TemplateField>
+ <asp:TemplateField HeaderText="InHouse or OutSourced" HeaderStyle-Width="10%">
+ <ItemTemplate>
+ <asp:RadioButtonList ID="rbHouseOut" runat="server" RepeatDirection="Horizontal"
+ ToolTip='<%# Eval("IS_INHOUSE") %>'>
+ <asp:ListItem Value="I" Selected="True">InHouse</asp:ListItem>
+ <asp:ListItem Value="O">OutSourced</asp:ListItem>
+ </asp:RadioButtonList>
+ </ItemTemplate>
+ </asp:TemplateField>
+ <asp:TemplateField HeaderText="Upload Affidavit File">
+ <ItemTemplate>
+ <asp:FileUpload ID="File_GVEquipment" runat="server" /><br />
+ <asp:Label ID="LblEquipment" runat="server" CssClass="bluecontentbold" Text='<%# Eval("UPLOAD_AFFIDAVIT_FILE") %>'>
+ </asp:Label>
+ </ItemTemplate>
+ </asp:TemplateField>
+ </Columns>
+ <HeaderStyle CssClass="headerContent2" HorizontalAlign="Left" />
+ <AlternatingRowStyle BackColor="GhostWhite" />
+ </asp:GridView>
+ </ContentTemplate>
+ <Triggers>
+ <asp:AsyncPostBackTrigger ControlID="DdlHospitaltype" />
+  <asp:AsyncPostBackTrigger ControlID="BtnSaveDemographic" />
+ </Triggers>
+ </asp:UpdatePanel>
+ </td>
+ </tr>
+ <tr class="headerContent" id="trEquipment" runat="server" style="display: none">
+ <td colspan="4">
+ Equipment Details
+ </td>
+ </tr>
+ <tr style="display:none">
+ <td colspan="4">
+ <asp:UpdatePanel ID="UpdatePanel13" runat="server" UpdateMode="Conditional">
+ <ContentTemplate>
+ <asp:GridView CssClass="content" ID="GVEquipment" runat="server" Width="100%" AutoGenerateColumns="False"
+ AllowSorting="True" HorizontalAlign="Left" CaptionAlign="Left" DataKeyNames="MASTER_TYPE_DATA_ID"
+ OnRowDataBound="GVEquipment_OnRowDataBound">
+ <Columns>
+ <asp:BoundField DataField="MASTER_TYPE_DATA" HeaderText="Equipment Type"></asp:BoundField>
+ <asp:TemplateField HeaderText="#Equipments" HeaderStyle-Width="10%">
+ <ItemTemplate>
+ <asp:TextBox ID="TxtNoEquipments" runat="server" Width="98%" MaxLength="6" Text='<%# Eval("NO_EQUIPMENTS")%>'
+ ondragstart="return false" draggable="false" ondrop="filterOnDragDrop(event);"
+ ondragenter="filterOnDragDrop(event);" ondragover="filterOnDragDrop(event);" />
+ </ItemTemplate>
+ </asp:TemplateField>
+ <asp:TemplateField HeaderText="Equipment Models" HeaderStyle-Width="40%">
+ <ItemTemplate>
+ <asp:TextBox ID="TxtEquipmentModels" runat="server" Width="98%" MaxLength="1000"
+ Text='<%# Eval("EQUIPMENT_MODELS") %>' />
+ </ItemTemplate>
+ </asp:TemplateField>
+ <asp:TemplateField HeaderText="Upload File">
+ <ItemTemplate>
+ <asp:FileUpload ID="File_GVEquipment" runat="server" /><br />
+ <asp:Label ID="LblGVEquipment" Text='<%# Eval("UPLOAD_FILE") %>' runat="server" CssClass="bluecontentbold" />
+ </ItemTemplate>
+ </asp:TemplateField>
+ </Columns>
+ <HeaderStyle CssClass="headerContent2" HorizontalAlign="Left" />
+ <AlternatingRowStyle BackColor="GhostWhite" />
+ </asp:GridView>
+ </ContentTemplate>
+ <Triggers>
+ <asp:AsyncPostBackTrigger ControlID="DdlHospitaltype" />
+  <asp:AsyncPostBackTrigger ControlID="BtnSaveDemographic" />
+ </Triggers>
+ </asp:UpdatePanel>
+ </td>
+ </tr>
+ <tr class="headerContent2" style="display:none">
+ <td colspan="4">
+ Anesthetist Details
+ </td>
+ </tr>
+ <tr class="headerContent" style="display:none">
+ <td>
+ Round the clock anesthetist facility
+ </td>
+ <td>
+ Anesthetist</td>
+ <td>
+ Mobile</td>
+ <td>
+ Email</td>
+ </tr>
+ <tr style="display:none">
+ <td>
+ <asp:RadioButtonList ID="rbanesthetist" runat="server" RepeatDirection="Horizontal">
+ <asp:ListItem Value="Y">Yes</asp:ListItem>
+ <asp:ListItem Value="N" Selected="True">No</asp:ListItem>
+ </asp:RadioButtonList>
+ </td>
+ <td>
+ <asp:TextBox ID="TxtAnesthetists" runat="server" MaxLength="200" Width="98%"></asp:TextBox>
+ </td>
+ <td>
+ <asp:TextBox ID="TxtAnesthMobile" runat="server" MaxLength="15" Width="98%"></asp:TextBox>
+ </td>
+ <td>
+ <asp:TextBox ID="TxtAnesthEmail" runat="server" MaxLength="200" Width="98%"></asp:TextBox>
+ </td>
+ </tr>
+ <tr class="headerContent" style="display:none">
+ <td>
+ Registration Number</td>
+ <td>
+ Qualification</td>
+ <td>
+ College/University</td>
+ <td>
+ Years of Experience</td>
+ </tr>
+ <tr style="display:none">
+ <td>
+ <asp:TextBox ID="TxtAnesthRegNo" runat="server" MaxLength="200" Width="98%"></asp:TextBox>
+ </td>
+ <td>
+ <asp:TextBox ID="TxtAnesthEdu" runat="server" MaxLength="200" Width="98%"></asp:TextBox>
+ </td>
+ <td>
+ <asp:TextBox ID="TxtAnesthUniv" runat="server" MaxLength="200" Width="98%"></asp:TextBox>
+ </td>
+ <td>
+ <asp:TextBox ID="TxtAnesthExperience" runat="server" MaxLength="2" Width="98%" ondragstart="return false"
+ draggable="false" ondrop="filterOnDragDrop(event);" ondragenter="filterOnDragDrop(event);"
+ ondragover="filterOnDragDrop(event);"></asp:TextBox>
+ </td>
+ </tr>
+ <tr>
+ <td colspan="4">
+ <asp:Button ID="BtnInfraFacilities" runat="server" Text="Save Infra and Facilities Info"
+ CssClass="formbutton" OnClick="BtnInfraFacilities_Click" OnClientClick="return validateSection(6);" />
+ <div><asp:Label ID="LblInfrafacilities" runat="server" CssClass="bluecontentbold"></asp:Label></div>
+ <div><asp:HiddenField ID="hidGeneralInfo" runat="server"></asp:HiddenField></div>
+ </td>
+ </tr>
+ <tr style="display:none">
+ <td colspan="4">
+ <div class="headerContent">
+ Provider Past Performance</div>
+ <div class="headerContent2">
+ OP and IP Patient Cases Volume</div>
+ </td>
+ </tr>
+ <tr class="headerContent" style="display:none">
+ <td>
+ Department</td>
+ <td>
+ #Cases Current Year</td>
+ <td>
+ #Cases Previous Year</td>
+ <td>
+ #Cases Two Years in Past</td>
+ </tr>
+ <tr style="display:none">
+ <td class="headerContent2">
+ Out-Patients
+ </td>
+ <td>
+ <asp:TextBox ID="TxtCasesOP1" runat="server" Width="98%" MaxLength="10" ondragstart="return false"
+ draggable="false" ondrop="filterOnDragDrop(event);" ondragenter="filterOnDragDrop(event);"
+ ondragover="filterOnDragDrop(event);" />
+ </td>
+ <td>
+ <asp:TextBox ID="TxtCasesOP2" runat="server" Width="98%" MaxLength="10" ondragstart="return false"
+ draggable="false" ondrop="filterOnDragDrop(event);" ondragenter="filterOnDragDrop(event);"
+ ondragover="filterOnDragDrop(event);" />
+ </td>
+ <td>
+ <asp:TextBox ID="TxtCasesOP3" runat="server" Width="98%" MaxLength="10" ondragstart="return false"
+ draggable="false" ondrop="filterOnDragDrop(event);" ondragenter="filterOnDragDrop(event);"
+ ondragover="filterOnDragDrop(event);" />
+ </td>
+ </tr>
+ <tr style="display:none">
+ <td class="headerContent2">
+ In-Patients
+ </td>
+ <td>
+ <asp:TextBox ID="TxtCasesIP1" runat="server" Width="98%" MaxLength="10" ondragstart="return false"
+ draggable="false" ondrop="filterOnDragDrop(event);" ondragenter="filterOnDragDrop(event);"
+ ondragover="filterOnDragDrop(event);" />
+ </td>
+ <td>
+ <asp:TextBox ID="TxtCasesIP2" runat="server" Width="98%" MaxLength="10" ondragstart="return false"
+ draggable="false" ondrop="filterOnDragDrop(event);" ondragenter="filterOnDragDrop(event);"
+ ondragover="filterOnDragDrop(event);" />
+ </td>
+ <td>
+ <asp:TextBox ID="TxtCasesIP3" runat="server" Width="98%" MaxLength="10" ondragstart="return false"
+ draggable="false" ondrop="filterOnDragDrop(event);" ondragenter="filterOnDragDrop(event);"
+ ondragover="filterOnDragDrop(event);" />
+ </td>
+ </tr>
+ <tr style="display:none">
+ <td colspan="4">
+ <asp:UpdatePanel ID="UpdatePanel14" runat="server" UpdateMode="Conditional">
+ <ContentTemplate>
+ <asp:GridView CssClass="content" ID="GVSpecialityPerformance" runat="server" Width="100%"
+ AutoGenerateColumns="False" AllowSorting="True" HorizontalAlign="Left" CaptionAlign="Left"
+ DataKeyNames="SPECIALITYID" OnRowDataBound="GVSpecialityPerformance_RowDataBound">
+ <Columns>
+ <asp:BoundField DataField="SPECIALITYID" HeaderText="Speciality Code" Visible="false">
+ </asp:BoundField>
+ <asp:BoundField DataField="SPECIALITYNAME" HeaderText="Speciality"></asp:BoundField>
+ <asp:TemplateField HeaderText="No. Of Cases Current Year">
+ <ItemTemplate>
+ <asp:TextBox ID="TxtNoCasesCurrentYear" runat="server" Text='<%# Eval("NO_CASES_CURRENT_YEAR") %>'
+ ondragstart="return false" draggable="false" ondrop="filterOnDragDrop(event);"
+ ondragenter="filterOnDragDrop(event);" ondragover="filterOnDragDrop(event);"
+ Width="100px" MaxLength="10" />
+ </ItemTemplate>
+ </asp:TemplateField>
+ <asp:TemplateField HeaderText="No. Of Cases Previous Year">
+ <ItemTemplate>
+ <asp:TextBox ID="TxtNoCasesPreviousYear" runat="server" Text='<%# Eval("NO_CASES_PREVIOUS_YEAR") %>'
+ ondragstart="return false" draggable="false" ondrop="filterOnDragDrop(event);"
+ ondragenter="filterOnDragDrop(event);" ondragover="filterOnDragDrop(event);"
+ Width="100px" MaxLength="10" />
+ </ItemTemplate>
+ </asp:TemplateField>
+ <asp:TemplateField HeaderText="No. Of Cases 2 Years In Past">
+ <ItemTemplate>
+ <asp:TextBox ID="TxtNoCase2YearInPast" runat="server" Text='<%# Eval("NO_CASES2YEAR_IN_PAST") %>'
+ ondragstart="return false" draggable="false" ondrop="filterOnDragDrop(event);"
+ ondragenter="filterOnDragDrop(event);" ondragover="filterOnDragDrop(event);"
+ Width="100px" MaxLength="10" />
+ </ItemTemplate>
+ </asp:TemplateField>
+ <asp:TemplateField HeaderText="Overall % of Bed occupancy Specialty wise">
+ <ItemTemplate>
+ <asp:TextBox ID="TxtOverallPerc" runat="server" Text='<%# Eval("OVERALL_PERC_BED_OCCUP_SPEC_WISE") %>'
+ ondragstart="return false" draggable="false" ondrop="filterOnDragDrop(event);"
+ ondragenter="filterOnDragDrop(event);" ondragover="filterOnDragDrop(event);"
+ Width="100px" MaxLength="5" />
+ </ItemTemplate>
+ </asp:TemplateField>
+ </Columns>
+ <HeaderStyle CssClass="headerContent2" HorizontalAlign="Left" />
+ <AlternatingRowStyle BackColor="GhostWhite" />
+ </asp:GridView>
+ </ContentTemplate>
+ <Triggers>
+ <asp:AsyncPostBackTrigger ControlID="BtnHospSpeciality" />
+ <asp:AsyncPostBackTrigger ControlID="GVSpecialityPerformance" />
+ </Triggers>
+ </asp:UpdatePanel>
+ </td>
+ </tr>
+ <tr style="display:none">
+ <td colspan="4">
+ <asp:Button ID="BtnPastPerformance" runat="server" Text="Save Provider Past Performance"
+ CssClass="formbutton" OnClick="BtnPastPerformance_Click" OnClientClick="return ValidatePastPerformance();" />
+ &nbsp;
+ <asp:UpdatePanel ID="UpdatePanel7" runat="server" UpdateMode="Conditional">
+ <ContentTemplate>
+ <asp:Label ID="lblPastPerformance" runat="server" CssClass="bluecontentbold"></asp:Label>
+ <input type="hidden" runat="server" id="hidPastPerf" />
+ </ContentTemplate>
+ <Triggers>
+ <asp:AsyncPostBackTrigger ControlID="BtnPastPerformance" />
+ </Triggers>
+ </asp:UpdatePanel>
+ </td>
+ </tr>
+ <tr class="headerContent">
+ <td colspan="4">
+ Specialists Details<sup>*</sup></td>
+ </tr>
+ <tr>
+ <td colspan="4">
+ <asp:UpdatePanel ID="UpdatePanel5" runat="server" UpdateMode="Conditional">
+ <ContentTemplate>
+ <table style="width: 100%">
+ <tr>
+ <td colspan="4">
+ <asp:UpdatePanel ID="UpdatePanel15" runat="server" UpdateMode="Conditional">
+ <ContentTemplate> 
+ <asp:GridView CssClass="content" ID="GridView3" runat="server" Width="100%" AutoGenerateColumns="False"
+ AllowSorting="True" HorizontalAlign="Left" OnSelectedIndexChanged="GridView3_SelectedIndexChanged"
+ OnRowDataBound="GridView3_OnRowDataBound" OnRowCommand="GridView3_RowCommand"
+ CaptionAlign="Left" OnRowDeleting="GridView3_RowDeleting" DataKeyNames="SPECIALIST_ID,SPECIALIST_NAME,SPECIALITY_ID">
+ <Columns>
+ <asp:BoundField DataField="SPECIALIST_NAME" HeaderText="Specialist"></asp:BoundField>
+ <asp:BoundField DataField="SPECIALITYNAME" HeaderText="Speciality"></asp:BoundField>
+ <asp:BoundField DataField="QUALIFICATION" HeaderText="Qualification"></asp:BoundField>
+ <asp:BoundField DataField="REGISTRATION_NO" HeaderText="Registration Number"></asp:BoundField>
+ <asp:BoundField DataField="EXPERIENCE" HeaderText="Experience Years"></asp:BoundField>
+ <asp:BoundField DataField="CONTRACT_TYPE" HeaderText="Contract Type"></asp:BoundField>
+ <asp:BoundField DataField="NO_CASES_HANDLED" HeaderText="#Cases Handled"></asp:BoundField>
+ <asp:BoundField DataField="MOBILE_NO" HeaderText="Mobile"></asp:BoundField>
+ <asp:CommandField ShowSelectButton="True" SelectText="Update" />
+ <asp:ButtonField CommandName="Delete" Text="Delete" HeaderText="Delete" ButtonType="Link" />
+ </Columns>
+ <HeaderStyle CssClass="headerContent2" HorizontalAlign="Left" />
+ <AlternatingRowStyle BackColor="GhostWhite" />
+ </asp:GridView>
+ </ContentTemplate>
+ <Triggers>
+ <asp:AsyncPostBackTrigger ControlID="DdlHospitaltype" />
+  <asp:AsyncPostBackTrigger ControlID="BtnSaveDemographic" />
+ </Triggers>
+ </asp:UpdatePanel>
+ </td>
+ </tr>
+ <tr class="headerContent2">
+ <td>
+ Speciality<sup>*</sup>
+ </td>
+ <td>
+ Specialist Name<sup>*</sup>
+ </td>
+ <td>
+ Registration No.</td>
+ <td>
+ Qualification</td>
+ </tr>
+ <tr>
+ <td>
+ <asp:DropDownList ID="DdlSpeciality" runat="server">
+ </asp:DropDownList>
+ </td>
+ <td>
+ <asp:TextBox ID="TxtSpecialistName" runat="server" MaxLength="50" Width="98%"></asp:TextBox>
+ </td>
+ <td>
+ <asp:TextBox ID="TxtSpecialistRegNo" runat="server" MaxLength="50" Width="98%"></asp:TextBox>
+ </td>
+ <td>
+ <asp:DropDownList ID="DdlSpecialistEdu" runat="server">
+ </asp:DropDownList>
+ </td>
+ </tr>
+ <tr class="headerContent2">
+ <td>
+ Experience Years
+ </td>
+ <td>
+ #Cases handled
+ </td>
+ <td>
+ Contract Type</td>
+ <td>
+ Mobile Number<sup>*</sup>
+ </td>
+ </tr>
+ <tr>
+ <td>
+ <asp:TextBox ID="TxtSpecialistYears" runat="server" MaxLength="2" Width="98%" ondragstart="return false"
+ draggable="false" ondrop="filterOnDragDrop(event);" ondragenter="filterOnDragDrop(event);"
+ ondragover="filterOnDragDrop(event);"></asp:TextBox>
+ </td>
+ <td>
+ <asp:TextBox ID="TxtSpecialistNoCases" runat="server" MaxLength="10" Width="98%"
+ ondragstart="return false" draggable="false" ondrop="filterOnDragDrop(event);"
+ ondragenter="filterOnDragDrop(event);" ondragover="filterOnDragDrop(event);"></asp:TextBox>
+ </td>
+ <td>
+ <asp:DropDownList ID="DDlContractType" runat="server">
+ </asp:DropDownList>
+ </td>
+ <td>
+ <asp:TextBox ID="TxtSpecialistMobile" runat="server" MaxLength="15" Width="98%"></asp:TextBox>
+ </td>
+ </tr>
+ <tr>
+ <td colspan="4">
+ <asp:Button ID="BtnSaveSpecialist" runat="server" Text="Add/Save Specialist Info" CssClass="formbutton"
+ OnClick="BtnSpecialistInfo_Click" OnClientClick="return validateSection(7);" />
+ &nbsp;
+ <input type="hidden" runat="server" id="hidSecDetail" />
+ <div><asp:Label ID="LblSpecialityDetails" runat="server" CssClass="bluecontentbold"></asp:Label></div>
+ </td>
+ </tr>
+ </table>
+ </ContentTemplate>
+ <Triggers>
+ <asp:AsyncPostBackTrigger ControlID="BtnSaveSpecialist" />
+ <asp:AsyncPostBackTrigger ControlID="GridView3" />
+ </Triggers>
+ </asp:UpdatePanel>
+ </td>
+ </tr>
+ <tr class="headerContent" style="display:none">
+ <td colspan="4">
+ Other Staff Details</td>
+ </tr>
+ <tr style="display:none">
+ <td colspan="4">
+ <asp:UpdatePanel ID="UpdatePanel6" runat="server" UpdateMode="Conditional">
+ <ContentTemplate>
+ <table style="width: 100%">
+ <tr>
+ <td colspan="4">
+ <asp:Label ID="LblStaffDetails" runat="server" CssClass="bluecontentbold"></asp:Label>
+ <asp:GridView CssClass="content" ID="GridView4" runat="server" Width="100%" OnSelectedIndexChanged="GridView4_SelectedIndexChanged"
+ OnRowCommand="GridView4_RowCommand" AutoGenerateColumns="False" AllowSorting="True"
+ HorizontalAlign="Left" OnRowDeleting="GridView4_RowDeleting" OnRowDataBound="GridView4_OnRowDataBound"
+ CaptionAlign="Left" DataKeyNames="STAFFID,STAFF_NAME">
+ <Columns>
+ <asp:BoundField DataField="STAFF_NAME" HeaderText="Staff Name"></asp:BoundField>
+ <asp:BoundField DataField="DEPARTMENTID" HeaderText="Department"></asp:BoundField>
+ <asp:BoundField DataField="JOB_ROLE" HeaderText="Job Role"></asp:BoundField>
+ <asp:BoundField DataField="QUALIFICATION" HeaderText="Qualification"></asp:BoundField>
+ <asp:BoundField DataField="EXPERIENCE" HeaderText="Experience Years"></asp:BoundField>
+ <asp:BoundField DataField="CONTRACT_TYPE" HeaderText="Contract Type"></asp:BoundField>
+ <asp:BoundField DataField="MOBILE_NO" HeaderText="Mobile"></asp:BoundField>
+ <asp:BoundField DataField="REMARKS" HeaderText="Remarks"></asp:BoundField>
+ <asp:CommandField ShowSelectButton="True" SelectText="Update" />
+ <asp:ButtonField CommandName="Delete" Text="Delete" HeaderText="Delete" ButtonType="Link" />
+ </Columns>
+ <HeaderStyle CssClass="headerContent2" HorizontalAlign="Left" />
+ <AlternatingRowStyle BackColor="GhostWhite" />
+ </asp:GridView>
+ </td>
+ </tr>
+ <tr class="headerContent2">
+ <td>
+ Department<sup>*</sup>
+ </td>
+ <td>
+ Staff Name<sup>*</sup>
+ </td>
+ <td>
+ Job Role</td>
+ <td>
+ Qualification</td>
+ </tr>
+ <tr>
+ <td>
+ <asp:DropDownList ID="DdlDepartment" runat="server" OnSelectedIndexChanged="DdlDepartment_SelectedIndexChanged"
+ AutoPostBack="true">
+ </asp:DropDownList>
+ </td>
+ <td>
+ <asp:TextBox ID="TxtStaffName" runat="server" MaxLength="50" Width="98%"></asp:TextBox>
+ </td>
+ <td>
+ <asp:UpdatePanel ID="UpdatePanel16" runat="server" UpdateMode="Conditional">
+ <ContentTemplate>
+ <asp:DropDownList ID="ddlJobrole" runat="server">
+ </asp:DropDownList>
+ </ContentTemplate>
+ <Triggers>
+ <asp:AsyncPostBackTrigger ControlID="DdlDepartment" />
+ </Triggers>
+ </asp:UpdatePanel>
+ </td>
+ <td>
+ <asp:DropDownList ID="DdlStaffEdu" runat="server">
+ </asp:DropDownList>
+ </td>
+ </tr>
+ <tr class="headerContent2">
+ <td>
+ Experience Years
+ </td>
+ <td>
+ Contract Type</td>
+ <td>
+ Mobile Number<sup>*</sup>
+ </td>
+ <td>
+ Remarks</td>
+ </tr>
+ <tr>
+ <td>
+ <asp:TextBox ID="TxtStaffYears" runat="server" MaxLength="2" Width="98%" ondragstart="return false"
+ draggable="false" ondrop="filterOnDragDrop(event);" ondragenter="filterOnDragDrop(event);"
+ ondragover="filterOnDragDrop(event);"></asp:TextBox>
+ </td>
+ <td>
+ <asp:DropDownList ID="DdlStaffContractType" runat="server">
+ </asp:DropDownList>
+ </td>
+ <td>
+ <asp:TextBox ID="TxtStaffMobile" runat="server" MaxLength="15" Width="98%"
+ ondragstart="return false" draggable="false" ondrop="filterOnDragDrop(event);"
+ ondragenter="filterOnDragDrop(event);" ondragover="filterOnDragDrop(event);"></asp:TextBox>
+ </td>
+ <td>
+ <asp:TextBox ID="TxtStaffRemarks" runat="server" MaxLength="500" Width="98%" TextMode="MultiLine"></asp:TextBox>
+ </td>
+ </tr>
+ <tr>
+ <td colspan="4">
+ <asp:Button ID="BtnStaffInfo" runat="server" Text="Save Staff Info" CssClass="formbutton"
+ OnClick="BtnStaffInfo_Click" OnClientClick="return validateStaffInfo();" />
+ <input type="hidden" runat="server" id="HidStaff" />
+ </td>
+ </tr>
+ </table>
+ </ContentTemplate>
+ <Triggers>
+ <asp:AsyncPostBackTrigger ControlID="BtnStaffInfo" />
+ <asp:AsyncPostBackTrigger ControlID="GridView4" />
+ </Triggers>
+ </asp:UpdatePanel>
+ </td>
+ </tr>
+ <tr class="headerContent2" style="display:none">
+ <td colspan="4">
+  Details of Faculty-Full time,Consultants, Duty Doctors and Para Medical Staff with Scanned Certificates (DOC/PDF)</td>
+ 
+ </tr>
+ <tr style="display:none">
+ <td colspan="4" style="height:40px">
+  <asp:FileUpload ID="FileFacultyStaffDoc" runat="server" /><asp:Label ID="lblFacultyStaffDoc"
+ runat="server" CssClass="bluecontentbold" />
+ </td>
+ </tr>
+ <tr class="headerContent2" style="display:none">
+ <td colspan="4">
+ Future Expansion Plans
+ <asp:TextBox ID="TxtFutureExpansionPlan" runat="server" MaxLength="1000" Width="98%"
+ TextMode="MultiLine"></asp:TextBox>
+ </td>
+ </tr>
+ <tr class="headerContent">
+ <td colspan="4">
+ Authorized Applicant Information<sup>*</sup></td>
+ </tr>
+ <tr class="headerContent2">
+ <td>
+ Department<sup>*</sup>
+ </td>
+ <td>
+ Applicant Name<sup>*</sup>
+ </td>
+ <td>
+ Job Role</td>
+ <td>
+ Email ID<sup>*</sup></td>
+ </tr>
+ <tr>
+ <td>
+ <asp:DropDownList ID="DdlApplicantDepartment" runat="server" OnSelectedIndexChanged="DdlApplicantDepartment_SelectedIndexChanged"
+ AutoPostBack="true">
+ </asp:DropDownList>
+ </td>
+ <td>
+ <asp:TextBox ID="TxtApplicantName" runat="server" MaxLength="50" Width="98%"></asp:TextBox>
+ </td>
+ <td>
+ <%--<asp:TextBox ID="TxtApplicantJobRole" runat="server" MaxLength="50" Width="98%"></asp:TextBox>--%>
+ <asp:UpdatePanel ID="ApplicantJobRole" runat="server" UpdateMode="Conditional">
+ <ContentTemplate>
+ <asp:DropDownList ID="ddlApplicantJobRole" runat="server">
+ </asp:DropDownList>
+ </ContentTemplate>
+ <Triggers>
+ <asp:AsyncPostBackTrigger ControlID="DdlApplicantDepartment" />
+ </Triggers>
+ </asp:UpdatePanel>
+ </td>
+ <td>
+ <asp:TextBox ID="TxtApplicantEmail" runat="server" MaxLength="100" Width="98%"></asp:TextBox>
+ </td>
+ </tr>
+ <tr class="headerContent2">
+ <td>
+ Telephone Number<sup>*</sup>
+ </td>
+ <td>
+ Fax Number</td>
+ <td>
+ Mobile Number<sup>*</sup>
+ </td>
+ <td>
+ </td>
+ </tr>
+ <tr>
+ <td>
+ <asp:TextBox ID="TxtApplicantTelephone" runat="server" MaxLength="15" Width="98%"
+ ondragstart="return false" draggable="false" ondrop="filterOnDragDrop(event);"
+ ondragenter="filterOnDragDrop(event);" ondragover="filterOnDragDrop(event);"></asp:TextBox>
+ </td>
+ <td>
+ <asp:TextBox ID="TxtApplicantFax" runat="server" MaxLength="15" Width="98%" ondragstart="return false"
+ draggable="false" ondrop="filterOnDragDrop(event);" ondragenter="filterOnDragDrop(event);"
+ ondragover="filterOnDragDrop(event);"></asp:TextBox>
+ </td>
+ <td>
+ <asp:TextBox ID="TxtApplicantMobile" runat="server" MaxLength="15" Width="98%" ondragstart="return false"
+ draggable="false" ondrop="filterOnDragDrop(event);" ondragenter="filterOnDragDrop(event);"
+ ondragover="filterOnDragDrop(event);"></asp:TextBox>
+ </td>
+ <td>
+ </td>
+ </tr>
+ <tr>
+ <td colspan="4">
+ </td>
+ </tr>
+ <tr>
+ <td colspan="4">
+ <asp:Button ID="btnAuthApplicant" runat="server" Text="Save Authorized Applicant Info"
+ CssClass="formbutton" OnClick="btnAuthApplicant_Click" OnClientClick="return validateSection(8);" />
+ <input type="hidden" runat="server" id="Hidden1" />
+ <div><asp:Label ID="lblAuthApplicant" runat="server" CssClass="bluecontentbold"></asp:Label></div>
+ <div><asp:HiddenField ID="hidApplicantInfo" runat="server"></asp:HiddenField></div>
+ </td>
+ </tr>
+ <tr class="headerContent2">
+ <td colspan="2">
+ Application Form Upload
+ </td>
+ <td colspan="2">
+ <asp:Button ID="BtnEmpanelAppForm" runat="server" Text="Empanelment Application Form"
+ OnClick="BtnEmpanelAppForm_Click" CssClass="formbutton" OnClientClick="return validateEmpanelAppForm();" />
+ &nbsp;
+ <asp:Button ID="BtnPackageRateList" runat="server" Text="Package Rate List" CssClass="formbutton"
+ OnClick="BtnPackageRateList_Click" OnClientClick="return validateEmpanelPackageRate();" Visible="false" />
+ &nbsp;
+ </td>
+ </tr>
+ <tr class="headerContent2">
+ <td>
+ Documents
+ </td>
+ <td>
+ Uploaded Files(PDF/DOC/XLS/XLSX/JPG)<sup>*</sup></td>
+ <td colspan="2">
+ Remarks
+ </td>
+ </tr>
+ <tr>
+ <td class="contentbold">
+ Signed and Sealed Application Form</td>
+ <td>
+ <asp:FileUpload ID="FileApplicationForm" runat="server" /><br />
+ <asp:Label ID="lblApplicationForm" runat="server" CssClass="bluecontentbold" />
+ </td>
+ <td colspan="2">
+ <asp:TextBox ID="TxtApplicationFormRemarks" runat="server" MaxLength="500" Width="98%"></asp:TextBox>
+ </td>
+ </tr>
+ <tr style="display:none">
+ <td class="contentbold">
+ Signed and Sealed Package Rate List</td>
+ <td>
+ <asp:FileUpload ID="FilePackageList" runat="server" /><br />
+ <asp:Label ID="lblPackageList" runat="server" CssClass="bluecontentbold" />
+ </td>
+ <td colspan="2">
+ <asp:TextBox ID="TxtPackageListRemarks" runat="server" MaxLength="500" Width="98%"></asp:TextBox>
+ </td>
+ </tr>
+ <tr id='trStatus' runat="server" visible="false">
+ <td class="contentbold">
+ Provider Status</td>
+ <td colspan="3">
+ <asp:DropDownList ID="Ddlproviderstatus" runat="server">
+ </asp:DropDownList>
+ <asp:HiddenField runat="server" ID="Hiddenstatus" />
+ </td>
+ </tr>
+ <tr class="headerContent2">
+ <td colspan="4">
+ DECLARATION:
+ <asp:CheckBox ID="CBDeclaration" runat="server" />
+ We accept the T & C of the CMCHIS Scheme
+ </td>
+ </tr>
+ </table>
+ <asp:Button ID="BtnSaveEdit" runat="server" Text="Submit Empanellment Request" CssClass="formbutton"
+ OnClick="BtnSaveEdit_Click" OnClientClick="return validateSection(9);" />
+ &nbsp;
+ <asp:Label ID="lblMsgEmpanellment" runat="server" CssClass="bluecontentbold"></asp:Label>
+ <br />
+ <ajaxToolkit:UpdatePanelAnimationExtender ID="UpdatePanelAnimationExtender1" runat="server"
+ TargetControlID="UpdatePanel1">
+ <Animations>
+ <OnUpdating>
+ <Parallel duration="0">
+ <ScriptAction Script="onUpdating();" /> 
+ </Parallel>
+ </OnUpdating>
+ <OnUpdated>
+ <Parallel duration="0">
+ 
+ <ScriptAction Script="onUpdated();" /> 
+ </Parallel> 
+ </OnUpdated>
+ </Animations>
+ </ajaxToolkit:UpdatePanelAnimationExtender>
+ <asp:Panel ID="pnlPopup" runat="server" CssClass="progress" Style="display: none;">
+ <div class="container">
+ <div class="header">
+ Checking...</div>
+ <div class="body">
+ <img src="../imagesNew/activity.gif" alt="" />
+ </div>
+ </div>
+ </asp:Panel>
+ </form>
+</body>
+</html>

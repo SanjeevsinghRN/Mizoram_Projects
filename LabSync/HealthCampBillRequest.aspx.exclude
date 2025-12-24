@@ -1,0 +1,487 @@
+<%@ Page Language="C#" AutoEventWireup="true" CodeFile="HealthCampBillRequest.aspx.cs" Inherits="CGHS_HealthCampBillRequest" %>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head id="Head1" runat="server">
+<title>Health Camp Bill Request</title>
+<link rel="stylesheet" href="../stylesync.css" type="text/css" />
+<link type="text/css" href="../Progress.css" rel="stylesheet" />
+<script type="text/javascript" language="javascript" src="../LoginValidate.js"></script>
+<script type="text/javascript" language="javascript">
+function onUpdating()
+{ 
+var pnlPopup = $get('<%= this.pnlPopup.ClientID%>'); 
+pnlPopup.style.display = '';	 
+var x=450;
+var y=100; 
+Sys.UI.DomElement.setLocation(pnlPopup, x, y); 
+}
+function onUpdated() 
+{ 
+var pnlPopup = $get('<%= this.pnlPopup.ClientID %>'); 
+pnlPopup.style.display = 'none';
+} 
+function txtvalidate(eventRef)
+{
+var keyCode = (eventRef.which) ? eventRef.which : (window.event) ? window.event.keyCode : -1; 		
+if(keyCode >= 97 && keyCode <= 122)
+{
+return true;
+}
+else if(keyCode >= 48 && keyCode <= 57)
+{
+return true;
+}
+else if(keyCode >= 65 && keyCode <= 90)
+{
+return true;
+} 
+else if((keyCode ==95)||(keyCode ==-1)||(keyCode ==8) ||(keyCode ==47) ||(keyCode ==45))
+{
+return true;
+} 	
+else
+{
+return false;
+}
+}
+function FloatValidate(eventRef)
+{
+if(DigitValidate(eventRef)==false)
+{
+var keyCode = (eventRef.which) ? eventRef.which : (window.event) ? window.event.keyCode : -1; 
+if(keyCode == 46)
+{ return true; }
+else
+{ return false; }
+}
+else
+{ return true;}
+}
+</script>
+</head>
+<body ondragstart="return false" draggable="false" onload="if(top.location!=document.location){parent.resizeCaller();}">
+<form id="form1" runat="server">
+<ajaxToolkit:ToolkitScriptManager ID="ScriptManager1" runat="server"></ajaxToolkit:ToolkitScriptManager>
+<asp:UpdatePanel id="UpdatePanel3" runat="server" UpdateMode="Conditional">
+<ContentTemplate>
+<table style="width:100%" class="content">
+<tr>
+<td colspan="4">
+<asp:Label ID="lblMessage" runat="server" CssClass="bluecontentbold"></asp:Label></td>
+</tr>
+<tr class="headerContent">
+<td colspan="4">Health Camp Functionary Details</td>
+</tr>
+<tr>
+<td colspan="4">
+<asp:GridView CssClass="content" ID="GV_Functionary" runat="server" Width="100%" AutoGenerateColumns="False" AllowSorting="True" HorizontalAlign="Left" AlternatingRowStyle-BackColor="GhostWhite" CaptionAlign="Left">
+<Columns>
+<asp:TemplateField>
+<ItemTemplate>
+<asp:CheckBox ID="chkSelect" runat="server"/>
+</ItemTemplate>
+</asp:TemplateField>
+<asp:BoundField DataField="Functionary_TYPE_ID" HeaderText="Functionary Type"></asp:BoundField>
+<asp:BoundField DataField="FUNCTIONARY" HeaderText="Functionary"></asp:BoundField>
+<asp:BoundField DataField="MOBILE" HeaderText="Mobile"></asp:BoundField>
+<asp:BoundField DataField="FAX" HeaderText="Fax"></asp:BoundField>
+<asp:BoundField DataField="EMAIL" HeaderText="Email"></asp:BoundField>
+</Columns>
+<HeaderStyle CssClass="headerContent" HorizontalAlign="Left" />
+<AlternatingRowStyle BackColor="GhostWhite"/>
+</asp:GridView>
+</td>
+</tr>
+<tr class="headerContent">
+<td colspan="4">Specialities</td>
+</tr>
+<tr>
+<td colspan="4"> 
+ <asp:GridView CssClass="content" ID="gvSpecialities" runat="server" Width="100%" GridLines="None"
+ AutoGenerateColumns="False" AllowSorting="False" HorizontalAlign="Left" CaptionAlign="Left" OnRowDataBound="gvSpecialities_RowDataBound">
+ <Columns>
+ <asp:TemplateField>
+ <ItemTemplate>
+ <asp:CheckBox ID="chkSpeciality1" runat="server" ToolTip='<%#Eval("SPECIALITYID1") %>' /> 
+ </ItemTemplate>
+</asp:TemplateField>
+ <asp:BoundField DataField="SPECIALITY1" HeaderStyle-Width="25%"></asp:BoundField>
+
+<asp:TemplateField>
+ <ItemTemplate>
+ <asp:CheckBox ID="chkSpeciality2" runat="server" ToolTip='<%#Eval("SPECIALITYID2") %>' />
+ </ItemTemplate>
+</asp:TemplateField>
+<asp:BoundField DataField="SPECIALITY2" HeaderStyle-Width="25%"> </asp:BoundField>
+<asp:TemplateField>
+ <ItemTemplate>
+ <asp:CheckBox ID="chkSpeciality3" runat="server" ToolTip='<%#Eval("SPECIALITYID3") %>'/>
+ </ItemTemplate>
+</asp:TemplateField>
+<asp:BoundField DataField="SPECIALITY3" HeaderStyle-Width="25%"> </asp:BoundField>
+<asp:TemplateField>
+ <ItemTemplate>
+ <asp:CheckBox ID="chkSpeciality4" runat="server" ToolTip='<%#Eval("SPECIALITYID4") %>'/>
+ </ItemTemplate>
+</asp:TemplateField>
+<asp:BoundField DataField="SPECIALITY4" HeaderStyle-Width="25%"> </asp:BoundField>
+ </Columns>
+ <HeaderStyle CssClass="headerContent2" HorizontalAlign="Left" />
+ <AlternatingRowStyle BackColor="GhostWhite" />
+ </asp:GridView>
+ </td>
+</tr>
+<tr class="headerContent">
+<td colspan="4">
+Specialists Details<sup>*</sup></td>
+</tr>
+<tr>
+<td colspan="4">
+<asp:GridView CssClass="content" ID="gvSpecialist" runat="server" Width="100%" AutoGenerateColumns="False" HorizontalAlign="Left" CaptionAlign="Left" DataKeyNames="SPECIALIST_NAME">
+<Columns>
+<asp:TemplateField>
+<ItemTemplate>
+<asp:CheckBox ID="chkSelect" runat="server"/>
+</ItemTemplate>
+</asp:TemplateField>
+<asp:BoundField DataField="SPECIALIST_NAME" HeaderText="Specialist"></asp:BoundField>
+<asp:BoundField DataField="SPECIALIST_ID" HeaderText="Speciality"></asp:BoundField>
+<asp:BoundField DataField="QUALIFICATION" HeaderText="Qualification"></asp:BoundField>
+<asp:BoundField DataField="REGISTRATION_NO" HeaderText="Registration Number"></asp:BoundField>
+<asp:BoundField DataField="EXPERIENCE" HeaderText="Experience Years"></asp:BoundField>
+<asp:BoundField DataField="CONTRACT_TYPE" HeaderText="Contract Type"></asp:BoundField>
+<asp:BoundField DataField="NO_CASES_HANDLED" HeaderText="#Cases Handled"></asp:BoundField>
+<asp:BoundField DataField="MOBILE_NO" HeaderText="Mobile"></asp:BoundField>
+</Columns>
+<HeaderStyle CssClass="headerContent2" HorizontalAlign="Left"/>
+<AlternatingRowStyle BackColor="GhostWhite"/>
+</asp:GridView>
+</td>
+</tr>
+<tr class="headerContent">
+<td colspan="4">Other Staff Details</td>
+</tr>
+<tr>
+<td colspan="4">
+<asp:GridView CssClass="content" ID="gvOtherStaffDetails" runat="server" Width="100%" AutoGenerateColumns="False" HorizontalAlign="Left" CaptionAlign="Left" DataKeyNames="STAFFID,STAFF_NAME">
+<Columns>
+<asp:TemplateField>
+<ItemTemplate>
+<asp:CheckBox ID="chkSelect" runat="server"/>
+</ItemTemplate>
+</asp:TemplateField>
+<asp:BoundField DataField="STAFF_NAME" HeaderText="Staff Name"></asp:BoundField>
+<asp:BoundField DataField="DEPARTMENTID" HeaderText="Department"></asp:BoundField>
+<asp:BoundField DataField="JOB_ROLE" HeaderText="Job Role"></asp:BoundField>
+<asp:BoundField DataField="QUALIFICATION" HeaderText="Qualification"></asp:BoundField>
+<asp:BoundField DataField="EXPERIENCE" HeaderText="Experience Years"></asp:BoundField>
+<asp:BoundField DataField="CONTRACT_TYPE" HeaderText="Contract Type"></asp:BoundField>
+<asp:BoundField DataField="MOBILE_NO" HeaderText="Mobile"></asp:BoundField>
+<asp:BoundField DataField="REMARKS" HeaderText="Remarks"></asp:BoundField>
+</Columns>
+<HeaderStyle CssClass="headerContent2" HorizontalAlign="Left" />
+<AlternatingRowStyle BackColor="GhostWhite" />
+</asp:GridView>
+</td>
+</tr>
+<tr class="headerContent">
+<td colspan="4" class="headerContent">Inventory List</td>
+</tr>
+<tr class="headerContent2">
+<td colspan="4">Lab Equipment</td>
+</tr>
+<tr>
+<td colspan="4">
+<asp:UpdatePanel ID="UpdatePanel4" runat="server" UpdateMode="Conditional">
+<ContentTemplate>
+<table style="width:100%" class="content">
+<tr>
+<td colspan="3">
+<asp:Label ID="lblLabEquipment" runat="server" CssClass="bluecontentbold"></asp:Label>
+<asp:GridView CssClass="content" ID="gvLabEquipment" runat="server" Width="100%" AutoGenerateColumns="False" HorizontalAlign="Left" CaptionAlign="Left" OnRowCommand="gvLabEquipment_RowCommand" OnRowDeleting="gvLabEquipment_RowDeleting">
+<Columns>
+<asp:BoundField DataField="ITEM_NAME" HeaderText="Item Name"></asp:BoundField>
+<asp:BoundField DataField="PURPOSE" HeaderText="Purpose"></asp:BoundField>
+<asp:BoundField DataField="NOS" HeaderText="Nos."></asp:BoundField>
+<asp:CommandField ShowSelectButton="True" SelectText="Delete"/>
+</Columns>
+<HeaderStyle CssClass="headerContent2" HorizontalAlign="Left" />
+<AlternatingRowStyle BackColor="GhostWhite"/>
+</asp:GridView>
+</td>
+</tr>
+<tr class="headerContent2">
+<td>Item Name</td>
+<td>Purpose</td>
+<td >Nos./Quantity</td>
+</tr>
+<tr>
+<td>
+<asp:DropDownList ID="ddlItemName" runat="server"></asp:DropDownList></td>
+<td><asp:DropDownList ID="ddlPurpose" runat="server"></asp:DropDownList></td>
+<td><asp:TextBox ID="txtNos" runat="server" MaxLength="4" Width="98%"></asp:TextBox></td>
+</tr>
+<tr> 
+<td colspan="3">
+<asp:Button ID="btnSaveLabEquipment" runat="server" CssClass="formbutton" OnClientClick="return ValidateFields();" Text="Add" OnClick="btnSaveLabEquipment_Click"/>
+</td>
+</tr>
+</table>
+</ContentTemplate>
+<Triggers>
+<asp:AsyncPostBackTrigger ControlID="btnSaveLabEquipment" />
+<asp:AsyncPostBackTrigger ControlID="gvLabEquipment" />
+</Triggers>
+</asp:UpdatePanel>
+</td>
+</tr>
+<tr class="headerContent2">
+<td colspan="4">Drug List</td>
+</tr>
+<tr>
+<td colspan="4" style="width: 100%">
+<asp:UpdatePanel ID="UpdatePanel5" runat="server" UpdateMode="Conditional">
+<ContentTemplate>
+<table style="width:100%; border:0" class="content">
+<tr >
+<td colspan="5" style="width: 98%">
+<asp:GridView CssClass="content" ID="gvDrugList" runat="server" Width="100%" AutoGenerateColumns="False" HorizontalAlign="Left" CaptionAlign="Left" OnRowCommand="gvDrugList_RowCommand" OnRowDeleting="gvDrugList_RowDeleting">
+<Columns>
+<asp:BoundField DataField="GENERIC_NAME" HeaderText="Generic Name"></asp:BoundField>
+<asp:BoundField DataField="BRAND_NAME" HeaderText="Brand Name"></asp:BoundField>
+<asp:BoundField DataField="CLASSNAME" HeaderText="Class"></asp:BoundField>
+<asp:BoundField DataField="STRENGTH" HeaderText="Strength"></asp:BoundField>
+<asp:BoundField DataField="QUANTITY" HeaderText="Quantity"></asp:BoundField>
+<asp:ButtonField CommandName="Delete" Text="Delete" HeaderText="Delete" ButtonType="Link" />
+</Columns>
+<HeaderStyle CssClass="headerContent2" HorizontalAlign="Left" />
+<AlternatingRowStyle BackColor="GhostWhite" />
+</asp:GridView>
+</td>
+</tr>
+<tr class="headerContent2">
+<td>Generic Name</td>
+<td>Brand Name</td>
+<td>Class</td>
+<td>Strength</td>
+<td>Quantity</td>
+</tr>
+<tr>
+<td><asp:DropDownList ID="ddlGenericName" runat="server" Width="98%" AutoPostBack="True" OnSelectedIndexChanged="ddlGenericName_SelectedIndexChanged"></asp:DropDownList></td>
+<td><asp:DropDownList ID="ddlBrandName" runat="server" Width="98%"></asp:DropDownList> </td>
+<td><asp:DropDownList ID="ddlClass" runat="server" Width="98%"></asp:DropDownList> </td>
+<td><asp:TextBox ID="txtStrength" runat="server" MaxLength="30" Width="98%"></asp:TextBox></td>
+<td><asp:TextBox ID="TextBox1" runat="server" MaxLength="30" Width="98%"></asp:TextBox> </td>
+</tr>
+<td colspan="5">
+<asp:Button ID="btnDrugList" runat="server" CssClass="formbutton" OnClick="btnDrugList_Click" Text="Add" />
+<asp:Label ID="lblDrugList" runat="server" CssClass="bluecontentbold"></asp:Label></td>
+</tr>
+</table>
+</ContentTemplate>
+<Triggers>
+<asp:AsyncPostBackTrigger ControlID="btnDrugList" />
+<asp:AsyncPostBackTrigger ControlID="gvDrugList" />
+</Triggers>
+</asp:UpdatePanel>
+</td>
+</tr>
+<tr>
+<td colspan="4">
+<asp:UpdatePanel ID="UpdatePanel1" runat="server" UpdateMode="Conditional">
+<ContentTemplate>
+<table style="width:100%" class="content">
+<tr class="headerContent2">
+<td colspan="3">Promotional Materials</td>
+</tr>
+<tr>
+<td colspan="3">
+<asp:GridView CssClass="content" ID="gvPromotionalMaterials" runat="server" Width="100%" AutoGenerateColumns="False" HorizontalAlign="Left" CaptionAlign="Left">
+<Columns>
+<asp:BoundField DataField="NAME" HeaderText="Name"></asp:BoundField>
+<asp:BoundField DataField="PURPOSE" HeaderText="Purpose"></asp:BoundField>
+<asp:BoundField DataField="Quantity" HeaderText="Nos."></asp:BoundField>
+<asp:ButtonField CommandName="Delete" Text="Delete" HeaderText="Delete" ButtonType="Link" />
+</Columns>
+<HeaderStyle CssClass="headerContent2" HorizontalAlign="Left" />
+<AlternatingRowStyle BackColor="GhostWhite" />
+</asp:GridView>
+</td>
+</tr>
+<tr class="headerContent2">
+<td>Name</td>
+<td>Purpose</td>
+<td >Nos./Quantity</td>
+</tr>
+<tr>
+<td><asp:DropDownList ID="ddlName" runat="server" Width="98%"></asp:DropDownList></td>
+<td><asp:DropDownList ID="ddlPurposePromotional" runat="server" Width="98%"></asp:DropDownList></td>
+<td><asp:TextBox ID="txtNosPromotional" runat="server" MaxLength="4" Width="98%"></asp:TextBox></td>
+</tr>
+<tr>
+<td colspan="3">
+<asp:Button ID="btnPromotionalMaterials" runat="server" CssClass="formbutton" OnClick="btnPromotionalMaterials_Click" Text="Add" />
+<asp:Label ID="lblPromotionalMaterials" runat="server" CssClass="bluecontentbold"/>
+</td>
+</tr>
+</table>
+</ContentTemplate>
+<Triggers>
+<asp:AsyncPostBackTrigger ControlID="btnPromotionalMaterials" />
+<asp:AsyncPostBackTrigger ControlID="gvPromotionalMaterials" />
+</Triggers>
+</asp:UpdatePanel>
+</td>
+</tr>
+<tr class="headerContent2">
+<td colspan="4">General and Administrative Materials</td>
+</tr>
+<tr>
+<td colspan="4">
+<asp:UpdatePanel ID="UpdatePanel2" runat="server" UpdateMode="Conditional">
+<ContentTemplate>
+<table style="width:100%" class="content">
+<tr>
+<td colspan="3">
+<asp:GridView CssClass="content" ID="gvGeneralAndAdministrativeMaterials" runat="server" Width="100%" AutoGenerateColumns="False" HorizontalAlign="Left" CaptionAlign="Left">
+<Columns>
+<asp:BoundField DataField="NAME" HeaderText="Name"></asp:BoundField>
+<asp:BoundField DataField="PURPOSE" HeaderText="Purpose"></asp:BoundField>
+<asp:BoundField DataField="Quantity" HeaderText="Nos."></asp:BoundField>
+<asp:ButtonField CommandName="Delete" Text="Delete" HeaderText="Delete" ButtonType="Link" />
+</Columns>
+<HeaderStyle CssClass="headerContent2" HorizontalAlign="Left"/>
+<AlternatingRowStyle BackColor="GhostWhite"/>
+</asp:GridView>
+</td>
+</tr>
+<tr class="headerContent2">
+<td>Name</td>
+<td>Purpose</td>
+<td>Nos./Quantity</td>
+</tr>
+<tr>
+<td><asp:dropdownlist ID="ddlNameAdministrativeMaterials" runat="server" Width="98%"></asp:dropdownlist></td>
+<td><asp:DropDownList ID="ddlPurposeAdministrativeMaterials" runat="server" Width="98%"></asp:DropDownList></td>
+<td ><asp:TextBox ID="txtPurposeAdministrativeMaterials" runat="server" MaxLength="4" Width="98%"></asp:TextBox></td>
+</tr>
+<tr>
+<td colspan="3">
+<asp:Button ID="btnAdministrativeMaterials" runat="server" CssClass="formbutton" OnClick="btnAdministrativeMaterials_Click" Text="Add" />
+<asp:Label ID="lblGeneralAndAdminMaterials" runat="server" CssClass="bluecontentbold"></asp:Label>
+</td>
+</tr>
+</table>
+</ContentTemplate>
+<Triggers>
+<asp:AsyncPostBackTrigger ControlID="btnAdministrativeMaterials" />
+<asp:AsyncPostBackTrigger ControlID="gvGeneralAndAdministrativeMaterials" />
+</Triggers>
+</asp:UpdatePanel>
+</td>
+</tr>
+<tr class="headerContent">
+<td colspan="4">Provider Remarks</td>
+</tr>
+<tr>
+<td colspan="4"><asp:TextBox ID="txtProviderRemarks" runat="server" MaxLength="1000" TextMode="MultiLine" Width="98%"></asp:TextBox></td>
+</tr>
+<tr class="headerContent">
+<td colspan="4">Health Camp Billing Details</td>
+</tr>
+<tr>
+<td colspan="4">
+<asp:Label ID="lblHealthCampBillingDetails" runat="server" CssClass="bluecontentbold"></asp:Label>
+<asp:GridView CssClass="content" ID="gvHealthCampBillingDetails" runat="server" Width="100%" AutoGenerateColumns="False" AllowSorting="True" HorizontalAlign="Left" CaptionAlign="Left">
+<Columns>
+<asp:BoundField DataField="CHARGE_TYPE" HeaderText="Service"></asp:BoundField>
+<asp:TemplateField HeaderText="Details" HeaderStyle-Width="40%"> 
+<ItemTemplate> 
+<asp:TextBox ID="txtDetails" runat="server" Width="98%" MaxLength="100" />
+</ItemTemplate> 
+</asp:TemplateField>
+<asp:TemplateField HeaderText="Bill Amount" HeaderStyle-Width="10%"> 
+<ItemTemplate> 
+<asp:TextBox ID="txtBillAmount" runat="server" Width="98%" MaxLength="15" />
+</ItemTemplate> 
+</asp:TemplateField>
+<asp:TemplateField HeaderText="Is a part of package?"> 
+<ItemTemplate> 
+<asp:RadioButtonList ID="rb24X7" runat="server" RepeatDirection="Horizontal">
+<asp:ListItem Value="Y">Yes</asp:ListItem>
+<asp:ListItem Selected="True" Value="N">No</asp:ListItem>
+</asp:RadioButtonList>
+</ItemTemplate>
+</asp:TemplateField>
+</Columns>
+<HeaderStyle CssClass="headerContent2" HorizontalAlign="Left" />
+<AlternatingRowStyle BackColor="GhostWhite" />
+</asp:GridView>
+</td>
+</tr>
+<tr>
+<td class="headerContent2" style="width:15%">Total Cost</td>
+<td style="width:15%"><asp:Label ID="lblTotalCost" runat="server"></asp:Label></td>
+<td class="headerContent2" style="width:15%">In Words</td>
+<td><asp:Label ID="lblInWords" runat="server"></asp:Label></td>
+</tr>
+<tr>
+<td colspan="4"><asp:Label ID="lblAdministrativeMaterials" runat="server" CssClass="bluecontentbold"></asp:Label></td>
+</tr>
+<tr class="headerContent">
+<td colspan="4">Upload Documents </td>
+</tr>
+ <tr>
+ <td colspan="4">
+ <asp:GridView CssClass="content" ID="gvUploadDocuments" runat="server" ShowHeader="false" Width="100%" AutoGenerateColumns="False" AllowSorting="True" HorizontalAlign="Left" CaptionAlign="Left">
+ <Columns>
+ <asp:BoundField DataField="CHARGE_TYPE" ControlStyle-Width="20%"></asp:BoundField>
+<asp:TemplateField >  
+  <ItemTemplate>   
+  <asp:FileUpload ID="flpUploadDoc" runat="server" />
+ </ItemTemplate> 
+</asp:TemplateField>
+<asp:TemplateField>   
+  <ItemTemplate>   
+  <asp:TextBox ID="txtRemarks" runat="server" MaxLength="500"  />
+ </ItemTemplate> 
+</asp:TemplateField >
+ </Columns>
+ <HeaderStyle CssClass="headerContent2" HorizontalAlign="Left" />
+ <AlternatingRowStyle  BackColor="GhostWhite" />
+ </asp:GridView>
+ </td>
+ </tr>
+<tr>
+<td colspan="4">
+<asp:Button ID="btnSubmitHealthCampClaims" runat="server" Text="Submit Health Camp Claims/Bills" CssClass="formbutton" OnClientClick="return ValidateFields();" OnClick="btnSubmitHealthCampClaims_Click"/> 
+</td> 
+</tr>
+</table>
+</ContentTemplate> 
+</asp:UpdatePanel>
+<ajaxToolkit:UpdatePanelAnimationExtender ID="UpdatePanelAnimationExtender1" runat="server" TargetControlID="UpdatePanel3">
+<Animations>
+<OnUpdating>
+<Parallel duration="0">
+<ScriptAction Script="onUpdating();" /> 
+</Parallel>
+</OnUpdating>
+<OnUpdated>
+<Parallel duration="0">
+<ScriptAction Script="onUpdated();"/> 
+</Parallel> 
+</OnUpdated>
+</Animations>
+</ajaxToolkit:UpdatePanelAnimationExtender> 
+<asp:Panel ID="pnlPopup" runat="server" CssClass="progress" style="display:none;">
+<div class="container">
+<div class="header">Checking...</div>
+<div class="body">
+<img src="../imagesNew/activity.gif" alt=""/>
+</div>
+</div>
+</asp:Panel>
+</form>
+</body>
+</html>

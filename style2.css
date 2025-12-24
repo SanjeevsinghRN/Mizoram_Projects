@@ -1,0 +1,31 @@
+ #dropmenudiv
+ 	{ 
+position:absolute;
+border:1px solid black;
+border-bottom-width: 0;
+font:normal 12px tahoma;
+line-height:18px;
+z-index:100;
+color:#6C4B84;
+		
+	}
+#dropmenudiv a
+	{ 
+width: 100%;
+display: block;
+text-indent: 3px;
+border-bottom: 1px solid black;
+padding: 1px 0;
+text-decoration: none;
+color:#6C4B84;
+		
+	}
+#dropmenudiv a:hover
+	{ 	
+		color:#6C4B84;
+		background-color:#ffffff;
+		}
+</style>
+
+/* asdas
+	

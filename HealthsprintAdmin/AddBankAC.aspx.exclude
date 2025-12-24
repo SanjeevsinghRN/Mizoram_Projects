@@ -1,0 +1,83 @@
+<%@ Page Language="C#" AutoEventWireup="true" CodeFile="AddBankAC.aspx.cs" Inherits="HealthsprintAdmin_demo" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" >
+<head runat="server">
+    <title> Add Bank A/C </title>
+   <link rel="stylesheet" href="../Style.css" type="text/css" />
+    
+</head>
+<body>
+<form id="form1" runat="server">
+    <table width="100%">
+            <tr>
+                <td class="gridheader">
+                    Bank</td>
+                <td class="gridheader">
+                    A/C No.</td>
+                <td class="gridheader">
+                    MICR Code</td>
+                <td class="gridheader">
+                Branch Code</td>
+               
+            </tr>
+            <tr>
+                <td width="200">
+                    <asp:DropDownList ID="DDLBank" runat="server" Width="200px">
+                    </asp:DropDownList>
+                </td>
+                <td>
+                    <asp:TextBox ID="ACno" runat="server" MaxLength="20" Width="150px"></asp:TextBox></td>
+                <td>
+                    <asp:TextBox ID="MICRCode" runat="server" MaxLength="20" Width="150px"></asp:TextBox></td>
+                <td>
+                    <asp:TextBox ID="BranchCode" runat="server" MaxLength="20" Width="150px"></asp:TextBox></td>
+                
+            </tr>
+                
+            <tr>
+                <td align="center" colspan="4" style="height: 20px" width="100%">
+                    <asp:Button ID="UpdateBTN" runat="server" OnClick="UpdateBTN_Click" Text="Update" Width="78px" />
+                    &nbsp; &nbsp; &nbsp;<asp:Button ID="SaveBTN" runat="server"  Text="Save" Width="80px" OnClick="SaveBTN_Click" />&nbsp;&nbsp; &nbsp; &nbsp;<asp:Button ID="ACCancelBTN" runat="server" Text="Cancel" Width="80px" OnClick="ACCancelBTN_Click" />
+                    <asp:Label ID="MessageLBL" runat="server" CssClass="bluecontentbold"></asp:Label>
+                </td>
+            </tr>
+            
+            <tr>
+                <td align="center" colspan="4" width="100%">
+        
+                    <asp:GridView ID="GridView2" runat="server"  AutoGenerateColumns="False"
+                CellPadding="1" CssClass="content"     width="100%"  OnSelectedIndexChanged="GridView2_SelectedIndexChanged"  >
+                        <FooterStyle CssClass="inactive" Height="5px" />
+                        <Columns>
+                            <asp:BoundField DataField="BANKNAME" HeaderText="Bank" SortExpression="BANKNAME">
+                                <ItemStyle HorizontalAlign="Left" />
+                            </asp:BoundField>
+                            <asp:BoundField DataField="BANKACCOUNT" HeaderText="A/C No" SortExpression="BANKACCOUNT" >
+                                <ItemStyle HorizontalAlign="Left" />
+                            </asp:BoundField>
+                            <asp:BoundField DataField="BANK_MICRCODE" HeaderText="MICR Code" SortExpression="BANK_MICRCODE" >
+                                <ItemStyle HorizontalAlign="Left" />
+                            </asp:BoundField>
+                            <asp:BoundField DataField="BANK_BRANCHCODE" HeaderText="Branch Code">
+                                <ItemStyle HorizontalAlign="Left" />
+                            </asp:BoundField>
+                            <asp:CommandField ShowSelectButton="True" >
+                                <ItemStyle HorizontalAlign="Left" />
+                            </asp:CommandField>
+                        
+                        </Columns>
+                        <RowStyle CssClass="evenrow" />
+                        <HeaderStyle CssClass="gridheader"   HorizontalAlign="Left" />
+                        <AlternatingRowStyle BackColor="GhostWhite" BorderStyle="None" CssClass="evenrow"
+                    HorizontalAlign="Left" />
+                    </asp:GridView>
+       
+    </td>
+</tr>
+    </table>
+
+</form>
+</body>
+</html>

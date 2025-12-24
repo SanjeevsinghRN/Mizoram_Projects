@@ -1,0 +1,447 @@
+using System;
+using System.Data;
+using System.Configuration;
+using System.Data.OleDb;
+using System.Data.SqlClient;
+
+/// <summary>
+/// Summary description for EPaymentDAL
+/// </summary>
+public class EPaymentDAL
+{
+    #region PRIVATE FIELDS
+    OleDbConnection conn = new OleDbConnection(ConfigurationManager.ConnectionStrings["SQLConn"].ConnectionString);
+    SqlConnection conn1 = new SqlConnection(ConfigurationManager.ConnectionStrings["sqlConn2"].ConnectionString);   
+    #endregion
+
+    #region CONSTRUCTOR
+    public EPaymentDAL()
+    {
+        //
+        // TODO: Add constructor logic here
+        //
+    }
+    #endregion
+
+    #region PUBLIC METHODS
+    public DataTable FillEFTFiles(string searchquery, string query_main, string searchstr, string entitycode)
+    {
+        OleDbDataAdapter adpt = null;
+        OleDbCommand cmd = null;
+        DataTable Gdt = null;
+        try
+        {
+           // string query_main = "SELECT a.*,ROUND(TOTALAMT,0) TOTALAMT1,(CONVERT(varchar,CREATIONTIME,103)+' '+(CONVERT(varchar,CREATIONTIME,108))) CREATIONTIME1,(CONVERT(varchar,CONFIRMTIME,103)+' '+(CONVERT(varchar,CONFIRMTIME,108))) CONFIRMTIME1 FROM PAYER_EFTFILE a WHERE PAYMENTTYPE='EFT' AND PAYERCODE=? " + searchquery + condquery;
+            cmd = new OleDbCommand(query_main, conn);
+            cmd.Parameters.AddWithValue("ventitycode", entitycode);
+
+            if (searchquery.Length > 5)
+            {
+                cmd.Parameters.AddWithValue("vsearchstr1", searchstr);
+                cmd.Parameters.AddWithValue("vsearchstr2", searchstr);
+                cmd.Parameters.AddWithValue("vsearchstr3", searchstr);
+                cmd.Parameters.AddWithValue("vsearchstr4", searchstr);
+                cmd.Parameters.AddWithValue("vsearchstr5", searchstr);
+                cmd.Parameters.AddWithValue("vsearchstr6", searchstr);
+                cmd.Parameters.AddWithValue("vsearchstr7", searchstr);
+            }
+
+            adpt = new OleDbDataAdapter(cmd);
+            Gdt = new DataTable();
+            adpt.Fill(Gdt);
+        }
+        catch (Exception ex)
+        {
+            throw ex;
+        }
+        finally
+        {
+            if (cmd != null)
+            {
+                cmd.Dispose();
+            }
+            if (adpt != null)
+            {
+                adpt.Dispose();
+            }
+        }
+        return Gdt;
+    }
+    
+    public bool CheckSTTDSCalc(string entitycode)
+    {
+        OleDbCommand cmd = null;
+        OleDbCommand cmd1 = null;
+        OleDbDataAdapter adpt = null;
+        DataTable Gdt = null;
+        bool flag = false;
+        try
+        {
+            string query_main = "select count(a.REFNO) from claimshistorytable h, patientinfodetails a, tpadetails b left outer join payer_eftdata c on(b.refno=c.refno) where b.refno=h.refno and a.refno=h.refno and HISTORYID=1 and TPACODE=? and b.CLAIMAPPAMOUNT > 0 and c.REFNO is null ";
+            cmd = new OleDbCommand(query_main, conn);
+            // string entitycode = Session["entitycode"].ToString();
+            cmd.Parameters.AddWithValue("ventitycode", entitycode);
+
+            adpt = new OleDbDataAdapter(cmd);
+            Gdt = new DataTable();
+            adpt.Fill(Gdt);
+            long unpaidcnt = Convert.ToInt64(Gdt.Rows[0].ItemArray.GetValue(0).ToString());
+
+            if (unpaidcnt > 0)
+            {
+                cmd1 = conn.CreateCommand();
+                cmd1.CommandText = "PAYER_CALCEFTTAXTDS";
+                cmd1.CommandType = CommandType.StoredProcedure;
+                cmd1.Parameters.AddWithValue("vEntitycode", entitycode);
+                cmd1.CommandTimeout = 300;
+                conn.Open();
+                cmd1.ExecuteNonQuery();
+                flag = true;
+            }
+        }
+        catch (Exception ex)
+        {
+            throw ex;
+        }
+        finally
+        {
+            if (adpt != null)
+            {
+                adpt.Dispose();
+            }
+            if (cmd != null)
+            {
+                cmd.Dispose();
+            }
+            if (cmd1 != null)
+            {
+                cmd1.Dispose();
+            }
+        }
+
+        return flag;
+    }
+
+    public void ClaimTDSCalculation(string entitycode)
+    {
+        OleDbCommand cmd1 = null;
+        try
+        {
+            cmd1 = conn.CreateCommand();
+            cmd1.CommandText = "PAYER_RECALC_EFTTAXTDS";
+            cmd1.CommandType = CommandType.StoredProcedure;
+            cmd1.Parameters.AddWithValue("vEntitycode", entitycode);
+            cmd1.CommandTimeout = 300;
+            conn.Open();
+            cmd1.ExecuteNonQuery();
+        }
+        catch (Exception ex)
+        {
+            throw ex;
+        }
+        finally
+        {
+            if (cmd1 != null)
+            {
+                cmd1.Dispose();
+            }
+            if (conn.State != ConnectionState.Closed)
+            {
+                conn.Close();
+            }
+        }
+    }
+
+    public void CancelClaimPayment(string entitycode, string UserId, string Eftfileid, string confrem)
+    {
+        OleDbCommand cmd1 = null;
+        OleDbCommand cmd = null;
+        DataTable Gdt = null;
+        try
+        {
+            string query_main = "UPDATE PAYER_EFTFILE SET STATUS=?,CANCELMBY=?,CANCELTIME=SYSDATETIME(),CANCELREM=? WHERE EFTFILEID=? AND PAYERCODE=?";
+            cmd = new OleDbCommand(query_main, conn);
+            cmd.Parameters.AddWithValue("vSTATUS", "CANCELLED");
+            cmd.Parameters.AddWithValue("vCONFIRMBY", UserId);
+            cmd.Parameters.AddWithValue("vCONFIRMREM", confrem);
+            cmd.Parameters.AddWithValue("vEftfileid", Eftfileid);
+            cmd.Parameters.AddWithValue("vPAYERCODE", entitycode);
+
+            string query_main1 = "update payer_eftdata set PAYMENTSTATUS='CANCELLED' WHERE EFTFILEID=?";
+            cmd1 = new OleDbCommand(query_main1, conn);
+            cmd1.Parameters.AddWithValue("vEftfileid", Eftfileid);
+
+            conn.Open();
+            cmd.ExecuteNonQuery();
+            cmd1.ExecuteNonQuery();
+        }
+        catch (Exception ex)
+        {
+            throw ex;
+        }
+        finally
+        {
+            if (cmd != null)
+            {
+                cmd.Dispose();
+            }
+            if (cmd1 != null)
+            {
+                cmd1.Dispose();
+            }
+            if (conn.State != ConnectionState.Closed)
+            {
+                conn.Close();
+            }
+        }
+    }
+
+    public void ConfirmClaimPayment(string entitycode, string UserId, string Eftfileid, string EFTRefId, string confrem)
+    {
+        OleDbCommand cmd1 = null;
+        OleDbCommand cmd = null;
+        DataTable Gdt = null;
+        try
+        {
+            string query_main = "UPDATE PAYER_EFTFILE SET EFTREFID=?,STATUS=?,CONFIRMBY=?,CONFIRMTIME=SYSDATETIME(),CONFIRMREM=? WHERE EFTFILEID=? AND PAYERCODE=?";
+            cmd = new OleDbCommand(query_main, conn);
+            cmd.Parameters.AddWithValue("vEFTREFID", EFTRefId);
+            cmd.Parameters.AddWithValue("vSTATUS", "PAID");
+            cmd.Parameters.AddWithValue("vCONFIRMBY", UserId);
+            cmd.Parameters.AddWithValue("vCONFIRMREM", confrem);
+            cmd.Parameters.AddWithValue("vEftfileid", Eftfileid);
+            cmd.Parameters.AddWithValue("vPAYERCODE", entitycode);
+
+            string query_main1 = "update payer_eftdata set PAYMENTSTATUS='PAID' WHERE EFTFILEID=?";
+            cmd1 = new OleDbCommand(query_main1, conn);
+            cmd1.Parameters.AddWithValue("vEftfileid", Eftfileid);
+
+            conn.Open();
+            cmd.ExecuteNonQuery();
+            cmd1.ExecuteNonQuery();
+        }
+        catch (Exception ex)
+        {
+            throw ex;
+        }
+        finally
+        {
+            if (cmd != null)
+            {
+                cmd.Dispose();
+            }
+            if (cmd1 != null)
+            {
+                cmd1.Dispose();
+            }
+            if (conn.State != ConnectionState.Closed)
+            {
+                conn.Close();
+            }
+        }
+    }
+
+    public DataTable SelectMemberBankInformation(string entitycode)
+    {
+        DataTable dt = null;
+        try
+        {
+            string query_main = "select sysdb.ssma_oracle.db_get_next_sequence_value(N'HSPRINT', N'dbo', N'SEQREF_No'),ACCNO,MGREMAIL,FMEMAIL,ENTITYNAME,FMEMAIL1,FMEMAIL2,FMEMAIL3,FMEMAIL4 from PAYER_BANK a,MASTERBANK b where a.BANKCODE=b.ENTITYCODE AND PAYERCODE=?";
+            OleDbCommand cmd = new OleDbCommand(query_main, conn);
+            cmd.Parameters.AddWithValue("vPAYERCODE", entitycode);
+            OleDbDataAdapter adpt = new OleDbDataAdapter(cmd);
+            dt = new DataTable();
+            adpt.Fill(dt);
+        }
+        catch(Exception ex)
+        {
+            throw ex;
+        }
+        return dt;
+    }
+
+    public string GetSequenceNo()
+    {
+        string GetSeqNo = "";
+        OleDbDataReader odr = null;
+        OleDbCommand cmd = null;
+        try
+        {
+            string selectString = "select sysdb.ssma_oracle.db_get_next_sequence_value(N'HSPRINT', N'dbo', N'SEQREF_No') as GetSeq";
+            cmd = new OleDbCommand(selectString, conn);
+            conn.Open();
+            odr = cmd.ExecuteReader();
+            if (odr.Read())
+            {
+                GetSeqNo = odr["GetSeq"].ToString();
+            }
+        }
+        catch (Exception ex)
+        {
+            throw ex;
+        }
+        finally
+        {
+            if (odr != null)
+            {
+                odr.Close();
+                odr.Dispose();
+            }
+            if (cmd != null)
+            {
+                cmd.Dispose();
+            }
+        }
+        return GetSeqNo;
+    }
+
+    public void CreateEftPayment(PayerEFTFileBO ObjEFTFileBo, DataTable dt)
+    {
+        SqlCommand eftcmd = null;
+        try
+        {
+            eftcmd = conn1.CreateCommand();
+            eftcmd.CommandText = "Payer_Create_Eftpayment_PKG$PAYER_CREATE_EFTPAYMENT";
+            eftcmd.CommandType = CommandType.StoredProcedure;
+            SqlParameter param = eftcmd.Parameters.AddWithValue("@REFNOARRAY", SqlDbType.Structured);
+            param.Value = dt;
+            eftcmd.Parameters.Add("vEFTFILEID",ObjEFTFileBo.EFTRefId);
+            eftcmd.Parameters.Add("vPAYERCODE", ObjEFTFileBo.PayerCode);
+            eftcmd.Parameters.Add("vEFTFILE", ObjEFTFileBo.EFTFile);
+            eftcmd.Parameters.Add("vTOTALAMT", ObjEFTFileBo.TotalAmt);
+            eftcmd.Parameters.Add("vTOTALCOUNT", ObjEFTFileBo.TotalCount);
+            eftcmd.Parameters.Add("vSTATUS", "UNPAID");
+            eftcmd.Parameters.Add("vCREATEDBY", ObjEFTFileBo.CreatedBy);
+
+            conn1.Open();
+            eftcmd.ExecuteNonQuery();
+
+        }
+        catch (Exception ex)
+        {
+            throw ex;
+        }
+        finally
+        {
+            if (eftcmd != null)
+            {
+                eftcmd.Dispose();
+            }
+            if (conn1.State != ConnectionState.Closed)
+            {
+                conn.Close();
+            }
+        }
+    }
+
+    public void CreateEFTAdvancePayment(PayerEFTFileBO ObjEFTFileBo, DataTable dt)
+    {
+        SqlCommand eftcmd = null;
+        try
+        {
+            eftcmd = conn1.CreateCommand();
+            eftcmd.CommandText = "Payer_Create_Eftadvance_Pkg$PAYER_CREATE_EFTADVANCEPAYMENT";
+            eftcmd.CommandType = CommandType.StoredProcedure;
+            SqlParameter param = eftcmd.Parameters.AddWithValue("@REFNOARRAY", SqlDbType.Structured);
+            param.Value = dt;
+
+            eftcmd.Parameters.Add("vEFTFILEID", ObjEFTFileBo.EFTRefId);
+            eftcmd.Parameters.Add("vPAYERCODE", ObjEFTFileBo.PayerCode);
+            eftcmd.Parameters.Add("vEFTFILE", ObjEFTFileBo.EFTFile);
+            eftcmd.Parameters.Add("vTOTALAMT", ObjEFTFileBo.TotalAmt);
+            eftcmd.Parameters.Add("vTOTALCOUNT", ObjEFTFileBo.TotalCount);
+            eftcmd.Parameters.Add("vSTATUS", "UNPAID");
+            eftcmd.Parameters.Add("vCREATEDBY", ObjEFTFileBo.CreatedBy);
+
+            conn1.Open();
+            eftcmd.ExecuteNonQuery();
+
+        }
+        catch (Exception ex)
+        {
+            throw ex;
+        }
+        finally
+        {
+            if (eftcmd != null)
+            {
+                eftcmd.Dispose();
+            }
+            if (conn1.State != ConnectionState.Closed)
+            {
+                conn.Close();
+            }
+        }
+    }
+
+    public void CancelAdvanceClaimPayment(string entitycode, string UserId, string Eftfileid, string confrem)
+    {
+        OleDbCommand cmd = null;
+        DataTable Gdt = null;
+        try
+        {
+            cmd = conn.CreateCommand();
+            cmd.CommandText = "PAYER_CANCEL_EFTADVANCEPAYMENT";
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.AddWithValue("vEftfileid", Eftfileid);
+            cmd.Parameters.AddWithValue("vPAYERCODE", entitycode);
+            cmd.Parameters.AddWithValue("vCONFIRMBY", UserId);
+            cmd.Parameters.AddWithValue("vCONFIRMREM", confrem);
+
+            conn.Open();
+            cmd.ExecuteNonQuery();
+        }
+        catch (Exception ex)
+        {
+            throw ex;
+        }
+        finally
+        {
+            if (cmd != null)
+            {
+                cmd.Dispose();
+            }
+            if (conn.State != ConnectionState.Closed)
+            {
+                conn.Close();
+            }
+        }
+    }
+
+    public void ConfirmAdvanceClaimPayment(PayerEFTFileBO ObjEFTFileBo)
+    {
+        OleDbCommand cmd = null;
+        DataTable Gdt = null;
+        try
+        {
+            cmd = conn.CreateCommand();
+            cmd.CommandText = "Payer_Confirm_Eftadvance";
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.AddWithValue("vEftfileid", ObjEFTFileBo.EFTFildId);
+            cmd.Parameters.AddWithValue("vEFTREFID", ObjEFTFileBo.EFTRefId);
+            cmd.Parameters.AddWithValue("vPAYERCODE", ObjEFTFileBo.PayerCode);
+            cmd.Parameters.AddWithValue("vCONFIRMBY", ObjEFTFileBo.ConfirmBy);
+            cmd.Parameters.AddWithValue("vconftime", ObjEFTFileBo.ConfirmTime);
+            cmd.Parameters.AddWithValue("vCONFIRMREM", ObjEFTFileBo.Confirmrem);
+            conn.Open();
+            cmd.ExecuteNonQuery();
+        }
+        catch (Exception ex)
+        {
+            throw ex;
+        }
+        finally
+        {
+            if (cmd != null)
+            {
+                cmd.Dispose();
+            }
+            if (conn.State != ConnectionState.Closed)
+            {
+                conn.Close();
+            }
+        }
+    }
+
+    #endregion
+}

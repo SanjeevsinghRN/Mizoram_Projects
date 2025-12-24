@@ -1,0 +1,455 @@
+@charset "UTF-8";
+
+/* SpryTabbedPanels.css - version 0.6 - Spry Pre-Release 1.6.1 */
+
+/* Copyright (c) 2006. Adobe Systems Incorporated. All rights reserved. */
+
+/* Horizontal Tabbed Panels
+ *
+ * The default style for a TabbedPanels widget places all tab buttons
+ * (left aligned) above the content panel.
+ */
+
+/* This is the selector for the main TabbedPanels container. For our
+ * default style, this container does not contribute anything visually,
+ * but it is floated left to make sure that any floating or clearing done
+ * with any of its child elements are contained completely within the
+ * TabbedPanels container, to minimize any impact or undesireable
+ * interaction with other floated elements on the page that may be used
+ * for layout.
+ *
+ * If you want to constrain the width of the TabbedPanels widget, set a
+ * width on the TabbedPanels container. By default, the TabbedPanels widget
+ * expands horizontally to fill up available space.
+ *
+ * The name of the class ("TabbedPanels") used in this selector is not
+ * necessary to make the widget function. You can use any class name you
+ * want to style the TabbedPanels container.
+ */
+.TabbedPanels {
+	overflow: hidden;
+	margin: 0px;
+	padding: 0px;
+	clear: none;
+	width: 851px;
+	height: 490px;
+}
+
+.Ccontnt_Welcom {
+	float: left;
+	height: 35px;
+	width: 887px;
+}
+.Ccontnt_Welcom_WlcomVivek {
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 16px;
+	float: left;
+	width: 233px;
+	font-weight: bold;
+	height: 35px;
+	line-height: 35px;
+	color: #DF8547;
+	padding-left: 38px;
+}
+
+.Ccontnt_Welcom_FortisHospital {
+	height: 24px;
+	width: 537px;
+	float: left;
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 15px;
+	padding-top: 10px;
+	padding-right: 25px;
+	text-align: right;
+	font-weight: normal;
+}
+.Ccont_Wlcom_Icon {
+	float: left;
+	height: 29px;
+	width: 37px;
+	font-size: 18px;
+	font-family: webdings;
+	padding-top: 5px;
+}
+
+.TabbedPanelsTabGroup {
+	margin: 0px;
+	padding: 0px;
+	width: 851px;
+}
+
+.TabbedPanelsTab {
+	position: relative;
+	top: 1px;
+	float: left;
+	background-color: #eeeeee;
+	list-style: none;
+	-moz-user-select: none;
+	-khtml-user-select: none;
+	cursor: pointer;
+	border-top-width: 4px;
+	border-bottom-width: 1px;
+	border-top-style: solid;
+	border-bottom-style: solid;
+	border-bottom-color: #000000;
+	height: 64px;
+	width: 155px;
+	margin-right: 11.811px;
+	color: #666;
+	border-top-color: #ff9933;
+}
+.TabbedPanelsTab_a {
+	position: relative;
+	top: 1px;
+	float: left;
+	background-color: #eeeeee;
+	list-style: none;
+	-moz-user-select: none;
+	-khtml-user-select: none;
+	cursor: pointer;
+	border-top-width: 4px;
+	border-bottom-width: 1px;
+	border-top-style: solid;
+	border-bottom-style: solid;
+	border-bottom-color: #000000;
+	height: 64px;
+	width: 155px;
+	margin-right: 11.811px;
+	color: #666;
+	border-top-color: Green;
+}
+/* This selector is an example of how to change the appearnce of a tab button
+ * container as the mouse enters it. The class "TabbedPanelsTabHover" is
+ * programatically added and removed from the tab element as the mouse enters
+ * and exits the container.
+ */
+.TabbedPanelsTabHover {
+	background-color: #ff9933;
+	height: 64px;
+	color: #FFF;
+}
+
+/* This selector is an example of how to change the appearance of a tab button
+ * container after the user has clicked on it to activate a content panel.
+ * The class "TabbedPanelsTabSelected" is programatically added and removed
+ * from the tab element as the user clicks on the tab button containers in
+ * the widget.
+ *
+ * As mentioned above, for our default style, tab buttons are positioned
+ * 1 pixel down from where it would normally render. When the tab button is
+ * selected, we change its bottom border to match the background color of the
+ * content panel so that it looks like the tab is part of the content panel.
+ */
+.TabbedPanelsTabSelected {
+	background-color: #ff9933;
+	height: 72px;
+	color: #FFF;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+	border-bottom-color: #ff9933;
+}
+/* This is the selector for the TabGroup. The TabGroup container houses
+ * all of the tab buttons for each tabbed panel in the widget. This container
+ * does not contribute anything visually to the look of the widget for our
+ * default style.
+ *
+ * The name of the class ("TabbedPanelsTabGroup") used in this selector is not
+ * necessary to make the widget function. You can use any class name you
+ * want to style the TabGroup container.
+ */
+
+.Downarow {
+	float: left;
+	height: 16px;
+	width: 140px;
+	font-family: webdings;
+	font-size: 18px;
+	text-align: left;
+	line-height: 8px;
+	overflow: hidden;
+	padding-left: 20px;
+}
+
+
+/* This selector is an example of how to make a link inside of a tab button
+ * look like normal text. Users may want to use links inside of a tab button
+ * so that when it gets focus, the text *inside* the tab button gets a focus
+ * ring around it, instead of the focus ring around the entire tab.
+ */
+.TabbedPanelsTab a 
+{
+	font-family: Arial, Helvetica, sans-serif;
+	color: black;
+	text-decoration: none;
+	background-color: #FF9933;
+}
+
+.Contant1 {
+	height: 417px;
+	width: 851px;
+}
+
+
+
+/* This is the selector for the ContentGroup. The ContentGroup container houses
+ * all of the content panels for each tabbed panel in the widget. For our
+ * default style, this container provides the background color and borders that
+ * surround the content.
+ *
+ * The name of the class ("TabbedPanelsContentGroup") used in this selector is
+ * not necessary to make the widget function. You can use any class name you
+ * want to style the ContentGroup container.
+ */
+.TabbedPanelsContentGroup {
+	clear: both;
+}
+
+/* This is the selector for the Content panel. The Content panel holds the
+ * content for a single tabbed panel. For our default style, this container
+ * provides some padding, so that the content is not pushed up against the
+ * widget borders.
+ *
+ * The name of the class ("TabbedPanelsContent") used in this selector is
+ * not necessary to make the widget function. You can use any class name you
+ * want to style the Content container.
+ */
+.TabbedPanelsContent {
+	overflow: hidden;
+	padding: 0px;
+}
+
+/* This selector is an example of how to change the appearnce of the currently
+ * active container panel. The class "TabbedPanelsContentVisible" is
+ * programatically added and removed from the content element as the panel
+ * is activated/deactivated.
+ */
+.TabbedPanelsContentVisible {
+}
+
+/* Styles for Printing */
+@media print {
+.TabbedPanels {
+	overflow: visible !important;
+}
+.TabbedPanelsContentGroup {
+	display: block !important;
+	height: 300px !important;
+	background-color: #0000FF;
+	overflow: visible;
+}
+.TabbedPanelsContent {
+	overflow: visible !important;
+	display: block !important;
+	clear: both !important;
+	background-color: #F0F;
+}
+.TabbedPanelsTab 
+{
+	font-family: Arial, Helvetica, sans-serif;
+	 overflow: visible !important;
+	 display: block !important;
+	 clear:both !important;
+}
+}
+.innertab {
+	background-color: #666;
+	height: 400px;
+	width: 300px;
+}
+.inner_inner {
+	background-color: #CCC;
+	height: 150px;
+	width: 150px;
+}
+.inner_inner_inner {
+	background-color: #333;
+	float: left;
+	height: 100px;
+	width: 100px;
+}
+thead {
+	background-color: #ff9933;
+	height: 32px;
+	padding-top: 2px;
+	padding-bottom: 2px;
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 11px;
+	color: #FFF;
+}
+.table2head {
+	background-color: #ff9933;
+	height: 37px;
+}
+
+
+.table1 {
+	float: left;
+	width: 849px;
+	border-right-width: 1px;
+	border-bottom-width: 1px;
+	border-left-width: 1px;
+	border-right-style: solid;
+	border-bottom-style: solid;
+	border-left-style: solid;
+	border-right-color: #CCCCCC;
+	border-bottom-color: #CCCCCC;
+	border-left-color: #CCCCCC;
+}
+.Table2_SymbelslastColm {
+	background-color: #EEEEEE;
+	height: 18px;
+	width: 99px;
+	margin-top: 4px;
+	margin-right: 9px;
+	margin-bottom: 4px;
+	margin-left: 9px;
+	font-family: Sosa;
+	font-size: 19px;
+	border-top-width: 1px;
+	border-right-width: 1px;
+	border-bottom-width: 1px;
+	border-left-width: 1px;
+	border-top-style: solid;
+	border-right-style: solid;
+	border-bottom-style: solid;
+	border-left-style: solid;
+	border-top-color: #CCCCCC;
+	border-right-color: #CCCCCC;
+	border-bottom-color: #CCCCCC;
+	border-left-color: #CCCCCC;
+	padding-top: 5px;
+	padding-right: 6px;
+	padding-bottom: 5px;
+	padding-left: 6px;
+}
+.SymbolTottal {
+	background-color: #CCCCCC;
+	height: 27px;
+	width: 111px;
+	margin-top: 4px;
+	margin-right: 7px;
+	margin-bottom: 4px;
+	margin-left: 11px;
+	border: 1px solid #EEEEEE;
+}
+
+
+
+.table2 {
+	float: left;
+	width: 131px;
+}
+
+
+tbody {
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 14px;
+	color: #666;
+}
+
+.s1 {
+	background-color: #D90000;
+	width: 4px;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+	border-bottom-color: #FFF;
+	padding-top: 0px;
+}
+.s1blue {
+	background-color: #00A3D9;
+	width: 4px;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+	border-bottom-color: #FFF;
+	padding-top: 0px;
+}
+.s1geen {
+	background-color: #2DB200;
+	width: 4px;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+	border-bottom-color: #FFF;
+	padding-top: 0px;
+}
+.s1orange {
+	background-color: #ff9933;
+	width: 4px;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+	border-bottom-color: #FFF;
+	padding-top: 0px;
+}
+.s1vilot {
+	background-color: #9326FF;
+	width: 4px;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+	border-bottom-color: #FFF;
+	padding-top: 0px;
+}
+.numricRght {
+	text-align: right;
+	padding-right: 20px;
+}
+.leftpadingtoall {
+	padding-left: 16px;
+}
+
+.16k {
+	background-color: #00F;
+	height: 50px;
+	width: 50px;
+	float: left;
+	font-size: 36px;
+}
+.kl {
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 16px;
+	float: left;
+	text-align: center;
+	font-weight: bold;
+	width: 132px;
+	height: 15px;
+	padding-top: 3px;
+	text-align:center;
+	color:Gray;
+}
+.kl_1 {
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 16px;
+	float: left;
+	text-align: center;
+	font-weight: bold;
+	width: 132px;
+	height: 15px;
+	padding-top: 3px;
+	text-align:center;
+	color:White;
+}
+.aus {
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 25px;
+	font-weight: bold;
+	text-align: center;
+	float: left;
+	height: 32px;
+	width: 132px;
+	line-height: 33px;
+	color:Gray;
+}
+.aus_1 {
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 25px;
+	font-weight: bold;
+	text-align: center;
+	float: left;
+	height: 32px;
+	width: 132px;
+	line-height: 33px;
+	color:White;
+}
+.Sosa_topmenuto_all {
+	font-family: url(../Fonts_V2);
+	font-size: 24px;
+	font-weight: bold;
+}

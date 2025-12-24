@@ -1,0 +1,1680 @@
+<%@ Page Title="" Language="C#" MasterPageFile="~/PPN/MasterPages/TPA/HS_TPA_User.master" AutoEventWireup="true" CodeFile="PayerNewMember_Mizoram.aspx.cs" Inherits="Payer_PayerNewMember_Mizoram" %>
+<asp:Content ID="Content1" ContentPlaceHolderID="head" runat="Server">
+    <head>
+        <link type="text/css" href="../Content/bootstrap.css" rel="stylesheet" />
+        <link type="text/css" href="../Content/Custom.css" rel="stylesheet" />
+        <script type="text/javascript" src="../Scripts/bootstrap.bundle.min.js"></script>
+        <style>
+            .fw-small {
+                width: 75px;
+            }
+
+            .datepicker {
+                border-radius: 15px;
+                padding-left: 8px;
+                font-size: 0.9rem;
+                padding: 0;
+                width: 300px;
+                border: 1px solid lightgrey;
+            }
+        </style>
+
+        <script src="../jquery-1.8.2.js"></script>
+        <script src="../mfs100.js"></script>
+        <script language="javascript" type="text/javascript">
+
+
+            var quality = 60; //(1 to 100) (recommanded minimum 55)
+            var timeout = 10; // seconds (minimum=10(recommanded), maximum=60, unlimited=0 )
+
+            function Capture() {
+                try {
+                    document.getElementById('<%=txtStatus.ClientID%>').value = "";
+                    document.getElementById('<%=imgFinger.ClientID%>').src = "data:image/bmp;base64,";
+                    document.getElementById('<%=txtIsoTemplate.ClientID%>').value = "";
+
+                    var res = CaptureFinger(quality, timeout);
+                    if (res.httpStaus) {
+
+                        document.getElementById('<%=txtStatus.ClientID%>').value = "ErrorCode: " + res.data.ErrorCode + " ErrorDescription: " + res.data.ErrorDescription;
+
+                        if (res.data.ErrorCode == "0") {
+                            document.getElementById('<%=imgFinger.ClientID%>').src = "data:image/bmp;base64," + res.data.BitmapData;
+                        document.getElementById(<%=txtIsoTemplate.ClientID%>).value = res.data.IsoTemplate;
+
+                        }
+                    }
+                    else {
+                        alert(res.err);
+                    }
+                }
+                catch (e) {
+                    alert(e);
+                }
+                return false;
+            }
+
+
+        </script>
+
+        <%--<script type="text/javascript" src="https://www.google.com/jsapi"></script>--%>
+        <script type="text/javascript" src="../js/google_jsapi.js"></script>
+
+        <script type="text/javascript" language="javascript">
+            document.write(getCalendarStyles());
+        </script>
+        <script type="text/javascript" language="javascript" id="jscal1x">
+            var cal1x = new CalendarPopup("testdiv1");
+        </script>
+        <script type="text/javascript" language="javascript" id="jscal2x">
+            var cal2x = new CalendarPopup("testdiv2");
+            cal2x.showNavigationDropdowns();
+            function CP_stop(e) {
+                if (e && e.stopPropagation) {
+                    e.stopPropagation();
+                }
+            }
+        </script>
+
+        <link rel="stylesheet" href="../Js/jquery-ui.css" />
+        <script type="text/javascript" language="JavaScript" src="../Js/jquery-ui.js"></script>
+        <script type="text/javascript" language="javascript">
+
+            $(function () {
+                // Initialize the datepicker
+                $(".datepicker").datepicker({
+                    changeMonth: true,
+                    changeYear: true,
+                    yearRange: "-100:+0", // Allow past 100 years
+                    dateFormat: 'dd/mm/yy', // Date format
+                    onSelect: function (selectedDate) {
+                        Getdateofbirth(); // Trigger age calculation when a date is selected
+                    }
+                });
+            });
+
+            // Function to calculate the age based on selected date
+            function Getdateofbirth() {
+                var dob = document.getElementById('<%=TxtDob.ClientID %>').value; // Get selected date
+                if (dob.length > 0 && isValidDate(dob)) {
+                    // Split the selected date (dd/mm/yyyy)
+                    var dobArray = dob.split('/');
+                    var day = parseInt(dobArray[0], 10);
+                    var month = parseInt(dobArray[1], 10) - 1; // Months are zero-indexed in JavaScript
+                    var year = parseInt(dobArray[2], 10);
+
+                    // Create a new date object for the date of birth
+                    var dobDate = new Date(year, month, day);
+
+                    // Get today's date
+                    var today = new Date();
+
+                    // Calculate age difference
+                    var ageYears = today.getFullYear() - dobDate.getFullYear();
+                    var ageMonths = today.getMonth() - dobDate.getMonth();
+                    var ageDays = today.getDate() - dobDate.getDate();
+
+                    // Adjust if the birthday has not occurred this year
+                    if (ageMonths < 0 || (ageMonths === 0 && ageDays < 0)) {
+                        ageYears--;
+                        ageMonths += 12; // Adjust months if the birthday hasn't occurred yet
+                    }
+
+                    // If ageMonths is greater than 11, adjust it back
+                    if (ageMonths >= 12) {
+                        ageYears += Math.floor(ageMonths / 12);
+                        ageMonths = ageMonths % 12;
+                    }
+
+                    // Set the age in the age text box
+                    document.getElementById('<%=TxtMemAge.ClientID%>').value = ageYears;
+                    document.getElementById('<%=DdlAge.ClientID %>').value = ageMonths;
+                } else {
+                    alert("Please select a valid date.");
+                }
+            }
+
+            // Function to validate the date format (dd/mm/yyyy)
+            function isValidDate(dateString) {
+                var datePattern = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/;
+                return datePattern.test(dateString);
+            }
+
+
+
+            function DatePassedCheck(date1, date2) {
+                var array1 = date1.split("/");
+                var array2 = date2.split("/");
+
+                var month1 = array1[1];
+                var day1 = array1[0];
+                var year1 = array1[2];
+                var month2 = array2[1];
+                var day2 = array2[0];
+                var year2 = array2[2];
+                var flag = false;
+
+                if (parseInt(year1, 10) < parseInt(year2, 10)) {
+                    return true;
+                }
+                else if (parseInt(year1, 10) == parseInt(year2, 10)) {
+                    if (parseInt(month1, 10) < parseInt(month2, 10)) {
+                        return true;
+                    }
+                    else if (parseInt(month1, 10) == parseInt(month2, 10)) {
+                        if (parseInt(day1, 10) < parseInt(day2, 10)) {
+                            return true;
+                        }
+                        else {
+                            flag = true;
+                        }
+                    }
+                    else {
+                        flag = true;
+                    }
+                }
+                else {
+                    flag = true;
+                }
+                if (flag) {
+                    // alert("First Premium Paid Date Should be less than or equal to Today"); 
+                    return false;
+                }
+            }
+
+            function FileTypeCheck() {
+                var regexpr = /(.JPG|.JPEG|.PDF|.jpeg|.jpg|.pdf)$/;
+                var control = new Array("<%=File1.ClientID%>", "<%=File2.ClientID%>", "<%=File3.ClientID%>", "<%=File4.ClientID%>");
+                for (i = 0; i < 4; i++) {
+                    if (document.getElementById(control[i]).value.length > 3) {
+                        if (document.getElementById(control[i]).value.search(regexpr) == -1) {
+                            alert("Only pdf, jpg and jpeg File Format is Allowed");
+                            return false;
+                        }
+                    }
+                }
+            }
+
+            function EmailValidCheck() {
+                if (document.getElementById("<%=TxtEmail.ClientID%>").value.length > 0) {
+                    var emailfilter = /^\w+[\+\.\w-]*@([\w-]+\.)*\w+[\w-]*\.([a-z]{2,4}|\d+)$/i;
+                    var email = document.getElementById("<%=TxtEmail.ClientID%>").value;
+                    var returnval = emailfilter.test(email);
+
+                    if (returnval == false) {
+                        alert("Please Enter Valid Member Email ID")
+                        document.getElementById("<%=TxtEmail.ClientID%>").focus();
+                        return false;
+                    }
+                }
+            }
+
+            function date1() {
+                if (document.getElementById('<%=txtToDate.ClientID%>').value.length > 9) {
+                    var date1 = document.getElementById('<%=txtFromDate.ClientID%>').value;
+                    var date2 = document.getElementById('<%=txtToDate.ClientID%>').value;
+
+                    if (compareDate(date1, date2) == false) {
+                        document.getElementById('<%=txtToDate.ClientID%>').value = "";
+                        document.getElementById('<%=txtToDate.ClientID%>').focus();
+                        return false;
+                    }
+                    else {
+                        return maxdate(36600);
+                    }
+                }
+            }
+
+            function maxdate(maxval) {
+                if (document.getElementById('<%=txtToDate.ClientID%>').value.length > 9) {
+                    var date1 = document.getElementById('<%=txtFromDate.ClientID%>').value;
+                    var date2 = document.getElementById('<%=txtToDate.ClientID%>').value;
+                    var array1 = date1.split("/");
+                    var array2 = date2.split("/");
+                    var month1 = array1[1];
+                    var day1 = array1[0];
+                    var year1 = array1[2];
+                    var month2 = array2[1];
+                    var day2 = array2[0];
+                    var year2 = array2[2];
+                    var from = new Date(parseInt(year1, 10), parseInt(month1, 10), parseInt(day1, 10));
+                    var to = new Date(parseInt(year2, 10), parseInt(month2, 10), parseInt(day2, 10));
+                    var difference = to.getTime() - from.getTime();
+                    var daysDifference = Math.floor(difference / 1000 / 60 / 60 / 24);
+                    difference -= daysDifference * 1000 * 60 * 60 * 24;
+                    if (daysDifference >= parseInt(maxval, 10)) {
+                        alert("Difference between From Date and To Date should be less than " + maxval + " Days ");
+                        document.getElementById('<%=txtToDate.ClientID%>').value = "";
+                        return false;
+                    }
+                }
+            }
+
+            var Rbcontrol = new Array("<%=RbHT.ClientID%>", "<%=RbDiabetic.ClientID%>", "<%=RbHeart.ClientID%>", "<%=RbCOPD.ClientID%>", "<%=RbSTD.ClientID%>", "<%=RbAsthama.ClientID%>", "<%=RadEpilepsy.ClientID%>", "<%=RadCancer.ClientID%>", "<%=RadArthritis.ClientID%>", "<%=RbDiseases.ClientID%>", "<%=RbDrugsIntox.ClientID%>", "<%=RdoSmoking.ClientID%>");
+            var Txtmonthcontrol = new Array("<%=txtHTMONTH.ClientID %>", "<%=txtDiabeticMONTH.ClientID %>", "<%=txtHEARTMONTH.ClientID %>", "<%=txtCOPDMONTH.ClientID %>", "<%=txtHIVMONTH.ClientID %>", "<%=txtASThMONTH.ClientID %>", "<%=txtEpiMONTH.ClientID %>", "<%=txtCanMONTH.ClientID %>", "<%=txtArtMONTH.ClientID %>", "<%=txtothMONTH.ClientID %>", "<%=txtalcMONTH.ClientID %>", "<%=txtsmoMONTH.ClientID %>");
+            var TxtYearcontrol = new Array("<%=txtHTYEAR.ClientID %>", "<%=txtDiabeticYEAR.ClientID %>", "<%=txtHEARTYEAR.ClientID %>", "<%=txtCOPDYEAR.ClientID %>", "<%=txtHIVYEAR.ClientID %>", "<%=txtASThYEAR.ClientID %>", "<%=txtEpiYEAR.ClientID %>", "<%=txtCanYEAR.ClientID %>", "<%=txtArtYEAR.ClientID %>", "<%=txtothYEAR.ClientID %>", "<%=txtalcYEAR.ClientID %>", "<%=txtsmoYEAR.ClientID %>");
+
+            function FormFieldValidate() {
+                if (document.getElementById('<%=TxtMemName.ClientID%>').value.length < 1) {
+                    alert('Please Enter Member Name');
+                    document.getElementById("<%=TxtMemName.ClientID%>").focus();
+                    return false;
+                }
+
+                if (document.getElementById('<%=DdlRelationEmp.ClientID%>').value == "Self/Employee") {
+                    if (document.getElementById('<%=TxtMemMob.ClientID%>').value.length < 10) {
+                        alert('Please Enter Member Mobile Number');
+                        document.getElementById("<%=TxtMemMob.ClientID%>").focus();
+                        return false;
+                    }
+
+                    if (document.getElementById('<%=TxtMemMob.ClientID %>').value.length > 0 && document.getElementById('<%=TxtMemMob.ClientID %>').value.length != 10) {
+                        alert("Please Enter Mobile (10 digit)");
+                        document.getElementById("<%=TxtMemMob.ClientID%>").focus();
+                        return false;
+                    }
+                    if (document.getElementById('<%=TxtMemMob.ClientID %>').value.length > 0 && isNaN(parseInt(document.getElementById('<%=TxtMemMob.ClientID%>').value))) {
+                        alert("Please Enter Mobile in Numbers");
+                        document.getElementById("<%=TxtMemMob.ClientID%>").focus();
+                        return false;
+                    }
+                }
+    //if(document.getElementById('<%=DdlBranchZone.ClientID%>').value=="0")
+    //{
+    // alert('Please Select Branch Zone');
+    // document.getElementById("<%=DdlBranchZone.ClientID%>").focus();
+    // return false;
+    //}
+    //if(document.getElementById('<%=DdlBranch.ClientID%>').value=="0")
+    //{
+    // alert('Please Select Branch');
+    // document.getElementById("<%=DdlBranch.ClientID%>").focus();
+                // return false;
+                //}
+
+                if (document.getElementById('<%=TxtDob.ClientID %>').value.length < 10 && document.getElementById('<%=TxtMemAge.ClientID %>').value.length < 1) {
+                    alert("Please Enter Date Of Birth(DD/MM/YYYY) Or Age(in number)!!");
+                    document.getElementById('<%=TxtDob.ClientID %>').focus();
+                    return false;
+                }
+                if (document.getElementById('<%=TxtDob.ClientID %>').value.length > 0 && isDate1(document.getElementById('<%=TxtDob.ClientID %>').value) == false) {
+                    dt.focus();
+                    return false;
+                }
+  //if (isNaN(parseInt(document.getElementById('<%=TxtMemAge.ClientID%>').value)) && document.getElementById('<%=TxtMemAge.ClientID %>').value.length > 0) {
+                if (document.getElementById('<%=TxtMemAge.ClientID %>').value.length > 0) {
+                    alert("Please Enter Age in Numbers !!");
+                    document.getElementById("<%=TxtMemAge.ClientID%>").focus();
+                    return false;
+                }
+                if (document.getElementById('<%=TxtMemAge.ClientID %>').value.length > 0) {
+        //if (document.getElementById('<%=DdlAge.ClientID %>').value == "0") {
+                alert("Please Select Age !!");
+          //      document.getElementById("<%=DdlAge.ClientID%>").focus();
+                    return false;
+                    // }
+                }
+
+
+                if (document.getElementById('<%=DdlSex.ClientID%>').value == "0") {
+                    alert('Please Select Gender');
+                    document.getElementById("<%=DdlSex.ClientID%>").focus();
+                    return false;
+                }
+
+                if (document.getElementById('<%=TxtPhotoID.ClientID%>').value.length < 1) {
+                    alert('Please Enter Member Photo ID Card Number');
+                    document.getElementById("<%=TxtPhotoID.ClientID%>").focus();
+                    return false;
+                }
+                if (document.getElementById('<%=DdlRelationEmp.ClientID%>').value == "0") {
+                    alert('Please Select Relation With Policy Holder/Employee');
+                    document.getElementById("<%=DdlRelationEmp.ClientID%>").focus();
+                    return false;
+                }
+                if (document.getElementById('<%=DdlDistrict.ClientID%>').value == "0") {
+                    alert('Please Select District');
+                    document.getElementById("<%=DdlDistrict.ClientID%>").focus();
+                    return false;
+                }
+                if (document.getElementById('<%=ddlTaluk.ClientID%>').value == "0") {
+                    alert('Please Select Taluk');
+                    document.getElementById("<%=ddlTaluk.ClientID%>").focus();
+                    return false;
+                }
+                if (document.getElementById('<%=ddlVillage.ClientID%>').value == "0") {
+                    alert('Please Select Village');
+                    document.getElementById("<%=ddlVillage.ClientID%>").focus();
+                    return false;
+                }
+                if (document.getElementById('<%=TxtAddress.ClientID%>').value.length < 3) {
+                    alert('Please Enter Member Address');
+                    document.getElementById("<%=TxtAddress.ClientID%>").focus();
+                    return false;
+                }
+
+                if (document.getElementById('<%=TxtCity.ClientID%>').value.length < 1) {
+                    alert('Please Enter Member City');
+                    document.getElementById("<%=TxtCity.ClientID%>").focus();
+                    return false;
+                }
+
+                if (document.getElementById('<%=TxtPin.ClientID %>').value.length > 0 && document.getElementById('<%=TxtPin.ClientID %>').value.length != 6) {
+                    alert("Please Enter Pincode (6 digit)");
+                    document.getElementById("<%=TxtPin.ClientID%>").focus();
+                    return false;
+                }
+                if (document.getElementById('<%=TxtPin.ClientID %>').value.length > 0 && isNaN(parseInt(document.getElementById('<%=TxtPin.ClientID%>').value))) {
+                    alert("Please Enter Pincode in Numbers");
+                    document.getElementById("<%=TxtPin.ClientID%>").focus();
+                    return false;
+                }
+
+    //if(document.getElementById('<%=txtAadharNo.ClientID%>').value > 3)
+    //{
+    //if(document.getElementById('<%=hidIsAadhaarValidated.ClientID%>').value == "2")
+    //{
+    // alert('Please do the Aadhar Validation');
+    // document.getElementById("<%=ddlFingure.ClientID%>").focus();
+                // return false;
+                //}
+                //}
+                if (EmailValidCheck() == false) {
+                    return false;
+                }
+
+
+    //if(document.getElementById('<%=TxtAppNo.ClientID%>').value.length<1)
+    //{
+    // alert('Please Enter Application No.');
+    // document.getElementById("<%=TxtAppNo.ClientID%>").focus();
+    // return false;
+    //}
+    //var appdt=document.getElementById('<%=TxtAppDate.ClientID %>');
+    //if(appdt.value.length<1)
+    //{
+    // alert('Please Select Enrolment Date');
+    // appdt.focus();
+    // return false;
+    //}
+    //if(appdt.value.length>0)
+    //{
+    //if (isDate1(appdt.value)==false)
+    //{
+    //appdt.focus();
+    //return false;
+    //}
+    //}
+    //if(document.getElementById('<%=TxtPolNo.ClientID%>').value.length<1)
+    //{
+    // alert('Please Enter Policy No.');
+    // document.getElementById("<%=TxtPolNo.ClientID%>").focus();
+                // return false;
+                //}
+                var x = document.getElementById("DdlRelationEmp").disabled;
+                if (x != false) {
+                    if (document.getElementById('<%=txtNoOfDependant.ClientID%>').value.length < 1) {
+                    alert('Please Enter Dependant Member Count');
+                    document.getElementById("<%=TxtPremium.ClientID%>").focus();
+                        return false;
+                    }
+                }
+    //if(document.getElementById('<%=DdlPolicyType.ClientID%>').value=="0")
+    //{
+    // alert('Please Enter Policy Type');
+    // document.getElementById("<%=DdlPolicyType.ClientID%>").focus();
+    // return false;
+    //}
+    //if(document.getElementById('<%=TxtSumAssured.ClientID%>').value.length<1)
+    //{
+    // alert('Please Enter Policy Sum Assured');
+    // document.getElementById("<%=TxtSumAssured.ClientID%>").focus();
+    // return false;
+    //}
+
+    //var rdomembtype=document.getElementsByName("<%=RblMemType.ClientID%>"); 
+    //if(rdomembtype.length==3)
+    //{
+    // if(rdomembtype[1].checked)
+    // {
+    //    if(document.getElementById("<%=DdlCorporate.ClientID%>").value=="0")
+    //    {
+    //    alert("Please Select Corporate");
+    //    document.getElementById("<%=DdlCorporate.ClientID%>").focus();
+    //    return false;
+    //    }
+    //    if(document.getElementById("<%=TxtEmpNo.ClientID%>").value.length<1)
+    //    {
+    //    alert("Please Enter Employee No.");
+    //    document.getElementById("<%=TxtEmpNo.ClientID%>").focus();
+    //    return false;
+    //    }
+    // }
+    //} 
+
+    //if(document.getElementById("<%=DdlInscomp.ClientID%>").value=="0")
+    //{
+    //var tpaorins=document.getElementById("<%=lblInscomp.ClientID%>").value;
+    //if(tpaorins=="TPA")
+    //{
+    //alert("Please Select TPA");
+    //}
+    //else
+    //{
+    //alert("Please Select Ins. Company");
+    //}
+    //document.getElementById("<%=DdlInscomp.ClientID%>").focus();
+    //return false;
+    //} 
+
+    //var fromdt=document.getElementById('<%=txtFromDate.ClientID %>');
+    //if(fromdt.value.length<1)
+    //{
+    // alert('Please Enter Policy Start Date');
+    // fromdt.focus();
+    // return false;
+    //}
+    //if(fromdt.value.length>0)
+    //{
+    //if (isDate1(fromdt.value)==false)
+    //{
+    //fromdt.focus();
+    //return false;
+    //}
+    //}
+
+    //var todt=document.getElementById('<%=txtToDate.ClientID %>');
+    //if(todt.value.length<1)
+    //{
+    // alert('Please Enter Policy Closure Date');
+    // todt.focus();
+    // return false;
+    //}
+    //if(todt.value.length>0)
+    //{
+    //if (isDate1(todt.value)==false)
+    //{
+    //todt.focus();
+    //return false;
+    //}
+    //}
+
+    //if(date1()==false)
+    //{
+    //return false;
+    //}
+
+    //var expired=document.getElementById('<%=txtexpired.ClientID %>').value;
+    // var todt=document.getElementById('<%=txtToDate.ClientID %>').value;
+    // var array1=expired.split("/");
+    // var array2=todt.split("/");
+    // var month1=array1[1];
+    // var day1=array1[0];
+    // var year1=array1[2];
+    // var month2=array2[1];
+    // var day2=array2[0];
+    // var year2=array2[2];
+    // var end =new Date(parseInt(year1,10),parseInt(month1,10),parseInt(day1,10));
+    // var to =new Date(parseInt(year2,10),parseInt(month2,10),parseInt(day2,10));
+    // 
+    // if(to > end)
+    // {
+    // var r=confirm("Policy EndDate Exceeding Policy Product End Date Do You Want to Continue?");
+    // if (r==true)
+    //  {
+    //   return true;
+    //  }
+    //else
+    //  {
+    //   return false;
+    //  }
+    // }
+
+    //var paiddt=document.getElementById('<%=TxtPaidDate.ClientID %>');
+                //if(paiddt.value.length<1)
+                //{
+                // alert('Please Enter First Premium Paid Date');
+                // paiddt.focus();
+                // return false;
+                //}
+                //if(paiddt.value.length>0)
+                //{
+                //if (isDate1(paiddt.value)==false)
+                //{
+                //paiddt.focus();
+                //return false;
+                //}
+                //}
+
+                //var now=new Date();
+                //now.setDate(now.getDate()+1);
+                //var date2=now.format("dd/MM/yyyy");
+
+                //if(DatePassedCheck(paiddt.value,date2)==false)
+                //{
+                // alert("First Premium Paid Date Should be less than or equal to Today"); 
+                //paiddt.value="";
+                //paiddt.focus();
+                //return false;
+                //}
+
+                //if(FileTypeCheck()==false)
+                //{
+                //return false;
+                //}
+
+
+                //for(i=0;i<Rbcontrol.length;i++)
+                //{  
+                //var rdo=document.getElementsByName(Rbcontrol[i]); 
+                //for(j=0;j<rdo.length;j++)
+                //{ 
+                //if(rdo[j].checked)
+                //{
+                //if(rdo[j].value=="Yes")
+                //{
+                //if((document.getElementById(Txtmonthcontrol[i]).value.length<1)&&(document.getElementById(TxtYearcontrol[i]).value.length<1))
+                //{
+                //alert("Please Enter Since When Years/Months");
+                //document.getElementById(Txtmonthcontrol[i]).focus();
+                //return false;
+                //}
+
+                //if(document.getElementById(Txtmonthcontrol[i]).value.length>1)
+                //{
+                //if(parseInt(document.getElementById(Txtmonthcontrol[i]).value,10)>= 12)
+                //{
+                //alert("Please Enter a Month less than 12 ");
+                //document.getElementById(Txtmonthcontrol[i]).focus();    
+                //return false;
+                //}
+                //}
+
+
+                //} 
+                //}
+                //}  
+                //} 
+                var isValid = true;
+
+                if (isValid && document.getElementById('<%=TxtPhotoID.ClientID%>').value.length > 0) {
+                    isValid = chkSpecialCharsByCntrl(document.getElementById("<%=TxtPhotoID.ClientID%>").value, "Member Photo ID Card");
+                }
+                if (isValid && document.getElementById('<%=txtEid.ClientID%>').value.length > 0) {
+                    isValid = chkSpecialCharsByCntrl(document.getElementById("<%=txtEid.ClientID%>").value, "Aadhar Enrollment Id");
+                }
+                if (isValid && document.getElementById('<%=txtOtherId.ClientID%>').value.length > 0) {
+                    isValid = chkSpecialCharsByCntrl(document.getElementById("<%=txtOtherId.ClientID%>").value, "Others");
+                }
+                if (isValid && document.getElementById('<%=txtSpecifySppecial.ClientID%>').value.length > 0) {
+                    isValid = chkSpecialCharsByCntrl(document.getElementById("<%=txtSpecifySppecial.ClientID%>").value, "Enrolment");
+                }
+
+                if (isValid && document.getElementById('TxtAddress').value.length > 0) {
+                    isValid = chkSpecialCharsByCntrl(document.getElementById("<%=TxtAddress.ClientID%>").value, "Address");
+                }
+                if (isValid && document.getElementById('<%=TxtAddressTamil.ClientID%>').value.length > 0) {
+                    isValid = chkSpecialCharsByCntrl(document.getElementById("<%=TxtAddressTamil.ClientID%>").value, "Address (Hindi)");
+                }
+                if (isValid && document.getElementById('<%=txtOtherId.ClientID%>').value.length > 0) {
+                    isValid = chkSpecialCharsByCntrl(document.getElementById("<%=txtOtherId.ClientID%>").value, "Others");
+                }
+                if (isValid && document.getElementById('<%=txtSpecifySppecial.ClientID%>').value.length > 0) {
+                    isValid = chkSpecialCharsByCntrl(document.getElementById("<%=txtSpecifySppecial.ClientID%>").value, "Special Enrolment");
+                }
+                if (isValid && document.getElementById('<%=TxtEmail.ClientID%>').value.length > 0) {
+                    isValid = chkSpecialCharsByCntrl(document.getElementById("<%=TxtEmail.ClientID%>").value, "Email");
+                }
+
+                if (isValid && document.getElementById('<%=TxtRemark1.ClientID%>').value.length > 0) {
+                    isValid = chkSpecialCharsByCntrl(document.getElementById("<%=TxtRemark1.ClientID%>").value, "Remarks1");
+                }
+
+                if (isValid && document.getElementById('<%=TxtRemark2.ClientID%>').value.length > 0) {
+                    isValid = chkSpecialCharsByCntrl(document.getElementById("<%=TxtRemark2.ClientID%>").value, "Remarks2");
+                }
+
+                if (isValid && document.getElementById('<%=TxtRemark3.ClientID%>').value.length > 0) {
+                    isValid = chkSpecialCharsByCntrl(document.getElementById("<%=TxtRemark3.ClientID%>").value, "Remarks3");
+                }
+
+                if (isValid && document.getElementById('<%=TxtRemark4.ClientID%>').value.length > 0) {
+                    isValid = chkSpecialCharsByCntrl(document.getElementById("<%=TxtRemark4.ClientID%>").value, "Remarks4");
+                }
+
+
+                if (!isValid)
+                    return false;
+
+                document.getElementById('<%=BtnSave.ClientID%>').style.visibility = 'hidden';
+                setTimeout("document.getElementById('<%=BtnSave.ClientID%>').style.visibility='visible';", 20000);
+
+                return true;
+            }
+
+
+            function RdoCliked(val) {
+                var rdo = document.getElementsByName(Rbcontrol[val]);
+                for (j = 0; j < rdo.length; j++) {
+                    if (rdo[j].checked) {
+                        if (rdo[j].value == "Yes") {
+                            document.getElementById(Txtmonthcontrol[val]).disabled = false;
+                            document.getElementById(TxtYearcontrol[val]).disabled = false;
+                        }
+                        else {
+                            document.getElementById(Txtmonthcontrol[val]).disabled = true;
+                            document.getElementById(TxtYearcontrol[val]).disabled = true;
+                            document.getElementById(Txtmonthcontrol[val]).value = "";
+                            document.getElementById(TxtYearcontrol[val]).value = "";
+                        }
+                    }
+                }
+            }
+
+
+            function DisableRdoOnload() {
+                for (i = 0; i < Rbcontrol.length; i++) {
+                    var rdo = document.getElementsByName(Rbcontrol[i]);
+                    for (j = 0; j < rdo.length; j++) {
+                        if (rdo[j].checked) {
+                            if (rdo[j].value == "Yes") {
+                                document.getElementById(Txtmonthcontrol[i]).disabled = false;
+                                document.getElementById(TxtYearcontrol[i]).disabled = false;
+                            }
+                            else {
+                                document.getElementById(Txtmonthcontrol[i]).disabled = true;
+                                document.getElementById(TxtYearcontrol[i]).disabled = true;
+                                document.getElementById(Txtmonthcontrol[i]).value = "";
+                                document.getElementById(TxtYearcontrol[i]).value = "";
+                            }
+                        }
+
+                    }
+                }
+
+                if (top.location != document.location) {
+                    parent.resizeCaller();
+                }
+            }
+
+            function GetAgentMobile() {
+                var agentid = document.getElementById("<%=Ddlagent.ClientID%>").value;
+                var agentidArr = agentid.split("|");
+                if (agentidArr.length == 2) {
+                    document.getElementById("<%=TxtAgentMob.ClientID%>").value = agentidArr[1];
+    }
+    else {
+        document.getElementById("<%=TxtAgentMob.ClientID%>").value = "";
+                }
+            }
+
+            function ValidateAadhaar() {
+                if (document.getElementById('<%=txtAadharNo.ClientID%>').value.length < 3) {
+                    alert('Please Enter Member Aadhaar No');
+                    document.getElementById("<%=txtAadharNo.ClientID%>").focus();
+                    return false;
+                }
+                return true;
+            }
+
+        </script>
+
+        <script type="text/javascript">
+            google.load("elements", "1", { packages: "transliteration" });
+
+            var keyboardEvent = document.createEvent("KeyboardEvent");
+            var initMethod = typeof keyboardEvent.initKeyboardEvent !== 'undefined' ? "initKeyboardEvent" : "initKeyEvent";
+
+
+            function ConvertToTamil() {
+                //document.getElementById('transliterateTextarea').value= document.getElementById('Textarea1').value;
+                var options = {
+                    sourceLanguage:
+                        google.elements.transliteration.LanguageCode.ENGLISH,
+                    destinationLanguage:
+                        [google.elements.transliteration.LanguageCode.HINDI],
+                    shortcutKey: 'ctrl+g',
+                    transliterationEnabled: true
+                };
+
+                // Create an instance on TransliterationControl with the required
+                // options.
+                var control = new google.elements.transliteration.TransliterationControl(options);
+
+                // Enable transliteration in the textbox with id
+                // 'transliterateTextarea'.
+
+                control.makeTransliteratable(['<%=txtNameTamil.ClientID%>']);
+                control.makeTransliteratable(['<%=TxtAddressTamil.ClientID%>']);
+
+                //control.makeTransliteratable(['txtNameTamil']);
+                //control.makeTransliteratable(['TxtAddressTamil']);
+            }
+            google.setOnLoadCallback(ConvertToTamil);
+
+            function showMe(obj, evt) {
+                var keyCode = evt.keyCode;
+
+                //if(keyCode != 8)
+                //document.getElementById('TxtMemName').value  = document.getElementById('TxtMemName').value +  String.fromCharCode(keyCode);
+            }
+
+            function showMeAddress(obj, evt) {
+                var char1 = evt.keyCode;
+                //if(char1 != 8)
+                //document.getElementById('TxtAddress').value  = document.getElementById('TxtAddress').value +  String.fromCharCode(char1);
+            }
+        </script>
+    </head>
+   </asp:Content>
+<asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="Server">
+    
+    <asp:UpdatePanel ID="upd_Message" runat="server">
+        <ContentTemplate>
+            <div id="divmessage" runat="server" style="width: 100%">
+                <asp:Label ID="Lblmsg" CssClass="form-label small" runat="server"></asp:Label>
+                <input type="hidden" id="hidPayer" runat="server" />
+            </div>
+        </ContentTemplate>
+        <Triggers>
+            <asp:PostBackTrigger ControlID="BtnSave" />
+        </Triggers>
+    </asp:UpdatePanel>
+    <div class="form-header">
+        <h6>Member Information</h6>
+    </div>
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-sm-12">
+                <asp:GridView CssClass="gridview" ID="GridMember" runat="server" OnRowDataBound="GridMember_RowDataBound"
+                    AutoGenerateColumns="False" AllowSorting="True" HorizontalAlign="Left"
+                    CaptionAlign="Left" AllowPaging="true" PageSize="10" DataKeyNames="MEMBERID">
+                    <Columns>
+                        <asp:TemplateField>
+                            <HeaderTemplate>
+                                Sr.#
+                            </HeaderTemplate>
+                            <ItemTemplate>
+                                <%# Container.DataItemIndex + 1 %>
+                            </ItemTemplate>
+                        </asp:TemplateField>
+                        <asp:HyperLinkField DataTextField="MEMBERID" HeaderText="Member Id" DataNavigateUrlFields="MEMBERID" DataNavigateUrlFormatString="PayerNewMember.aspx?memberid={0}" SortExpression="MEMBERID" Target="_top" />
+                        <asp:BoundField DataField="MEMBERNAME" HeaderText="Member Name in English" />
+                        <asp:BoundField DataField="APPLICANTNAME_V" HeaderText="Member Name in Hindi" />
+                        <asp:BoundField DataField="AGE" HeaderText="Age" />
+                        <asp:BoundField DataField="GENDER" HeaderText="Gender" />
+                        <asp:BoundField DataField="RELATION_EMP" HeaderText="Relation" />
+                    </Columns>
+                    <HeaderStyle CssClass="headerContent" HorizontalAlign="Center" />
+                </asp:GridView>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-12 text-align-right">
+                <asp:Button ID="BtnAdd" runat="server" Text="Add Dependent" CssClass="btn btn-primary btn-sm" OnClick="BtnAdd_Click" Visible="false" />
+                <a id="a_card" runat="server" target="_blank" class="btn-link small" visible="false">Create Card</a>
+            </div>
+        </div>
+    </div>
+    <div class="container-fluid">
+        <div class="card-header">
+            <a>Member Demographic Information</a>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-sm-3">
+                    <label for="lblMemTamil" class="form-label small">Member Name(in Hindi) <sup style="color: red;">*</sup></label>
+                    <asp:TextBox ID="txtNameTamil" runat="server" CssClass="form-control small" onkeyup="showMe(this,event)"></asp:TextBox>
+                </div>
+                <div class="col-sm-3">
+                    <label for="lblmember" class="form-label small">Member Name<sup style="color: red;">*</sup></label>
+                    <asp:TextBox ID="TxtMemName" runat="server" CssClass="form-control small"></asp:TextBox>
+                </div>
+                <div class="col-sm-3">
+                    <label for="lblMobile" class="form-label small">Member Mobile<sup style="color: red;">*</sup></label>
+                    <asp:TextBox ID="TxtMemMob" runat="server" MaxLength="10" CssClass="form-control small"></asp:TextBox>
+                </div>
+                <div class="col-sm-3">
+                    <label for="lblfather" class="form-label small">Father/Husband Name</label>
+                    <asp:TextBox ID="txtFatherName" runat="server" MaxLength="22" CssClass="form-control small"></asp:TextBox>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-3">
+                    <label for="lblage" class="form-label small">Member Age(At Application Time)</label>
+                    <div class="d-flex">
+                        <asp:TextBox ID="TxtMemAge" Width="50%" runat="server" MaxLength="22" CssClass="form-control  small" Enabled="false"></asp:TextBox>Years
+                        <asp:TextBox ID="DdlAge" Width="50%" runat="server" MaxLength="22" CssClass="form-control  small" Enabled="false"></asp:TextBox>
+                        <asp:DropDownList ID="DdlAgeOld" runat="server" CssClass="form-select" Width="50%" Visible="false">
+                            <asp:ListItem Value="0">Select</asp:ListItem>
+                            <asp:ListItem Value="01">Years</asp:ListItem>
+                            <asp:ListItem Value="02">Months</asp:ListItem>
+                            <asp:ListItem Value="03">Days</asp:ListItem>
+                        </asp:DropDownList>Months
+                    </div>
+                </div>
+                <%--   <div class="col-sm-1">    
+                    
+                           </div>  --%>
+                <div class="col-sm-3">
+                    <label for="lbldob" class="form-label small">Member Date of Birth</label><sup style="color: red;">*</sup>
+                    <input id="TxtDob" runat="server" enableviewstate="true" maxlength="10" class="datepicker" readonly="readonly"
+                        type="text" onkeydown="return false;" />
+                </div>
+                <div class="col-sm-3">
+                    <label for="LBLGENDER" class="form-label small">Member Gender<sup style="color: red;">*</sup></label>
+                    <asp:DropDownList ID="DdlSex" runat="server" CssClass="form-select">
+                        <asp:ListItem Value="0">Select Gender</asp:ListItem>
+                        <asp:ListItem Value="Male">Male</asp:ListItem>
+                        <asp:ListItem Value="Female">Female</asp:ListItem>
+                        <asp:ListItem Text="Transgender" Value="T"></asp:ListItem>
+                    </asp:DropDownList>
+                </div>
+                <div class="col-sm-3">
+                    <label for="lblAadhaarcard" class="form-label small">Aadhaar card No</label>
+                    <asp:TextBox ID="txtAadharNo" runat="server" CssClass="form-control small" MaxLength="12" TextMode="password" ReadOnly="true" onfocus="this.removeAttribute('readonly');"></asp:TextBox>
+                </div>
+
+            </div>
+            <%-- DDD --%>
+            <div class="row">
+                <div id="testdiv2" style="visibility: hidden; position: absolute; background-color: #f8f8ff" onmouseup="CP_stop(event);"></div>
+            </div>
+            <%--  --%>
+            <div class="row">
+                <div class="col-sm-3">
+                    <label for="lblIDcard" class="form-label small">Member Photo ID Card<sup style="color: red;">*</sup></label>
+                    <asp:DropDownList ID="DdlphotoID" runat="server" CssClass="form-select"></asp:DropDownList>
+                </div>
+                <div class="col-sm-3" style="padding-top: 25px">
+                    <asp:TextBox ID="TxtPhotoID" runat="server" CssClass="form-control small"></asp:TextBox>
+                </div>
+                <div class="col-sm-3">
+                    <label for="lblAadharEnrol" class="form-label small">Aadhar Enrollment Id</label>
+                    <asp:TextBox ID="txtEid" runat="server" MaxLength="15" Width="98%" CssClass="form-control small"></asp:TextBox>
+                </div>
+                <div class="col-sm-3">
+                    <label for="lblOthers" class="form-label small">Others</label>
+                    <asp:TextBox ID="txtOtherId" runat="server" MaxLength="15" Width="98%" CssClass="form-control small"></asp:TextBox>
+                </div>
+            </div>
+
+
+            <div class="row">
+                <div class="col-sm-1">
+                    <label for="lblFingerCapture" class="form-label small">Fingureprint Capture</label>
+                </div>
+                <div class="col-sm-2">
+                    <label for="lblFinger" runat="server" class="form-label small">Select Finger</label>
+                    <asp:DropDownList ID="ddlFingure" runat="server" CssClass="form-select">
+                        <asp:ListItem Value="0">UNKNOWN</asp:ListItem>
+                        <asp:ListItem Value="1">LEFT_INDEX</asp:ListItem>
+                        <asp:ListItem Value="2">LEFT_LITTLE</asp:ListItem>
+                        <asp:ListItem Value="3">LEFT_MIDDLE</asp:ListItem>
+                        <asp:ListItem Value="4">LEFT_RING</asp:ListItem>
+                        <asp:ListItem Value="5">LEFT_THUMB</asp:ListItem>
+                        <asp:ListItem Value="6">RIGHT_INDEX</asp:ListItem>
+                        <asp:ListItem Value="7">RIGHT_LITTLE</asp:ListItem>
+                        <asp:ListItem Value="8">RIGHT_MIDDLE</asp:ListItem>
+                        <asp:ListItem Value="9">RIGHT_RING</asp:ListItem>
+                        <asp:ListItem Value="10">RIGHT_THUMB</asp:ListItem>
+                    </asp:DropDownList>
+                </div>
+
+                <div class="col-sm-9">
+                    <img id="imgFinger" style="width: 100px; height: 80px" alt="" runat="server" />
+                    <input id="btnCapture" type="submit" value="Capture Biometric" onclick="return Capture()" class="btn btn-primary btn-sm" />
+                    <asp:Button ID="BtnValidateAadhaar" runat="server" OnClick="BtnValidateAadhaar_Click" OnClientClick="return ValidateAadhaar()" Text="Validate Aadhaar" class="btn btn-primary btn-sm" />
+
+                    <asp:Button ID="btnEKyc" runat="server" OnClientClick="return ValidateAadhaar()" Text="EKYC Validation" class="btn btn-primary btn-sm" OnClick="btnEKyc_Click" />
+                    <input runat="server" id="txtIsoTemplate" type="hidden" />
+                    <input id="txtStatus" type="hidden" runat="server" style="width: 100%" />
+                    <input id="hidIsAadhaarValidated" type="hidden" runat="server" value="2" />
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-sm-3">
+                    <label for="lblMaritalStatus" class="form-label small">Marital Status</label>
+                    <asp:DropDownList ID="DdlMarital" runat="server" CssClass="form-select">
+                    </asp:DropDownList>
+                </div>
+                <div class="col-sm-3">
+                    <label for="lblRelationwithPolicy" class="form-label small">Relation With Policy Holder/Employee<sup style="color: red;">*</sup></label>
+                    <asp:DropDownList ID="DdlRelationEmp" runat="server" CssClass="form-select"></asp:DropDownList>
+                </div>
+                <div class="col-sm-3">
+                    <label for="lblAddressTamil" class="form-label small">Member Address(in Hindi)<sup style="color: red;">*</sup></label>
+                    <asp:TextBox ID="TxtAddressTamil" runat="server" CssClass="form-control small" TextMode="MultiLine" onkeyup="showMeAddress(this,event)"></asp:TextBox>
+                </div>
+                <div class="col-sm-3">
+                    <label for="lblmemberAddress" class="form-label small">Member Address<sup style="color: red;">*</sup></label>
+                    <asp:TextBox ID="TxtAddress" runat="server" MaxLength="100" CssClass="form-control small" TextMode="MultiLine"></asp:TextBox>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-sm-3" id="TR_DistVillage" runat="server">
+                    <label for="LblDistrict" id="LblDistrict" runat="server" class="form-label small">District<sup style="color: red;">*</sup></label>
+                    <asp:DropDownList ID="DdlDistrict" runat="server" CssClass="form-select" OnSelectedIndexChanged="ddlDistrict_SelectedIndexChanged"
+                        AutoPostBack="true">
+                    </asp:DropDownList>
+                    <asp:Label ID="LblDistrict_V" runat="server"></asp:Label>
+                </div>
+                <div class="col-sm-3">
+                    <label for="lblTaluk" class="form-label small">Taluk<sup style="color: red;">*</sup></label>
+                    <asp:UpdatePanel ID="UpdatePanel5" runat="server" UpdateMode="Conditional">
+                        <ContentTemplate>
+                            <asp:DropDownList ID="ddlTaluk" runat="server" CssClass="form-select" OnSelectedIndexChanged="ddlTaluk_SelectedIndexChanged" AutoPostBack="true"></asp:DropDownList>
+                        </ContentTemplate>
+                        <Triggers>
+                            <asp:AsyncPostBackTrigger ControlID="DdlDistrict" />
+                        </Triggers>
+                    </asp:UpdatePanel>
+                    <ajaxToolkit:UpdatePanelAnimationExtender ID="UpdatePanelAnimationExtender3" runat="server" TargetControlID="UpdatePanel5">
+                        <Animations>
+                             <OnUpdating>
+                             <Parallel duration="0">
+ 
+                             <ScriptAction Script="onUpdating();" /> 
+                             </Parallel>
+                             </OnUpdating>
+                             <OnUpdated>
+                             <Parallel duration="0">
+ 
+                             <ScriptAction Script="onUpdated();" /> 
+                             </Parallel> 
+                             </OnUpdated>
+                        </Animations>
+                    </ajaxToolkit:UpdatePanelAnimationExtender>
+                </div>
+                <div class="col-sm-3" runat="server" id="lblVillage">
+                    <label for="lblAddressTamil" class="form-label small">Village<sup style="color: red;">*</sup></label>
+                    <asp:UpdatePanel ID="UpdatePanel6" UpdateMode="Conditional" runat="server">
+                        <ContentTemplate>
+                            <asp:DropDownList ID="ddlVillage" runat="server" CssClass="form-select"></asp:DropDownList>
+                        </ContentTemplate>
+                        <Triggers>
+                            <asp:AsyncPostBackTrigger ControlID="ddlTaluk" />
+                            <asp:AsyncPostBackTrigger ControlID="ddlDistrict" />
+                        </Triggers>
+                    </asp:UpdatePanel>
+                    <ajaxToolkit:UpdatePanelAnimationExtender ID="UpdatePanelAnimationExtender2" runat="server" TargetControlID="UpdatePanel6">
+                        <Animations>
+                     <OnUpdating>
+                     <Parallel duration="0">
+ 
+                     <ScriptAction Script="onUpdating();" /> 
+                     </Parallel>
+                     </OnUpdating>
+                     <OnUpdated>
+                     <Parallel duration="0">
+ 
+                     <ScriptAction Script="onUpdated();" /> 
+                     </Parallel> 
+                     </OnUpdated>
+                        </Animations>
+                    </ajaxToolkit:UpdatePanelAnimationExtender>
+                </div>
+                <div class="col-sm-3">
+                    <label for="lblBoradName" class="form-label small">Board Name </label>
+                    <asp:DropDownList ID="ddlBoardName" runat="server" CssClass="form-select"></asp:DropDownList>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-sm-3">
+                    <label for="lblMemberCity" class="form-label small">Member City<sup style="color: red;">*</sup></label>
+                    <asp:TextBox ID="TxtCity" runat="server" MaxLength="50" CssClass="form-control small"></asp:TextBox>
+                </div>
+                <div class="col-sm-3">
+                    <label for="lblPincode" class="form-label small">PinCode</label>
+                    <asp:TextBox ID="TxtPin" runat="server" MaxLength="6" CssClass="form-control small"></asp:TextBox>
+                </div>
+                <div class="col-sm-3">
+                    <label for="lblState" class="form-label small">Member State</label>
+                    <asp:TextBox ID="TxtState" runat="server" MaxLength="50" CssClass="form-control small"></asp:TextBox>
+                </div>
+                <div class="col-sm-3">
+                    <label for="lblCountry" class="form-label small">Member Country<sup style="color: red;">*</sup></label>
+                    <asp:TextBox ID="TxtCountry" runat="server" MaxLength="50" CssClass="form-control small"></asp:TextBox>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-sm-3">
+                    <label for="lblTelephone" class="form-label small">Member Telephone No.</label>
+                    <asp:TextBox ID="TxtPhone" runat="server" MaxLength="15" CssClass="form-control small"></asp:TextBox>
+                </div>
+                <div class="col-sm-3">
+                    <label for="lblFax" class="form-label small">Member Fax No.</label>
+                    <asp:TextBox ID="TxtFax" runat="server" MaxLength="15" CssClass="form-control small"></asp:TextBox>
+                </div>
+                <div class="col-sm-3">
+                    <label for="lblemail" class="form-label small">Member Email</label>
+                    <asp:TextBox ID="TxtEmail" runat="server" MaxLength="50" CssClass="form-control small"></asp:TextBox>
+                </div>
+                <div class="col-sm-3">
+                    <label for="lblSpecialenrol" class="form-label small">If special Enrolment</label>
+                    <div class="input-group-row">                        
+                        <asp:DropDownList ID="ddlIsSpecial" runat="server" CssClass="form-select">
+                            <asp:ListItem Text="Yes" Value="1" Selected="True"></asp:ListItem>
+                            <asp:ListItem Text="No" Value="0"></asp:ListItem>
+                        </asp:DropDownList>
+                        <asp:TextBox ID="txtSpecifySppecial" runat="server" MaxLength="50" CssClass="form-control small"></asp:TextBox>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="row">
+                <div class="col-sm-3">
+                    <label for="lblnoDependents" class="form-label small">No of Dependants<sup style="color: red;">*</sup></label>
+                    <asp:TextBox ID="txtNoOfDependant" runat="server" MaxLength="1" CssClass="form-control small"></asp:TextBox>
+                </div>
+                <div class="col-sm-3">
+                    <label for="lblPhoto" class="form-label small">Member Photo:</label>
+                    <img alt="" src="" id="userimage" runat="server" style="width: 100px; height: 80px" />&nbsp;
+                            
+                </div>
+                <div class="col-sm-3">
+                    <label for="lblemail" class="form-label small"></label>
+                    <asp:FileUpload ID="FileUpload1" CssClass="form-control medium" runat="server" />
+                    <asp:LinkButton ID="lblPhoto" CssClass="btn-link small" runat="server" OnClick="lbFile1_Click"></asp:LinkButton>
+                </div>
+
+            </div>
+
+        </div>
+        <div class="card-header">
+            <a>Policy Specific Information</a>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-sm-3">
+                    <label for="lblApplNo" class="form-label small">Application No.<sup style="color: red;">*</sup></label>
+                    <asp:TextBox ID="TxtAppNo" runat="server" MaxLength="15" CssClass="form-control small" Enabled="false"></asp:TextBox>
+                </div>
+                <div class="col-sm-3">
+                    <label for="lblEnrolDate" class="form-label small">Enrolment Date<sup style="color: red;">*</sup></label>
+                    <input id="TxtAppDate" runat="server" style="height: 30px; border-radius: 15px !important; padding-left: 8px !important; font-size: 0.9rem; padding: 0; width: 300px; border-color: aliceblue" type="text" disabled="disabled" enableviewstate="true" maxlength="10" />
+
+                </div>
+                <div class="col-sm-3">
+                    <label for="lblPolicyno" class="form-label small">Policy No./URN No.<sup style="color: red;">*</sup> </label>
+                    <asp:TextBox ID="TxtPolNo" runat="server" MaxLength="50" CssClass="form-control small" Enabled="false"></asp:TextBox>
+                </div>
+                <div class="col-sm-3" style="display: none">
+                    <label for="lblPolicyPrem" class="form-label small">Policy Premium<sup style="color: red;">*</sup> </label>
+                    <asp:TextBox ID="TxtPremium" runat="server" MaxLength="50" CssClass="form-control small"></asp:TextBox>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="card-header">
+            <div class="row">
+                <div class="col-sm-6">
+                    <a>Upload ID/Reports Details 
+            <asp:Label ID="lblupl_1" runat="server"></asp:Label></a>                        
+                </div>
+                <div class="col-sm-6">
+                    <a>
+                        <asp:Label ID="Label1" runat="server" Text="Remarks"> </asp:Label>
+                    </a>
+                </div>
+                </div>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-sm-6">
+                    <asp:FileUpload ID="File1" CssClass="form-control medium" runat="server" />
+                    <asp:LinkButton ID="lbFile1" runat="server" OnClick="lbFile1_Click"></asp:LinkButton>
+                </div>
+                <div class="col-sm-6">
+                    <asp:TextBox ID="TxtRemark1" runat="server" MaxLength="150" CssClass="form-control small"></asp:TextBox>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-6">
+                    <asp:FileUpload ID="File2" CssClass="form-control medium" runat="server" />
+                    <asp:LinkButton ID="lbFile2" runat="server" OnClick="lbFile1_Click"></asp:LinkButton>
+                </div>
+                <div class="col-sm-6">
+                    <asp:TextBox ID="TxtRemark2" runat="server" MaxLength="150" CssClass="form-control small"></asp:TextBox>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-6">
+                    <asp:FileUpload ID="File3" CssClass="form-control medium" runat="server" />
+                    <asp:LinkButton ID="lbFile3" runat="server" OnClick="lbFile1_Click"></asp:LinkButton>
+                </div>
+                <div class="col-sm-6">
+                    <asp:TextBox ID="TxtRemark3" runat="server" MaxLength="150" CssClass="form-control small"></asp:TextBox>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-6">
+                    <asp:FileUpload ID="File4" CssClass="form-control medium" runat="server" />
+                    <asp:LinkButton ID="lbFile4" runat="server" OnClick="lbFile1_Click"></asp:LinkButton>
+                </div>
+                <div class="col-sm-6">
+                    <asp:TextBox ID="TxtRemark4" runat="server" MaxLength="150" CssClass="form-control small"></asp:TextBox>
+                </div>
+            </div>
+            <br />
+            <div class="row">
+                <div class="col-sm-12 text-align-center">
+                    <asp:Button ID="BtnSave" runat="server" Text="Save" CssClass="btn btn-primary btn-sm" OnClick="BtnSave_OnClick" Visible="false" />
+ <asp:Button ID="BtnUpdate" runat="server" Text="Update" CssClass="btn btn-primary btn-sm" OnClick="BtnUpdate_Click" Visible="false" />
+                    
+                </div>
+            </div>
+            <br />
+        </div>
+
+        <table style="width: 100%" class="content">
+
+            <tr style="display: none">
+                <td class="contentField" style="width: 25%">
+                    <asp:Label ID="LblBranchZoneH" runat="server">Branch Zone/Project Office</asp:Label><sup style="color: red;">*</sup></td>
+                <td style="width: 25%">
+                    <asp:DropDownList ID="DdlBranchZone" runat="server" Width="98%" OnSelectedIndexChanged="DdlBranchZone_OnSelectedIndexChanged" CssClass="content" AutoPostBack="true">
+                    </asp:DropDownList>
+                </td>
+                <td class="contentField" style="width: 25%; display: none">
+                    <asp:Label ID="LblBranchNameH" runat="server">Branch Name/Circle</asp:Label><sup style="color: red;">*</sup></td>
+                <td style="width: 25%; display: none">
+                    <asp:UpdatePanel ID="UpdatePanel2" runat="server" UpdateMode="Conditional">
+                        <ContentTemplate>
+                            <asp:DropDownList ID="DdlBranch" runat="server" Width="98%" OnSelectedIndexChanged="DdlBranch_OnSelectedIndexChanged" CssClass="content" AutoPostBack="true">
+                            </asp:DropDownList>
+                        </ContentTemplate>
+                        <Triggers>
+                            <asp:AsyncPostBackTrigger ControlID="DDLBranchZone" />
+                        </Triggers>
+                    </asp:UpdatePanel>
+                </td>
+            </tr>
+            <tr class="contentBack" style="display: none">
+                <td class="contentField">Agent Name<sup style="color: red;">*</sup></td>
+                <td>
+                    <asp:UpdatePanel ID="UpdatePanel4" runat="server" UpdateMode="Conditional">
+                        <ContentTemplate>
+                            <asp:DropDownList ID="Ddlagent" runat="server" Width="98%" CssClass="content" onchange="GetAgentMobile();">
+                            </asp:DropDownList>
+                        </ContentTemplate>
+                        <Triggers>
+                            <asp:AsyncPostBackTrigger ControlID="DdlBranch" />
+                        </Triggers>
+                    </asp:UpdatePanel>
+                </td>
+                <td class="contentField">Agent Mobile</td>
+                <td>
+                    <asp:TextBox ID="TxtAgentMob" runat="server" MaxLength="15" Width="98%" ReadOnly="true"></asp:TextBox></td>
+            </tr>
+
+
+
+            <tr style="display: none">
+                <td class="contentField">Member Secondary Email Id</td>
+                <td>
+                    <asp:TextBox ID="TxtWeb" runat="server" MaxLength="50" Width="98%"></asp:TextBox></td>
+                <td></td>
+                <td></td>
+            </tr>
+
+
+            <tr class="contentBack" style="display: none">
+                <td class="contentField">Ins.Company<sup style="color: red;">*</sup></td>
+                <td>
+                    <asp:UpdatePanel ID="UpdatePanel1" runat="server" UpdateMode="Conditional">
+                        <ContentTemplate>
+                            <asp:DropDownList ID="DdlInscomp" runat="server" Width="98%" CssClass="content" OnSelectedIndexChanged="DdlInscomp_SelectedIndexChanged" AutoPostBack="true">
+                            </asp:DropDownList>
+                        </ContentTemplate>
+                        <Triggers>
+                            <%--<asp:asyncPostBackTrigger ControlID="DdlBranchZone" /> --%>
+                        </Triggers>
+                    </asp:UpdatePanel>
+                </td>
+                <td class="contentField">Policy Sum Assured<sup style="color: red;">*</sup></td>
+                <td>
+                    <asp:TextBox ID="TxtSumAssured" runat="server" MaxLength="10" Width="98%"></asp:TextBox></td>
+            </tr>
+            <tr style="display: none">
+                <td class="contentField">Member Type<sup style="color: red;">*</sup></td>
+                <td>
+                    <asp:RadioButtonList ID="RblMemType" runat="server" RepeatDirection="Horizontal">
+                        <asp:ListItem Selected="True" Value="0">Retail</asp:ListItem>
+                        <asp:ListItem Value="2">Government</asp:ListItem>
+                    </asp:RadioButtonList></td>
+                <td class="contentField" style="display: none">Corporate</td>
+                <td>
+                    <asp:DropDownList ID="DdlCorporate" runat="server" Width="98%" CssClass="content" Visible="false">
+                    </asp:DropDownList></td>
+            </tr>
+
+            <tr style="display: none">
+                <td class="contentField">
+                    <asp:Label ID="lblInscomp" runat="server">Policy Type</asp:Label>
+                    <sup style="color: red;">*</sup></td>
+                <td>
+                    <asp:UpdatePanel ID="UpdatePanel3" runat="server" UpdateMode="Conditional">
+                        <ContentTemplate>
+                            <asp:DropDownList ID="DdlPolicyType" runat="server" Width="98%" CssClass="content">
+                            </asp:DropDownList>
+                            <input type="hidden" id="txtexpired" runat="server" />
+                        </ContentTemplate>
+                        <Triggers>
+                            <asp:AsyncPostBackTrigger ControlID="DdlInscomp" />
+                        </Triggers>
+                    </asp:UpdatePanel>
+
+                </td>
+                <td class="contentField" visible="false">
+                    <asp:Label ID="Label2" runat="server" Visible="false">Employee No.</asp:Label>
+                </td>
+                <td>
+                    <asp:TextBox ID="TxtEmpNo" runat="server" MaxLength="10" Width="98%" Visible="false"></asp:TextBox>
+                </td>
+            </tr>
+            <tr class="contentBack" style="display: none">
+                <td class="contentField">Policy Start Date<sup style="color: red;">*</sup></td>
+                <td>
+                    <input id="txtFromDate" runat="server" style="width: 121px" maxlength="10" type="text" enableviewstate="true" />
+                    <a id="anchor1x" onclick="cal1x.select(document.getElementById('<%=txtFromDate.ClientID%>'),'anchor1x','dd/MM/yyyy'); return false;">
+                        <img alt="" src="../images/calendar.jpg" /></a>
+                    <div id="testdiv1" style="visibility: hidden; position: absolute; background-color: #f8f8ff" ondeactivate='date1()'></div>
+                </td>
+                <td class="contentField">Policy Closure Date<sup style="color: red;">*</sup></td>
+                <td>
+                    <input id="txtToDate" runat="server" style="width: 121px" type="text" enableviewstate="true" maxlength="10" />
+                    <a id="anchor2x" onclick="cal1x.select(document.getElementById('<%=txtToDate.ClientID%>'),'anchor2x','dd/MM/yyyy'); return false;">
+                        <img alt="" src="../images/calendar.jpg" /></a>
+                </td>
+            </tr>
+            <tr style="display: none">
+                <td class="contentField">First Premium Paid Date<sup style="color: red;">*</sup></td>
+                <td>
+                    <input id="TxtPaidDate" runat="server" style="width: 121px" maxlength="10" type="text" enableviewstate="true" />
+                    <a id="anchor5x" onclick="cal1x.select(document.getElementById('<%=TxtPaidDate.ClientID%>'),'anchor5x','dd/MM/yyyy'); return false;">
+                        <img alt="" src="../images/calendar.jpg" /></a>
+
+                </td>
+                <td class="contentField">Premium Frequency</td>
+                <td>
+                    <asp:DropDownList ID="DdlFrequency" runat="server" CssClass="content">
+                        <asp:ListItem>Monthly</asp:ListItem>
+                        <asp:ListItem>Quarterly</asp:ListItem>
+                        <asp:ListItem>Half Yearly</asp:ListItem>
+                        <asp:ListItem>Yearly</asp:ListItem>
+                        <asp:ListItem>One Time</asp:ListItem>
+                    </asp:DropDownList>
+                </td>
+            </tr>
+            <tr class="contentBack" style="display: none">
+                <td class="contentField">Policy Remarks</td>
+                <td colspan="3">
+                    <asp:TextBox ID="TxtPolRemark" runat="server" MaxLength="2000" Width="99%" TextMode="MultiLine" Rows="4"></asp:TextBox></td>
+            </tr>
+            <tr style="display: none">
+                <td colspan="4" class="gridheader">Member Medical Information</td>
+            </tr>
+            <tr class="contentBack" style="display: none">
+                <td class="contentbold">Blood Group</td>
+                <td>
+                    <asp:DropDownList ID="DDLBloodGroup" runat="server" CssClass="contents">
+                    </asp:DropDownList>
+                </td>
+                <td class="contentField">Identification Marks
+                </td>
+                <td>
+                    <asp:TextBox ID="Iremarks" runat="server" MaxLength="300" Width="98%" TextMode="MultiLine"></asp:TextBox>
+                </td>
+            </tr>
+            <tr class="headerContent2" style="display: none">
+                <td colspan="2">Pre-Existing Diseases/Past History</td>
+                <td colspan="2">Since When & Remarks</td>
+            </tr>
+            <tr class="contentBack" style="display: none">
+                <td class="contentField">Hyper Tension</td>
+                <td>
+                    <asp:RadioButtonList ID="RbHT" runat="server" RepeatDirection="Horizontal">
+                        <asp:ListItem>Yes</asp:ListItem>
+                        <asp:ListItem>No</asp:ListItem>
+                        <asp:ListItem Selected="True">Not Mentioned</asp:ListItem>
+                    </asp:RadioButtonList>
+                </td>
+                <td colspan="2">
+                    <asp:TextBox ID="txtHTYEAR" runat="server" MaxLength="2" Width="5%"></asp:TextBox>
+                    Years
+                <asp:TextBox ID="txtHTMONTH" runat="server" MaxLength="2" Width="5%"></asp:TextBox>
+                    Months
+ <asp:TextBox ID="TxtHT" runat="server" MaxLength="300" Width="68%"></asp:TextBox>
+                    <ajaxToolkit:TextBoxWatermarkExtender ID="TextBoxWatermarkExtender11" runat="server"
+                        TargetControlID="TxtHT"
+                        WatermarkText="If Yes, Since When & Remarks"
+                        WatermarkCssClass="watermarked" />
+                </td>
+            </tr>
+            <tr class="contents" style="display: none">
+                <td class="contentField">Diabetic</td>
+                <td>
+                    <asp:RadioButtonList ID="RbDiabetic" runat="server" RepeatDirection="Horizontal">
+                        <asp:ListItem>Yes</asp:ListItem>
+                        <asp:ListItem>No</asp:ListItem>
+                        <asp:ListItem Selected="True">Not Mentioned</asp:ListItem>
+                    </asp:RadioButtonList>
+                </td>
+                <td colspan="2">
+                    <asp:TextBox ID="txtDiabeticYEAR" runat="server" MaxLength="2" Width="5%"></asp:TextBox>
+                    Years
+                <asp:TextBox ID="txtDiabeticMONTH" runat="server" MaxLength="2" Width="5%"></asp:TextBox>
+                    Months
+ <asp:TextBox ID="TxtDiabetic" runat="server" MaxLength="185" Width="68%"></asp:TextBox>
+                    <ajaxToolkit:TextBoxWatermarkExtender ID="TextBoxWatermarkExtender12" runat="server" TargetControlID="TxtDiabetic" WatermarkText="If Yes, Since When & Remarks" WatermarkCssClass="watermarked" />
+                </td>
+            </tr>
+            <tr class="contentBack" style="display: none">
+                <td class="contentField">Heart</td>
+                <td>
+                    <asp:RadioButtonList ID="RbHeart" runat="server" RepeatDirection="Horizontal">
+                        <asp:ListItem>Yes</asp:ListItem>
+                        <asp:ListItem>No</asp:ListItem>
+                        <asp:ListItem Selected="True">Not Mentioned</asp:ListItem>
+                    </asp:RadioButtonList>
+
+                </td>
+                <td colspan="2">
+                    <asp:TextBox ID="txtHEARTYEAR" runat="server" MaxLength="2" Width="5%"></asp:TextBox>
+                    Years
+                <asp:TextBox ID="txtHEARTMONTH" runat="server" MaxLength="2" Width="5%"></asp:TextBox>
+                    Months
+                <asp:TextBox ID="TxtHeart" runat="server" MaxLength="185" Width="68%"></asp:TextBox>
+                    <ajaxToolkit:TextBoxWatermarkExtender ID="TextBoxWatermarkExtender13" runat="server" TargetControlID="TxtHeart" WatermarkText="If Yes, Since When & Remarks" WatermarkCssClass="watermarked" />
+                </td>
+            </tr>
+            <tr class="contents" style="display: none">
+                <td class="contentField">COPD</td>
+                <td>
+                    <asp:RadioButtonList ID="RbCOPD" runat="server" RepeatDirection="Horizontal">
+                        <asp:ListItem>Yes</asp:ListItem>
+                        <asp:ListItem>No</asp:ListItem>
+                        <asp:ListItem Selected="True">Not Mentioned</asp:ListItem>
+                    </asp:RadioButtonList>
+                </td>
+                <td colspan="2">
+                    <asp:TextBox ID="txtCOPDYEAR" runat="server" MaxLength="2" Width="5%"></asp:TextBox>
+                    Years
+                <asp:TextBox ID="txtCOPDMONTH" runat="server" MaxLength="2" Width="5%"></asp:TextBox>
+                    Months
+ <asp:TextBox ID="TxtCOPD" runat="server" MaxLength="185" Width="68%"></asp:TextBox>
+                    <ajaxToolkit:TextBoxWatermarkExtender ID="TextBoxWatermarkExtender16" runat="server" TargetControlID="TxtCOPD" WatermarkText="If Yes, Since When & Remarks" WatermarkCssClass="watermarked" />
+                </td>
+            </tr>
+            <tr class="contentBack" style="display: none">
+                <td class="contentField">S.T.D./HIV</td>
+                <td>
+                    <asp:RadioButtonList ID="RbSTD" runat="server" RepeatDirection="Horizontal">
+                        <asp:ListItem>Yes</asp:ListItem>
+                        <asp:ListItem>No</asp:ListItem>
+                        <asp:ListItem Selected="True">Not Mentioned</asp:ListItem>
+                    </asp:RadioButtonList>
+
+                </td>
+                <td colspan="2">
+                    <asp:TextBox ID="txtHIVYEAR" runat="server" MaxLength="2" Width="5%"></asp:TextBox>
+                    Years
+                <asp:TextBox ID="txtHIVMONTH" runat="server" MaxLength="2" Width="5%"></asp:TextBox>
+                    Months 
+ <asp:TextBox ID="TxtSTD" runat="server" MaxLength="185" Width="68%"></asp:TextBox>
+                    <ajaxToolkit:TextBoxWatermarkExtender ID="TextBoxWatermarkExtender17" runat="server" TargetControlID="TxtSTD" WatermarkText="If Yes, Since When & Remarks" WatermarkCssClass="watermarked" />
+                </td>
+            </tr>
+            <tr class="contents" style="display: none">
+                <td class="contentField">Bronchail Asthama</td>
+                <td>
+                    <asp:RadioButtonList ID="RbAsthama" runat="server" RepeatDirection="Horizontal">
+                        <asp:ListItem>Yes</asp:ListItem>
+                        <asp:ListItem>No</asp:ListItem>
+                        <asp:ListItem Selected="True">Not Mentioned</asp:ListItem>
+                    </asp:RadioButtonList>
+
+                </td>
+                <td colspan="2">
+                    <asp:TextBox ID="txtASThYEAR" runat="server" MaxLength="2" Width="5%"></asp:TextBox>
+                    Years
+                <asp:TextBox ID="txtASThMONTH" runat="server" MaxLength="2" Width="5%"></asp:TextBox>
+                    Months
+ <asp:TextBox ID="TxtAsthama" runat="server" MaxLength="185" Width="68%"></asp:TextBox>
+                    <ajaxToolkit:TextBoxWatermarkExtender ID="TextBoxWatermarkExtender14" runat="server" TargetControlID="TxtAsthama" WatermarkText="If Yes, Since When & Remarks" WatermarkCssClass="watermarked" />
+                </td>
+            </tr>
+            <tr class="contentBack" style="display: none">
+                <td class="contentField">Epilepsy</td>
+                <td>
+                    <asp:RadioButtonList ID="RadEpilepsy" runat="server" RepeatDirection="Horizontal">
+                        <asp:ListItem>Yes</asp:ListItem>
+                        <asp:ListItem>No</asp:ListItem>
+                        <asp:ListItem Selected="True">Not Mentioned</asp:ListItem>
+                    </asp:RadioButtonList>
+
+                </td>
+                <td colspan="2">
+                    <asp:TextBox ID="txtEpiYEAR" runat="server" MaxLength="2" Width="5%"></asp:TextBox>
+                    Years
+                <asp:TextBox ID="txtEpiMONTH" runat="server" MaxLength="2" Width="5%"></asp:TextBox>
+                    Months
+  <asp:TextBox ID="TxtEpilepsy" runat="server" MaxLength="185" Width="68%"></asp:TextBox>
+                    <ajaxToolkit:TextBoxWatermarkExtender ID="TextBoxWatermarkExtender1" runat="server" TargetControlID="TxtEpilepsy" WatermarkText="If Yes, Since When & Remarks" WatermarkCssClass="watermarked" />
+                </td>
+            </tr>
+            <tr class="contents" style="display: none">
+                <td class="contentField">Cancer</td>
+                <td>
+                    <asp:RadioButtonList ID="RadCancer" runat="server" RepeatDirection="Horizontal">
+                        <asp:ListItem>Yes</asp:ListItem>
+                        <asp:ListItem>No</asp:ListItem>
+                        <asp:ListItem Selected="True">Not Mentioned</asp:ListItem>
+                    </asp:RadioButtonList>
+
+                </td>
+                <td colspan="2">
+                    <asp:TextBox ID="txtCanYEAR" runat="server" MaxLength="2" Width="5%"></asp:TextBox>
+                    Years
+                <asp:TextBox ID="txtCanMONTH" runat="server" MaxLength="2" Width="5%"></asp:TextBox>
+                    Months
+  
+ <asp:TextBox ID="TxtCancer" runat="server" MaxLength="185" Width="68%"></asp:TextBox>
+                    <ajaxToolkit:TextBoxWatermarkExtender ID="TextBoxWatermarkExtender23" runat="server" TargetControlID="TxtCancer" WatermarkText="If Yes, Since When & Remarks" WatermarkCssClass="watermarked" />
+                </td>
+            </tr>
+            <tr class="contentBack" style="display: none">
+                <td class="contentField">Arthritis</td>
+                <td>
+                    <asp:RadioButtonList ID="RadArthritis" runat="server" RepeatDirection="Horizontal">
+                        <asp:ListItem>Yes</asp:ListItem>
+                        <asp:ListItem>No</asp:ListItem>
+                        <asp:ListItem Selected="True">Not Mentioned</asp:ListItem>
+                    </asp:RadioButtonList>
+
+                </td>
+                <td colspan="2">
+                    <asp:TextBox ID="txtArtYEAR" runat="server" MaxLength="2" Width="5%"></asp:TextBox>
+                    Years
+                <asp:TextBox ID="txtArtMONTH" runat="server" MaxLength="2" Width="5%"></asp:TextBox>
+                    Months
+  
+ <asp:TextBox ID="TxtArthritis" runat="server" MaxLength="185" Width="68%"></asp:TextBox>
+                    <ajaxToolkit:TextBoxWatermarkExtender ID="TextBoxWatermarkExtender24" runat="server" TargetControlID="TxtArthritis" WatermarkText="If Yes, Since When & Remarks" WatermarkCssClass="watermarked" />
+                </td>
+            </tr>
+            <tr class="contents" style="display: none">
+                <td class="contentField">Congenital Disease</td>
+                <td>
+                    <asp:RadioButtonList ID="RadCongDis" runat="server" RepeatDirection="Horizontal">
+                        <asp:ListItem>Yes</asp:ListItem>
+                        <asp:ListItem Selected="True">No</asp:ListItem>
+                    </asp:RadioButtonList></td>
+                <td class="contentField">Consanguineous Marriage
+                </td>
+                <td>
+                    <asp:RadioButtonList ID="RadConsangMarriage" runat="server" RepeatDirection="Horizontal">
+                        <asp:ListItem>Yes</asp:ListItem>
+                        <asp:ListItem Selected="True">No</asp:ListItem>
+                    </asp:RadioButtonList></td>
+            </tr>
+            <tr class="contentBack" style="display: none">
+                <td class="contentField">Other Diseases</td>
+                <td>
+                    <asp:RadioButtonList ID="RbDiseases" runat="server" RepeatDirection="Horizontal">
+                        <asp:ListItem>Yes</asp:ListItem>
+                        <asp:ListItem>No</asp:ListItem>
+                        <asp:ListItem Selected="True">Not Mentioned</asp:ListItem>
+                    </asp:RadioButtonList>
+
+                </td>
+                <td colspan="2">
+                    <asp:TextBox ID="txtothYEAR" runat="server" MaxLength="2" Width="5%"></asp:TextBox>
+                    Years
+                <asp:TextBox ID="txtothMONTH" runat="server" MaxLength="2" Width="5%"></asp:TextBox>
+                    Months
+ <asp:TextBox ID="TxtDiseases" runat="server" MaxLength="185" Width="68%"></asp:TextBox>
+                    <ajaxToolkit:TextBoxWatermarkExtender ID="TextBoxWatermarkExtender15" runat="server" TargetControlID="TxtDiseases" WatermarkText="If Yes, Since When & Remarks" WatermarkCssClass="watermarked" />
+                </td>
+            </tr>
+            <tr class="contents" style="display: none">
+                <td class="contentField">Alcohol/Drugs History</td>
+                <td>
+                    <asp:RadioButtonList ID="RbDrugsIntox" runat="server" RepeatDirection="Horizontal">
+                        <asp:ListItem>Yes</asp:ListItem>
+                        <asp:ListItem Selected="True">No</asp:ListItem>
+                    </asp:RadioButtonList></td>
+                <td colspan="2">
+                    <asp:TextBox ID="txtalcYEAR" runat="server" MaxLength="2" Width="5%"></asp:TextBox>
+                    Years
+                <asp:TextBox ID="txtalcMONTH" runat="server" MaxLength="2" Width="5%"></asp:TextBox>
+                    Months
+                <asp:TextBox ID="TxtAlcoholDrug" runat="server" MaxLength="195" Width="68%"></asp:TextBox>
+                    <ajaxToolkit:TextBoxWatermarkExtender ID="TextBoxWatermarkExtender3" runat="server" TargetControlID="TxtAlcoholDrug" WatermarkText="If Yes, Since When & Remarks" WatermarkCssClass="watermarked" />
+                </td>
+            </tr>
+            <tr class="contentBack" style="display: none">
+                <td class="contentField">Smoking History
+                </td>
+                <td>
+                    <asp:RadioButtonList ID="RdoSmoking" runat="server" RepeatDirection="Horizontal">
+                        <asp:ListItem>Yes</asp:ListItem>
+                        <asp:ListItem Selected="True">No</asp:ListItem>
+                    </asp:RadioButtonList></td>
+                <td colspan="2">
+                    <asp:TextBox ID="txtsmoYEAR" runat="server" MaxLength="2" Width="5%"></asp:TextBox>
+                    Years
+                <asp:TextBox ID="txtsmoMONTH" runat="server" MaxLength="2" Width="5%"></asp:TextBox>
+                    Months
+  <asp:TextBox ID="TxtSmoking" runat="server" MaxLength="195" Width="68%"></asp:TextBox>
+                    <ajaxToolkit:TextBoxWatermarkExtender ID="TextBoxWatermarkExtender18" runat="server" TargetControlID="TxtSmoking" WatermarkText="If Yes, Since When & Remarks" WatermarkCssClass="watermarked" />
+                </td>
+            </tr>
+            <tr style="display: none">
+                <td class="contentbold">Allergies (Medication)</td>
+                <td colspan="3">
+                    <asp:TextBox ID="TxtPersAllergyMed" runat="server" Width="99%" Rows="4" MaxLength="500" TextMode="MultiLine"></asp:TextBox>
+                </td>
+
+            </tr>
+            <tr class="contentBack" style="display: none">
+                <td class="contentbold">Allergies (Environment)</td>
+                <td colspan="3">
+                    <asp:TextBox ID="TxtPersAllergyEnv" runat="server" Width="99%" MaxLength="500" Rows="4" TextMode="MultiLine"></asp:TextBox>
+                </td>
+
+            </tr>
+            <tr style="display: none">
+                <td class="contentbold">Allergies (Food)</td>
+                <td colspan="3">
+                    <asp:TextBox ID="TxtPersAllergyFood" runat="server" Width="99%" MaxLength="500" Rows="4" TextMode="MultiLine"></asp:TextBox>
+                </td>
+
+            </tr>
+
+            <tr style="display: none">
+                <td colspan="4" class="gridheader">Member Dependant Information</td>
+            </tr>
+            <tr style="display: none">
+                <td colspan="4">
+                    <table style="width: 100%">
+                        <tr class="headerContent">
+                            <td style="width: 15%">Dependant Name</td>
+                            <td style="width: 15%">Relation with Member</td>
+                            <td style="width: 10%">Age (in Years)</td>
+                            <td style="width: 20%">Dependant ID Card</td>
+                            <td style="width: 12%">Dependant Tel.No.</td>
+                            <td style="width: 15%">Dependant Address</td>
+                            <td style="width: 13%">Dependant Guardian</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <asp:TextBox ID="TxtDepName" runat="server" MaxLength="50" Width="98%"></asp:TextBox></td>
+                            <td>
+                                <asp:DropDownList ID="DdlDepRelation" runat="server" CssClass="content" Width="98%"></asp:DropDownList></td>
+                            <td>
+                                <asp:TextBox ID="TxtDepAge" runat="server" MaxLength="3" Width="98%"></asp:TextBox></td>
+                            <td>
+                                <asp:DropDownList ID="DdlDepIdCard" runat="server" CssClass="content" Width="45%">
+                                </asp:DropDownList>
+                                <asp:TextBox ID="TxtDepIdCard" runat="server" MaxLength="30" Width="45%"></asp:TextBox></td>
+                            <td>
+                                <asp:TextBox ID="TxtDepPhone" runat="server" MaxLength="15" Width="98%"></asp:TextBox></td>
+                            <td>
+                                <asp:TextBox ID="TxtDepAddress" runat="server" MaxLength="100" Width="98%" TextMode="MultiLine"></asp:TextBox></td>
+                            <td>
+                                <asp:TextBox ID="TxtDepGuardian" runat="server" MaxLength="50" Width="98%"></asp:TextBox></td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+            <tr style="display: none">
+                <td colspan="4" class="gridheader">Member Nomination Information</td>
+            </tr>
+            <tr>
+                <td colspan="4">
+                    <table style="width: 100%">
+                        <tr class="headerContent" style="display: none">
+                            <td style="width: 15%">Nominee Name</td>
+                            <td style="width: 15%">Relation with Member</td>
+                            <td style="width: 10%">Age (in Years)</td>
+                            <td style="width: 20%">Nominee ID Card</td>
+                            <td style="width: 12%">Nominee Tel.No.</td>
+                            <td style="width: 15%">Nominee Address</td>
+                            <td style="width: 13%">Nominee Guardian</td>
+                        </tr>
+                        <tr style="display: none">
+                            <td>
+                                <asp:TextBox ID="TxtNomName" runat="server" MaxLength="50" Width="98%"></asp:TextBox></td>
+                            <td>
+                                <asp:DropDownList ID="DdlNomRelation" runat="server" CssClass="content" Width="98%"></asp:DropDownList></td>
+                            <td>
+                                <asp:TextBox ID="TxtNomAge" runat="server" MaxLength="3" Width="98%"></asp:TextBox></td>
+                            <td>
+                                <asp:DropDownList ID="DdlNomIdcard" runat="server" CssClass="content" Width="45%">
+                                </asp:DropDownList>
+                                <asp:TextBox ID="TxtNomIdCard" runat="server" MaxLength="30" Width="45%"></asp:TextBox></td>
+                            <td>
+                                <asp:TextBox ID="TxtNomPhone" runat="server" MaxLength="15" Width="98%"></asp:TextBox></td>
+                            <td>
+                                <asp:TextBox ID="TxtNomAddress" runat="server" MaxLength="100" Width="98%" TextMode="MultiLine"></asp:TextBox></td>
+                            <td>
+                                <asp:TextBox ID="TxtNomGuardian" runat="server" MaxLength="50" Width="98%"></asp:TextBox></td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <br />
+    <br />
+    <br />
+</asp:Content>

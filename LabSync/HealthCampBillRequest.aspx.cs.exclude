@@ -1,0 +1,1098 @@
+using System;
+using System.Data;
+using System.Configuration;
+using System.Collections;
+using System.Web;
+using System.Web.Security;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+using System.Web.UI.WebControls.WebParts;
+using System.Web.UI.HtmlControls;
+
+public partial class CGHS_HealthCampBillRequest : System.Web.UI.Page
+{
+    #region PRIVATE FIELDS
+    HelperBAL objHelperBAL = null;
+    HealthCampBillRequestBAL objHealthCampBillRequestBAL = null;
+    HospitalEmpanelmentBAL objHospitalEmpanelmentBAL = null;
+    HealthCampPackageNewBAL objHealthCampPackageNewBAL = null;
+    HCScheduleNewBAL objHCScheduleNewBAL = null;
+    HealthCampBillRequestBO objHealthCampBillRequestBO = null;
+    #endregion
+
+    #region EVENT METHODS
+    protected void Page_Load(object sender, EventArgs e)
+    {
+        string ProviderCode = "";
+        try
+        {
+            //txtQuantity.Attributes.Add("OnKeyPress", "javascript:return DigitValidate(event);");
+            //txtQuantity.Attributes.Add("OnPaste", "javascript:return false;");
+            if (!IsPostBack)
+            {
+                string entitycode = Convert.ToString(Session["entitycode"]);
+                GetFunctionaryDetails(entitycode);
+                FillEmpSpecialistInfoGrid(entitycode);
+                FillgvOtherStaffDetails(entitycode);
+                FillItemName();
+                FillPurposetype();
+                GetSpecialities(entitycode);
+
+                FillGenericDDL();
+                PromotionalMaterialName();
+                PromotionalMaterialPurpoase();
+                AdministrativeMaterialName();
+                AdministrativeMaterialPurpoase();
+            }
+        }
+        catch (Exception ex)
+        {
+        }
+    }
+
+    protected void btnSaveLabEquipment_Click(object sender, EventArgs e)
+    {
+        DataTable gridDtLabEquipment = new DataTable();
+        DataRow dr = null;
+        int ITEM_NAME_ID = 0;
+        int ITEM_PURPOSE_ID = 0;
+        int NOS = 0;
+        string ItemName = string.Empty;
+        string ItemPurpose = string.Empty;
+        
+        gridDtLabEquipment.Columns.Add("ITEM_NAME");
+        gridDtLabEquipment.Columns.Add("PURPOSE");
+        gridDtLabEquipment.Columns.Add("NOS");
+        gridDtLabEquipment.Columns.Add("ITEM_NAME_ID");
+        gridDtLabEquipment.Columns.Add("ITEM_PURPOSE_ID");
+
+        DataTable dtLabEquipment = new DataTable();
+        DataRow dr1 = null;   
+        dtLabEquipment.Columns.Add("ITEM_NAME_ID");
+        dtLabEquipment.Columns.Add("ITEM_PURPOSE_ID");
+        dtLabEquipment.Columns.Add("NOS");
+         
+        try
+        {
+            ITEM_NAME_ID = Convert.ToInt32(ddlItemName.SelectedValue);
+            ITEM_PURPOSE_ID = Convert.ToInt32(ddlPurpose.SelectedValue);
+            NOS = Convert.ToInt32(txtNos.Text);
+            ItemName = ddlItemName.SelectedItem.Text;
+            ItemPurpose = ddlPurpose.SelectedItem.Text;
+            if (ViewState["LabEquipmentDt"] != null)
+            {
+                gridDtLabEquipment = (DataTable)ViewState["LabEquipmentDt"];
+            }
+            dr = gridDtLabEquipment.NewRow();
+            dr["ITEM_NAME"] = ItemName;
+            dr["PURPOSE"] = ItemPurpose;
+            dr["NOS"] = NOS;
+            dr["ITEM_NAME_ID"] = ITEM_NAME_ID;
+            dr["ITEM_PURPOSE_ID"] = ITEM_PURPOSE_ID;
+            gridDtLabEquipment.Rows.Add(dr);
+            ViewState["LabEquipmentDt"] = gridDtLabEquipment;
+            gvLabEquipment.DataSource = gridDtLabEquipment;
+            gvLabEquipment.DataBind();
+
+            dr1 = dtLabEquipment.NewRow();
+            dr1["ITEM_NAME_ID"] = ITEM_NAME_ID;
+            dr1["ITEM_PURPOSE_ID"] = ITEM_PURPOSE_ID;
+            dr1["NOS"] = NOS;
+            dtLabEquipment.Rows.Add(dr1);
+            ViewState["LabEquipmentTypeDt"] = dtLabEquipment;
+            if (ViewState["LabEquipmentTypeDt"] != null)
+            {
+                dtLabEquipment = (DataTable)ViewState["LabEquipmentTypeDt"];
+            }
+        }
+        catch (HttpException ex)
+        {
+            lblDrugList.Text = "There seems to be an HttpException. Please inform the IT Team!!";
+        }
+        catch (Exception ex)
+        {
+            lblDrugList.Text = "There seems to be an Exception. Please inform the IT Team!!" + ex.ToString();
+        }
+    }
+
+    protected void ddlGenericName_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        DataTable dt = null;
+        objHealthCampBillRequestBAL = new HealthCampBillRequestBAL();
+        try
+        {
+            dt = new DataTable();
+            if (ddlGenericName.SelectedIndex > 0)
+            {
+                string entitycode = Convert.ToString(Session["entitycode"]);
+                dt = objHealthCampBillRequestBAL.FillBrandDDL(ddlGenericName.SelectedValue, entitycode);
+                if (dt.Rows.Count > 0)
+                {
+                    ddlBrandName.Items.Clear();
+                    ddlClass.Items.Clear();
+                    ddlBrandName.Items.Add(dt.Rows[0]["BRAND_NAME"].ToString());
+                   // ddlBrandName.SelectedItem.Text =;
+                    ddlClass.Items.Add(dt.Rows[0]["CLASS"].ToString());
+                }
+            }
+        }
+        catch (HttpException ex)
+        {
+            lblDrugList.Text = "There seems to be an HttpException. Please inform the IT Team!!";
+        }
+        catch (Exception ex)
+        {
+            lblDrugList.Text = "There seems to be an Exception. Please inform the IT Team!!" + ex.ToString();
+        }
+    }
+
+    protected void btnSubmitHealthCampClaims_Click(object sender, EventArgs e)
+    {
+        bool isChecked;
+        string refno = "";
+        int hid = 0;
+        int iStaffID = 0;
+        string entitycode = Convert.ToString(Session["entitycode"]);
+        string userid = Convert.ToString(Session["userid"]);
+        objHealthCampBillRequestBAL = new HealthCampBillRequestBAL();
+        DataTable Dt = (DataTable)ViewState["DrugListDt"];
+        DataTable dtLabEquipment = null;
+        DataTable dtPromotionalDt = (DataTable) ViewState["PromotionalDt"];
+        DataTable FunctionaryDt = null;
+        DataTable SpecialitiesDt = null;
+        DataTable SpecialistDetailsDt = null;
+        DataTable OtherStaffDetailsDt = null;
+        objHealthCampBillRequestBO = new HealthCampBillRequestBO();
+        objHealthCampBillRequestBAL = new HealthCampBillRequestBAL();
+        string strFunctionaryID = string.Empty;
+        string strrefno = string.Empty;
+        string strHid = string.Empty;
+        string strSpecialist_ID = string.Empty;
+        string strStaffID = string.Empty;
+        try
+        {
+            objHealthCampBillRequestBAL.InsertBillReq(refno, hid, Dt, userid, entitycode);
+                
+            for (int rowgrd = 0; rowgrd < GV_Functionary.Rows.Count; rowgrd++)
+            {
+                GridViewRow row = GV_Functionary.Rows[rowgrd];
+                isChecked = ((CheckBox)row.FindControl("chkSelect")).Checked;
+                if (isChecked)
+                {
+                    FunctionaryDt = new DataTable();
+                    strFunctionaryID = GV_Functionary.Rows[row.RowIndex].Cells[1].Text.ToString();
+                    FunctionaryDt.Columns.Add("PROVIDER_FUNCTIONARIES_ID");
+                    DataRow dr = FunctionaryDt.NewRow();
+                    dr["PROVIDER_FUNCTIONARIES_ID"] = strFunctionaryID;
+                    FunctionaryDt.Rows.Add(dr);
+                    objHealthCampBillRequestBAL.InsertBillRequestFunctionaryDetails(refno, hid, FunctionaryDt, userid, entitycode);
+                }
+            }
+
+            for (int rowgrd = 0; rowgrd < gvSpecialities.Rows.Count; rowgrd++)
+            {
+                GridViewRow row = gvSpecialities.Rows[rowgrd];
+                isChecked = ((CheckBox)row.FindControl("chkSpeciality")).Checked;
+                if (isChecked)
+                {
+                    SpecialitiesDt = new DataTable();
+                    strFunctionaryID = gvSpecialities.Rows[row.RowIndex].Cells[0].Text.ToString();
+                    SpecialitiesDt.Columns.Add("SPECIALITY_ID");
+                    //gvSpecialities.Columns.Add("SPECIALITY_ID");
+                    DataRow dr = SpecialitiesDt.NewRow();
+                    dr["SPECIALITY_ID"] = strFunctionaryID;
+                    SpecialitiesDt.Rows.Add(dr);
+                    objHealthCampBillRequestBAL.InsertBillRequestHCSpecialities(refno, hid, SpecialitiesDt, userid, entitycode);
+                }
+            }
+
+            for (int rowgrd = 0; rowgrd < gvSpecialist.Rows.Count; rowgrd++)
+            {
+                GridViewRow row = gvSpecialist.Rows[rowgrd];
+                isChecked = ((CheckBox)row.FindControl("chkSelect")).Checked;
+                if (isChecked)
+                {
+                    SpecialistDetailsDt = new DataTable();
+                    strSpecialist_ID = gvSpecialist.Rows[row.RowIndex].Cells[10].Text.ToString();
+                    SpecialistDetailsDt.Columns.Add("SPECIALIST_ID");
+                    DataRow dr = SpecialistDetailsDt.NewRow();
+                    dr["SPECIALIST_ID"] = strSpecialist_ID;
+                    SpecialistDetailsDt.Rows.Add(dr);
+                    objHealthCampBillRequestBAL.InsertBillRequestHCSpecialist(strrefno, hid, SpecialistDetailsDt, userid, entitycode);
+                }
+            }
+
+            for (int rowgrd = 0; rowgrd < gvOtherStaffDetails.Rows.Count; rowgrd++)
+            {
+                GridViewRow row = gvOtherStaffDetails.Rows[rowgrd];
+                isChecked = ((CheckBox)row.FindControl("chkSelect")).Checked;
+                if (isChecked)
+                {
+                    OtherStaffDetailsDt = new DataTable();
+                    strStaffID = gvOtherStaffDetails.Rows[row.RowIndex].Cells[11].Text.ToString();
+                    iStaffID = Convert.ToInt32(strStaffID);
+                    OtherStaffDetailsDt.Columns.Add("STAFFID");
+                    DataRow dr = OtherStaffDetailsDt.NewRow();
+                    dr["STAFFID"] = strStaffID;
+                    OtherStaffDetailsDt.Rows.Add(dr);
+                    objHealthCampBillRequestBAL.InsertBillRequestHCOtherStaffDetails(strrefno, hid, OtherStaffDetailsDt, userid, entitycode);
+                }
+            }
+
+            dtLabEquipment = new DataTable();
+            dtLabEquipment = (DataTable)ViewState["LabEquipmentTypeDt"];
+            objHealthCampBillRequestBAL.InsertBillRequestHCLabEquipment(refno, hid, dtLabEquipment, userid, entitycode);
+            objHealthCampBillRequestBAL.InsertPromotionalMaterials(refno, hid, dtPromotionalDt, userid, entitycode);
+        }
+        catch (HttpException ex)
+        {
+            lblMessage.Text = ex.ToString() + "There seems to be an HttpException. Please inform the IT Team!!";
+        }
+        catch (Exception ex)
+        {
+            lblMessage.Text = ex.ToString() + "There seems to be an Exception. Please inform the IT Team!!";
+        }
+        finally
+        {
+        }
+    }
+
+    protected void GV_Functionary_RowDataBound(object sender, GridViewRowEventArgs e)
+    {
+        if (e.Row.RowType == DataControlRowType.Header)
+        {
+            e.Row.Cells[6].Visible = false;
+        }
+        else if (e.Row.RowType == DataControlRowType.DataRow)
+        {
+            e.Row.Cells[6].Visible = false;
+        }
+        if (e.Row.RowType == DataControlRowType.Header)
+        {
+            e.Row.Cells[7].Visible = false;
+        }
+        else if (e.Row.RowType == DataControlRowType.DataRow)
+        {
+            e.Row.Cells[7].Visible = false;
+        }
+    }
+
+    protected void gvSpecialities_RowDataBound(object sender, GridViewRowEventArgs e)
+    {
+        if (e.Row.RowType == DataControlRowType.Header)
+        {
+            e.Row.Cells[0].Visible = false;
+        }
+        else if (e.Row.RowType == DataControlRowType.DataRow)
+        {
+            e.Row.Cells[0].Visible = false;
+        }
+        if (e.Row.RowType == DataControlRowType.Header)
+        {
+            e.Row.Cells[3].Visible = false;
+        }
+        else if (e.Row.RowType == DataControlRowType.DataRow)
+        {
+            e.Row.Cells[3].Visible = false;
+        }
+        if (e.Row.RowType == DataControlRowType.Header)
+        {
+            e.Row.Cells[4].Visible = false;
+        }
+        else if (e.Row.RowType == DataControlRowType.DataRow)
+        {
+            e.Row.Cells[4].Visible = false;
+        }
+    }
+
+    protected void gvSpecialist_RowDataBound(object sender, GridViewRowEventArgs e)
+    {
+
+    }
+
+    protected void gvLabEquipment_RowCommand(object sender, GridViewCommandEventArgs e)
+    {
+        try
+        {
+            if (e.CommandName == "Delete")
+            {
+            }
+        }
+        catch (HttpException ex)
+        {
+            lblDrugList.Text = "There seems to be an HttpException. Please inform the IT Team!!";
+        }
+        catch (Exception ex)
+        {
+            lblDrugList.Text = "There seems to be an Exception. Please inform the IT Team!!" + ex.ToString();
+        }
+    }
+
+    protected void gvLabEquipment_RowDeleting(object sender, GridViewDeleteEventArgs e)
+    {
+        DataTable dt = new DataTable();
+        dt = (DataTable)ViewState["LabEquipmentdt"];
+        try
+        {
+            if (dt.Rows.Count > 0)
+            {
+                dt.Rows.RemoveAt(e.RowIndex);
+                gvLabEquipment.DataSource = dt;
+                gvLabEquipment.DataBind();
+                lblDrugList.Text = "Selected Item has been Deleted";
+            }
+        }
+        catch (HttpException ex)
+        {
+            lblDrugList.Text = "There seems to be an HttpException. Please inform the IT Team!!";
+        }
+        catch (Exception ex)
+        {
+            lblDrugList.Text = "There seems to be an Exception. Please inform the IT Team!!" + ex.ToString();
+        }
+        finally
+        {
+            if (dt != null)
+            {
+                dt.Dispose();
+            }
+        }
+    }
+
+    #region DrugLIst
+    protected void btnDrugList_Click(object sender, EventArgs e)
+    {              
+        DataTable gridDt = new DataTable();
+        DataRow dr = null;       
+        gridDt.Columns.Add("GENERIC_NAME");
+        gridDt.Columns.Add("BRAND_NAME");
+        gridDt.Columns.Add("CLASSNAME");
+        gridDt.Columns.Add("DRUG_LIST_ID");
+        gridDt.Columns.Add("STRENGTH");
+        gridDt.Columns.Add("QUANTITY");        
+        try
+        {
+            int GenId = Convert.ToInt32(ddlGenericName.SelectedValue);
+            string GenName=ddlGenericName.SelectedItem.Text;
+            string brand=ddlBrandName.SelectedItem.Text;
+            string cls=ddlClass.SelectedItem.Text;
+            string strength=txtStrength.Text;
+            string  qty=string.Empty;
+            if (ViewState["DrugListDt"] != null)
+            {
+                gridDt = (DataTable)ViewState["DrugListDt"];
+            }           
+              dr = gridDt.NewRow();             
+              dr["GENERIC_NAME"] =GenName;
+              dr["BRAND_NAME"] = brand;
+              dr["CLASSNAME"] = cls;
+              dr["DRUG_LIST_ID"] = GenId;
+              dr["STRENGTH"] = strength;
+              dr["QUANTITY"] = qty;                   
+              gridDt.Rows.Add(dr);
+              ViewState["DrugListDt"] = gridDt;
+              gvDrugList.DataSource = gridDt;
+              gvDrugList.DataBind();
+        }
+        catch (HttpException ex)
+        {
+            lblDrugList.Text = "There seems to be an HttpException. Please inform the IT Team!!";
+        }
+        catch (Exception ex)
+        {
+            lblDrugList.Text = "There seems to be an Exception. Please inform the IT Team!!" + ex.ToString();
+        }
+    }
+
+    protected void gvDrugList_RowCommand(object sender, GridViewCommandEventArgs e)
+    {
+        try
+        {
+            if (e.CommandName == "Delete")
+            {
+            }
+        }
+        catch (HttpException ex)
+        {
+            lblDrugList.Text = "There seems to be an HttpException. Please inform the IT Team!!";
+        }
+        catch (Exception ex)
+        {
+            lblDrugList.Text = "There seems to be an Exception. Please inform the IT Team!!" + ex.ToString();
+        }
+    }
+
+    protected void gvDrugList_RowDeleting(object sender, GridViewDeleteEventArgs e)
+    {
+
+        DataTable dt = new DataTable();
+        dt = (DataTable)ViewState["DrugListDt"];
+
+        try
+        {
+            if (dt.Rows.Count > 0)
+            {
+                dt.Rows.RemoveAt(e.RowIndex);
+                gvDrugList.DataSource = dt;
+                gvDrugList.DataBind();
+                lblDrugList.Text = "Selected Item has been Deleted";
+            }
+        }
+        catch (HttpException ex)
+        {
+            lblDrugList.Text = "There seems to be an HttpException. Please inform the IT Team!!";
+        }
+        catch (Exception ex)
+        {
+            lblDrugList.Text = "There seems to be an Exception. Please inform the IT Team!!" + ex.ToString();
+        }
+        finally
+        {
+            if (dt != null)
+            {
+                dt.Dispose();
+            }
+        }
+    }
+    #endregion
+
+    #region PromotionalMaterials
+
+    protected void btnPromotionalMaterials_Click(object sender, EventArgs e)
+    {              
+        DataTable gridDt = new DataTable();
+        DataRow dr = null;
+        gridDt.Columns.Add("NAME");
+        gridDt.Columns.Add("NAMEID");
+        gridDt.Columns.Add("PURPOSE");
+        gridDt.Columns.Add("PURPOSEID");
+        gridDt.Columns.Add("QUANTITY");        
+        try
+        {
+            int nameid = Convert.ToInt32(ddlName.SelectedValue);
+            string name = ddlName.SelectedItem.Text;
+            string purpose = ddlPurposePromotional.SelectedItem.Text;
+            int purposeid = Convert.ToInt32(ddlPurposePromotional.SelectedValue);
+            string qty = txtNosPromotional.Text;
+            if (ViewState["PromotionalDt"] != null)
+            {
+                gridDt = (DataTable)ViewState["PromotionalDt"];
+            }           
+              dr = gridDt.NewRow();
+              dr["NAME"] = name;
+              dr["NAMEID"] = nameid;
+              dr["PURPOSE"] = purpose;
+              dr["PURPOSEID"] = purposeid;
+              dr["QUANTITY"] = qty;                   
+              gridDt.Rows.Add(dr);
+              ViewState["PromotionalDt"] = gridDt;
+              gvPromotionalMaterials.DataSource = gridDt;
+              gvPromotionalMaterials.DataBind();
+          
+        }
+        catch (HttpException ex)
+        {
+            lblPromotionalMaterials.Text = "There seems to be an HttpException. Please inform the IT Team!!";
+        }
+        catch (Exception ex)
+        {
+            lblPromotionalMaterials.Text = "There seems to be an Exception. Please inform the IT Team!!" + ex.ToString();
+        }
+    }
+
+    protected void gvPromotionalMaterials_RowCommand(object sender, GridViewCommandEventArgs e)
+    {
+        try
+        {
+            if (e.CommandName == "Delete")
+            {
+
+            }
+        }
+        catch (HttpException ex)
+        {
+            lblPromotionalMaterials.Text = "There seems to be an HttpException. Please inform the IT Team!!";
+        }
+        catch (Exception ex)
+        {
+            lblPromotionalMaterials.Text = "There seems to be an Exception. Please inform the IT Team!!" + ex.ToString();
+        }
+    }
+
+    protected void gvPromotionalMaterials_RowDeleting(object sender, GridViewDeleteEventArgs e)
+    {
+
+        DataTable dt = new DataTable();
+        dt = (DataTable)ViewState["PromotionalDt"];
+
+        try
+        {
+            if (dt.Rows.Count > 0)
+            {
+                dt.Rows.RemoveAt(e.RowIndex);
+                gvPromotionalMaterials.DataSource = dt;
+                gvPromotionalMaterials.DataBind();
+                lblPromotionalMaterials.Text = "Selected Item has been Deleted";
+            }
+        }
+        catch (HttpException ex)
+        {
+            lblPromotionalMaterials.Text = "There seems to be an HttpException. Please inform the IT Team!!";
+        }
+        catch (Exception ex)
+        {
+            lblPromotionalMaterials.Text = "There seems to be an Exception. Please inform the IT Team!!" + ex.ToString();
+        }
+        finally
+        {
+            if (dt != null)
+            {
+                dt.Dispose();
+            }
+        }
+    }
+    #endregion
+
+    #region Administrative Materials
+    protected void btnAdministrativeMaterials_Click(object sender, EventArgs e)
+    {
+        DataTable gridDt = new DataTable();
+        DataRow dr = null;
+        gridDt.Columns.Add("NAME");
+        gridDt.Columns.Add("NAMEID");
+        gridDt.Columns.Add("PURPOSE");
+        gridDt.Columns.Add("PURPOSEID");
+        gridDt.Columns.Add("QUANTITY");
+        try
+        {
+            int nameid = Convert.ToInt32(ddlNameAdministrativeMaterials.SelectedValue);
+            string name = ddlNameAdministrativeMaterials.SelectedItem.Text;
+            string purpose = ddlPurposeAdministrativeMaterials.SelectedItem.Text;
+            int purposeid = Convert.ToInt32(ddlPurposeAdministrativeMaterials.SelectedValue);
+            string qty = txtPurposeAdministrativeMaterials.Text;
+            if (ViewState["AdministrativeMaterials"] != null)
+            {
+                gridDt = (DataTable)ViewState["AdministrativeMaterials"];
+            }
+            dr = gridDt.NewRow();
+            dr["NAME"] = name;
+            dr["NAMEID"] = nameid;
+            dr["PURPOSE"] = purpose;
+            dr["PURPOSEID"] = purposeid;
+            dr["QUANTITY"] = qty;
+            gridDt.Rows.Add(dr);
+            ViewState["AdministrativeMaterials"] = gridDt;
+            gvGeneralAndAdministrativeMaterials.DataSource = gridDt;
+            gvGeneralAndAdministrativeMaterials.DataBind();
+
+        }
+        catch (HttpException ex)
+        {
+            lblAdministrativeMaterials.Text = "There seems to be an HttpException. Please inform the IT Team!!";
+        }
+        catch (Exception ex)
+        {
+            lblAdministrativeMaterials.Text = "There seems to be an Exception. Please inform the IT Team!!" + ex.ToString();
+        }
+    }
+
+    protected void gvGeneralAndAdministrativeMaterials_RowCommand(object sender, GridViewCommandEventArgs e)
+    {
+        try
+        {
+            if (e.CommandName == "Delete")
+            {
+
+            }
+        }
+        catch (HttpException ex)
+        {
+            lblAdministrativeMaterials.Text = "There seems to be an HttpException. Please inform the IT Team!!";
+        }
+        catch (Exception ex)
+        {
+            lblAdministrativeMaterials.Text = "There seems to be an Exception. Please inform the IT Team!!" + ex.ToString();
+        }
+    }
+
+    protected void gvGeneralAndAdministrativeMaterials_RowDeleting(object sender, GridViewDeleteEventArgs e)
+    {
+
+        DataTable dt = new DataTable();
+        dt = (DataTable)ViewState["AdministrativeMaterials"];
+
+        try
+        {
+            if (dt.Rows.Count > 0)
+            {
+                dt.Rows.RemoveAt(e.RowIndex);
+                gvGeneralAndAdministrativeMaterials.DataSource = dt;
+                gvGeneralAndAdministrativeMaterials.DataBind();
+                lblAdministrativeMaterials.Text = "Selected Item has been Deleted";
+            }
+        }
+        catch (HttpException ex)
+        {
+            lblAdministrativeMaterials.Text = "There seems to be an HttpException. Please inform the IT Team!!";
+        }
+        catch (Exception ex)
+        {
+            lblAdministrativeMaterials.Text = "There seems to be an Exception. Please inform the IT Team!!" + ex.ToString();
+        }
+        finally
+        {
+            if (dt != null)
+            {
+                dt.Dispose();
+            }
+        }
+    }
+
+    #endregion
+
+    #region  Uploads
+    protected void btnAddFiles_Click(object sender, EventArgs e)
+    {
+        string str = "";
+        DataTable filesdt = new DataTable();
+        DataTable gridDt = new DataTable();
+        DataRow dr = null;
+        gridDt.Columns.Add("UPLOADEDFILES");
+        gridDt.Columns.Add("REMARKS");
+        try
+        {
+            str = HCRequestFile();
+            if (ViewState["UploadsDt"] != null)
+            {
+                gridDt = (DataTable)ViewState["UploadsDt"];
+            }
+            dr = gridDt.NewRow();
+            dr = gridDt.NewRow();
+            dr["UPLOADEDFILES"] = str;
+            dr["REMARKS"] = "";//txtScheduleUploadPlan1Remarks.Text;
+            gridDt.Rows.Add(dr);
+            ViewState["UploadsDt"] = gridDt;
+            //GV_Accreditation.DataSource = gridDt;
+            //GV_Accreditation.DataBind();
+
+            //if (GV_Accreditation.Rows.Count == 5)
+            //{
+            //    btnAddFiles.Visible = false;
+            //}
+        }
+        catch (HttpException ex)
+        {
+            lblUploadFiles.Text = "There seems to be an HttpException. Please inform the IT Team!!";
+        }
+        catch (Exception ex)
+        {
+            lblUploadFiles.Text = "There seems to be an Exception. Please inform the IT Team!!" + ex.ToString();
+        }
+    }
+
+    protected void GV_Accreditation_RowCommand(object sender, GridViewCommandEventArgs e)
+    {
+        try
+        {
+            if (e.CommandName == "Delete")
+            {
+
+            }
+        }
+        catch (HttpException ex)
+        {
+            lblUploadFiles.Text = "There seems to be an HttpException. Please inform the IT Team!!";
+        }
+        catch (Exception ex)
+        {
+            lblUploadFiles.Text = "There seems to be an Exception. Please inform the IT Team!!" + ex.ToString();
+        }
+    }
+
+    protected void GV_Accreditation_RowDeleting(object sender, GridViewDeleteEventArgs e)
+    {
+
+        DataTable dt = new DataTable();
+        dt = (DataTable)ViewState["UploadsDt"];
+
+        try
+        {
+            if (dt.Rows.Count > 0)
+            {
+                dt.Rows.RemoveAt(e.RowIndex);
+                GV_Accreditation.DataSource = dt;
+                GV_Accreditation.DataBind();
+                lblUploadFiles.Text = "File has been Deleted";
+                if (GV_Accreditation.Rows.Count < 5)
+                {
+                    btnAddFiles.Visible = true;
+                }
+            }
+        }
+        catch (HttpException ex)
+        {
+            lblUploadFiles.Text = "There seems to be an HttpException. Please inform the IT Team!!";
+        }
+        catch (Exception ex)
+        {
+            lblUploadFiles.Text = "There seems to be an Exception. Please inform the IT Team!!" + ex.ToString();
+        }
+        finally
+        {
+            if (dt != null)
+            {
+                dt.Dispose();
+            }
+        }
+    }
+    #endregion
+
+    #endregion
+
+    #region PRIVATE Methods
+    private void GetFunctionaryDetails(string ProviderCode)
+    {
+        DataTable dt = null;
+        string entityCode = "";
+        string pkgtpaId = "";
+        string sql = "";
+        objHealthCampBillRequestBAL = new HealthCampBillRequestBAL();
+        try
+        {
+            dt = objHealthCampBillRequestBAL.GetFunctionaryDetails(ProviderCode);
+            ViewState["FunctionaryDt"] = dt;
+            GV_Functionary.DataSource = dt;
+            GV_Functionary.DataBind();
+        }
+        catch (Exception ex)
+        {
+        }
+        finally
+        {
+            objHealthCampBillRequestBAL = null;
+            if (dt != null)
+                dt.Dispose();
+        }
+    }
+
+    private void GetSpecialities(string Provider_Code)
+    {
+        objHealthCampBillRequestBAL = new HealthCampBillRequestBAL();
+        DataTable Dtbl = null;
+        try
+        {
+            Dtbl = new DataTable();
+            Dtbl = objHealthCampBillRequestBAL.GetHospSpeciality(Provider_Code);
+            ViewState["Specialities"] = Dtbl;
+            gvSpecialities.DataSource = Dtbl;
+            gvSpecialities.DataBind();
+        }
+        catch (HttpException ex)
+        {
+            lblMessage.Text = "There seems to be Network Exception. Please inform the IT Team!!";
+        }
+        finally
+        {
+            if (Dtbl != null)
+            {
+                Dtbl.Dispose();
+            }
+            objHealthCampBillRequestBAL = null;
+        }
+    }
+
+    private void FillEmpSpecialistInfoGrid(string PROVIDER_CODE)
+    {
+        DataTable dt = null;
+        objHealthCampBillRequestBAL = new HealthCampBillRequestBAL();
+        try
+        {
+            dt = new DataTable();
+            dt = objHealthCampBillRequestBAL.FillEmpStaffInfoGrid(PROVIDER_CODE);
+            ViewState["SpecialistDetails"] = dt;
+            gvSpecialist.DataSource = dt;
+            gvSpecialist.DataBind();
+        }
+        catch (Exception ex)
+        {
+
+        }
+        finally
+        {
+            if (dt != null)
+            {
+                dt.Dispose();
+            }
+        }
+    }
+
+    private void FillgvOtherStaffDetails(string EntityCode)
+    {
+        DataTable dt = null;
+        objHealthCampBillRequestBAL = new HealthCampBillRequestBAL();
+        try
+        {
+            dt = new DataTable();
+            dt = objHealthCampBillRequestBAL.FillOtherStaffDetails(EntityCode);
+            ViewState["SpecialistDetails"] = dt;
+            gvOtherStaffDetails.DataSource = dt;
+            gvOtherStaffDetails.DataBind();
+        }
+        catch (Exception ex)
+        {
+
+        }
+        finally
+        {
+            if (dt != null)
+            {
+                dt.Dispose();
+            }
+        }
+    }
+
+    private void FillItemName()
+    {
+        objHealthCampPackageNewBAL = new HealthCampPackageNewBAL();
+        objHealthCampBillRequestBAL = new HealthCampBillRequestBAL();
+        int ItemNameID = 0;
+        int ITEM_PURPOSE_ID = 0;
+        int NOS = 0;
+        DataTable dt = null;
+        try
+        {
+            dt = new DataTable();
+            dt = objHealthCampPackageNewBAL.GetAllPackageItem();
+            if (dt.Rows.Count > 0)
+            {
+                ddlItemName.DataSource = dt;
+                ddlItemName.DataTextField = Convert.ToString(dt.Columns[2]);
+                ddlItemName.DataValueField = Convert.ToString(dt.Columns[0]);
+                ddlItemName.DataBind();
+                ddlItemName.Items.Insert(0, "Select Camp Type/Purpose");
+                ddlItemName.Items[0].Value = "0";
+            }
+        }
+        catch (HttpException ex)
+        {
+            lblMessage.Text = ex.ToString() + "There seems to be an HttpException. Please inform the IT Team!!";
+        }
+        catch (Exception ex)
+        {
+            lblMessage.Text = ex.ToString() + "There seems to be an Exception. Please inform the IT Team!!";
+        }
+    }
+
+    private void FillPurposetype()
+    {
+        string entitycode = Convert.ToString(Session["entitycode"]);
+        objHCScheduleNewBAL = new HCScheduleNewBAL();
+        DataTable zonedt = null;
+        try
+        {
+            if (Cache["HCCampType"] == null)
+            {
+                //objHCScheduleNewBAL.GetHCType(entitycode);
+                //objHCScheduleNewBAL.GetHCType("DEMOTPA");
+            }
+            zonedt = (DataTable)Cache["HCCampType"];
+            ddlPurpose.DataSource = zonedt;
+            ddlPurpose.DataTextField = Convert.ToString(zonedt.Columns[1]);
+            ddlPurpose.DataValueField = Convert.ToString(zonedt.Columns[0]);
+            ddlPurpose.DataBind();
+
+            ddlPurpose.Items.Insert(0, "Select Camp Type/Purpose");
+            ddlPurpose.Items[0].Value = "0";
+        }
+        finally
+        {
+            objHCScheduleNewBAL = null;
+        }
+    }
+
+    #endregion
+
+    #region DrugLIst
+    private void FillGenericDDL()
+    {
+        string entitycode = Convert.ToString(Session["entitycode"]);
+        objHealthCampBillRequestBAL = new HealthCampBillRequestBAL();
+        DataTable zonedt = null;
+        try
+        {
+            if (Cache["HCCampGenericName"] == null)
+            {
+                objHealthCampBillRequestBAL.FillGenericDDL("DEMOTPA");
+            }
+            zonedt = (DataTable)Cache["HCCampGenericName"];
+            ddlGenericName.DataSource = zonedt;
+            ddlGenericName.DataTextField = Convert.ToString(zonedt.Columns[1]);
+            ddlGenericName.DataValueField = Convert.ToString(zonedt.Columns[0]);
+            ddlGenericName.DataBind();
+
+            ddlGenericName.Items.Insert(0, "Select Generic Name");
+            ddlGenericName.Items[0].Value = "0";
+        }
+        finally
+        {
+            objHealthCampBillRequestBAL = null;
+        }
+    }
+    #endregion
+
+    #region PROMOTIONAL MATERIALS
+    private void PromotionalMaterialName()
+    {
+        string entitycode = Convert.ToString(Session["entitycode"]);
+        objHealthCampBillRequestBAL = new HealthCampBillRequestBAL();
+        DataTable zonedt = null;
+        try
+        {
+            if (Cache["HCPromotionalMaterialName"] == null)
+            {
+                objHealthCampBillRequestBAL.PromotionalMaterialName(entitycode);
+            }
+            zonedt = (DataTable)Cache["HCPromotionalMaterialName"];
+            ddlName.DataSource = zonedt;
+            ddlName.DataTextField = Convert.ToString(zonedt.Columns[1]);
+            ddlName.DataValueField = Convert.ToString(zonedt.Columns[0]);
+            ddlName.DataBind();
+
+            ddlName.Items.Insert(0, "Select Name");
+            ddlName.Items[0].Value = "0";
+        }
+        finally
+        {
+            objHealthCampBillRequestBAL = null;
+        }
+    }
+
+    private void PromotionalMaterialPurpoase()
+    {
+        string entitycode = Convert.ToString(Session["entitycode"]);
+        objHealthCampBillRequestBAL = new HealthCampBillRequestBAL();
+        DataTable zonedt = null;
+        try
+        {
+            if (Cache["HCPromotionalMaterialPurpoase"] == null)
+            {
+                objHealthCampBillRequestBAL.PromotionalMaterialPurpoase(entitycode);
+            }
+            zonedt = (DataTable)Cache["HCPromotionalMaterialPurpoase"];
+            ddlPurposePromotional.DataSource = zonedt;
+            ddlPurposePromotional.DataTextField = Convert.ToString(zonedt.Columns[1]);
+            ddlPurposePromotional.DataValueField = Convert.ToString(zonedt.Columns[0]);
+            ddlPurposePromotional.DataBind();
+
+            ddlPurposePromotional.Items.Insert(0, "Select Purpose");
+            ddlPurposePromotional.Items[0].Value = "0";
+        }
+        finally
+        {
+            objHealthCampBillRequestBAL = null;
+        }
+    }
+    #endregion
+
+    #region  ADMINISTRATIVEMATERIAL
+    private void AdministrativeMaterialName()
+    {
+        string entitycode = Convert.ToString(Session["entitycode"]);
+        objHealthCampBillRequestBAL = new HealthCampBillRequestBAL();
+        DataTable zonedt = null;
+        try
+        {
+            if (Cache["HCAdministrativeMaterialName"] == null)
+            {
+                objHealthCampBillRequestBAL.AdministrativeMaterialName(entitycode);
+            }
+            zonedt = (DataTable)Cache["HCAdministrativeMaterialName"];
+            ddlNameAdministrativeMaterials.DataSource = zonedt;
+            ddlNameAdministrativeMaterials.DataTextField = Convert.ToString(zonedt.Columns[1]);
+            ddlNameAdministrativeMaterials.DataValueField = Convert.ToString(zonedt.Columns[0]);
+            ddlNameAdministrativeMaterials.DataBind();
+
+            ddlNameAdministrativeMaterials.Items.Insert(0, "Select Name");
+            ddlNameAdministrativeMaterials.Items[0].Value = "0";
+        }
+        finally
+        {
+            objHealthCampBillRequestBAL = null;
+        }
+    }
+
+    private void AdministrativeMaterialPurpoase()
+    {
+        string entitycode = Convert.ToString(Session["entitycode"]);
+        objHealthCampBillRequestBAL = new HealthCampBillRequestBAL();
+        DataTable zonedt = null;
+        try
+        {
+            if (Cache["HCAdministrativeMaterialPurpoase"] == null)
+            {
+                objHealthCampBillRequestBAL.AdministrativeMaterialPurpoase(entitycode);
+            }
+            zonedt = (DataTable)Cache["HCAdministrativeMaterialPurpoase"];
+            ddlPurposeAdministrativeMaterials.DataSource = zonedt;
+            ddlPurposeAdministrativeMaterials.DataTextField = Convert.ToString(zonedt.Columns[1]);
+            ddlPurposeAdministrativeMaterials.DataValueField = Convert.ToString(zonedt.Columns[0]);
+            ddlPurposeAdministrativeMaterials.DataBind();
+
+            ddlPurposeAdministrativeMaterials.Items.Insert(0, "Select Purpose");
+            ddlPurposeAdministrativeMaterials.Items[0].Value = "0";
+        }
+        finally
+        {
+            objHealthCampBillRequestBAL = null;
+        }
+    }
+    #endregion
+
+    #region Uploads
+
+    private string HCRequestFile()
+    {
+        int UploadFileMaxSize = Convert.ToInt32(ConfigurationManager.AppSettings["UploadFile_MaxSize"]);
+        FileUpload[] FileCtrl = new FileUpload[1] { filScheduleUploadPlan1 };
+        string SaveLocationDir = ConfigurationManager.AppSettings["HCLocation"] + "\\";
+        string[] filename = new string[2];
+        string SaveLocation = "";
+        string FileNameStr = "";
+        try
+        {
+            for (int i = 0; i < 1; i++)
+            {
+                if (FileCtrl[i].HasFile)
+                {
+                    filename[i] = System.IO.Path.GetFileName(FileCtrl[i].PostedFile.FileName);
+                    if (filename[i].Contains("&"))
+                    {
+                        filename[i] = filename[i].Replace("&", "_");
+                    }
+                    if (filename[i].Contains("'"))
+                    {
+                        filename[i] = filename[i].Replace("'", "_");
+                    }
+                    filename[i] = DateTime.Now.ToString("dd-MM-yyyy") + "_ " + i + "_ " + filename[i];
+                    if ((FileCtrl[i].PostedFile.ContentLength > 0) && (FileCtrl[i].PostedFile.ContentLength < UploadFileMaxSize))
+                    {
+                        SaveLocation = SaveLocationDir + filename[i];
+                        FileCtrl[i].PostedFile.SaveAs(SaveLocation);
+
+                        FileNameStr += filename[i].ToString() + "|";
+                    }
+                    else
+                    {
+                        lblUploadFiles.Text = " File Cannot be Uploaded ... Size Should be Less Than 5MB !!";
+                    }
+                }
+            }
+        }
+        finally
+        {
+        }
+        return FileNameStr.Trim('|');
+    }
+
+    #endregion
+}

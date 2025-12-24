@@ -1,0 +1,85 @@
+<%@ Page Language="C#" AutoEventWireup="true" CodeFile="hConUploadReports_User.aspx.cs" Inherits="hConnect_hConUploadReports" ValidateRequest="false" EnableSessionState="ReadOnly" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" >
+<head id="Head1" runat="server">
+ <title>hConnect: Upload Medical Reports </title>
+ <link rel="stylesheet" href="../stylehcon.css" type="text/css" />
+ <script language="JavaScript" type="text/javascript" src="wysiwyg.js">
+</script>
+<script language="JavaScript" type="text/javascript" >
+function ValidateFile()
+{
+ var regexpr=/(.JPG|.JPEG|.GIF|.PDF|.jpeg|.jpg|.gif|.pdf)$/;
+ var control="<%=FileUpload1.ClientID%>"; 
+ if (document.getElementById(control).value.length<3)
+ {
+ alert("Please Select a Valid File!");
+ return false;
+ }
+ 
+ if (document.getElementById(control).value.search(regexpr)==-1) 
+ { 
+ alert("Only pdf, jpg and gif File Format is Allowed !!");
+ return false;
+ }
+}
+
+</script>
+</head>
+
+<body ondragstart="return false" draggable="false" onload="parent.resizeCaller();">
+
+ <form id="form1" runat="server" >
+ <table style="width:100%">
+ <tr class="headerContent">
+ <td>
+ Upload Reports for Customer:<asp:Label ID="Lblcustname" runat="server" ></asp:Label>; Consultant: <asp:Label ID="LblDocName" runat="server" ></asp:Label>; Appointment Id:<asp:Label ID="LblApptId" runat="server" ></asp:Label> 
+ </td>
+ </tr>
+ <tr >
+ <td class="contentbold"> Upload a Medical Report: &nbsp;<asp:FileUpload ID="FileUpload1" runat="server" /> &nbsp; &nbsp; <asp:Button ID="BtnUpload" runat="server" Text="Upload" CssClass="formbutton" Width="150px" OnClick="BtnUpload_Click"/>
+ </td>
+ </tr>
+ <tr >
+ <td>
+ <asp:GridView ID="GridViewUploadedFiles" runat="server" AutoGenerateColumns="False" CssClass="contents"
+ Width="100%" OnSelectedIndexChanged="GridViewUploadedFiles_SelectedIndexChanged" OnRowDeleting="RowDeleteHandler" OnRowDataBound="GridViewUploadedFiles_RowDataBound" >
+ <AlternatingRowStyle BackColor="GhostWhite" />
+ <Columns>
+ <asp:BoundField DataField="FILENAME" HeaderText="Medical Report Files" >
+ 
+ </asp:BoundField>
+ <asp:CommandField ShowSelectButton="True" HeaderText="Download" SelectText="Download" />
+ <asp:ButtonField CommandName="Delete" Text="Delete" ButtonType="Link" />
+ </Columns>
+ <HeaderStyle CssClass="headerContent" HorizontalAlign="Left" />
+ </asp:GridView>
+ </td>
+ </tr>
+ <tr class="headerContent">
+ <td>
+ Consultant/Clinician Remarks 
+ </td>
+ </tr>
+ <tr>
+ <td>
+ <textarea id="TxtRemarks" name="test1" style="height: 300px; width: 600px;" rows="10" cols="1" runat="server">
+
+</textarea>
+<script type="text/javascript" language="javascript1.2">
+ generate_wysiwyg('TxtRemarks');
+</script> 
+ </td>
+ </tr>
+ <tr>
+ <td>
+ <asp:Button ID="BtnSave" runat="server" Text="Save" CssClass="formbutton" Width="140px" OnClick="BtnSave_Click"/>&nbsp; &nbsp;
+ <asp:Button ID="BtnCancel" runat="server" Text="Cancel" CssClass="formbutton" Width="140px" OnClick="BtnCancel_Click"/>
+ </td>
+ </tr>
+ </table>
+ </form>
+</body>
+</html>
