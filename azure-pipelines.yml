@@ -1,11 +1,12 @@
-# Azure DevOps YAML Pipeline for ASP.NET project
+# Azure DevOps YAML Pipeline for CMCHISTN_App with TNAPI
+
 trigger:
   branches:
     include:
       - main    # or master branch
 
 pool:
-  name: Default       # Your agent pool name where RN-TECH-SANJEEV is
+  name: Default       # Your agent pool name
   demands:
     - agent.name -equals RN-TECH-SANJEEV
 
@@ -16,14 +17,28 @@ variables:
 
 steps:
 
-# Step 1: Use NuGet to restore packages
+# Step 0: Checkout CMCHISTN_App repo
+- checkout: self
+  clean: true
+  fetchDepth: 0   # full history
+
+# Step 1: Clone TNAPI repository
+- script: |
+    echo Cloning TNAPI repository...
+    git clone https://github.com/SanjeevsinghRN/Mizoram_Project_Clean.git TNAPI
+  displayName: 'Clone TNAPI repository'
+
+# Step 2: Restore NuGet packages for CMCHISTN_App and TNAPI
 - task: NuGetToolInstaller@1
 
 - task: NuGetCommand@2
   inputs:
-    restoreSolution: '$(solution)'
+    restoreSolution: |
+      $(solution)
+      $(Build.SourcesDirectory)/TNAPI/**/*.csproj
+    feedsToUse: 'select'
 
-# Step 2: Build the solution using MSBuild
+# Step 3: Build the solution using MSBuild
 - task: VSBuild@1
   inputs:
     solution: '$(solution)'
@@ -32,7 +47,7 @@ steps:
     clean: true
     maximumCpuCount: true
 
-# Step 3: Optional - Run unit tests
+# Step 4: Optional - Run unit tests
 - task: VSTest@2
   inputs:
     platform: '$(buildPlatform)'
@@ -42,7 +57,7 @@ steps:
       !**\*TestAdapter.dll
       !**\obj\**
 
-# Step 4: Publish build artifacts
+# Step 5: Publish build artifacts
 - task: CopyFiles@2
   inputs:
     SourceFolder: '$(Build.SourcesDirectory)'
